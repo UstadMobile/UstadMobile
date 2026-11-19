@@ -1,12 +1,28 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
 }
 
 kotlin {
-    androidTarget {
+    android {
+        namespace = "com.ustadmobile.ihttp.iostreams"
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt())
+        }
+        minSdk = libs.versions.android.minSdk.get().toInt()
+        compilerOptions {
+            jvmTarget = JvmTarget.JVM_17
+        }
 
+        withDeviceTest {
+            instrumentationRunner =
+                "androidx.test.runner.AndroidJUnitRunner"
+        }
     }
+
+    jvmToolchain(17)
 
     jvm{
 
@@ -19,26 +35,5 @@ kotlin {
                 api(libs.kotlinxio.core)
             }
         }
-    }
-}
-
-android {
-    namespace = "com.ustadmobile.ihttp.iostreams"
-    compileSdk = 35
-
-    defaultConfig {
-        minSdk = 21
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        consumerProguardFiles("consumer-rules.pro")
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlin {
-        jvmToolchain(17)
     }
 }

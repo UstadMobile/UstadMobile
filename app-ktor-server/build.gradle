@@ -170,10 +170,6 @@ dependencies {
 
 }
 
-mainClassName = 'com.ustadmobile.lib.rest.ServerAppMain'
-
-sourceCompatibility = "17"
-targetCompatibility = "17"
 
 if(findProperty("ktorbundleproductionjs") == "true") {
     //Required to ensure that JS resources are ready before any other task copies them etc.

@@ -1,15 +1,30 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.ksp)
     alias(libs.plugins.atomicfu)
     alias(libs.plugins.serialization)
 }
 
 kotlin {
-    androidTarget {
+    android {
+        namespace = "com.ustadmobile.libcache"
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt())
+        }
+        minSdk = libs.versions.android.minSdk.get().toInt()
 
+        androidResources {
+            enable = true
+        }
+
+        compilerOptions {
+            jvmTarget = JvmTarget.JVM_17
+        }
     }
+    jvmToolchain(17)
 
     jvm {
 
@@ -77,33 +92,9 @@ kotlin {
 }
 
 dependencies {
-    implementation(project(":lib-ihttp-core"))
     add("kspJvm", libs.door.compiler)
     add("kspAndroid", libs.door.compiler)
     add("kspAndroid", libs.androidx.room.compiler)
 
     coreLibraryDesugaring(libs.android.desugar.libs)
-}
-
-android {
-    compileSdk = 35
-    namespace = "com.ustadmobile.libcache"
-
-    sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
-    sourceSets["main"].res.srcDirs("src/androidMain/res")
-    sourceSets["main"].resources.srcDirs("src/commonMain/resources")
-
-    defaultConfig {
-        minSdk = 21
-        multiDexEnabled = true
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-        isCoreLibraryDesugaringEnabled = true
-    }
-
-    kotlin {
-        jvmToolchain(17)
-    }
 }

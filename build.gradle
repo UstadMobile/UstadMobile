@@ -24,10 +24,12 @@ plugins {
     alias(libs.plugins.moko.resources.plugin) apply false
     alias(libs.plugins.jetbrains.kotlin.jvm) apply false
     alias(libs.plugins.gradle.versions)
-    alias(libs.plugins.jetbrains.compose) apply false
+    alias(libs.plugins.composeMultiplatform) apply false
+    alias(libs.plugins.composeCompiler) apply false
     alias(libs.plugins.buildconfig) apply false
     alias(libs.plugins.baselineprofile) apply false
     alias(libs.plugins.base)
+    alias(libs.plugins.android.kotlin.multiplatform.library) apply false
 }
 
 
@@ -100,9 +102,7 @@ ext {
 
 
     version_android_buildtools = "30.0.2"
-    version_android_compile_sdk = 35
-    version_android_target_sdk = 35
-    version_android_min_sdk = 21
+
 
     /*Kotlin react web app*/
     kotlinWrappersVersion = "1.0.0-pre.721"

@@ -3,62 +3,10 @@ plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.atomicfu)
     alias(libs.plugins.serialization)
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.maven.publish)
     alias(libs.plugins.moko.resources.plugin)
 }
-
-
-android {
-    compileSdkVersion rootProject.ext.version_android_compile_sdk
-
-    buildTypes {
-        release {
-            consumerProguardFiles 'proguard-rules.pro'
-        }
-    }
-
-    defaultConfig {
-        minSdkVersion 21
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-    }
-    packagingOptions {
-        resources {
-            // .kotlin_metadata files come from multiplatform modules, but are not needed unless we
-            // use kotlin reflection, which we don't.
-            excludes += ['META-INF/INDEX.LIST', '**/*.kotlin_metadata', 'META-INF/*.kotlin_module', 'licenses/**.TXT']
-        }
-    }
-
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-        coreLibraryDesugaringEnabled = true
-    }
-
-    testOptions {
-        unitTests {
-            includeAndroidResources = true
-        }
-    }
-
-    namespace 'com.ustadmobile.core'
-    lint {
-        disable 'MissingTranslation', 'ExtraTranslation'
-    }
-
-    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile) {
-        kotlinOptions {
-            jvmTarget = "17"
-            freeCompilerArgs += "-Xexpect-actual-classes"
-        }
-    }
-
-}
-
-sourceCompatibility = '17'
-targetCompatibility = '17'
 
 group rootProject.group
 version rootProject.version
@@ -82,7 +30,30 @@ kotlin {
         }
     }
 
-    android()
+    android {
+        namespace = "com.ustadmobile.core"
+
+        compileSdk {
+            version = release(
+                    libs.versions.android.compileSdk.get().toInteger()
+            )
+        }
+
+        minSdk = libs.versions.android.minSdk.get().toInteger()
+
+        compilerOptions {
+            jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+            freeCompilerArgs.add("-Xexpect-actual-classes")
+        }
+        packaging {
+            resources {
+                excludes += ['META-INF/INDEX.LIST', '**/*.kotlin_metadata', 'META-INF/*.kotlin_module', 'licenses/**.TXT']
+            }
+        }
+        lint {
+            disable 'MissingTranslation', 'ExtraTranslation'
+        }
+    }
 
     js(IR) {
         useCommonJs()
@@ -224,6 +195,7 @@ kotlin {
             dependsOn commonJvmMain
 
             dependencies {
+                implementation libs.androidx.credentials
                 implementation libs.kotlin.stdlib.jdk8
                 implementation libs.kotlinx.coroutines.android
                 implementation libs.androidx.lifecycle.livedata.ktx
@@ -294,7 +266,7 @@ kotlin {
                 implementation libs.ktor.client.json.js
                 implementation libs.ktor.client.serialization.js
 
-                implementation enforcedPlatform("org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom:${libs.versions.kotlin.wrappers.get()}")
+                implementation(project.dependencies.platform("org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom:${libs.versions.kotlin.wrappers.get()}"))
                 implementation libs.kotlin.wrappers.kotlin.extensions
                 implementation libs.kotlin.wrappers.kotlin.react
                 implementation libs.kotlin.wrappers.kotlin.react.router.dom
@@ -316,7 +288,6 @@ kotlin {
 }
 
 dependencies {
-    implementation libs.androidx.credentials
     coreLibraryDesugaring libs.android.desugar.libs
 }
 
@@ -342,6 +313,6 @@ publishing {
 
 
 multiplatformResources {
-    multiplatformResourcesPackage = "com.ustadmobile.core"
+    resourcesPackage.set("com.ustadmobile.core")
     iosBaseLocalizationRegion = "en"
 }

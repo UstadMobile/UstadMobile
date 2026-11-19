@@ -20,7 +20,7 @@ kotlin {
             //Specify distribution bundle output directory - this is used by app-ktor-server as a
             // resource directory
             distribution {
-                directory = project.file("build/dist-web/umapp")
+                outputDirectory.set(project.file("build/dist-web/umapp"))
             }
 
             commonWebpackConfig {
@@ -55,7 +55,7 @@ kotlin {
                 implementation project(":lib-database")
                 api libs.moko.resources
 
-                implementation enforcedPlatform("org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom:${libs.versions.kotlin.wrappers.get()}")
+                implementation(project.dependencies.enforcedPlatform("org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom:${libs.versions.kotlin.wrappers.get()}"))
                 implementation libs.kotlin.wrappers.kotlin.react
                 implementation libs.kotlin.wrappers.kotlin.react.dom
                 implementation libs.kotlin.wrappers.kotlin.react.router.dom
@@ -128,5 +128,5 @@ buildConfig {
 
 
 multiplatformResources {
-    multiplatformResourcesPackage = "com.ustadmobile.appreact"
+    resourcesPackage.set("com.ustadmobile.appreact")
 }

@@ -1,43 +1,36 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.serialization)
 }
-
-android {
-    compileSdkVersion rootProject.ext.version_android_compile_sdk
-    packagingOptions {
-        resources {
-            excludes += ['META-INF/INDEX.LIST', '**/*.kotlin_metadata', 'META-INF/*.kotlin_module', 'licenses/**.TXT']
-        }
-    }
-
-
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
-    }
-
-    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile) {
-        kotlinOptions {
-            jvmTarget = "17"
-        }
-    }
-
-    defaultConfig {
-        minSdkVersion 21
-        targetSdkVersion rootProject.ext.version_android_target_sdk
-    }
-    namespace 'com.ustadmobile.lib.test'
-}
-
-sourceCompatibility = '17'
-targetCompatibility = '17'
 
 group rootProject.group
 version rootProject.version
 
 kotlin {
+    android {
+        namespace = 'com.ustadmobile.lib.test'
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInteger())
+        }
+        minSdk = libs.versions.android.minSdk.get().toInteger()
+        compilerOptions {
+            jvmTarget = JvmTarget.JVM_17
+        }
+        packaging {
+            resources {
+                excludes += [
+                        'META-INF/INDEX.LIST',
+                        '**/*.kotlin_metadata',
+                        'META-INF/*.kotlin_module',
+                        'licenses/**/*.TXT'
+                ]
+            }
+        }
+    }
+
     jvm {
         compilations.main.kotlinOptions {
             // Setup the Kotlin compiler options for the 'main' compilation:
@@ -50,8 +43,6 @@ kotlin {
         }
     }
    // jvm("commonJvm")
-
-    android()
 
     /* JS is disabled until after kotlin 1.4 upgrade
     js {

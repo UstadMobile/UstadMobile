@@ -1,10 +1,11 @@
-import com.android.build.gradle.internal.ide.kmp.KotlinAndroidSourceSetMarker.Companion.android
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.kotlin.parcelize)
-    alias(libs.plugins.jetbrains.compose)
+    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.composeCompiler)
     alias(libs.plugins.moko.resources.plugin)
 }
 
@@ -12,9 +13,22 @@ plugins {
 // see https://github.com/JetBrains/compose-multiplatform-template/blob/main/shared/build.gradle.kts
 
 kotlin {
-    androidTarget {
+    android {
+        namespace = "com.ustadmobile.libuicompose"
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt())
+        }
+        minSdk = libs.versions.android.minSdk.get().toInt()
+        androidResources {
+            enable = true
+        }
 
+        compilerOptions {
+            jvmTarget = JvmTarget.JVM_17
+        }
     }
+
+    jvmToolchain(17)
 
     jvm("desktop")
 
@@ -29,7 +43,6 @@ kotlin {
                 api(compose.material)
                 api(compose.material3)
                 api(compose.materialIconsExtended)
-                @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
                 api(compose.components.resources)
                 api(libs.kodein.di)
                 api(libs.kodein.di.compose)
@@ -107,30 +120,8 @@ kotlin {
 
 }
 
-android {
-    compileSdk = 35
-    namespace = "com.ustadmobile.libuicompose"
-
-    sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
-    sourceSets["main"].res.srcDirs("src/androidMain/res")
-    sourceSets["main"].resources.srcDirs("src/commonMain/resources")
-
-    defaultConfig {
-        minSdk = 21
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-    kotlin {
-        jvmToolchain(17)
-    }
-}
-
 
 multiplatformResources {
-    multiplatformResourcesPackage = "com.ustadmobile.libuicompose"
-
-    iosBaseLocalizationRegion = "en"
+    resourcesPackage.set("com.ustadmobile.libuicompose")
+    iosBaseLocalizationRegion.set("en")
 }

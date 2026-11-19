@@ -1,17 +1,12 @@
 plugins {
     alias(libs.plugins.application)
     alias(libs.plugins.jetbrains.kotlin.jvm)
-    alias(libs.plugins.shadow)
     alias(libs.plugins.serialization)
 }
 
 
-mainClassName = 'com.ustadmobile.test.http.TestServerControllerMain'
-
-shadowJar {
-    manifest {
-        attributes 'Main-Class': mainClassName
-    }
+application {
+    mainClass = 'com.ustadmobile.test.http.TestServerControllerMain'
 }
 
 compileKotlin {
@@ -60,5 +55,7 @@ compileTestKotlin {
     kotlinOptions.jvmTarget = "17"
 }
 
-sourceCompatibility = "17"
-targetCompatibility = "17"
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}

@@ -11,7 +11,8 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.jetbrains.kotlin.jvm)
-    alias(libs.plugins.jetbrains.compose)
+    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.composeCompiler)
     alias(libs.plugins.conveyor)
     alias(libs.plugins.license)
 }
@@ -141,9 +142,11 @@ dependencies {
 }
 
 //As per https://conveyor.hydraulic.dev/13.0/tutorial/tortoise/2-gradle/#adapting-a-compose-desktop-app
-configurations.all {
-    attributes {
-        attribute(Attribute.of("ui", String::class.java), "awt")
+configurations.configureEach {
+    if (isCanBeResolved || isCanBeConsumed) {
+        attributes {
+            attribute(Attribute.of("ui", String::class.java), "awt")
+        }
     }
 }
 

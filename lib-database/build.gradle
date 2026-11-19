@@ -1,8 +1,9 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.serialization)
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.ksp)
 }
 
@@ -10,53 +11,19 @@ plugins {
 group rootProject.group
 version rootProject.version
 
-sourceCompatibility = '17'
-targetCompatibility = '17'
-
-group rootProject.group
-version rootProject.version
-
-android {
-    compileSdk rootProject.ext.version_android_compile_sdk
-    sourceSets.main.manifest.srcFile('src/androidMain/AndroidManifest.xml')
-    defaultConfig {
-        minSdkVersion 21
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    sourceSets {
-        androidTest.assets.srcDirs += files("$projectDir/schemas".toString())
-        debug {
-            java.srcDirs += ["build/generated/ksp/android/androidDebug/kotlin"]
-        }
-        release {
-            java.srcDirs += ["build/generated/ksp/android/androidRelease/kotlin"]
-        }
-    }
-
-    compileOptions {
-        sourceCompatibility = '17'
-        targetCompatibility = '17'
-    }
-
-    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile) {
-        kotlinOptions {
-            jvmTarget = "17"
-        }
-    }
-
-    buildTypes {
-        release {
-            consumerProguardFiles 'proguard-rules.pro'
-        }
-    }
-    namespace 'com.ustadmobile.core.db'
-}
-
-
 kotlin {
-    androidTarget {
-        publishLibraryVariants("release", "debug")
+    android {
+        namespace = 'com.ustadmobile.core.db'
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInteger())
+        }
+        minSdk = libs.versions.android.minSdk.get().toInteger()
+        compilerOptions {
+            jvmTarget = JvmTarget.JVM_17
+        }
+        withDeviceTest {
+            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
     }
 
     jvm {
