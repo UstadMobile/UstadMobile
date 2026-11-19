@@ -18,7 +18,7 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain(17)
+    jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
 }
 
 java.sourceCompatibility = JavaVersion.VERSION_17

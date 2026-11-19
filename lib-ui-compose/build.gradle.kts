@@ -28,7 +28,7 @@ kotlin {
         }
     }
 
-    jvmToolchain(17)
+    jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
 
     jvm("desktop")
 

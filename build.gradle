@@ -94,8 +94,6 @@ ext {
     ustadVersionCode = 363
 
 
-    version_gradle_buildconfig_plugin = "1.1.7"
-    version_ksp = "1.0.19"
     version_kotlin_jvmTarget = "17"
     //We need to use an exclude on this dependency, so cannot use only the TOML
     version_jcabi_manifests = "2.1.0"
@@ -105,7 +103,6 @@ ext {
 
 
     /*Kotlin react web app*/
-    kotlinWrappersVersion = "1.0.0-pre.721"
 
     version_npm_mement_io = "^2.14.0"
 
@@ -114,7 +111,6 @@ ext {
 
     version_npm_timezones = "^1.6.1"
 
-    version_npm_emotion = "11.10.5"
     version_npm_date_fns = "2.29.1"
     version_npm_mime_matcher = "^1.0.5"
     version_npm_react_quill = "2.0.0"
@@ -129,9 +125,7 @@ ext {
 
     version_npm_uuid = "^9.0.1"
     version_compressorjs = "^1.2.1"
-    version_npm_xxhash = "^0.2.2"
     version_npm_cuint = "^0.2.2"
-    version_pdfview_android = "1.1.0"
 }
 
 /*

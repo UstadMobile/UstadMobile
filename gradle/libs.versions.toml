@@ -4,6 +4,7 @@ agp = "9.4.0"
 android-compileSdk = "37"
 android-minSdk = "24"
 android-targetSdk = "36"
+jvm-toolchain = "17"
 
 version-moko-resources = "0.27.1"
 jetbrains-compose = "1.12.2"

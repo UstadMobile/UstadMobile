@@ -24,7 +24,7 @@ kotlin {
             jvmTarget = JvmTarget.JVM_17
         }
     }
-    jvmToolchain(17)
+    jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
 
     jvm {
 
