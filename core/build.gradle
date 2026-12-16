@@ -84,8 +84,8 @@ kotlin {
                 implementation libs.kodein.di
                 api project(':lib-database')
                 api project(':lib-centralappconfigdb-common')
-                api project(":lib-ihttp-core")
-                api project(":lib-xxhashkmp")
+                api libs.openeel.thriftyhttp.ihttp.core
+                api libs.openeel.thriftyhttp.xxhash
                 implementation libs.door.runtime
                 implementation project(":lib-util")
                 implementation libs.xmlpullparsekmp
@@ -110,9 +110,9 @@ kotlin {
             dependencies {
                 implementation kotlin('stdlib-common')
                 implementation project(":lib-database")
-                implementation project(":lib-cache")
-                implementation project(":lib-ihttp-okhttp")
-                implementation project(":lib-ihttp-nanohttpd")
+                implementation libs.openeel.thriftyhttp.cache
+                implementation libs.openeel.thriftyhttp.ihttp.okhttp
+                implementation libs.openeel.thriftyhttp.nanohttpd
                 implementation libs.coroutines
                 implementation libs.ktor.client.okhttp
                 implementation libs.kodein.di

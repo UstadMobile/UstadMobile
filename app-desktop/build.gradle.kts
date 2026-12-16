@@ -96,7 +96,7 @@ dependencies {
     implementation(project(":core"))
     implementation(project(":lib-ui-compose"))
     implementation(project(":lib-util"))
-    implementation(project(":lib-cache"))
+    implementation(libs.openeel.thriftyhttp.cache)
     implementation(project(":lib-centralappconfigdb-sqldelight"))
     implementation(project(":lib-centralappconfigdb-common"))
     implementation(compose.material3)

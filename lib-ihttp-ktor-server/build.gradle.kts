@@ -20,6 +20,6 @@ java {
 }
 
 dependencies {
-    api(project(":lib-ihttp-core"))
+    api(libs.openeel.thriftyhttp.ihttp.core)
     implementation(libs.ktor.server.core)
 }

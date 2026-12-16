@@ -117,7 +117,7 @@ dependencies {
     implementation libs.door.room.annotations
     implementation libs.door.runtime
     implementation project(":lib-util")
-    implementation project(":lib-xxhashkmp-commonjvmimpl")
+    implementation libs.openeel.thriftyhttp.xxhash
 
     implementation libs.kotlin.stdlib.jdk8
 
@@ -132,7 +132,7 @@ dependencies {
 
     api libs.moko.resources
 
-    implementation project(":lib-cache")
+    implementation libs.openeel.thriftyhttp.cache
 
     implementation(libs.libphonenumber.google)
 

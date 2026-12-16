@@ -223,7 +223,7 @@ dependencies {
     implementation project(':core')
     implementation project(':sharedse')
     implementation project(':lib-ui-compose')
-    implementation project(":lib-cache")
+    implementation libs.openeel.thriftyhttp.cache
 
     implementation libs.door.runtime
     implementation libs.sqldelight.sqlite.driver.android

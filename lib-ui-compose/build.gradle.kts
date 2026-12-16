@@ -113,7 +113,7 @@ kotlin {
                 implementation(project(":lib-ui-compose-videoplayer"))
                 implementation(libs.pdfbox)
                 implementation(libs.vlcj)
-                implementation(project(":lib-cache"))
+                implementation(libs.openeel.thriftyhttp.cache)
             }
         }
     }

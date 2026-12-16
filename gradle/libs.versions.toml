@@ -141,6 +141,7 @@ gradle-versions-plugin = "0.49.0"
 buildconfig-plugin = "5.3.5"
 baselineprofile-plugin = "1.5.0"
 shadow-plugin = "8.1.1"
+openeel-thriftyhttp = "0.1.0"
 
 [plugins]
 
@@ -398,3 +399,9 @@ androidx-credentials = { group = "androidx.credentials", name = "credentials", v
 sqldelight-sqlite-driver-jvm = { group = "app.cash.sqldelight", name = "sqlite-driver", version.ref = "sqldelight" }
 sqldelight-sqlite-driver-android = { group = "app.cash.sqldelight", name = "android-driver", version.ref = "sqldelight" }
 sqldelight-coroutine-extensions = { group = "app.cash.sqldelight", name = "coroutines-extensions", version.ref = "sqldelight" }
+openeel-thriftyhttp-cache = { module = "org.openeel.thriftyhttp:lib-cache", version.ref = "openeel-thriftyhttp" }
+openeel-thriftyhttp-ihttp-core = { module = "org.openeel.thriftyhttp:lib-ihttp-core", version.ref = "openeel-thriftyhttp" }
+openeel-thriftyhttp-ihttp-iostreams = { module = "org.openeel.thriftyhttp:lib-ihttp-iostreams", version.ref = "openeel-thriftyhttp" }
+openeel-thriftyhttp-nanohttpd = { module = "org.openeel.thriftyhttp:lib-nanohttpd", version.ref = "openeel-thriftyhttp" }
+openeel-thriftyhttp-ihttp-okhttp = { module = "org.openeel.thriftyhttp:lib-ihttp-okhttp", version.ref = "openeel-thriftyhttp" }
+openeel-thriftyhttp-xxhash = { module = "org.openeel.thriftyhttp:lib-xxhash", version.ref = "openeel-thriftyhttp" }
