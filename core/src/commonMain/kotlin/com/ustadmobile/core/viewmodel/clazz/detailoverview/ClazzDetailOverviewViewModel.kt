@@ -23,7 +23,7 @@ import com.ustadmobile.core.viewmodel.clazz.permissionlist.CoursePermissionListV
 import com.ustadmobile.core.viewmodel.clazzassignment.detail.ClazzAssignmentDetailViewModel
 import com.ustadmobile.core.viewmodel.contententry.detail.ContentEntryDetailViewModel
 import com.ustadmobile.core.viewmodel.courseblock.textblockdetail.TextBlockDetailViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.BlockStatus
 import com.ustadmobile.lib.db.composites.ClazzAndDisplayDetails
 import com.ustadmobile.lib.db.composites.CourseBlockAndDisplayDetails
@@ -168,7 +168,7 @@ class ClazzDetailOverviewViewModel(
                                     clazzUid = entityUidArg,
                                     includeInactive = false,
                                     includeHidden = false,
-                                    hideUntilFilterTime = systemTimeInMillis(),
+                                    hideUntilFilterTime = getSystemTimeInMillis(),
                                     accountPersonUid = activeUserPersonUid,
                                 ).collect { courseBlockList ->
                                     _uiState.update { prev ->
@@ -207,7 +207,7 @@ class ClazzDetailOverviewViewModel(
                 launch {
                     activeRepoWithFallback.clazzDao().getClazzWithDisplayDetails(
                         clazzUid = entityUidArg,
-                        currentTime = systemTimeInMillis(),
+                        currentTime = getSystemTimeInMillis(),
                         accountPersonUid = activeUserPersonUid,
                     ).combine(permissionFlow) { clazzWithDisplayDetails, permissions ->
                         clazzWithDisplayDetails.takeIf { permissions.firstPermission }

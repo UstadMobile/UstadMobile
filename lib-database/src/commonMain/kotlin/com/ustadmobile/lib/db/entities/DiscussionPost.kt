@@ -2,26 +2,11 @@ package com.ustadmobile.lib.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.DiscussionPost.Companion.TABLE_ID
 import kotlinx.serialization.Serializable
 
 @Entity
 @Serializable
-@ReplicateEntity(
-    tableId = TABLE_ID ,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
-@Triggers(arrayOf(
-    Trigger(
-        name = "discussionpost_remote_insert",
-        order = Trigger.Order.INSTEAD_OF,
-        on = Trigger.On.RECEIVEVIEW,
-        events = [Trigger.Event.INSERT],
-        conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-        sqlStatements = [TRIGGER_UPSERT],
-    )
-))
 open class DiscussionPost() {
 
     @PrimaryKey(autoGenerate = true)
@@ -53,8 +38,6 @@ open class DiscussionPost() {
     // The Course Uid
     var discussionPostClazzUid: Long = 0
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var discussionPostLct: Long = 0
 
     @Deprecated("No longer used - will be removed Aug/24")

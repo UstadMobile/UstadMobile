@@ -13,7 +13,7 @@ import com.ustadmobile.core.view.UstadEditView.Companion.ARG_ENTITY_JSON
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
 import com.ustadmobile.core.viewmodel.clazz.list.ClazzListViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.PersonParentJoin
 import kotlinx.coroutines.Dispatchers
@@ -205,7 +205,7 @@ class AddChildProfilesViewModel(
                         ppjMinorPersonUid = it.personUid,
                         ppjParentPersonUid = accountManager.currentAccount.personUid,
                         ppjStatus = PersonParentJoin.STATUS_APPROVED,
-                        ppjApprovalTiemstamp = systemTimeInMillis()
+                        ppjApprovalTiemstamp = getSystemTimeInMillis()
                     )
                 }
                 _uiState.value.childProfiles.forEach {

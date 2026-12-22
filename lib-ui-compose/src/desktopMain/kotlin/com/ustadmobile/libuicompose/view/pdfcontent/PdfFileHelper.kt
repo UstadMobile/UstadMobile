@@ -2,7 +2,7 @@ package com.ustadmobile.libuicompose.view.pdfcontent
 
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -62,7 +62,7 @@ class PdfFileHelper(
         val pageEntry = pageCache[pageAndScale]
         if(pageEntry != null) {
             pageCache[pageAndScale] = pageEntry.copy(
-                lastAccessTime = systemTimeInMillis()
+                lastAccessTime = getSystemTimeInMillis()
             )
         }
 
@@ -100,7 +100,7 @@ class PdfFileHelper(
         val pageAndScale = PageAndScale(page, scale)
         return getPageAndUpdateLastAccessTime(pageAndScale) ?: withContext(context) {
             _doc.value?.renderer?.renderImage(page, scale)?.toComposeImageBitmap()?.also {
-                pageCache[pageAndScale] = PageCacheEntry(it, systemTimeInMillis())
+                pageCache[pageAndScale] = PageCacheEntry(it, getSystemTimeInMillis())
                 if(pageCache.size > pageCacheSize) {
                     val pageToRemove = pageCache.entries.minBy { it.value.lastAccessTime }
                     pageCache.remove(pageToRemove.key)

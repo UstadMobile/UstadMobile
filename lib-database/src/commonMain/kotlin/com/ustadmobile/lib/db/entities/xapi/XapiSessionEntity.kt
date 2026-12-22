@@ -3,14 +3,9 @@ package com.ustadmobile.lib.db.entities.xapi
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.ReplicateEntity
-import com.ustadmobile.door.annotation.ReplicateEtag
-import com.ustadmobile.door.annotation.ReplicateLastModified
-import com.ustadmobile.door.annotation.Trigger
-import com.ustadmobile.door.annotation.Triggers
-import com.ustadmobile.door.util.systemTimeInMillis
 import com.ustadmobile.lib.db.entities.TRIGGER_CONDITION_WHERE_NEWER
 import com.ustadmobile.lib.db.entities.TRIGGER_UPSERT
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import kotlinx.serialization.Serializable
 
 /**
@@ -29,28 +24,10 @@ import kotlinx.serialization.Serializable
  */
 @Entity
 @Serializable
-@ReplicateEntity(
-    tableId = XapiSessionEntity.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
-@Triggers(
-    arrayOf(
-        Trigger(
-            name = "xapisessionentity_remote_insert",
-            order = Trigger.Order.INSTEAD_OF,
-            on = Trigger.On.RECEIVEVIEW,
-            events = [Trigger.Event.INSERT],
-            conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-            sqlStatements = [ TRIGGER_UPSERT ]
-        )
-    )
-)
 data class XapiSessionEntity(
     @PrimaryKey(autoGenerate = true)
     var xseUid: Long = 0,
 
-    @ReplicateEtag
-    @ReplicateLastModified
     var xseLastMod: Long = 0,
 
     var xseRegistrationHi: Long = 0,
@@ -78,7 +55,7 @@ data class XapiSessionEntity(
 
     var xseRootActivityUid: Long = 0,
 
-    var xseStartTime: Long = systemTimeInMillis(),
+    var xseStartTime: Long = getSystemTimeInMillis(),
 
     var xseExpireTime: Long = Long.MAX_VALUE,
 

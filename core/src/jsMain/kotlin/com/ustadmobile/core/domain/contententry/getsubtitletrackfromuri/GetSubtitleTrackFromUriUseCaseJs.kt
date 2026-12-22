@@ -3,7 +3,6 @@ package com.ustadmobile.core.domain.contententry.getsubtitletrackfromuri
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.contentformats.media.SubtitleTrack
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
-import com.ustadmobile.door.DoorUri
 import io.github.aakira.napier.Napier
 import io.ktor.client.HttpClient
 import io.ktor.client.request.parameter
@@ -24,12 +23,12 @@ class GetSubtitleTrackFromUriUseCaseJs(
 ): GetSubtitleTrackFromUriUseCase {
 
     override suspend fun invoke(
-        subtitleTrackUri: DoorUri,
+        subtitleTrackUri: String,
         filename: String,
         locale: String?,
     ): SubtitleTrack {
         val subtitleText = try {
-            fetch(subtitleTrackUri.uri.toString()).blob().await().text().await()
+            fetch(subtitleTrackUri).blob().await().text().await()
         }catch(e: Throwable) {
             Napier.e("GetSubtitleTrackFromUriUseCaseJs: exception fetching local uri $subtitleTrackUri", e)
             throw IllegalStateException("Failed to fetch blob for local uri $subtitleTrackUri", e)

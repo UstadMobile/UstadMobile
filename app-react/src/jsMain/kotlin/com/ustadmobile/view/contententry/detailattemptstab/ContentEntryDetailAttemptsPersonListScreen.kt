@@ -2,6 +2,9 @@ package com.ustadmobile.view.contententry.detailattemptstab
 
 import app.cash.paging.PagingSourceLoadResult
 import com.ustadmobile.core.MR
+import com.ustadmobile.core.attempts
+import com.ustadmobile.core.content_score
+import com.ustadmobile.core.progress_key
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.paging.RefreshCommand

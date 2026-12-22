@@ -1,6 +1,6 @@
 package com.ustadmobile.core.impl.nav
 
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 
 /**
  * NavCommands are emitted from ViewModels. A ViewModel might issue a navigation command before
@@ -35,7 +35,7 @@ class NavCommandExecutionTracker(
         navCommand: NavCommand,
         block: (NavCommand) -> Unit
     ) {
-        val timeNow = systemTimeInMillis()
+        val timeNow = getSystemTimeInMillis()
         if(navCommand.timestamp !in executedTimestamps && (timeNow - navCommand.timestamp) < timeout) {
             block(navCommand)
             executedTimestamps += navCommand.timestamp

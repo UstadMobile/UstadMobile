@@ -19,14 +19,13 @@ import com.ustadmobile.core.domain.compress.originalSizeHeaders
 import com.ustadmobile.core.domain.contententry.ContentConstants
 import com.ustadmobile.core.io.ext.readString
 import com.ustadmobile.core.io.ext.skipToEntry
-import com.ustadmobile.core.io.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.core.uri.UriHelper
 import com.ustadmobile.core.util.ext.displayFilename
 import com.ustadmobile.core.util.ext.fileExtensionOrNull
-import com.ustadmobile.core.util.ext.requireSourceAsDoorUri
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.util.ext.requireSourceUri
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.ContentEntry
 import com.ustadmobile.lib.db.entities.ContentEntryImportJob
 import com.ustadmobile.lib.db.entities.ContentEntryVersion
@@ -101,7 +100,7 @@ class H5PContentImporter(
         get() = "H5P"
 
     override suspend fun extractMetadata(
-        uri: DoorUri,
+        uri: String,
         originalFilename: String?
     ): MetadataResult? = withContext(Dispatchers.IO) {
         val shouldBeH5p = originalFilename?.fileExtensionOrNull() == "h5p" ||
@@ -160,7 +159,7 @@ class H5PContentImporter(
         jobItem: ContentEntryImportJob,
         progressListener: ContentImportProgressListener
     ): ContentEntryVersion = withContext(Dispatchers.IO) {
-        val jobUri = jobItem.requireSourceAsDoorUri()
+        val jobUri = jobItem.requireSourceUri()
         val entry = db.contentEntryDao().findByUid(jobItem.cjiContentEntryUid)
         val params = CompressParams(
             compressionLevel = CompressionLevel.forValue(jobItem.cjiCompressionLevel)
@@ -169,13 +168,13 @@ class H5PContentImporter(
         val contentEntryVersionUid = db.doorPrimaryKeyManager.nextIdAsync(
             ContentEntryVersion.TABLE_ID)
 
-        val workTmpPath = Path(tmpPath, "h5pimport-${systemTimeInMillis()}")
+        val workTmpPath = Path(tmpPath, "h5pimport-${getSystemTimeInMillis()}")
         fileSystem.createDirectories(workTmpPath)
         try {
             val h5pUnzippedPath = Path(workTmpPath, "h5p-folder")
             fileSystem.createDirectories(h5pUnzippedPath)
 
-            val h5pZipEntries = uriHelper.openSource(jobUri).use { zipSource ->
+            val h5pZipEntries = uriHelper.openSource(jobUri.toString()).use { zipSource ->
                 zipSource.unzipTo(h5pUnzippedPath)
             }
 
@@ -225,7 +224,7 @@ class H5PContentImporter(
 
                     SaveLocalUriAsBlobAndManifestUseCase.SaveLocalUriAsBlobAndManifestItem(
                         blobItem = SaveLocalUrisAsBlobsUseCase.SaveLocalUriAsBlobItem(
-                            localUri = unzippedEntry.path.toDoorUri().toString(),
+                            localUri = unzippedEntry.path.toUriString(),
                             entityUid = contentEntryVersionUid,
                             tableId = ContentEntryVersion.TABLE_ID,
                             deleteLocalUriAfterSave = true,
@@ -289,8 +288,8 @@ class H5PContentImporter(
                 const baseUserDataUrl = searchParams.get("endpoint") + 
                             "activities/h5p-userdata?" + 
                             "Authorization=" + encodeURIComponent(searchParams.get("auth")) +
-                            "&activityId=" + encodeURIComponent(searchParams.get("activity_id")) + 
-                            "&agent=" + encodeURIComponent(searchParams.get("actor")) + 
+                            "&activityId=" + encodeURIComponent(searchParams.get("activity_id")) +
+                            "&agent=" + encodeURIComponent(searchParams.get("actor")) +
                             "&registration=" + searchParams.get("registration");
                 
                 fetch(baseUserDataUrl + "&preload=1").then((preloadResponse) => {
@@ -352,7 +351,7 @@ class H5PContentImporter(
                 items = listOf(
                     SaveLocalUriAsBlobAndManifestUseCase.SaveLocalUriAsBlobAndManifestItem(
                         blobItem = SaveLocalUrisAsBlobsUseCase.SaveLocalUriAsBlobItem(
-                            localUri = tinCanXmlPath.toDoorUri().toString(),
+                            localUri = tinCanXmlPath.toUriString(),
                             entityUid = contentEntryVersionUid,
                             tableId = ContentEntryVersion.TABLE_ID,
                             mimeType = "application/xml",
@@ -362,7 +361,7 @@ class H5PContentImporter(
                     ),
                     SaveLocalUriAsBlobAndManifestUseCase.SaveLocalUriAsBlobAndManifestItem(
                         blobItem = SaveLocalUrisAsBlobsUseCase.SaveLocalUriAsBlobItem(
-                            localUri = indexHtmlPath.toDoorUri().toString(),
+                            localUri = indexHtmlPath.toUriString(),
                             entityUid = contentEntryVersionUid,
                             tableId = ContentEntryVersion.TABLE_ID,
                             mimeType = "text/html",
@@ -399,7 +398,7 @@ class H5PContentImporter(
                 cevStorageSize = h5pContentManifestEntries.totalStorageSize() +
                     h5pStandAloneManifestEntries.totalStorageSize() +
                     tinCanAndIndexEntries.totalStorageSize(),
-                cevOriginalSize = uriHelper.getSize(jobUri),
+                cevOriginalSize = uriHelper.getSize(jobUri.toString()),
             )
         }finally {
             File(workTmpPath.toString()).deleteRecursively()

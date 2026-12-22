@@ -69,7 +69,6 @@ kotlin {
                 implementation libs.napier
                 implementation libs.kodein.di
                 implementation project(":lib-database")
-                compileOnly libs.door.runtime
                 compileOnly project(":lib-util")
             }
         }
@@ -78,7 +77,6 @@ kotlin {
             dependencies {
                 implementation libs.ktor.client.okhttp
 
-                compileOnly libs.door.runtime
                 compileOnly project(":lib-util")
             }
         }

@@ -2,6 +2,10 @@ package com.ustadmobile.core.viewmodel.contententry.detailattemptlisttab
 
 import app.cash.paging.PagingSource
 import com.ustadmobile.core.MR
+import com.ustadmobile.core.by_completion
+import com.ustadmobile.core.by_score
+import com.ustadmobile.core.least_recent
+import com.ustadmobile.core.most_recent
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.util.SortOrderOption

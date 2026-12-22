@@ -30,7 +30,7 @@ import com.ustadmobile.core.util.ext.dayStringResource
 import com.ustadmobile.core.util.ext.localFirstThenRepoIfNull
 import com.ustadmobile.core.util.ext.onActiveLearningSpace
 import com.ustadmobile.core.viewmodel.clazz.parseAndUpdateTerminologyStringsIfNeeded
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.EnrolmentRequestAndPersonDetails
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.composites.PersonAndClazzMemberListDetails
@@ -39,7 +39,7 @@ import com.ustadmobile.lib.db.entities.EnrolmentRequest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -122,7 +122,7 @@ class ClazzMemberListViewModel(
             filter = _uiState.value.selectedChipId,
             searchText = _appUiState.value.searchState.searchText.toQueryLikeParam(),
             accountPersonUid = activeUserPersonUid,
-            currentTime = systemTimeInMillis(),
+            currentTime = getSystemTimeInMillis(),
             permission = PermissionFlags.PERSON_VIEW,
         )
     }
@@ -138,7 +138,7 @@ class ClazzMemberListViewModel(
         activeRepoWithFallback.clazzInviteDao().findPendingInviteByPersonUid(
             ciPersonUid = accountManager.currentUserSession.userSession.usPersonUid,
             clazzUid = clazzUid,
-            currentTime = systemTimeInMillis()
+            currentTime = getSystemTimeInMillis()
 
         )
     }
@@ -260,10 +260,12 @@ class ClazzMemberListViewModel(
 
     fun onClickAddNewMember(role: Int) {
         viewModelScope.launch {
-            val clazzCode = activeRepo
-                .takeIf { role == ClazzEnrolment.ROLE_STUDENT }
-                ?.localFirstThenRepoIfNull {
+            val clazzCode = activeDataLayer.repository
+                ?.takeIf { role == ClazzEnrolment.ROLE_STUDENT }
+                ?.let {
+                    activeDataLayer.localFirstThenRepoIfNull {
                     it.clazzDao().findByUidAsync(clazzUid)?.clazzCode
+                }
                 }
 
             val titleStringResource = if(role == ClazzEnrolment.ROLE_STUDENT) {

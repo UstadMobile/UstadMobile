@@ -8,7 +8,7 @@ import com.ustadmobile.core.impl.locale.entityconstants.PersonConstants
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.util.MessageIdOption2
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
+import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.Person.Companion.GENDER_UNSET
 import kotlinx.coroutines.flow.Flow

@@ -3,8 +3,11 @@ package com.ustadmobile.core.account
 import com.russhwolf.settings.Settings
 import com.russhwolf.settings.set
 import com.ustadmobile.core.account.UstadAccountManager.EndpointFilter
+import com.ustadmobile.core.db.DoorMessage
+import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.core.db.UmAppDataLayer
 import com.ustadmobile.core.db.UmAppDatabase
+import com.ustadmobile.core.db.doorWrapperNodeId
 import com.ustadmobile.core.domain.account.CreateNewLocalAccountUseCase
 import com.ustadmobile.core.domain.credentials.PasskeyVerifyResult
 import com.ustadmobile.core.domain.credentials.SavePersonPasskeyUseCase
@@ -13,15 +16,11 @@ import com.ustadmobile.core.impl.config.SystemUrlConfig
 import com.ustadmobile.core.util.ext.insertPersonAndGroup
 import com.ustadmobile.core.util.ext.whenSubscribed
 import com.ustadmobile.core.util.ext.withLearningSpace
-import com.ustadmobile.door.DoorDatabaseRepository
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.ext.DoorTag
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.ext.doorWrapperNodeId
-import com.ustadmobile.door.ext.setBodyJson
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.message.DoorMessage
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.core.util.ext.setBodyJson
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.PersonGroup.Companion.PERSONGROUP_FLAG_GUESTPERSON
 import com.ustadmobile.lib.db.entities.PersonGroup.Companion.PERSONGROUP_FLAG_PERSONGROUP
@@ -151,7 +150,7 @@ class UstadAccountManager(
         val currentEndpointStr = settings.getStringOrNull(ACCOUNTS_ACTIVE_ENDPOINT_PREFKEY)
             ?: apiUrlConfig.presetLearningSpaceUrl ?: MANIFEST_URL_FALLBACK
         val currentDb: UmAppDatabase = di.direct.on(LearningSpace(currentEndpointStr))
-            .instance(tag = DoorTag.TAG_DB)
+            .instance(tag = DatabaseTag.TAG_DB)
 
         val initUserSession: UserSessionWithPersonAndLearningSpace = settings.getStringOrNull(ACCOUNTS_ACTIVE_SESSION_PREFKEY)?.let {
             json.decodeFromString(it)
@@ -190,7 +189,7 @@ class UstadAccountManager(
                     learningSpacesWithSessions.forEach { learningSpace ->
                         scope.launch {
                             val endpointDb: UmAppDatabase = di.on(learningSpace).direct
-                                .instance(tag = DoorTag.TAG_DB)
+                                .instance(tag = DatabaseTag.TAG_DB)
                             endpointDb.userSessionDao().findAllLocalSessionsLive().collect { learningSpaceSessions ->
                                 _activeUserSessions.update { prev ->
                                     prev.filter {
@@ -222,7 +221,7 @@ class UstadAccountManager(
             _currentUserSession.whenSubscribed {
                 _currentUserSession.collectLatest { session ->
                     val learningSpaceDb: UmAppDatabase = di.on(session.learningSpace).direct
-                        .instance(tag = DoorTag.TAG_DB)
+                        .instance(tag = DatabaseTag.TAG_DB)
                     learningSpaceDb.personDao().findByUidWithPictureAsFlow(
                         session.userSession.usPersonUid
                     ).collect { personAndPictureFromDb ->
@@ -270,7 +269,7 @@ class UstadAccountManager(
             userSession = UserSession().apply {
                 usUid = currentDb.doorPrimaryKeyManager.nextId(UserSession.TABLE_ID)
                 usClientNodeId = currentDb.doorWrapperNodeId
-                usStartTime = systemTimeInMillis()
+                usStartTime = getSystemTimeInMillis()
                 usSessionType = (UserSession.TYPE_TEMP_LOCAL or UserSession.TYPE_GUEST)
                 usStatus = UserSession.STATUS_ACTIVE
             },
@@ -298,7 +297,7 @@ class UstadAccountManager(
         endpointFilter: EndpointFilter = EndpointFilter { true }
     ): List<UserSessionWithPersonAndLearningSpace> {
         return _learningSpacesWithActiveSessions.value.filter { endpointFilter.filterEndpoint(it.url) }.flatMap { endpoint ->
-            val db: UmAppDatabase = di.on(endpoint).direct.instance(tag = DoorTag.TAG_DB)
+            val db: UmAppDatabase = di.on(endpoint).direct.instance(tag = DatabaseTag.TAG_DB)
             db.userSessionDao().findAllLocalSessionsAsync().map { userSession ->
                 userSession.withLearningSpace(endpoint)
             }
@@ -313,7 +312,7 @@ class UstadAccountManager(
         endpointFilter: EndpointFilter = EndpointFilter { true }
     ): Int {
         return _learningSpacesWithActiveSessions.value.filter { endpointFilter.filterEndpoint(it.url) }.fold(0) { total, endpoint ->
-            val db: UmAppDatabase = di.on(endpoint).direct.instance(tag = DoorTag.TAG_DB)
+            val db: UmAppDatabase = di.on(endpoint).direct.instance(tag = DatabaseTag.TAG_DB)
             total + db.userSessionDao().countAllLocalSessionsAsync(maxDateOfBirth)
         }
     }
@@ -339,7 +338,7 @@ class UstadAccountManager(
                 repo.personDao().insertAsync(person)
             }
         }
-        di.on(learningSpace).direct.instance<UmAppDatabase>(tag = DoorTag.TAG_DB)
+        di.on(learningSpace).direct.instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB)
 
         currentUserSession = session
     }
@@ -385,7 +384,7 @@ class UstadAccountManager(
             val session = addSession(registeredPerson, learningSpaceUrl, password)
 
             //If the person is not loaded into the database (probably not), then put in the db.
-            val db: UmAppDatabase = di.on(learningSpace).direct.instance(tag = DoorTag.TAG_DB)
+            val db: UmAppDatabase = di.on(learningSpace).direct.instance(tag = DatabaseTag.TAG_DB)
             db.withDoorTransactionAsync {
                 if(db.personDao().findByUidAsync(registeredPerson.personUid) == null) {
                     db.personDao().insertAsync(registeredPerson)
@@ -426,7 +425,7 @@ class UstadAccountManager(
             val userSession = UserSession().apply {
                 usClientNodeId = nodeId
                 usPersonUid = person.personUid
-                usStartTime = systemTimeInMillis()
+                usStartTime = getSystemTimeInMillis()
                 usSessionType = UserSession.TYPE_STANDARD
                 usStatus = UserSession.STATUS_ACTIVE
                 usAuth = password?.let { authManager.encryptPbkdf2(it).toHexString() }
@@ -492,7 +491,7 @@ class UstadAccountManager(
             sessionUid = session.userSession.usUid,
             newStatus = endStatus,
             reason = endReason,
-            endTime = systemTimeInMillis()
+            endTime = getSystemTimeInMillis()
         )
 
         //check if the active session has been ended.
@@ -567,8 +566,7 @@ class UstadAccountManager(
 
         val dataLayer: UmAppDataLayer = di.direct.on(LearningSpace(endpointUrl)).instance()
 
-        val nodeId = (dataLayer.repository as? DoorDatabaseRepository)?.config?.nodeId
-            ?: throw IllegalStateException("Could not open repo for endpoint $endpointUrl")
+        val nodeId = di.on(LearningSpace(endpointUrl)).direct.instance<NodeIdAndAuth>().nodeId
 
         val loginResponse = httpClient.post {
             url("${endpointUrl.removeSuffix("/")}/auth/login")
@@ -612,8 +610,7 @@ class UstadAccountManager(
     private suspend fun getSiteFromDbOrLoadFromHttp(
         repo: UmAppDatabase
     ) {
-        val db = (repo as DoorDatabaseRepository).db as UmAppDatabase
-        val siteInDb = db.siteDao().getSiteAsync()
+        val siteInDb = repo.siteDao().getSiteAsync()
         if(siteInDb == null) {
             repo.siteDao().getSiteAsync() ?: throw IllegalStateException("Internal error: no Site in database and could not fetch it from server")
         }

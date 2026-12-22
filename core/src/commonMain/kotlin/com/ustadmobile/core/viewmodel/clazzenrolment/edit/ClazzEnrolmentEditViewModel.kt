@@ -12,7 +12,7 @@ import com.ustadmobile.core.util.MS_PER_HOUR
 import com.ustadmobile.core.util.ext.onActiveLearningSpace
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.entities.ClazzEnrolmentWithLeavingReason
 import kotlinx.coroutines.async
@@ -88,7 +88,7 @@ class ClazzEnrolmentEditViewModel(
                             ?: throw IllegalArgumentException("No clazzUid for enrolment!")
                         clazzEnrolmentPersonUid = savedStateHandle[UstadView.ARG_PERSON_UID]?.toLong()
                             ?: throw IllegalArgumentException("No personuid for enrolment!")
-                        clazzEnrolmentDateJoined = systemTimeInMillis()
+                        clazzEnrolmentDateJoined = getSystemTimeInMillis()
                         clazzEnrolmentRole = savedStateHandle[ARG_ROLE]?.toInt()
                             ?: ClazzEnrolment.ROLE_STUDENT
                         timeZone = activeRepoWithFallback.clazzDao().getClazzTimeZoneByClazzUidAsync(

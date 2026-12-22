@@ -1,6 +1,5 @@
 package com.ustadmobile.hooks
 
-import com.ustadmobile.door.DoorUri
 
 /**
  * Takes an attachment Uri (this can be attachemnt:/// or a file/other path when editing is in
@@ -10,7 +9,7 @@ import com.ustadmobile.door.DoorUri
 fun useAttachmentUriSrc(
     attachmentUri: String?,
     revokeOnCleanup: Boolean = false,
-): DoorUri? {
+): String? {
     return null
 }
 

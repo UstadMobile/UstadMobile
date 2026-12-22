@@ -9,7 +9,7 @@ import com.ustadmobile.core.domain.interop.externalapppermission.GrantExternalAp
 import com.ustadmobile.core.domain.interop.externalapppermission.GrantExternalAppPermissionUseCaseAndroid
 import com.ustadmobile.core.domain.interop.externalapppermission.StoreExternalAppPermissionUseCase
 import com.ustadmobile.core.viewmodel.interop.externalapppermissionrequestredirect.GrantExternalAppPermissionRedirectViewModel
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.port.android.view.AbstractAppActivity
 import org.kodein.di.DI
 import org.kodein.di.bind
@@ -40,7 +40,7 @@ class AuthenticatorActivity: AbstractAppActivity() {
         bind<StoreExternalAppPermissionUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             StoreExternalAppPermissionUseCase(
                 getExternalAppPermissionRequestInfoUseCase = instance(),
-                db = instance(tag = DoorTag.TAG_DB)
+                db = instance(tag = DatabaseTag.TAG_DB)
             )
         }
 
@@ -48,7 +48,7 @@ class AuthenticatorActivity: AbstractAppActivity() {
             GrantExternalAppPermissionUseCaseAndroid(
                 storeExternalAppPermissionUseCase = instance(),
                 activity = this@AuthenticatorActivity,
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 learningSpace = context,
             )
         }

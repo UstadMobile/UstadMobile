@@ -30,8 +30,8 @@ import com.ustadmobile.core.impl.di.DomainDiModuleJs
 import com.ustadmobile.core.impl.di.commonDomainDiModule
 import com.ustadmobile.core.util.DiTag
 import com.ustadmobile.door.RepositoryConfig
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.NodeIdAndAuth
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.door.ext.asRepository
 import com.ustadmobile.lib.db.entities.UmAccount
 import com.ustadmobile.xmlpullparserkmp.XmlPullParserFactory
@@ -175,13 +175,13 @@ internal fun ustadJsDi(
         )
     }
 
-    bind<UmAppDatabase>(tag = DoorTag.TAG_DB) with scoped(LearningSpaceScope.Default).singleton {
+    bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(LearningSpaceScope.Default).singleton {
         dbBuilt
     }
 
     bind<UmAppDataLayer>() with scoped(LearningSpaceScope.Default).singleton {
         val nodeIdAndAuth: NodeIdAndAuth = instance()
-        val db = instance<UmAppDatabase>(tag = DoorTag.TAG_DB)
+        val db = instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB)
         val repositoryConfig =  RepositoryConfig.repositoryConfig(
             this,context.url+"UmAppDatabase/",  nodeIdAndAuth.auth,
             nodeIdAndAuth.nodeId,
@@ -264,7 +264,7 @@ internal fun ustadJsDi(
     bind<ClazzInviteRedeemUseCase>() with scoped(LearningSpaceScope.Default).provider {
         ClazzInviteRedeemUseCase(
             enrolIntoCourseUseCase = instance(),
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repositoryOrLocalDb,
             systemImpl = instance(),
         )

@@ -1,9 +1,7 @@
 package com.ustadmobile.core.domain.cachelock
 
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.ext.doorIdentityHashCode
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.room.InvalidationTrackerObserver
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.lib.db.entities.CacheLockJoin
 import com.ustadmobile.libcache.EntryLockRequest
 import com.ustadmobile.libcache.RemoveLockRequest
@@ -49,24 +47,24 @@ class UpdateCacheLockJoinUseCase(
     private val cache: UstadCache
 ) {
 
-    private val logPrefix = "UpdateCacheLockJoinUseCase(${this.doorIdentityHashCode}):"
+    private val logPrefix = "UpdateCacheLockJoinUseCase(${System.identityHashCode(this)}):"
 
     private val signalChannel = Channel<Unit>(
         capacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST
     )
 
-    private val observer: InvalidationTrackerObserver = object: InvalidationTrackerObserver(
-        arrayOf("CacheLockJoin")
-    ) {
-        override fun onInvalidated(tables: Set<String>) {
-            signalChannel.trySend(Unit)
-        }
-    }
+//    private val observer: InvalidationTrackerObserver = object: InvalidationTrackerObserver(
+//        arrayOf("CacheLockJoin")
+//    ) {
+//        override fun onInvalidated(tables: Set<String>) {
+//            signalChannel.trySend(Unit)
+//        }
+//    }
 
     private val scope = CoroutineScope(Dispatchers.Default + Job())
 
     init {
-        db.invalidationTracker.addObserver(observer)
+//        db.invalidationTracker.addObserver(observer)
         scope.launch {
             for(signal in signalChannel) {
                 invoke()
@@ -129,7 +127,7 @@ class UpdateCacheLockJoinUseCase(
     }
 
     fun close() {
-        db.invalidationTracker.removeObserver(observer)
+        //        db.invalidationTracker.removeObserver(observer)
         signalChannel.close()
         scope.cancel()
     }

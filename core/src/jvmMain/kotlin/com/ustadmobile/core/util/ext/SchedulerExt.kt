@@ -1,7 +1,7 @@
 package com.ustadmobile.core.util.ext
 
 import com.ustadmobile.core.domain.blob.upload.BlobUploadClientJob
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import io.github.aakira.napier.Napier
 import org.kodein.di.DI
 import org.quartz.Job
@@ -51,7 +51,7 @@ fun JobExecutionContext.scheduleRetryOrThrow(
                     trigger.key.group
                 )
             )
-            .startAt(Date(systemTimeInMillis() + scheduler.retryWait))
+            .startAt(Date(getSystemTimeInMillis() + scheduler.retryWait))
             .build()
         val jobDetail = JobBuilder.newJob(jobClass)
             .usingJobData(mergedJobDataMap)

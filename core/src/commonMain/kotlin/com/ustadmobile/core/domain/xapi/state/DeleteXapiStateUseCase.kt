@@ -3,6 +3,10 @@ package com.ustadmobile.core.domain.xapi.state
 import com.benasher44.uuid.uuidFrom
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.UmAppDatabase
+import com.ustadmobile.core.db.DummyDoorDatabaseCallbackStatementList
+import com.ustadmobile.core.db.DummyDoorDbType
+import com.ustadmobile.core.db.DummyDoorSqlDatabase
+import com.ustadmobile.core.db.dbType
 import com.ustadmobile.core.domain.interop.HttpApiException
 import com.ustadmobile.core.domain.xapi.ext.agent
 import com.ustadmobile.core.domain.xapi.model.XapiAgent
@@ -10,11 +14,7 @@ import com.ustadmobile.core.domain.xapi.model.identifierHash
 import com.ustadmobile.xxhashkmp.XXHasher64Factory
 import com.ustadmobile.xxhashkmp.XXStringHasher
 import com.ustadmobile.core.util.ext.toByteArray
-import com.ustadmobile.door.DoorDatabaseCallbackStatementList
-import com.ustadmobile.door.DoorDbType
-import com.ustadmobile.door.DoorSqlDatabase
-import com.ustadmobile.door.ext.dbType
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.xapi.StateDeleteCommand
 import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity
 import io.ktor.utils.io.core.toByteArray
@@ -40,10 +40,10 @@ class DeleteXapiStateUseCase(
     private val learningSpace: LearningSpace,
 ) {
 
-    class AddXapiStateAddTriggersCallback(): DoorDatabaseCallbackStatementList {
-        override fun onCreate(db: DoorSqlDatabase): List<String> {
+    class AddXapiStateAddTriggersCallback(): DummyDoorDatabaseCallbackStatementList {
+        override fun onCreate(db: DummyDoorSqlDatabase): List<String> {
             return buildList {
-                if(db.dbType() == DoorDbType.SQLITE) {
+                if(db.dbType() == DummyDoorDbType.SQLITE) {
                     listOf("INSERT", "UPDATE").forEach { event ->
                         add("""
                             CREATE TRIGGER IF NOT EXISTS xapi_state_delete_trig_${event.lowercase().substring(0, 3)}
@@ -98,7 +98,7 @@ class DeleteXapiStateUseCase(
             }
         }
 
-        override fun onOpen(db: DoorSqlDatabase): List<String> {
+        override fun onOpen(db: DummyDoorSqlDatabase): List<String> {
             return emptyList()
         }
     }
@@ -145,7 +145,7 @@ class DeleteXapiStateUseCase(
                 sdcHash = request.hash(),
                 sdcActivityUid = xxStringHasher.hash(request.activityId),
                 sdcStateId = request.stateId,
-                sdcLastMod = systemTimeInMillis(),
+                sdcLastMod = getSystemTimeInMillis(),
                 sdcRegistrationHi = registrationUuid?.mostSignificantBits,
                 sdcRegistrationLo = registrationUuid?.leastSignificantBits,
             )

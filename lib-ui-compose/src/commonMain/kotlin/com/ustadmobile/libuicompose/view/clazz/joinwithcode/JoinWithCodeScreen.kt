@@ -17,6 +17,10 @@ import androidx.compose.ui.text.input.ImeAction
 import com.ustadmobile.core.viewmodel.clazz.joinwithcode.JoinWithCodeUiState
 import com.ustadmobile.libuicompose.util.ext.defaultScreenPadding
 import com.ustadmobile.core.MR
+import com.ustadmobile.core.invite_code
+import com.ustadmobile.core.join_code_instructions
+import com.ustadmobile.core.required
+import com.ustadmobile.core.submit
 import com.ustadmobile.core.viewmodel.clazz.joinwithcode.JoinWithCodeViewModel
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
 import dev.icerock.moko.resources.compose.stringResource

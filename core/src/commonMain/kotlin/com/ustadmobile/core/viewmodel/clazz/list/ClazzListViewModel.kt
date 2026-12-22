@@ -18,7 +18,7 @@ import com.ustadmobile.core.util.ext.dayStringResource
 import com.ustadmobile.core.viewmodel.clazz.detail.ClazzDetailViewModel
 import com.ustadmobile.core.viewmodel.clazz.edit.ClazzEditViewModel
 import com.ustadmobile.core.viewmodel.clazz.joinwithcode.JoinWithCodeViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.EnrolmentRequestAndCoursePic
 import com.ustadmobile.lib.db.entities.Clazz
 import com.ustadmobile.lib.db.entities.ClazzWithListDisplayDetails
@@ -26,7 +26,7 @@ import com.ustadmobile.lib.db.entities.EnrolmentRequest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -101,7 +101,7 @@ class ClazzListViewModel(
             excludeSelectedClazzList = filterAlreadySelectedList,
             sortOrder = _uiState.value.activeSortOrderOption.flag,
             filter = _uiState.value.selectedChipId,
-            currentTime = systemTimeInMillis(),
+            currentTime = getSystemTimeInMillis(),
             permission = filterByPermission,
         )
     }
@@ -200,7 +200,7 @@ class ClazzListViewModel(
             activeRepoWithFallback.enrolmentRequestDao().updateStatus(
                 uid = enrolmentRequest.erUid,
                 status = EnrolmentRequest.STATUS_CANCELED,
-                updateTime = systemTimeInMillis(),
+                updateTime = getSystemTimeInMillis(),
             )
             snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.canceled_enrolment_request)))
         }

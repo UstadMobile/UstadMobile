@@ -8,7 +8,7 @@ import com.ustadmobile.core.util.ext.whenSubscribed
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.DetailViewModel
 import com.ustadmobile.core.viewmodel.coursegroupset.edit.CourseGroupSetEditViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.CourseGroupMemberAndName
 import com.ustadmobile.lib.db.entities.CourseGroupSet
 import kotlinx.coroutines.flow.Flow
@@ -52,7 +52,7 @@ class CourseGroupSetDetailViewModel(
                 .findByCourseGroupSetAndClazzAsFlow(
                     cgsUid = entityUidArg,
                     clazzUid = argClazzUid,
-                    time = systemTimeInMillis(),
+                    time = getSystemTimeInMillis(),
                     activeFilter = 0,
                     accountPersonUid = activeUserPersonUid,
                 )

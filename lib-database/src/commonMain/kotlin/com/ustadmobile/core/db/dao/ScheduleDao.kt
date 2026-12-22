@@ -3,13 +3,10 @@ package com.ustadmobile.core.db.dao
 import app.cash.paging.PagingSource
 import androidx.room.*
 import kotlinx.coroutines.flow.Flow
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.Schedule
 
 
-@Repository
-@DoorDao
-expect abstract class ScheduleDao : BaseDao<Schedule> {
+abstract class ScheduleDao : BaseDao<Schedule> {
 
     @Insert
     abstract override fun insert(entity: Schedule): Long

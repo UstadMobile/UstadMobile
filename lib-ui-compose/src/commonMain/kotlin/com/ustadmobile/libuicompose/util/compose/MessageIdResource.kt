@@ -6,6 +6,7 @@ import dev.icerock.moko.resources.StringResource
 import dev.icerock.moko.resources.compose.stringResource
 import com.ustadmobile.core.MR
 
+import com.ustadmobile.core.error
 @Composable
 fun stringIdMapResource(map: Map<Int, StringResource>, key: Int) : String{
     return stringResource(map[key] ?: throw IllegalArgumentException("Not found: $key"))

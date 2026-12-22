@@ -1,9 +1,6 @@
 package com.ustadmobile.lib.db.entities.ext
 
-import com.ustadmobile.door.annotation.ShallowCopy
 import com.ustadmobile.lib.db.entities.CourseAssignmentMark
 
-@ShallowCopy
-expect fun CourseAssignmentMark.shallowCopy(
-    block: CourseAssignmentMark.() -> Unit,
-): CourseAssignmentMark
+fun CourseAssignmentMark.shallowCopy(block: CourseAssignmentMark.() -> Unit): CourseAssignmentMark =
+    throw UnsupportedOperationException("Shallow-copy generation is unavailable during the Room migration")

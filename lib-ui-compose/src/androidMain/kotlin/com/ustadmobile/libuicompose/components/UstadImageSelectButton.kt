@@ -35,7 +35,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.FileProvider
 import coil.compose.AsyncImage
 import com.ustadmobile.core.util.DiTag
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -151,7 +151,7 @@ actual fun UstadImageSelectButton(
                                 tmpDir.takeIf { !it.exists() }?.mkdirs()
                             }
                             dialogVisible = false
-                            val cameraTmpFile = File(tmpDir, "camera-${systemTimeInMillis()}.tmp")
+                            val cameraTmpFile = File(tmpDir, "camera-${getSystemTimeInMillis()}.tmp")
                             val cameraPathUri = FileProvider.getUriForFile(context, "${context.packageName}.provider",
                                 cameraTmpFile)
                             cameraImgPath = cameraPathUri.toString()

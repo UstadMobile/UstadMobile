@@ -8,7 +8,7 @@ import app.cash.paging.PagingSourceLoadParamsRefresh
 import app.cash.paging.PagingSourceLoadResult
 import app.cash.paging.PagingSourceLoadResultPage
 import com.ustadmobile.core.hooks.useCoroutineScope
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import js.objects.jso
 import kotlinx.coroutines.promise
 import react.useEffect
@@ -72,7 +72,7 @@ fun <Key: Any, Value: Any> usePagingSource(
 
     val invalidationCallback: () -> Unit = useMemo(pagingSourceFactory) {
         {
-            val timeNow = systemTimeInMillis()
+            val timeNow = getSystemTimeInMillis()
             console.log("$logPrefix: set last invalidation time = $timeNow")
             lastInvalidationTime = timeNow
         }
@@ -140,7 +140,7 @@ fun <Key: Any, Value: Any> usePagingSource(
         val dateUpdatedAt = infiniteQueryResult.dataUpdatedAt.toLong()
         console.log("$logPrefix : isFetching = ${infiniteQueryResult.isFetching} lastInvalidationTime=$lastInvalidationTime updatedAt=$dateUpdatedAt refreshTime=$lastRefreshedTime")
         if(lastRefreshedTime < lastInvalidationTime && !infiniteQueryResult.isFetching) {
-            lastRefreshedTime = systemTimeInMillis()
+            lastRefreshedTime = getSystemTimeInMillis()
             console.log("$logPrefix : refetch: isFetching = ${infiniteQueryResult.isFetching} lastInvalidationTime=$lastInvalidationTime")
             infiniteQueryResult.refetch(
                 jso {

@@ -2,8 +2,8 @@ package com.ustadmobile.core.domain.contententry.delete
 
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.viewmodel.contententry.list.ContentEntryListSelectedItem
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 
 class DeleteContentEntryParentChildJoinUseCase(
     private val repoOrDb: UmAppDatabase,
@@ -13,7 +13,7 @@ class DeleteContentEntryParentChildJoinUseCase(
         entries: Set<ContentEntryListSelectedItem>,
         activeUserPersonUid: Long,
     ){
-        val timeNow = systemTimeInMillis()
+        val timeNow = getSystemTimeInMillis()
         repoOrDb.withDoorTransactionAsync {
             repoOrDb.contentEntryParentChildJoinDao().setEntriesDeleted(
                 selectedUids = entries.map { it.contentEntryParentChildJoinUid },

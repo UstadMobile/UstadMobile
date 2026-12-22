@@ -9,8 +9,7 @@ import com.ustadmobile.core.domain.upload.ChunkedUploadClientUseCaseKtorImpl
 import com.ustadmobile.core.io.ext.readSha256
 import com.ustadmobile.core.util.ext.encodeBase64
 import com.ustadmobile.core.util.uuid.randomUuidAsString
-import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.lib.db.entities.TransferJob
 import com.ustadmobile.lib.db.entities.TransferJobItem
 import com.ustadmobile.libcache.UstadCache
@@ -146,8 +145,8 @@ class BlobUploadClientUseCaseJvmTest {
                 )
             }
         )
-        realDatabase = DatabaseBuilder.databaseBuilder(UmAppDatabase::class, "jdbc:sqlite::memory:", nodeId = 1L)
-            .build()
+//        realDatabase = DatabaseBuilder.databaseBuilder(UmAppDatabase::class, "jdbc:sqlite::memory:", nodeId = 1L)
+//            .build()
 
     }
 
@@ -155,7 +154,7 @@ class BlobUploadClientUseCaseJvmTest {
     fun tearDown() {
         httpClient.close()
         mockWebServer.shutdown()
-        realDatabase.close()
+//        realDatabase.close()
     }
 
     private fun UstadCache.verifyRangeRequestReceived(

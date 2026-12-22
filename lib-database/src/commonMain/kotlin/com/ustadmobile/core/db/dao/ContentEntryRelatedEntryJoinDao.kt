@@ -1,17 +1,13 @@
 package com.ustadmobile.core.db.dao
 
 import app.cash.paging.PagingSource
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Query
 import androidx.room.Update
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.ContentEntryRelatedEntryJoin
 import com.ustadmobile.lib.db.entities.ContentEntryRelatedEntryJoin.Companion.REL_TYPE_TRANSLATED_VERSION
 import com.ustadmobile.lib.db.entities.ContentEntryRelatedEntryJoinWithLangName
 import com.ustadmobile.lib.db.entities.ContentEntryRelatedEntryJoinWithLanguage
 
-@DoorDao
-@Repository
 expect abstract class ContentEntryRelatedEntryJoinDao : BaseDao<ContentEntryRelatedEntryJoin> {
 
     @Query("SELECT ContentEntryRelatedEntryJoin.* FROM ContentEntryRelatedEntryJoin " +

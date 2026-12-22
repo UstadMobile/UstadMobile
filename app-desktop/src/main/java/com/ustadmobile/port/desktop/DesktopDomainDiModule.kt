@@ -134,7 +134,7 @@ import com.ustadmobile.core.impl.config.UstadBuildConfig
 import com.ustadmobile.core.impl.config.UstadBuildConfig.Companion.KEY_CONFIG_SHOW_POWERED_BY
 import com.ustadmobile.core.launchopenlicenses.LaunchOpenLicensesUseCaseJvm
 import com.ustadmobile.core.util.DiTag
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.libcache.CachePathsProvider
 import com.ustadmobile.libcache.headers.FileMimeTypeHelperImpl
 import kotlinx.coroutines.Dispatchers
@@ -230,7 +230,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
         EnqueueBlobUploadClientUseCaseJvm(
             scheduler = instance(),
             learningSpace = context,
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             cache = instance()
         )
     }
@@ -241,7 +241,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
             httpClient = instance(),
             json = instance(),
             httpCache = instance(),
-            db = on(context).instance(tag = DoorTag.TAG_DB),
+            db = on(context).instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().requireRepository(),
             learningSpace = context,
         )
@@ -261,7 +261,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
     bind<SavePictureUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         SavePictureUseCase(
             saveLocalUrisAsBlobUseCase = on(context).instance(),
-            db = on(context).instance(tag = DoorTag.TAG_DB),
+            db = on(context).instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
             enqueueBlobUploadClientUseCase = takeIf { !context.isLocal }?.on(context)?.instance(),
             compressImageUseCase = instance(),
@@ -284,7 +284,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
 
     bind<UpdateFailedTransferJobUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         UpdateFailedTransferJobUseCase(
-            db = instance(tag = DoorTag.TAG_DB)
+            db = instance(tag = DatabaseTag.TAG_DB)
         )
     }
 
@@ -303,7 +303,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
 
     bind<ImportContentEntryUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         ImportContentEntryUseCase(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             importersManager = instance(),
             enqueueBlobUploadClientUseCase = instance(),
             createRetentionLocksForManifestUseCase = instance(),
@@ -321,7 +321,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
     bind<BlobDownloadClientUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         BlobDownloadClientUseCaseCommonJvm(
             okHttpClient = instance(),
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().requireRepository(),
             httpCache = instance(),
         )
@@ -331,7 +331,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
         EnqueueBlobDownloadClientUseCaseJvm(
             scheduler = instance(),
             learningSpace = context,
-            db = instance(tag = DoorTag.TAG_DB)
+            db = instance(tag = DatabaseTag.TAG_DB)
         )
     }
 
@@ -340,7 +340,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
 
         ContentManifestDownloadUseCase(
             enqueueBlobDownloadClientUseCase = instance(),
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             httpClient = instance(),
             json = instance(),
             cacheTmpPath = { cachePathsProvider().tmpWorkPath.toString() }
@@ -351,7 +351,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
         EnqueueContentManifestDownloadUseCaseJvm(
             scheduler = instance(),
             learningSpace = context,
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
         )
     }
 
@@ -371,7 +371,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
 
     bind<ResolveXapiLaunchHrefUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         ResolveXapiLaunchHrefUseCase(
-            activeRepoOrDb = instance<UmAppDataLayer>().repositoryOrLocalDb,
+            dataLayer = instance(),
             httpClient = instance(),
             json = instance<XapiJson>().json,
             xppFactory = instance(tag = DiTag.XPP_FACTORY_NSAWARE),
@@ -384,7 +384,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
 
     bind<ResumeOrStartXapiSessionUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         ResumeOrStartXapiSessionUseCaseLocal(
-            activeDb = instance(tag = DoorTag.TAG_DB),
+            activeDb = instance(tag = DatabaseTag.TAG_DB),
             activeRepo = instance<UmAppDataLayer>().repository,
             xxStringHasher = instance(),
         )
@@ -420,7 +420,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
 
     bind<ContentEntryVersionServerUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         ContentEntryVersionServerUseCase(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
             okHttpClient = instance(),
             json = instance(),
@@ -496,7 +496,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
         CancelDownloadUseCaseJvm(
             scheduler = instance(),
             learningSpace = context,
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
         )
     }
 
@@ -508,7 +508,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
         SaveAndUploadLocalUrisUseCase(
             saveLocalUrisAsBlobsUseCase = instance(),
             enqueueBlobUploadClientUseCase = takeIf { !context.isLocal }?.instance(),
-            activeDb = instance(tag = DoorTag.TAG_DB),
+            activeDb = instance(tag = DatabaseTag.TAG_DB),
             activeRepo = instance<UmAppDataLayer>().repository,
         )
     }
@@ -517,7 +517,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
         CancelBlobUploadClientUseCaseJvm(
             scheduler = instance(),
             learningSpace = context,
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
         )
     }
 
@@ -543,7 +543,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
             authManager = instance(),
             enrolUseCase = instance(),
             createNewClazzUseCase = instance(),
-            activeDb = instance(tag = DoorTag.TAG_DB),
+            activeDb = instance(tag = DatabaseTag.TAG_DB),
             activeRepo = instance<UmAppDataLayer>().repository,
         )
     }
@@ -595,7 +595,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
     bind<ClazzInviteRedeemUseCase>() with scoped(LearningSpaceScope.Default).provider {
         ClazzInviteRedeemUseCase(
             enrolIntoCourseUseCase = instance(),
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
             systemImpl = instance(),
         )
@@ -621,14 +621,14 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
 
     bind<StoreActivitiesUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         StoreActivitiesUseCase(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
         )
     }
 
     bind<XapiStatementResource>() with scoped(LearningSpaceScope.Default).singleton {
         XapiStatementResource(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
             xxHasher = instance(),
             learningSpace = context,
@@ -663,7 +663,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
             listXapiStateIdsUseCase = instance(),
             deleteXapiStateRequest = instance(),
             h5PUserDataEndpointUseCase = instance(),
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             xapiJson = instance(),
             learningSpace = context,
             xxStringHasher = instance(),
@@ -672,7 +672,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
 
     bind<H5PUserDataEndpointUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         H5PUserDataEndpointUseCase(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
             xapiJson = instance(),
             xxStringHasher = instance(),
@@ -682,7 +682,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
 
     bind<StoreXapiStateUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         StoreXapiStateUseCase(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
             xapiJson = instance(),
             xxHasher64Factory = instance(),
@@ -693,7 +693,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
 
     bind<RetrieveXapiStateUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         RetrieveXapiStateUseCase(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
             xapiJson = instance(),
             xxStringHasher = instance(),
@@ -703,7 +703,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
 
     bind<ListXapiStateIdsUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         ListXapiStateIdsUseCase(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
             xxStringHasher = instance(),
         )
@@ -711,7 +711,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
 
     bind<DeleteXapiStateUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         DeleteXapiStateUseCase(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
             xxStringHasher = instance(),
             xxHasher64Factory = instance(),
@@ -721,7 +721,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
 
     bind<AddNewPersonUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         AddNewPersonUseCase(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
         )
     }

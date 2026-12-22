@@ -36,11 +36,10 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import androidx.core.content.FileProvider
+import androidx.core.net.toFile
 import com.russhwolf.settings.Settings
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
 import com.ustadmobile.core.io.ext.isGzipped
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toFile
 import dev.icerock.moko.resources.PluralsResource
 import dev.icerock.moko.resources.StringResource
 import org.kodein.di.DI
@@ -208,7 +207,7 @@ actual open class UstadMobileSystemImpl(
 
     override fun openFileInDefaultViewer(
         context: Any,
-        doorUri: DoorUri,
+        uriString: String,
         mimeType: String?,
         fileName: String?,
     ) {
@@ -216,11 +215,11 @@ actual open class UstadMobileSystemImpl(
         val ctx = context as Context
         val intent = Intent(Intent.ACTION_VIEW)
         intent.flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
-        val uri: Uri
-        if(doorUri.uri.toString().startsWith("content://")){
-            uri = doorUri.uri
+        val parsedUri = Uri.parse(uriString)
+        val uri = if(parsedUri.scheme == "content") {
+            parsedUri
         }else{
-            var file = doorUri.toFile()
+            var file = parsedUri.toFile()
 
             if (file.isGzipped()) {
 
@@ -238,7 +237,7 @@ actual open class UstadMobileSystemImpl(
                     destOut?.close()
                 }
             }
-            uri = FileProvider.getUriForFile(ctx, "${context.packageName}.provider", file)
+            FileProvider.getUriForFile(ctx, "${context.packageName}.provider", file)
         }
         if (mMimeType.isNullOrEmpty()) {
             mMimeType = "*/*"

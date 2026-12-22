@@ -6,6 +6,7 @@ import androidx.room.Query
 import androidx.room.RawQuery
 import app.cash.paging.PagingSource
 import com.ustadmobile.core.db.PermissionFlags
+import com.ustadmobile.core.db.SqlQuery
 import com.ustadmobile.core.db.dao.ClazzEnrolmentDaoCommon.PERSON_UIDS_FOR_PAGED_GRADEBOOK_QUERY_CTE
 import com.ustadmobile.core.db.dao.SystemPermissionDaoCommon
 import com.ustadmobile.core.db.dao.xapi.StatementDaoCommon.ACTOR_UIDS_FOR_PERSONUIDS_CTE
@@ -19,13 +20,6 @@ import com.ustadmobile.core.db.dao.xapi.StatementDaoCommon.PERSON_WITH_ATTEMPTS_
 import com.ustadmobile.core.db.dao.xapi.StatementDaoCommon.PERSON_WITH_ATTEMPTS_MAX_PROGRESS
 import com.ustadmobile.core.db.dao.xapi.StatementDaoCommon.PERSON_WITH_ATTEMPTS_MOST_RECENT_TIME
 import com.ustadmobile.core.db.dao.xapi.StatementDaoCommon.SELECT_STATUS_STATEMENTS_FOR_ACTOR_PERSON_UIDS
-import com.ustadmobile.door.DoorQuery
-import com.ustadmobile.door.annotation.DoorDao
-import com.ustadmobile.door.annotation.HttpAccessible
-import com.ustadmobile.door.annotation.HttpServerFunctionCall
-import com.ustadmobile.door.annotation.HttpServerFunctionParam
-import com.ustadmobile.door.annotation.QueryLiveTables
-import com.ustadmobile.door.annotation.Repository
 import com.ustadmobile.lib.db.composites.AttemptsPersonListConst
 import com.ustadmobile.lib.db.composites.BlockStatus
 import com.ustadmobile.lib.db.composites.PersonAndPictureAndNumAttempts
@@ -47,9 +41,7 @@ import com.ustadmobile.lib.db.entities.xapi.ActorEntity
 import com.ustadmobile.lib.db.entities.xapi.StatementEntity
 import kotlinx.coroutines.flow.Flow
 
-@DoorDao
-@Repository
-expect abstract class StatementDao {
+abstract class StatementDao {
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     abstract suspend fun insertOrIgnoreListAsync(entityList: List<StatementEntity>)
@@ -58,11 +50,10 @@ expect abstract class StatementDao {
     abstract fun getOneStatement(): Flow<StatementEntity?>
 
     @RawQuery
-    abstract suspend fun getResults(query: DoorQuery): List<StatementReportData>
+    abstract suspend fun getResults(query: SqlQuery): List<StatementReportData>
 
     @RawQuery(observedEntities = [StatementEntity::class, Person::class])
-    @QueryLiveTables(["StatementEntity", "Person"])
-    abstract fun getListResults(query: DoorQuery): PagingSource<Int, StatementEntityAndDisplayDetails>
+    abstract fun getListResults(query: SqlQuery): PagingSource<Int, StatementEntityAndDisplayDetails>
 
 
     // This is required because of above raw query
@@ -231,24 +222,6 @@ expect abstract class StatementDao {
      *
      * NOTE: In next release accountpersonuid param will be used to enforce http permissions
      */
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findStatusForStudentsInClazzByUidList",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "completionOrProgressTrueVal",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            ),
-            HttpServerFunctionCall(
-                functionName = "findActorEntitiesForStudentInClazzByUidList",
-            )
-        )
-    )
     @Query(StatementDaoCommon.FIND_STATUS_FOR_STUDENTS_SQL)
     abstract fun findStatusForStudentsInClazzAsFlow(
         clazzUid: Long,
@@ -347,13 +320,6 @@ expect abstract class StatementDao {
         searchText: String? = "%",
     ): List<StatementEntity>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("findPersonsWithAttempts"),
-            HttpServerFunctionCall("findPersonsWithAttemptsStatements")
-        )
-    )
     @Query("""
      SELECT Person.*, PersonPicture.*,
             (SELECT COUNT(*)
@@ -489,13 +455,6 @@ expect abstract class StatementDao {
     /**
      * Get a list of the distinct sessions for a given user/contententry.
      */
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("findSessionsByPersonAndContentStatements"),
-            HttpServerFunctionCall("findSessionsByPersonAndContent")
-        )
-    )
     @Query("""
  WITH $DISTINCT_REGISTRATION_UIDS_FOR_PERSON_AND_CONTENT,
       SessionsByPerson(contextRegistrationHi, contextRegistrationLo, timeStarted, maxProgress, maxScore, isCompleted, isSuccessful, resultDuration) AS (
@@ -617,13 +576,6 @@ expect abstract class StatementDao {
         registrationLo: Long
     ): List<ActivityLangMapEntry>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("findStatementsBySession"),
-            HttpServerFunctionCall("findActivityEntryLangMapsForStatementsBySession")
-        )
-    )
     @Query("""
     SELECT StatementEntity.*, VerbEntity.*, VerbLangMapEntry.*, ActivityEntity.*,
            ActivityLangMapEntry.*,
@@ -719,7 +671,6 @@ expect abstract class StatementDao {
         deSelectedVerbUids: List<Long>
     ): PagingSource<Int, StatementEntityAndVerb>
 
-    @HttpAccessible
     @Query("""
     WITH DistinctVerbUrls(statementVerbUid) AS (
         SELECT DISTINCT StatementEntity.statementVerbUid
@@ -750,7 +701,6 @@ expect abstract class StatementDao {
         contentEntryUid: Long
     ): Flow<List<VerbEntityAndName>>
 
-    @HttpAccessible
     @Query("""
         SELECT * 
           FROM (SELECT StatementEntity.*

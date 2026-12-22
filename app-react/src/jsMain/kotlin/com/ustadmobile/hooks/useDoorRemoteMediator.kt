@@ -4,14 +4,14 @@ import app.cash.paging.PagingSource
 import app.cash.paging.PagingSourceLoadParamsRefresh
 import com.ustadmobile.core.hooks.useLaunchedEffect
 import com.ustadmobile.core.paging.RefreshCommand
+import com.ustadmobile.core.paging.PagingSourceWithHttpLoader
 import com.ustadmobile.core.viewmodel.ListPagingSourceFactory
 import com.ustadmobile.door.paging.DoorOffsetLimitRemoteMediator
 import com.ustadmobile.door.paging.PagingSourceInterceptor
 import kotlinx.coroutines.flow.Flow
 import react.useMemo
 import react.useState
-import com.ustadmobile.door.paging.PagingSourceWithHttpLoader
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.filter
 import react.useEffect
@@ -89,7 +89,7 @@ fun <T:Any> useDoorRemoteMediator(
 
     useLaunchedEffect(refreshCommandFlow) {
         refreshCommandFlow.filter {
-            systemTimeInMillis() - it.time < refreshCommandTimeout
+            getSystemTimeInMillis() - it.time < refreshCommandTimeout
         }.collect {
             Napier.v { "useDoorRemoteMediator: refresh" }
             offsetLimitMediator.invalidate()

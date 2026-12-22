@@ -1,6 +1,5 @@
 package com.ustadmobile.core.uri
 
-import com.ustadmobile.door.DoorUri
 import kotlinx.io.Source
 
 /**
@@ -14,13 +13,13 @@ import kotlinx.io.Source
  */
 interface UriHelper {
 
-    suspend fun getMimeType(uri: DoorUri): String?
+    suspend fun getMimeType(uri: String): String?
 
-    suspend fun getFileName(uri: DoorUri): String
+    suspend fun getFileName(uri: String): String
 
-    suspend fun getSize(uri: DoorUri): Long
+    suspend fun getSize(uri: String): Long
 
-    suspend fun openSource(uri: DoorUri): Source
+    suspend fun openSource(uri: String): Source
 
 
 }

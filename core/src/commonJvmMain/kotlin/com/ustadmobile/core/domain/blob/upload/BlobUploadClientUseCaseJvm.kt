@@ -25,9 +25,9 @@ import com.ustadmobile.core.domain.blob.BlobTransferStatusUpdate
 import com.ustadmobile.core.domain.blob.transferjobitem.TransferJobItemStatusUpdater
 import com.ustadmobile.core.domain.upload.ChunkedUploadClientChunkGetterUseCase
 import com.ustadmobile.core.domain.upload.DEFAULT_CHUNK_SIZE
-import com.ustadmobile.door.ext.setBodyJson
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.util.ext.setBodyJson
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus
 import com.ustadmobile.lib.db.entities.TransferJobError
 import com.ustadmobile.libcache.RemoveLockRequest
@@ -314,7 +314,7 @@ class BlobUploadClientUseCaseJvm(
                     transferJobItemStatusUpdater.onFinished()
                     db.transferJobErrorDao().insertAsync(
                         TransferJobError(
-                            tjeTime = systemTimeInMillis(),
+                            tjeTime = getSystemTimeInMillis(),
                             tjeErrorStr = e.message ?: e::class.java.name,
                             tjeTjUid = transferJob.tjUid,
                         )

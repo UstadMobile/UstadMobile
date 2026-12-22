@@ -31,8 +31,8 @@ import com.ustadmobile.core.viewmodel.person.child.AddChildProfilesViewModel
 import com.ustadmobile.core.viewmodel.person.edit.PersonEditViewModel
 import com.ustadmobile.core.viewmodel.person.edit.PersonEditViewModel.Companion.ARG_REGISTRATION_MODE
 import com.ustadmobile.core.viewmodel.signup.OtherSignUpOptionSelectionViewModel.Companion.IS_PARENT
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.Person.Companion.GENDER_UNSET
 import com.ustadmobile.lib.db.entities.PersonPicture
@@ -407,7 +407,7 @@ class SignUpViewModel(
                                 val personPictureVal = _uiState.value.personPicture
                                 if (personPictureVal != null) {
                                     personPictureVal.personPictureUid = savePerson.personUid
-                                    personPictureVal.personPictureLct = systemTimeInMillis()
+                                    personPictureVal.personPictureLct = getSystemTimeInMillis()
                                     val personPictureUriVal = personPictureVal.personPictureUri
 
                                     enqueueSavePictureUseCase(

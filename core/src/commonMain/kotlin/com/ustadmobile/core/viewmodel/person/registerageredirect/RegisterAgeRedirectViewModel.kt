@@ -15,7 +15,7 @@ import com.ustadmobile.core.viewmodel.site.termsdetail.SiteTermsDetailViewModel
 import com.ustadmobile.core.viewmodel.UstadViewModel
 import com.ustadmobile.core.viewmodel.person.edit.PersonEditViewModel
 import com.ustadmobile.core.viewmodel.signup.SignUpViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import kotlinx.datetime.Instant
 
 data class RegisterAgeRedirectUiState(
@@ -47,7 +47,7 @@ class RegisterAgeRedirectViewModel(
 
     private val _uiState = MutableStateFlow(
         RegisterAgeRedirectUiState(
-            maxDate = systemTimeInMillis()
+            maxDate = getSystemTimeInMillis()
         )
     )
 
@@ -86,7 +86,7 @@ class RegisterAgeRedirectViewModel(
             return
         }
 
-        if (date > (systemTimeInMillis() - (24 * MS_PER_HOUR))) {
+        if (date > (getSystemTimeInMillis() - (24 * MS_PER_HOUR))) {
             _uiState.update { prev ->
                 prev.copy(dateOfBirthError = systemImpl.getString(MR.strings.invalid))
             }

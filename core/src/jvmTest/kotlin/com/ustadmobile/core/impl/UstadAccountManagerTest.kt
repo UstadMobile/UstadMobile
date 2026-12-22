@@ -10,23 +10,22 @@ import com.ustadmobile.core.account.UstadAccountManager.Companion.ACCOUNTS_ENDPO
 import com.ustadmobile.core.db.UmAppDataLayer
 import org.mockito.kotlin.*
 import com.ustadmobile.core.db.UmAppDatabase
+import com.ustadmobile.core.db.DoorMessage
+import com.ustadmobile.core.db.DoorReplicationEntity
+import com.ustadmobile.core.db.DummyDoorConstants
 import com.ustadmobile.core.db.ext.addSyncCallback
 import com.ustadmobile.core.impl.config.SystemUrlConfig
 import com.ustadmobile.core.util.ext.insertPersonAndGroup
 import com.ustadmobile.core.util.ext.userAtServer
 import com.ustadmobile.core.util.test.AbstractMainDispatcherTest
 import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.DoorConstants
-import com.ustadmobile.door.DoorDatabaseRepository
 import com.ustadmobile.door.RepositoryConfig
 import com.ustadmobile.door.ext.asRepository
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.NodeIdAndAuth
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.door.ext.clearAllTablesAndResetNodeId
-import com.ustadmobile.door.message.DoorMessage
-import com.ustadmobile.door.replication.DoorReplicationEntity
-import com.ustadmobile.door.util.randomUuid
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.util.uuid.randomUuidAsString
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.*
 import com.ustadmobile.lib.util.randomString
 import com.ustadmobile.lib.util.sanitizeDbNameFromUrl
@@ -107,7 +106,7 @@ class UstadAccountManagerTest : AbstractMainDispatcherTest(){
                                                 Site.serializer(),
                                                 Site().apply {
                                                     siteUid = 10042
-                                                    siteLct = systemTimeInMillis()
+                                                    siteLct = getSystemTimeInMillis()
                                                     authSalt = randomString(20)
                                                 }
                                             ).jsonObject
@@ -117,7 +116,7 @@ class UstadAccountManagerTest : AbstractMainDispatcherTest(){
                             )
                         )
                         .setResponseCode(200)
-                        .addHeader(DoorConstants.HEADER_NODE_ID, "1")
+                        .addHeader(DummyDoorConstants.HEADER_NODE_ID, "1")
                         .addHeader("Content-Type", "application/json; charset=utf-8")
                 }
 
@@ -149,6 +148,7 @@ class UstadAccountManagerTest : AbstractMainDispatcherTest(){
     private lateinit var repo: UmAppDatabase
 
     private lateinit var db: UmAppDatabase
+    private lateinit var nodeIdAndAuth: NodeIdAndAuth
 
     @Before
     fun setup() {
@@ -169,8 +169,8 @@ class UstadAccountManagerTest : AbstractMainDispatcherTest(){
 
         json = Json { encodeDefaults = true }
 
-        val nodeIdAndAuth = NodeIdAndAuth(Random.nextLong(0, Long.MAX_VALUE),
-            randomUuid().toString())
+        nodeIdAndAuth = NodeIdAndAuth(Random.nextLong(0, Long.MAX_VALUE),
+            randomUuidAsString())
 
         di = DI {
             bind<NodeIdAndAuth>() with scoped(learningSpaceScope).singleton {
@@ -187,7 +187,7 @@ class UstadAccountManagerTest : AbstractMainDispatcherTest(){
                 Pbkdf2Params(iterations = 10000, keyLength = 512)
             }
 
-            bind<UmAppDatabase>(tag = DoorTag.TAG_DB) with scoped(learningSpaceScope).singleton {
+            bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(learningSpaceScope).singleton {
                 val dbName = sanitizeDbNameFromUrl(context.url)
                 DatabaseBuilder.databaseBuilder(
                     UmAppDatabase::class, "jdbc:sqlite:build/tmp/$dbName.sqlite",
@@ -198,7 +198,7 @@ class UstadAccountManagerTest : AbstractMainDispatcherTest(){
             }
 
             bind<UmAppDataLayer>() with scoped(learningSpaceScope).singleton {
-                val db = instance<UmAppDatabase>(tag = DoorTag.TAG_DB)
+                val db = instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB)
 
                 val repo = spy(
                     db.asRepository(
@@ -241,16 +241,16 @@ class UstadAccountManagerTest : AbstractMainDispatcherTest(){
         repo = di.on(LearningSpace(mockServerUrl)).direct.instance<UmAppDataLayer>().requireRepository()
         repo.siteDao().insert(Site().apply {
             siteUid = 10042
-            siteLct = systemTimeInMillis()
+            siteLct = getSystemTimeInMillis()
             authSalt = randomString(20)
         })
-        db = di.on(LearningSpace(mockServerUrl)).direct.instance(tag = DoorTag.TAG_DB)
+        db = di.on(LearningSpace(mockServerUrl)).direct.instance(tag = DatabaseTag.TAG_DB)
     }
 
     private fun Person.createTestUserSession(repo: UmAppDatabase): UserSession {
-        val nodeClientId = (repo as DoorDatabaseRepository).config.nodeId
+        val nodeClientId = nodeIdAndAuth.nodeId
         return UserSession().apply {
-            usStartTime = systemTimeInMillis()
+            usStartTime = getSystemTimeInMillis()
             usClientNodeId = nodeClientId
             usSessionType = UserSession.TYPE_STANDARD
             usStatus = UserSession.STATUS_ACTIVE

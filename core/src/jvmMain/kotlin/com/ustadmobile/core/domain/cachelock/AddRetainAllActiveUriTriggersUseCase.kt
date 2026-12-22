@@ -1,7 +1,7 @@
 package com.ustadmobile.core.domain.cachelock
 
 import com.ustadmobile.core.util.ext.truncate
-import com.ustadmobile.door.DoorDbType
+import com.ustadmobile.core.db.DummyDoorDbType
 import com.ustadmobile.lib.db.entities.CacheLockJoin.Companion.STATUS_PENDING_DELETE
 import com.ustadmobile.lib.db.entities.CacheLockJoin.Companion.STATUS_PENDING_CREATION
 import com.ustadmobile.lib.db.entities.CacheLockJoin.Companion.TYPE_SERVER_RETENTION
@@ -36,7 +36,7 @@ class AddRetainAllActiveUriTriggersUseCase {
     ): List<String> {
         return buildList {
             when(dbType) {
-                DoorDbType.SQLITE -> {
+                DummyDoorDbType.SQLITE -> {
                     uriFieldNames.forEach { uriFieldName ->
                         add(
                             """
@@ -93,7 +93,7 @@ class AddRetainAllActiveUriTriggersUseCase {
                 """.trimIndent())
                     }
                 }
-                DoorDbType.POSTGRES -> {
+                DummyDoorDbType.POSTGRES -> {
                     uriFieldNames.forEach { fieldName ->
                         // function name is limited to 63 bytes Create cache lock join...
                         val createFnName = "retain_c_clj_${tableId}_${fieldName.truncate(24, null)}"

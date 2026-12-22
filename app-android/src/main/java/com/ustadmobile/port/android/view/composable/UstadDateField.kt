@@ -27,7 +27,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.ustadmobile.core.util.ext.isDateSet
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.libuicompose.util.ext.getContextSupportFragmentManager
 import java.text.SimpleDateFormat
 import java.util.*
@@ -190,7 +190,7 @@ fun UstadDateField(
 @Composable
 fun UstadDateFieldPreview(){
     var date by remember {
-        mutableStateOf(systemTimeInMillis())
+        mutableStateOf(getSystemTimeInMillis())
     }
     UstadDateField(
         value = date,

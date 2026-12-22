@@ -30,8 +30,8 @@ import com.ustadmobile.core.viewmodel.person.edit.PersonEditViewModel.Companion.
 import com.ustadmobile.core.viewmodel.person.edit.PersonEditViewModel.Companion.REGISTER_MODE_MINOR
 import com.ustadmobile.core.viewmodel.person.registerageredirect.RegisterAgeRedirectViewModel
 import com.ustadmobile.core.viewmodel.person.registerminorwaitforparent.RegisterMinorWaitForParentViewModel
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.Person.Companion.GENDER_UNSET
 import com.ustadmobile.lib.db.entities.PersonParentJoin
@@ -393,7 +393,7 @@ class PersonEditViewModel(
         } ?: return
 
         val requiredFieldMessage = systemImpl.getString(MR.strings.field_required_prompt)
-        val currentTime = systemTimeInMillis()
+        val currentTime = getSystemTimeInMillis()
         val isRegistrationMode = registrationModeFlags.hasFlag(REGISTER_MODE_ENABLED)
         val validatedEmailAddr = savePerson.emailAddr?.let { validateEmailUseCase(it) }
         val validationResult = if(isRegistrationMode) {
@@ -548,7 +548,7 @@ class PersonEditViewModel(
                         ppjMinorPersonUid = savePerson.personUid
                         ppjParentPersonUid = accountManager.currentAccount.personUid
                         ppjStatus = PersonParentJoin.STATUS_APPROVED
-                        ppjApprovalTiemstamp = systemTimeInMillis()
+                        ppjApprovalTiemstamp = getSystemTimeInMillis()
                     }
                 }else {
                     null
@@ -573,7 +573,7 @@ class PersonEditViewModel(
 
                 if(personPictureVal != null) {
                     personPictureVal.personPictureUid = savePerson.personUid
-                    personPictureVal.personPictureLct = systemTimeInMillis()
+                    personPictureVal.personPictureLct = getSystemTimeInMillis()
                     val initPictureUri = savedStateHandle[INIT_PIC_URI] ?: ""
                     val personPictureUriVal = personPictureVal.personPictureUri
                     if(initPictureUri != personPictureUriVal) {

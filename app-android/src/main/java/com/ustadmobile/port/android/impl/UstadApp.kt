@@ -25,12 +25,12 @@ import com.ustadmobile.core.db.ext.MIGRATION_148_149_CLIENT_WITH_OFFLINE_ITEMS
 import com.ustadmobile.core.db.ext.MIGRATION_155_156_CLIENT
 import com.ustadmobile.core.db.ext.MIGRATION_161_162_CLIENT
 import com.ustadmobile.core.db.ext.MIGRATION_169_170_CLIENT
-import com.ustadmobile.core.db.ext.addSyncCallback
 import com.ustadmobile.core.impl.*
 import com.ustadmobile.core.util.DiTag
 import com.ustadmobile.door.*
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.port.android.db.DummyDatabaseBuilder
+import com.ustadmobile.core.db.NodeIdAndAuth
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.door.ext.asRepository
 import com.ustadmobile.lib.util.sanitizeDbNameFromUrl
 import com.ustadmobile.core.db.ext.migrationList
@@ -387,7 +387,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
 
             val nodeIdAndAuth: NodeIdAndAuth = instance()
 
-            val db = DatabaseBuilder.databaseBuilder(
+            val db = DummyDatabaseBuilder.databaseBuilder(
                 context = applicationContext,
                 dbClass = UmAppDatabase::class,
                 dbName = dbName,
@@ -415,12 +415,12 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
             )
         }
 
-        bind<UmAppDatabase>(tag = DoorTag.TAG_DB) with scoped(LearningSpaceScope.Default).singleton {
+        bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(LearningSpaceScope.Default).singleton {
             instance<DbAndObservers>().db
         }
 
         bind<UmAppDataLayer>() with scoped(LearningSpaceScope.Default).singleton {
-            val db: UmAppDatabase = instance(tag = DoorTag.TAG_DB)
+            val db: UmAppDatabase = instance(tag = DatabaseTag.TAG_DB)
             val repo: UmAppDatabase? = if(!context.isLocal) {
                 val nodeIdAndAuth: NodeIdAndAuth = instance()
                 db.asRepository(
@@ -479,7 +479,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
             val uriHelper: UriHelper = instance()
             val xml: XML = instance()
             val xhtmlFixer: XhtmlFixer = instance()
-            val db: UmAppDatabase = instance(tag = DoorTag.TAG_DB)
+            val db: UmAppDatabase = instance(tag = DatabaseTag.TAG_DB)
             val saveAndManifestUseCase: SaveLocalUriAsBlobAndManifestUseCase = instance()
             val tmpRoot: File = instance(tag = DiTag.TAG_TMP_DIR)
             val contentImportTmpPath = Path(tmpRoot.absolutePath, "contentimport")
@@ -639,7 +639,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
             EnqueueBlobUploadClientUseCaseAndroid(
                 appContext = applicationContext,
                 learningSpace = context,
-                db = on(context).instance(tag = DoorTag.TAG_DB),
+                db = on(context).instance(tag = DatabaseTag.TAG_DB),
                 cache = instance(),
             )
         }
@@ -653,7 +653,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
                 httpClient = instance(),
                 httpCache = instance(),
                 json = instance(),
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = repo,
                 learningSpace = context,
             )
@@ -681,7 +681,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
         bind<SavePictureUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             SavePictureUseCase(
                 saveLocalUrisAsBlobUseCase = instance(),
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = instance<UmAppDataLayer>().repository,
                 enqueueBlobUploadClientUseCase = takeIf { !context.isLocal }?.instance(),
                 compressImageUseCase = instance(),
@@ -692,7 +692,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
 
         bind<UpdateFailedTransferJobUseCase>() with scoped(LearningSpaceScope.Default).provider {
             UpdateFailedTransferJobUseCase(
-                db = instance(tag = DoorTag.TAG_DB)
+                db = instance(tag = DatabaseTag.TAG_DB)
             )
         }
 
@@ -720,7 +720,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
 
         bind<EnqueueContentEntryImportUseCase>() with scoped(LearningSpaceScope.Default).provider {
             EnqueueImportContentEntryUseCaseAndroid(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 appContext = applicationContext,
                 learningSpace = context,
                 enqueueRemoteImport = EnqueueImportContentEntryUseCaseRemote(
@@ -740,7 +740,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
 
         bind<ImportContentEntryUseCase>() with scoped(LearningSpaceScope.Default).provider {
             ImportContentEntryUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 importersManager = instance(),
                 enqueueBlobUploadClientUseCase = instance(),
                 createRetentionLocksForManifestUseCase = instance(),
@@ -758,7 +758,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
         bind<BlobDownloadClientUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             BlobDownloadClientUseCaseCommonJvm(
                 okHttpClient = instance(),
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = instance<UmAppDataLayer>().requireRepository(),
                 httpCache = instance(),
             )
@@ -768,7 +768,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
             EnqueueBlobDownloadClientUseCaseAndroid(
                 appContext = applicationContext,
                 learningSpace = context,
-                db = instance(tag = DoorTag.TAG_DB)
+                db = instance(tag = DatabaseTag.TAG_DB)
             )
         }
 
@@ -777,7 +777,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
 
             ContentManifestDownloadUseCase(
                 enqueueBlobDownloadClientUseCase = instance(),
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 httpClient = instance(),
                 json = instance(),
                 cacheTmpPath = { cachePathsProvider().tmpWorkPath.toString() }
@@ -788,13 +788,13 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
             EnqueueContentManifestDownloadJobUseCaseAndroid(
                 appContext = applicationContext,
                 learningSpace = context,
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
             )
         }
 
         bind<ContentEntryVersionServerUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             ContentEntryVersionServerUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = instance<UmAppDataLayer>().repository,
                 okHttpClient = instance(),
                 json = instance(),
@@ -822,7 +822,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
 
         bind<ResolveXapiLaunchHrefUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             ResolveXapiLaunchHrefUseCase(
-                activeRepoOrDb = instance<UmAppDataLayer>().repositoryOrLocalDb,
+                dataLayer = instance(),
                 httpClient = instance(),
                 json = instance<XapiJson>().json,
                 xppFactory = instance(tag = DiTag.XPP_FACTORY_NSAWARE),
@@ -835,7 +835,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
 
         bind<ResumeOrStartXapiSessionUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             ResumeOrStartXapiSessionUseCaseLocal(
-                activeDb = instance(tag = DoorTag.TAG_DB),
+                activeDb = instance(tag = DatabaseTag.TAG_DB),
                 activeRepo = instance<UmAppDataLayer>().repository,
                 xxStringHasher= instance(),
             )
@@ -863,7 +863,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
                 listXapiStateIdsUseCase = instance(),
                 deleteXapiStateRequest = instance(),
                 h5PUserDataEndpointUseCase = instance(),
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 xapiJson = instance(),
                 learningSpace = context,
                 xxStringHasher = instance(),
@@ -872,7 +872,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
 
         bind<H5PUserDataEndpointUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             H5PUserDataEndpointUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = instance<UmAppDataLayer>().repository,
                 xxStringHasher = instance(),
                 xxHasher64Factory = instance(),
@@ -882,7 +882,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
 
         bind<StoreXapiStateUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             StoreXapiStateUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = instance<UmAppDataLayer>().repository,
                 xapiJson = instance(),
                 xxHasher64Factory = instance(),
@@ -893,7 +893,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
 
         bind<RetrieveXapiStateUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             RetrieveXapiStateUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = instance<UmAppDataLayer>().repository,
                 xapiJson = instance(),
                 xxStringHasher = instance(),
@@ -903,7 +903,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
 
         bind<ListXapiStateIdsUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             ListXapiStateIdsUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = instance<UmAppDataLayer>().repository,
                 xxStringHasher = instance(),
             )
@@ -911,7 +911,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
 
         bind<DeleteXapiStateUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             DeleteXapiStateUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = instance<UmAppDataLayer>().repository,
                 xxStringHasher = instance(),
                 xxHasher64Factory = instance(),
@@ -986,7 +986,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
         }
         bind<SavePersonPasskeyUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             SavePersonPasskeyUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = instance<UmAppDataLayer>().repository,
                 json = instance(),
             )
@@ -1003,7 +1003,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
             CancelDownloadUseCaseAndroid(
                 appContext = applicationContext,
                 learningSpace = context,
-                db = instance(tag = DoorTag.TAG_DB)
+                db = instance(tag = DatabaseTag.TAG_DB)
             )
         }
 
@@ -1015,7 +1015,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
             SaveAndUploadLocalUrisUseCase(
                 saveLocalUrisAsBlobsUseCase = instance(),
                 enqueueBlobUploadClientUseCase = instance(),
-                activeDb = instance(tag = DoorTag.TAG_DB),
+                activeDb = instance(tag = DatabaseTag.TAG_DB),
                 activeRepo = instance<UmAppDataLayer>().repository,
             )
         }
@@ -1024,7 +1024,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
             CancelBlobUploadClientUseCaseAndroid(
                 appContext = applicationContext,
                 learningSpace = context,
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
             )
         }
 
@@ -1097,7 +1097,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
         bind<ClazzInviteRedeemUseCase>() with scoped(LearningSpaceScope.Default).provider {
             ClazzInviteRedeemUseCase(
                 enrolIntoCourseUseCase = instance(),
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = instance<UmAppDataLayer>().repository,
                 systemImpl = instance(),
             )
@@ -1126,7 +1126,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
 
         bind<OneRosterEndpoint>() with scoped(LearningSpaceScope.Default).singleton {
             OneRosterEndpoint(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = instance<UmAppDataLayer>().repository,
                 learningSpace = context,
                 xxHasher = instance(),
@@ -1136,7 +1136,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
 
         bind<OneRosterHttpServerUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             OneRosterHttpServerUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 json = instance(),
                 oneRosterEndpoint = instance(),
             )
@@ -1152,14 +1152,14 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
 
         bind<StoreActivitiesUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             StoreActivitiesUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = instance<UmAppDataLayer>().repository,
             )
         }
 
         bind<XapiStatementResource>() with scoped(LearningSpaceScope.Default).singleton {
             XapiStatementResource(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = instance<UmAppDataLayer>().repository,
                 xxHasher = instance(),
                 learningSpace = context,
@@ -1188,7 +1188,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
 
         bind<AddNewPersonUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             AddNewPersonUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = instance<UmAppDataLayer>().repository,
             )
         }

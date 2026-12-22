@@ -9,7 +9,7 @@ import com.ustadmobile.core.domain.upload.ChunkedUploadServerUseCase
 import com.ustadmobile.core.domain.upload.ChunkedUploadServerUseCaseJvm
 import com.ustadmobile.core.util.UMURLEncoder
 import com.ustadmobile.core.util.ext.firstCaseInsensitiveOrNull
-import com.ustadmobile.door.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
 import io.ktor.http.HttpStatusCode
 import kotlinx.serialization.json.Json
 import java.io.File
@@ -38,7 +38,7 @@ class ContentEntryGetMetadataServerUseCase(
 
             try {
                 val metadataResult = importersManager.extractMetadata(
-                    uri = completedUploadFile.toDoorUri(),
+                    uri = completedUploadFile.toUriString(),
                     originalFilename = originalFilenameParam,
                 )?.let {
                     //Ensure the original filename is preserved, even if not handled by the plugin

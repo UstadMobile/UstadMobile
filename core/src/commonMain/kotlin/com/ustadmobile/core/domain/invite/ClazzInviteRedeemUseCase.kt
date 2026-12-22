@@ -3,11 +3,11 @@ package com.ustadmobile.core.domain.invite
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.clazzenrolment.pendingenrolment.EnrolIntoCourseUseCase
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.entities.ClazzInvite
 import com.ustadmobile.core.MR
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.withDoorTransactionAsync
 
 data class ClazzRedeemResult(
     val message: String
@@ -39,7 +39,7 @@ class ClazzInviteRedeemUseCase(
             throw ClazzInviteRedeemException("Invite already used", MR.strings.invite_has_been_used)
         }
 
-        if (clazzInvite.inviteExpire < systemTimeInMillis()){
+        if (clazzInvite.inviteExpire < getSystemTimeInMillis()){
             throw ClazzInviteRedeemException("Invite code is expired",MR.strings.invite_code_expired)
         }
         if (isAccepting) {
@@ -56,13 +56,13 @@ class ClazzInviteRedeemUseCase(
                 effectiveDb.clazzEnrolmentDao().updateClazzEnrolmentInviteUid(
                     clazzEnrolmentInviteUid = clazzInvite.ciUid,
                     clazzEnrolmentUid = enrolmentUid,
-                    updateTime = systemTimeInMillis()
+                    updateTime = getSystemTimeInMillis()
                 )
 
                 effectiveDb.clazzInviteDao().updateInviteStatus(
                     status = ClazzInvite.STATUS_ACCEPTED,
                     ciUid = clazzInvite.ciUid,
-                    updateTime = systemTimeInMillis(),
+                    updateTime = getSystemTimeInMillis(),
                 )
             }
 
@@ -72,7 +72,7 @@ class ClazzInviteRedeemUseCase(
             effectiveDb.clazzInviteDao().updateInviteStatus(
                 status = ClazzInvite.STATUS_DECLINED,
                 ciUid = clazzInvite.ciUid,
-                updateTime = systemTimeInMillis(),
+                updateTime = getSystemTimeInMillis(),
             )
 
             return ClazzRedeemResult(systemImpl.getString(MR.strings.invite_declined))

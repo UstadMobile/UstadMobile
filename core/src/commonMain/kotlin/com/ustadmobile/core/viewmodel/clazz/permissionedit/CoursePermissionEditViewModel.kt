@@ -17,8 +17,8 @@ import com.ustadmobile.core.util.ext.toggleFlag
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.clazz.getTitleForCoursePermission
 import com.ustadmobile.core.viewmodel.clazz.permissiondetail.CoursePermissionDetailViewModel
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.core.db.withDoorTransactionAsync
 
 data class CoursePermissionEditUiState(
     val entity: CoursePermission? = null,

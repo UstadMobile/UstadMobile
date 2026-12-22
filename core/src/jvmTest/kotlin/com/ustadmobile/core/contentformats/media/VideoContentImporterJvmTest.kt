@@ -11,7 +11,6 @@ import com.ustadmobile.core.domain.extractmediametadata.mediainfo.ExecuteMediaIn
 import com.ustadmobile.core.domain.extractmediametadata.mediainfo.ExtractMediaMetadataUseCaseMediaInfo
 import com.ustadmobile.core.domain.validatevideofile.ValidateVideoFileUseCase
 import com.ustadmobile.core.test.assertCachedBodyMatchesFileContent
-import com.ustadmobile.door.ext.toDoorUri
 import com.ustadmobile.lib.db.entities.ContentEntry
 import com.ustadmobile.lib.db.entities.ContentEntryImportJob
 import com.ustadmobile.lib.util.SysPathUtil
@@ -88,7 +87,7 @@ class VideoContentImporterJvmTest : AbstractContentImporterTest() {
             mimeTypeHelper = FileMimeTypeHelperImpl(),
         )
         val metadataResult = runBlocking {
-            importer.extractMetadata(videoFile.toDoorUri(), "BigBuckBunny.mp4")
+            importer.extractMetadata(videoFile.toUriString(), "BigBuckBunny.mp4")
         }
         assertEquals("BigBuckBunny.mp4", metadataResult?.entry?.title)
         assertEquals(ContentEntry.TYPE_VIDEO, metadataResult?.entry?.contentTypeFlag)
@@ -112,7 +111,7 @@ class VideoContentImporterJvmTest : AbstractContentImporterTest() {
         )
         runBlocking {
             try {
-                importer.extractMetadata(invalidVideoFile.toDoorUri(), "BigBuckBunny.mp4")
+                importer.extractMetadata(invalidVideoFile.toUriString(), "BigBuckBunny.mp4")
                 throw IllegalStateException("Should not get here")
             }catch(e: Throwable) {
                 assertTrue(e is InvalidContentException)
@@ -138,7 +137,7 @@ class VideoContentImporterJvmTest : AbstractContentImporterTest() {
             mimeTypeHelper = FileMimeTypeHelperImpl(),
         )
         runBlocking {
-            assertNull(importer.extractMetadata(txtFile.toDoorUri(), "file.txt"))
+            assertNull(importer.extractMetadata(txtFile.toUriString(), "file.txt"))
         }
     }
 
@@ -163,7 +162,7 @@ class VideoContentImporterJvmTest : AbstractContentImporterTest() {
         val result = runBlocking {
             importer.importContent(
                 jobItem = ContentEntryImportJob(
-                    sourceUri = videoFile.toDoorUri().toString(),
+                    sourceUri = videoFile.toUriString(),
                     cjiOriginalFilename = "BigBuckBunny.mp4"
                 ),
                 progressListener = { }

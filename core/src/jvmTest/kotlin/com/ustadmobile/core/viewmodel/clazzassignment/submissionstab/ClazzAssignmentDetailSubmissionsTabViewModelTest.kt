@@ -14,8 +14,8 @@ import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.UstadViewModel
 import com.ustadmobile.core.viewmodel.clazzassignment.detail.submissionstab.ClazzAssignmentDetailSubmissionsTabViewModel
 import com.ustadmobile.core.viewmodel.person.list.EmptyPagingSource
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Clazz
 import com.ustadmobile.lib.db.entities.ClazzAssignment
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
@@ -117,7 +117,7 @@ class ClazzAssignmentDetailSubmissionsTabViewModelTest : AbstractMainDispatcherT
                     //put in submission for 2/3 of students
                     if(index % 3 == 1  || index % 3 == 2) {
                         activeDb.courseAssignmentSubmissionDao().insertAsync(CourseAssignmentSubmission().apply {
-                            casTimestamp = systemTimeInMillis()
+                            casTimestamp = getSystemTimeInMillis()
                             casSubmitterUid = student.personUid
                             casSubmitterPersonUid = student.personUid
                             casAssignmentUid = assignment.caUid

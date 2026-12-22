@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 import com.telefonica.nestedscrollwebview.NestedScrollWebView
 import com.ustadmobile.core.webview.UstadAbstractWebViewClient
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.libuicompose.R
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.Flow
@@ -43,11 +43,11 @@ class UstadWebViewNavigatorAndroid(
     internal val commandFlow: Flow<WebViewCommand> = _commandFlow
 
     override fun loadUrl(url: String) {
-        _commandFlow.value = WebViewNavigateCommand(url, systemTimeInMillis())
+        _commandFlow.value = WebViewNavigateCommand(url, getSystemTimeInMillis())
     }
 
     override fun goBack() {
-        _commandFlow.value = WebViewGoBackCommand(systemTimeInMillis())
+        _commandFlow.value = WebViewGoBackCommand(getSystemTimeInMillis())
     }
 }
 

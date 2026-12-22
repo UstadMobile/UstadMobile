@@ -3,13 +3,9 @@ package com.ustadmobile.core.db.dao.xapi
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import com.ustadmobile.door.annotation.DoorDao
-import com.ustadmobile.door.annotation.Repository
 import com.ustadmobile.lib.db.entities.xapi.ActivityExtensionEntity
 
-@DoorDao
-@Repository
-expect abstract class ActivityExtensionDao {
+abstract class ActivityExtensionDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     abstract suspend fun upsertListAsync(list: List<ActivityExtensionEntity>)

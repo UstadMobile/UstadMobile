@@ -3,8 +3,8 @@ package com.ustadmobile.core.domain.xapi.model
 import com.ustadmobile.xxhashkmp.XXHasher64Factory
 import com.ustadmobile.xxhashkmp.XXStringHasher
 import com.ustadmobile.core.util.ext.toByteArray
-import com.ustadmobile.door.DoorPrimaryKeyManager
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.DummyDoorPrimaryKeyManager
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.xapi.ActorEntity
 import com.ustadmobile.lib.db.entities.xapi.GroupMemberActorJoin
 import com.ustadmobile.lib.db.entities.xapi.XapiEntityObjectTypeFlags
@@ -54,11 +54,11 @@ val XapiGroup.isAnonymous: Boolean
  */
 fun XapiGroup.toGroupEntities(
     stringHasher: XXStringHasher,
-    primaryKeyManager: DoorPrimaryKeyManager,
+    primaryKeyManager: DummyDoorPrimaryKeyManager,
     hasherFactory: XXHasher64Factory,
     knownActorUidToPersonUidMap: Map<Long, Long> = emptyMap(),
 ) : ActorEntities {
-    val modTime = systemTimeInMillis()
+    val modTime = getSystemTimeInMillis()
 
     val memberActors = member.map {
         it.identifierHash(stringHasher) to it.toActorEntity(stringHasher, knownActorUidToPersonUidMap)

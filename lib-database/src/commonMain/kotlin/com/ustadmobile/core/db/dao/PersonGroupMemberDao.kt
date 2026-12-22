@@ -1,13 +1,9 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Query
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.*
 
-@Repository
-@DoorDao
-expect abstract class PersonGroupMemberDao : BaseDao<PersonGroupMember> {
+abstract class PersonGroupMemberDao : BaseDao<PersonGroupMember> {
 
     @Query("SELECT * FROM PersonGroupMember WHERE groupMemberPersonUid = :personUid " +
             "AND PersonGroupMember.groupMemberActive")

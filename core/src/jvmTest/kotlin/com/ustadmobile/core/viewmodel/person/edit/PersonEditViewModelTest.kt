@@ -19,15 +19,15 @@ import com.ustadmobile.core.viewmodel.person.registerminorwaitforparent.Register
 import com.ustadmobile.core.viewmodel.person.registerminorwaitforparent.RegisterMinorWaitForParentViewModel.Companion.ARG_USERNAME
 import com.ustadmobile.core.view.UstadView.Companion.ARG_LEARNINGSPACE_URL
 import com.ustadmobile.core.viewmodel.person.registerminorwaitforparent.RegisterMinorWaitForParentViewModel
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.door.flow.doorFlow
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.SystemPermission
 import com.ustadmobile.lib.db.entities.UmAccount
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import com.ustadmobile.util.test.initNapierLog
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.DateTimePeriod
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.minus
@@ -140,7 +140,7 @@ class PersonEditViewModelTest : AbstractMainDispatcherTest(){
                     lastName = "User"
                     gender = Person.GENDER_FEMALE
                     username = "testuser"
-                    dateOfBirth = systemTimeInMillis() - (20 * 365 * 24 * 60 * 60 * 1000L) //Approx 20 years old
+                    dateOfBirth = getSystemTimeInMillis() - (20 * 365 * 24 * 60 * 60 * 1000L) //Approx 20 years old
                 })
                 viewModel.onPasswordChanged("test#@@12")
 
@@ -189,7 +189,7 @@ class PersonEditViewModelTest : AbstractMainDispatcherTest(){
 
             viewModel.onClickSave()
 
-            val db = di.direct.on(activeLearningSpace).instance<UmAppDatabase>(tag = DoorTag.TAG_DB)
+            val db = di.direct.on(activeLearningSpace).instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB)
 
 
             db.doorFlow(arrayOf("Person")) {
@@ -342,14 +342,14 @@ class PersonEditViewModelTest : AbstractMainDispatcherTest(){
                     username = "newstudent"
                     firstNames = "Jane"
                     lastName = "Doe"
-                    dateOfBirth = systemTimeInMillis() - (365 * 24 * 60 * 60 * 1000L)
+                    dateOfBirth = getSystemTimeInMillis() - (365 * 24 * 60 * 60 * 1000L)
                     gender = Person.GENDER_FEMALE
                 })
                 viewModel.onClickSave()
                 cancelAndIgnoreRemainingEvents()
             }
 
-            val db: UmAppDatabase = di.on(activeLearningSpace).direct.instance<UmAppDatabase>(tag = DoorTag.TAG_DB)
+            val db: UmAppDatabase = di.on(activeLearningSpace).direct.instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB)
             val personSavedInDb = db.personDao().findByUsername("newstudent")
             assertTrue(
                 db.personParentJoinDao().isMinorApproved(personSavedInDb?.personUid ?: 0L),

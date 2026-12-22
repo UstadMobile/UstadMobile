@@ -36,9 +36,9 @@ import com.ustadmobile.core.viewmodel.clazzassignment.hasUpdatedMarks
 import com.ustadmobile.core.viewmodel.clazzassignment.latestUniqueMarksByMarker
 import com.ustadmobile.core.viewmodel.clazzassignment.submissionStatusFor
 import com.ustadmobile.core.viewmodel.coursegroupset.detail.CourseGroupSetDetailViewModel
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.CommentsAndName
 import com.ustadmobile.lib.db.composites.CourseAssignmentMarkAndMarkerName
 import com.ustadmobile.lib.db.composites.CourseAssignmentSubmissionFileAndTransferJob
@@ -60,7 +60,7 @@ import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -168,7 +168,7 @@ data class ClazzAssignmentDetailOverviewUiState(
 
     val isWithinDeadlineOrGracePeriod: Boolean
         get() {
-            val timeNow = systemTimeInMillis()
+            val timeNow = getSystemTimeInMillis()
             if(timeNow < (courseBlock?.cbDeadlineDate ?: UNSET_DISTANT_FUTURE)) {
                 return true
             }
@@ -536,7 +536,7 @@ class ClazzAssignmentDetailOverviewViewModel(
                     commentsFromSubmitterUid = _uiState.value.submitterUid
                     commentsEntityUid = entityUidArg
                     commentsText = _newPrivateCommentText.value
-                    commentsDateTimeAdded = systemTimeInMillis()
+                    commentsDateTimeAdded = getSystemTimeInMillis()
                 })
                 _newPrivateCommentText.value = ""
             }finally {
@@ -561,7 +561,7 @@ class ClazzAssignmentDetailOverviewViewModel(
                     commentsFromPersonUid = activeUserPersonUid
                     commentsEntityUid = entityUidArg
                     commentsText = _newCourseCommentText.value
-                    commentsDateTimeAdded = systemTimeInMillis()
+                    commentsDateTimeAdded = getSystemTimeInMillis()
                 })
 
                 _newCourseCommentText.value = ""
@@ -692,7 +692,7 @@ class ClazzAssignmentDetailOverviewViewModel(
                 activeRepoWithFallback.courseAssignmentSubmissionFileDao().setDeleted(
                     casaUid = file.submissionFile?.casaUid ?: 0,
                     deleted = true,
-                    updateTime = systemTimeInMillis(),
+                    updateTime = getSystemTimeInMillis(),
                 )
             }
 
@@ -742,7 +742,7 @@ class ClazzAssignmentDetailOverviewViewModel(
             activeRepoWithFallback.commentsDao().updateDeletedByCommentUid(
                 uid = comments.commentsUid,
                 deleted = true,
-                changeTime = systemTimeInMillis()
+                changeTime = getSystemTimeInMillis()
             )
             snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.deleted)))
         }

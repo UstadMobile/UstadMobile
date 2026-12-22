@@ -5,7 +5,7 @@ import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.core.util.ext.countWords
 import com.ustadmobile.core.util.ext.htmlToPlainText
 import com.ustadmobile.core.util.ext.lastPossibleSubmissionTime
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.ClazzAssignment
 import com.ustadmobile.lib.db.entities.CourseAssignmentSubmission
 import io.github.aakira.napier.Napier
@@ -54,7 +54,7 @@ class SubmitAssignmentUseCase(
             throw AssignmentAlreadySubmittedException(systemImpl.getString(MR.strings.already_submitted))
         }
 
-        if(courseBlock.lastPossibleSubmissionTime() < systemTimeInMillis()) {
+        if(courseBlock.lastPossibleSubmissionTime() < getSystemTimeInMillis()) {
             throw AssignmentDeadlinePassedException(systemImpl.getString(MR.strings.deadline_has_passed))
         }
 
@@ -80,7 +80,7 @@ class SubmitAssignmentUseCase(
             casAssignmentUid = assignmentUid
             casSubmitterUid = submitterUid
             casSubmitterPersonUid = accountPersonUid
-            casTimestamp = systemTimeInMillis()
+            casTimestamp = getSystemTimeInMillis()
             casClazzUid = assignment.caClazzUid
         }
 

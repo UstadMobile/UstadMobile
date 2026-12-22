@@ -3,9 +3,9 @@ package com.ustadmobile.core.domain.extractvideothumbnail
 import android.content.Context
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
+import android.net.Uri
 import android.os.Build
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toDoorUri
+import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -15,12 +15,12 @@ class ExtractVideoThumbnailUseCaseAndroid (
 ): ExtractVideoThumbnailUseCase {
 
     override suspend fun invoke(
-        videoUri: DoorUri,
+        videoUri: String,
         position: Float,
         destinationFilePath: String
     ): ExtractVideoThumbnailUseCase.VideoThumbnailResult = withContext(Dispatchers.IO){
         val retriever = MediaMetadataRetriever()
-        retriever.setDataSource(appContext, videoUri.uri)
+        retriever.setDataSource(appContext, Uri.parse(videoUri))
         try {
             val duration = retriever.extractMetadata(
                 MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0
@@ -44,7 +44,7 @@ class ExtractVideoThumbnailUseCaseAndroid (
                     fileOut.flush()
                 }
                 return@withContext ExtractVideoThumbnailUseCase.VideoThumbnailResult(
-                    uri = destinationFile.toDoorUri(),
+                    uri = destinationFile.toUri().toString(),
                     mimeType = "image/webp"
                 )
             }

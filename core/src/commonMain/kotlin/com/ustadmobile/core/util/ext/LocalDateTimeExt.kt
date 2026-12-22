@@ -1,6 +1,7 @@
 package com.ustadmobile.core.util.ext
 
 import kotlinx.datetime.*
+import kotlin.time.Clock
 
 fun LocalDateTime.toLocalMidnight() : LocalDateTime {
     return LocalDateTime(date, LocalTime(0, 0, 0))

@@ -80,13 +80,11 @@ kotlin {
                 api libs.ktor.io
                 implementation libs.napier
                 implementation libs.coroutines
-                implementation libs.door.runtime
                 implementation libs.kodein.di
                 api project(':lib-database')
                 api project(':lib-centralappconfigdb-common')
                 api libs.openeel.thriftyhttp.ihttp.core
                 api libs.openeel.thriftyhttp.xxhash
-                implementation libs.door.runtime
                 implementation project(":lib-util")
                 implementation libs.xmlpullparsekmp
                 implementation libs.atomicfu
@@ -96,6 +94,7 @@ kotlin {
                 api libs.xmlutil.serialization
                 api libs.precompose
                 api libs.precompose.viewmodel
+                api libs.paging.multiplatform.common
                 api libs.multiplatformsettings
                 api libs.cache4k
                 implementation libs.urlencoder

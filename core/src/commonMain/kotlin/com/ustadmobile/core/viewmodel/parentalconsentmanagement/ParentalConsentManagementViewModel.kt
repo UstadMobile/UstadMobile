@@ -5,7 +5,7 @@ import com.ustadmobile.core.domain.siteterms.GetLocaleForSiteTermsUseCase
 import com.ustadmobile.core.impl.appstate.Snack
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.PersonParentJoin
 import com.ustadmobile.lib.db.entities.PersonParentJoin.Companion.RELATIONSHIP_FATHER
 import com.ustadmobile.lib.db.entities.PersonParentJoin.Companion.RELATIONSHIP_MOTHER
@@ -166,7 +166,7 @@ class ParentalConsentManagementViewModel(
                     personParentJoin = prev.parentJoinAndMinor.personParentJoin?.shallowCopy {
                         ppjStatus = status
                         ppjParentPersonUid = activeUserPersonUid
-                        ppjApprovalTiemstamp = systemTimeInMillis()
+                        ppjApprovalTiemstamp = getSystemTimeInMillis()
                     }
                 )
             )

@@ -7,7 +7,7 @@ import com.ustadmobile.core.account.UstadAccountManager
 import com.ustadmobile.core.db.UmAppDataLayer
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.person.AddNewPersonUseCase
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.UmAccount
 import org.kodein.di.DI
@@ -39,7 +39,7 @@ class ClientServerTestClient(
         password: String = "test",
     ): UmAccount {
         //put the person
-        val serverDb: UmAppDatabase = serverDi.direct.on(LearningSpace(serverUrl)).instance(tag = DoorTag.TAG_DB)
+        val serverDb: UmAppDatabase = serverDi.direct.on(LearningSpace(serverUrl)).instance(tag = DatabaseTag.TAG_DB)
         val addNewPersonUseCase = AddNewPersonUseCase(serverDb, null)
         val newPersonUid = addNewPersonUseCase(person)
         val serverAuthManager: AuthManager = serverDi.direct.on(LearningSpace(serverUrl)).instance()
@@ -56,7 +56,7 @@ class ClientServerTestClient(
         diEndpointScope.activeEndpointUrls.forEach {
             di.direct.instance<UstadAccountManager>().close()
             di.on(LearningSpace(it)).direct.instance<UmAppDataLayer>().repository?.close()
-            di.on(LearningSpace(it)).direct.instance<UmAppDatabase>(tag = DoorTag.TAG_DB).close()
+            di.on(LearningSpace(it)).direct.instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB).close()
         }
     }
 

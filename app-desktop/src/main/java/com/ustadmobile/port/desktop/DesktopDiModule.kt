@@ -65,8 +65,8 @@ import com.ustadmobile.core.util.ext.isWindowsOs
 import com.ustadmobile.core.util.ext.toNullIfBlank
 import com.ustadmobile.door.DatabaseBuilder
 import com.ustadmobile.door.RepositoryConfig
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.NodeIdAndAuth
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.door.ext.asRepository
 import com.ustadmobile.lib.util.SysPathUtil
 import com.ustadmobile.lib.util.ext.bindDataSourceIfNotExisting
@@ -400,7 +400,7 @@ val DesktopDiModule = DI.Module("Desktop-Main") {
         Pbkdf2Params(numIterations, keyLength)
     }
 
-    bind<UmAppDatabase>(tag = DoorTag.TAG_DB) with scoped(LearningSpaceScope.Default).singleton {
+    bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(LearningSpaceScope.Default).singleton {
         instance<DbAndObservers>().db
     }
 
@@ -493,7 +493,7 @@ val DesktopDiModule = DI.Module("Desktop-Main") {
     }
 
     bind<UmAppDataLayer>() with scoped(LearningSpaceScope.Default).singleton {
-        val db = instance<UmAppDatabase>(tag = DoorTag.TAG_DB)
+        val db = instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB)
         val repo = if(!context.isLocal) {
             val nodeIdAndAuth: NodeIdAndAuth = instance()
             db.asRepository(
@@ -518,7 +518,7 @@ val DesktopDiModule = DI.Module("Desktop-Main") {
 
     bind<EnqueueContentEntryImportUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         EnqueueImportContentEntryUseCaseJvm(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             scheduler = instance(),
             learningSpace = context,
             enqueueRemoteImport = EnqueueImportContentEntryUseCaseRemote(

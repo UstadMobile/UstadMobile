@@ -2,8 +2,8 @@ package com.ustadmobile.core.domain.xapi
 
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.xapi.model.ActivityEntities
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.xapi.ActivityEntity
 
 /**
@@ -30,7 +30,7 @@ class StoreActivitiesUseCase(
     suspend operator fun invoke(
         activityEntities: List<ActivityEntities>
     ) {
-        val timeNow = systemTimeInMillis()
+        val timeNow = getSystemTimeInMillis()
         dbOrRepo.withDoorTransactionAsync {
             val activities = activityEntities.map {
                 it.activityEntity.copy(

@@ -79,8 +79,6 @@ kotlin {
                 implementation libs.kodein.di
                 implementation libs.atomicfu
 
-
-                implementation libs.door.runtime
                 implementation project(':lib-database')
                 implementation libs.xmlpullparsekmp
             }

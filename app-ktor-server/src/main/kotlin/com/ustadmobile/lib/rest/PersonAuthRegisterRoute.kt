@@ -10,7 +10,7 @@ import com.ustadmobile.core.impl.UstadMobileSystemCommon.Companion.LINK_ENDPOINT
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.core.util.UMFileUtil
 import com.ustadmobile.core.util.ext.*
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.lib.db.entities.*
 import io.ktor.http.HttpStatusCode
 import org.kodein.di.instance
@@ -66,7 +66,7 @@ fun Route.personAuthRegisterRoute() {
 
         post("register"){
             val di: DI by closestDI()
-            val db: UmAppDatabase by di.on(call).instance(tag = DoorTag.TAG_DB)
+            val db: UmAppDatabase by di.on(call).instance(tag = DatabaseTag.TAG_DB)
             val addNewPersonUseCase: AddNewPersonUseCase by di.on(call).instance()
 
             val registerRequest: RegisterRequest = call.receive()
@@ -144,7 +144,7 @@ fun Route.personAuthRegisterRoute() {
 
         get("person") {
             val di: DI by closestDI()
-            val db: UmAppDatabase by di.on(call).instance(tag = DoorTag.TAG_DB)
+            val db: UmAppDatabase by di.on(call).instance(tag = DatabaseTag.TAG_DB)
             val personUid = call.request.queryParameters["personUid"]?.toLong() ?: 0
 
             val person = db.personDao().findByUid(personUid)
@@ -163,7 +163,7 @@ fun Route.personAuthRegisterRoute() {
             val pbkdf2Params: Pbkdf2Params by di.instance()
             val httpClient: HttpClient by di.instance()
 
-            val db: UmAppDatabase by di.on(call).instance(tag = DoorTag.TAG_DB)
+            val db: UmAppDatabase by di.on(call).instance(tag = DatabaseTag.TAG_DB)
             val password = call.request.queryParameters["password"]
                 ?: throw IllegalArgumentException("No password to hash")
 

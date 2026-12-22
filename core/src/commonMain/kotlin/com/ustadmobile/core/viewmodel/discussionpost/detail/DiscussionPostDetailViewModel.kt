@@ -7,18 +7,18 @@ import com.ustadmobile.core.viewmodel.DetailViewModel
 import com.ustadmobile.core.viewmodel.HtmlEditViewModel
 import com.ustadmobile.core.viewmodel.ListPagingSourceFactory
 import com.ustadmobile.core.viewmodel.person.list.EmptyPagingSource
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.impl.appstate.Snack
 import com.ustadmobile.core.util.ext.whenSubscribed
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.DiscussionPostAndPosterNames
 import com.ustadmobile.lib.db.entities.*
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -176,7 +176,7 @@ class DiscussionPostDetailViewModel(
 
             activeRepoWithFallback.withDoorTransactionAsync {
                 activeRepoWithFallback.discussionPostDao().insertAsync(DiscussionPost().apply {
-                    discussionPostStartDate = systemTimeInMillis()
+                    discussionPostStartDate = getSystemTimeInMillis()
                     discussionPostReplyToPostUid = entityUidArg
                     discussionPostMessage = replyText
                     discussionPostStartedPersonUid = activeUserPersonUid
@@ -198,7 +198,7 @@ class DiscussionPostDetailViewModel(
     fun onDeletePost(post: DiscussionPost) {
         viewModelScope.launch {
             activeRepoWithFallback.discussionPostDao().setDeletedAsync(
-                uid = post.discussionPostUid, deleted = true, updateTime = systemTimeInMillis()
+                uid = post.discussionPostUid, deleted = true, updateTime = getSystemTimeInMillis()
             )
             snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.deleted)))
         }

@@ -17,7 +17,7 @@ import com.ustadmobile.core.viewmodel.clazz.permissionedit.CoursePermissionEditV
 import com.ustadmobile.core.viewmodel.person.PersonViewModelConstants
 import com.ustadmobile.core.viewmodel.person.list.EmptyPagingSource
 import com.ustadmobile.core.viewmodel.person.list.PersonListViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.CoursePermissionAndListDetail
 import com.ustadmobile.lib.db.entities.CoursePermission
 import com.ustadmobile.lib.db.entities.CourseTerminology
@@ -131,7 +131,7 @@ class CoursePermissionListViewModel(
     fun onClickDeleteEntry(coursePermission: CoursePermission) {
         viewModelScope.launch {
             activeRepoWithFallback.coursePermissionDao().setDeleted(
-                coursePermission.cpUid, true, systemTimeInMillis(),
+                coursePermission.cpUid, true, getSystemTimeInMillis(),
             )
         }
     }

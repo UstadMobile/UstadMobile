@@ -13,7 +13,6 @@ version-androidx-appcompat = "1.8.0"
 androidx-core = "1.19.1"
 kotlin = "2.4.21"
 okhttp = "5.5.1"
-door = "0.79.17"
 coroutines = "1.11.0"
 atomicfu = "0.33.0"
 kotlinx-io = "0.9.2"
@@ -182,14 +181,11 @@ androidx-activity-ktx = { module = "androidx.activity:activity-ktx", version.ref
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "version-androidx-appcompat" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidx-core" }
 okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
-door-runtime = { module = "com.github.UstadMobile.door:door-runtime", version.ref = "door" }
-door-compiler = { module = "com.github.UstadMobile.door:door-compiler", version.ref = "door" }
-door-shallowcopy = { module = "com.github.UstadMobile.door:door-shallowcopy", version.ref = "door" }
-door-room-annotations = { module = "com.github.UstadMobile.door:room-annotations", version.ref = "door" }
 coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 atomicfu = { module = "org.jetbrains.kotlinx:atomicfu", version.ref = "atomicfu"}
 kotlinxio-core = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "kotlinx-io" }
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "android-room" }
+androidx-room-common = { module = "androidx.room:room-common", version.ref = "android-room" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "android-room" }
 androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "android-room" }
 paging-multiplatform-common = { module = "app.cash.paging:paging-common", version.ref = "paging-multiplatform" }

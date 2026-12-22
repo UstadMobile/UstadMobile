@@ -9,12 +9,9 @@ import com.ustadmobile.core.db.dao.LanguageDaoCommon.SORT_THREE_LETTER_DESC
 import com.ustadmobile.core.db.dao.LanguageDaoCommon.SORT_TWO_LETTER_ASC
 import com.ustadmobile.core.db.dao.LanguageDaoCommon.SORT_TWO_LETTER_DESC
 import kotlinx.coroutines.flow.Flow
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.*
 
-@DoorDao
-@Repository
-expect abstract class LanguageDao : BaseDao<Language> {
+abstract class LanguageDao : BaseDao<Language> {
 
     @Insert
     abstract suspend fun insertListAsync(languageList: List<Language>)

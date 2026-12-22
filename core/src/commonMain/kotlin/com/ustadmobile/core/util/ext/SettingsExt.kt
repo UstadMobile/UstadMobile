@@ -2,8 +2,8 @@ package com.ustadmobile.core.util.ext
 
 import com.russhwolf.settings.Settings
 import com.russhwolf.settings.set
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.util.randomUuid
+import com.ustadmobile.core.db.NodeIdAndAuth
+import com.ustadmobile.core.util.uuid.randomUuidAsString
 import kotlin.random.Random
 
 fun Settings.getStringOrSet(
@@ -30,7 +30,7 @@ fun Settings.getOrGenerateNodeIdAndAuth(
     }
 
     val nodeAuth = getStringOrSet("${contextPrefix}_nodeAuth") {
-        randomUuid().toString()
+        randomUuidAsString()
     }
 
     return NodeIdAndAuth(nodeId.toLong(), nodeAuth)

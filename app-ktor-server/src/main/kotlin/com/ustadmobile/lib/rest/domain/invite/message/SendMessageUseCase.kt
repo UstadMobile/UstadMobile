@@ -1,7 +1,7 @@
 package com.ustadmobile.lib.rest.domain.invite.message
 
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Message
 import io.github.aakira.napier.Napier
 
@@ -23,7 +23,7 @@ class SendMessageUseCase(
                         messageSenderPersonUid = personUid,
                         messageText = "Invitation to $clazzName $link",
                         messageToPersonUid = it.personUid,
-                        messageTimestamp = systemTimeInMillis(),
+                        messageTimestamp = getSystemTimeInMillis(),
                     )
                 )
             }?:  {

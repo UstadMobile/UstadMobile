@@ -27,7 +27,7 @@ import com.ustadmobile.core.util.DiTag
 import com.ustadmobile.core.util.ext.fileExtensionOrNull
 import com.ustadmobile.core.util.newTestHttpClient
 import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.lib.util.SysPathUtil
 import com.ustadmobile.libcache.UstadCache
 import com.ustadmobile.libcache.UstadCacheBuilder
@@ -162,7 +162,7 @@ class XferTestNode(
                 uriHelper
             }
 
-            bind<UmAppDatabase>(tag = DoorTag.TAG_DB) with scoped(learningSpaceScope).singleton {
+            bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(learningSpaceScope).singleton {
                 DatabaseBuilder.databaseBuilder(UmAppDatabase::class, dbUrl(context), nodeId = 1L)
                     .build().also {
                         dbsToClose.add(it)

@@ -32,7 +32,7 @@ import com.ustadmobile.core.domain.contententry.getlocalurlforcontent.GetLocalUr
 import com.ustadmobile.core.util.ext.onActiveLearningSpace
 import com.ustadmobile.core.viewmodel.videocontent.VideoContentUiState
 import com.ustadmobile.core.viewmodel.videocontent.VideoContentViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import dev.icerock.moko.resources.compose.stringResource
 import org.jetbrains.compose.videoplayer.VideoPlayer
 import org.jetbrains.compose.videoplayer.rememberVideoPlayerState
@@ -114,7 +114,7 @@ fun VideoContentScreen(
             LaunchedEffect(state.isResumed, progress) {
                 onPlayStateChanged(
                     VideoContentViewModel.MediaPlayState(
-                        timestamp = systemTimeInMillis(),
+                        timestamp = getSystemTimeInMillis(),
                         timeInMillis = progress.timeMillis,
                         totalDuration = progress.length,
                         resumed = state.isResumed,

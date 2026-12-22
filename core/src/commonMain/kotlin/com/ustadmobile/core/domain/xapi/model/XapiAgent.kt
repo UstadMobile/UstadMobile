@@ -1,7 +1,7 @@
 package com.ustadmobile.core.domain.xapi.model
 
 import com.ustadmobile.xxhashkmp.XXStringHasher
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.xapi.ActorEntity
 import com.ustadmobile.lib.db.entities.xapi.XapiEntityObjectTypeFlags
 import kotlinx.serialization.Serializable
@@ -22,7 +22,7 @@ data class XapiAgent(
 fun XapiAgent.toActorEntity(
     xxHasher: XXStringHasher,
     knownActorUidToPersonUidMap: Map<Long, Long>,
-    lastModifiedTime: Long = systemTimeInMillis(),
+    lastModifiedTime: Long = getSystemTimeInMillis(),
 ) : ActorEntity {
     val uid = identifierHash(xxHasher)
     return ActorEntity(

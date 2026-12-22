@@ -16,8 +16,8 @@ import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
 import com.ustadmobile.core.viewmodel.person.accountedit.PersonAccountEditViewModel.Companion.MODE_CHANGE_PASS
 import com.ustadmobile.core.viewmodel.person.accountedit.PersonAccountEditViewModel.Companion.MODE_CREATE_ACCOUNT
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -251,7 +251,7 @@ class PersonAccountEditViewModel(
                             val numChanges = activeRepoWithFallback.personDao().updateUsername(
                                 personUid = entityUidArg,
                                 username = entity.username,
-                                currentTime = systemTimeInMillis()
+                                currentTime = getSystemTimeInMillis()
                             )
 
                             Napier.e("Updated username: $numChanges changes")

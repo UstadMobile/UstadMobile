@@ -1,20 +1,13 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Insert
 import androidx.room.Query
 import app.cash.paging.PagingSource
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.composites.MessageAndOtherPerson
 import com.ustadmobile.lib.db.entities.*
 
-@DoorDao
-@Repository
-expect abstract class MessageDao {
+abstract class MessageDao {
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT Message.*
           FROM Message
@@ -29,9 +22,6 @@ expect abstract class MessageDao {
         otherPersonUid: Long,
     ): PagingSource<Int, Message>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT Person.*, LatestMessage.*, PersonPicture.*
           FROM Person

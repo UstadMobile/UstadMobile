@@ -1,17 +1,13 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Insert
 import androidx.room.Query
 import com.ustadmobile.core.db.dao.UserSessionDaoCommon.FIND_LOCAL_SESSIONS_SQL
 import kotlinx.coroutines.flow.Flow
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.*
 import com.ustadmobile.lib.db.entities.UserSession.Companion.STATUS_ACTIVE
 
-@DoorDao
-@Repository
-expect abstract class UserSessionDao {
+abstract class UserSessionDao {
 
     @Insert
     abstract suspend fun insertSession(session: UserSession): Long

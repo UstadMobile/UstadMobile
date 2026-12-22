@@ -3,14 +3,13 @@ package com.ustadmobile.core.domain.contententry.getmetadatafromuri
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.contentjob.InvalidContentException
 import com.ustadmobile.core.contentjob.MetadataResult
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.util.randomUuid
+import com.ustadmobile.core.util.uuid.randomUuidAsString
+import com.ustadmobile.core.util.encodeURIComponent
 import kotlinx.serialization.json.Json
 import web.url.URL
 import com.ustadmobile.core.domain.contententry.getmetadatafromuri.ContentEntryGetMetaDataFromUriUseCase.Companion.HEADER_ORIGINAL_FILENAME
 import com.ustadmobile.core.domain.upload.ChunkedUploadClientLocalUriUseCase
 import com.ustadmobile.core.util.stringvalues.asIStringValues
-import com.ustadmobile.door.util.encodeURIComponent
 
 /**
  * Javascript implementation of IContentEntryGetMetaDataFromUriUseCase . This will upload to the s
@@ -25,12 +24,12 @@ class ContentEntryGetMetaDataFromUriUseCaseJs(
     private val chunkedUploadClientLocalUriUseCase: ChunkedUploadClientLocalUriUseCase,
 ) : ContentEntryGetMetaDataFromUriUseCase{
     override suspend fun invoke(
-        contentUri: DoorUri,
+        contentUri: String,
         fileName: String?,
         learningSpace: LearningSpace,
         onProgress: (ContentEntryGetMetadataStatus) -> Unit
     ): MetadataResult {
-        val uploadUuid = randomUuid().toString()
+        val uploadUuid = randomUuidAsString()
 
         try {
             for(i in 0 until MAX_ATTEMPTS) {

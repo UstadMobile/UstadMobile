@@ -1,10 +1,8 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
-import com.ustadmobile.door.annotation.*
 import app.cash.paging.PagingSource
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.db.dao.ClazzEnrolmentDaoCommon.FILTER_ACTIVE_ONLY
@@ -22,7 +20,6 @@ import com.ustadmobile.core.db.dao.CoursePermissionDaoCommon.PERSON_COURSE_PERMI
 import com.ustadmobile.core.db.dao.CoursePermissionDaoCommon.PERSON_COURSE_PERMISSION_CLAUSE_FOR_ACCOUNT_PERSON_UID_AND_CLAZZUID_SQL_PT2
 import com.ustadmobile.core.db.dao.CoursePermissionDaoCommon.PERSON_COURSE_PERMISSION_CLAUSE_FOR_ACCOUNT_PERSON_UID_AND_CLAZZUID_SQL_PT3
 import com.ustadmobile.core.db.dao.CoursePermissionDaoCommon.SELECT_COURSEPERMISSION_ENTITES_FOR_ACCOUNT_PERSON_UID_SQL
-import com.ustadmobile.core.db.dao.xapi.StatementDao
 import com.ustadmobile.lib.db.composites.ClazzEnrolmentAndPerson
 import com.ustadmobile.lib.db.composites.ClazzEnrolmentAndPersonDetailDetails
 import com.ustadmobile.lib.db.composites.CourseNameAndPersonName
@@ -31,9 +28,7 @@ import com.ustadmobile.lib.db.entities.*
 import com.ustadmobile.lib.db.entities.xapi.ActorEntity
 import kotlinx.coroutines.flow.Flow
 
-@Repository
-@DoorDao
-expect abstract class ClazzEnrolmentDao : BaseDao<ClazzEnrolment> {
+abstract class ClazzEnrolmentDao : BaseDao<ClazzEnrolment> {
 
     /**
      * Note: When actually enroling into a class, use UmAppDatbaseExt#processEnrolmentIntoClass
@@ -61,7 +56,6 @@ expect abstract class ClazzEnrolmentDao : BaseDao<ClazzEnrolment> {
     ): Flow<List<ClazzEnrolmentWithLeavingReason>>
 
 
-    @HttpAccessible
     @Query("""
             SELECT ClazzEnrolment.*, 
                    LeavingReason.*,
@@ -185,9 +179,6 @@ expect abstract class ClazzEnrolmentDao : BaseDao<ClazzEnrolment> {
         personUidFilter: Long = 0
     ): List<ClazzEnrolmentWithPerson>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT ClazzEnrolment.*
           FROM ClazzEnrolment
@@ -212,13 +203,6 @@ expect abstract class ClazzEnrolmentDao : BaseDao<ClazzEnrolment> {
 
 
     @Query(ClazzEnrolmentDaoCommon.SELECT_BY_UID_AND_ROLE_SQL)
-    @QueryLiveTables(value = ["Clazz", "Person", "ClazzEnrolment", "PersonPicture", "CoursePermission"])
-    @HttpAccessible(
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("findByClazzUidAndRole"),
-            HttpServerFunctionCall("findEnrolmentsByClazzUidAndRole"),
-        )
-    )
     abstract fun findByClazzUidAndRole(
         clazzUid: Long,
         roleId: Int,
@@ -307,67 +291,6 @@ expect abstract class ClazzEnrolmentDao : BaseDao<ClazzEnrolment> {
                 ELSE 0
             END DESC
     """)
-    @QueryLiveTables(
-        value = [
-            "Clazz", "Person", "ClazzEnrolment", "PersonPicture",
-            "CoursePermission", "StatementEntity", "ActorEntity"
-        ]
-    )
-    @HttpAccessible(
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("findByClazzUidAndRoleForGradebook"),
-            HttpServerFunctionCall(
-                functionName = "findEnrolmentsByClazzUidAndRolePaged",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "permission",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "${PermissionFlags.COURSE_LEARNINGRECORD_VIEW}"
-                    ),
-                    HttpServerFunctionParam(
-                        name = "studentsOffset",
-                        argType = HttpServerFunctionParam.ArgType.PAGING_OFFSET,
-                    ),
-                    HttpServerFunctionParam(
-                        name = "studentsLimit",
-                        argType = HttpServerFunctionParam.ArgType.PAGING_LIMIT,
-                    )
-                )
-            ),
-            HttpServerFunctionCall(
-                functionName = "findStatusForStudentsInClazzStatements",
-                functionDao = StatementDao::class,
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "completionOrProgressTrueVal",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true"
-                    ),
-                    HttpServerFunctionParam(
-                        name = "studentsOffset",
-                        argType = HttpServerFunctionParam.ArgType.PAGING_OFFSET,
-                    ),
-                    HttpServerFunctionParam(
-                        name = "studentsLimit",
-                        argType = HttpServerFunctionParam.ArgType.PAGING_LIMIT,
-                    )
-                )
-            ),
-            HttpServerFunctionCall(
-                functionName = "findActorEntitiesForGradebook",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "studentsOffset",
-                        argType = HttpServerFunctionParam.ArgType.PAGING_OFFSET,
-                    ),
-                    HttpServerFunctionParam(
-                        name = "studentsLimit",
-                        argType = HttpServerFunctionParam.ArgType.PAGING_LIMIT,
-                    )
-                )
-            ),
-        )
-    )
     abstract fun findByClazzUidAndRoleForGradebook(
         clazzUid: Long,
         roleId: Int,

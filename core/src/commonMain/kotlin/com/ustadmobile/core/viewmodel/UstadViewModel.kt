@@ -27,9 +27,9 @@ import com.ustadmobile.core.viewmodel.contententry.list.ContentEntryListViewMode
 import com.ustadmobile.core.viewmodel.errors.ErrorViewModel
 import com.ustadmobile.core.viewmodel.message.conversationlist.ConversationListViewModel
 import com.ustadmobile.core.viewmodel.person.list.PersonListViewModel
-import com.ustadmobile.door.ext.DoorTag
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -82,7 +82,7 @@ abstract class UstadViewModel(
     internal val activeDataLayer: UmAppDataLayer by on(accountManager.activeLearningSpace).instance()
 
     internal val activeDb: UmAppDatabase by on(accountManager.activeLearningSpace)
-        .instance(tag = DoorTag.TAG_DB)
+        .instance(tag = DatabaseTag.TAG_DB)
 
     /**
      * The repository will be null if this is a local only account (e.g. there is no server)
@@ -137,7 +137,7 @@ abstract class UstadViewModel(
 
     init {
         if(lastNavResultTimestampCollected == 0L)
-            lastNavResultTimestampCollected = systemTimeInMillis()
+            lastNavResultTimestampCollected = getSystemTimeInMillis()
     }
     /**
      * Shorthand to make it easier to update the loading state
@@ -245,7 +245,7 @@ abstract class UstadViewModel(
     protected fun finishWithResult(result: Any?) {
         val resultDest = expectedResultDest
         if(resultDest != null) {
-            navResultReturner.sendResult(NavResult(resultDest.key, systemTimeInMillis(), result))
+            navResultReturner.sendResult(NavResult(resultDest.key, getSystemTimeInMillis(), result))
             navController.popBackStack(resultDest.viewName, false)
         }else {
             navController.popBackStack(UstadView.CURRENT_DEST, true)
@@ -374,7 +374,8 @@ abstract class UstadViewModel(
 
         viewModelScope.launch {
             try {
-                if(activeRepo?.localFirstThenRepoIfFalse(permissionCheck) == false) {
+                if(activeDataLayer.repository != null &&
+                    !activeDataLayer.localFirstThenRepoIfFalse(permissionCheck)) {
                     navController.navigate(
                         ErrorViewModel.DEST_NAME,
                         emptyMap(),

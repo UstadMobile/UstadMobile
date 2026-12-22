@@ -17,12 +17,12 @@ import com.ustadmobile.core.viewmodel.person.list.EmptyPagingSource
 import com.ustadmobile.core.viewmodel.person.list.PersonListViewModel
 import com.ustadmobile.lib.db.composites.MessageAndOtherPerson
 import kotlinx.coroutines.flow.update
-import kotlinx.datetime.Clock
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.kodein.di.DI
+import kotlin.time.Clock
 
 data class ConversationListUiState(
     val conversations: () -> PagingSource<Int, MessageAndOtherPerson> = { EmptyPagingSource() },

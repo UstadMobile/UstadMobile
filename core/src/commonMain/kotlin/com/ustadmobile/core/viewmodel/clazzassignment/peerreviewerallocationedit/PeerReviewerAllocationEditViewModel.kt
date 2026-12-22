@@ -2,7 +2,7 @@ package com.ustadmobile.core.viewmodel.clazzassignment.peerreviewerallocationedi
 
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.AssignmentSubmitterAndAllocations
 import com.ustadmobile.lib.db.entities.PeerReviewerAllocation
 import kotlinx.coroutines.flow.Flow
@@ -20,8 +20,8 @@ import com.ustadmobile.core.util.ext.padEnd
 import com.ustadmobile.core.util.ext.replace
 import com.ustadmobile.core.util.ext.trimToSize
 import com.ustadmobile.core.view.UstadView.Companion.ARG_CLAZZ_ASSIGNMENT_UID
-import com.ustadmobile.door.ext.DoorTag
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.lib.db.entities.AssignmentSubmitterSummary
 import io.github.aakira.napier.Napier
 import org.kodein.di.direct
@@ -59,7 +59,7 @@ class PeerReviewerAllocationEditViewModel(
     di: DI,
     savedStateHandle: UstadSavedStateHandle,
     private val updatePeerReviewAllocationUseCase: UpdatePeerReviewAllocationUseCase = UpdatePeerReviewAllocationUseCase(
-        db = di.onActiveLearningSpace().direct.instance(tag = DoorTag.TAG_DB),
+        db = di.onActiveLearningSpace().direct.instance(tag = DatabaseTag.TAG_DB),
         systemImpl = di.direct.instance(),
     )
 ): UstadEditViewModel(
@@ -99,7 +99,7 @@ class PeerReviewerAllocationEditViewModel(
                         .clazzAssignmentDao().getSubmitterUidsAndNameByClazzOrGroupSetUid(
                             clazzUid = clazzUid,
                             groupSetUid = groupUid,
-                            date = systemTimeInMillis(),
+                            date = getSystemTimeInMillis(),
                             groupStr = systemImpl.getString(MR.strings.group)
                         )
 

@@ -1,13 +1,6 @@
 package com.ustadmobile.lib.db.entities.xapi
 
 import androidx.room.Entity
-import com.ustadmobile.door.annotation.ReplicateEntity
-import com.ustadmobile.door.annotation.ReplicateEtag
-import com.ustadmobile.door.annotation.ReplicateLastModified
-import com.ustadmobile.door.annotation.Trigger
-import com.ustadmobile.door.annotation.Triggers
-import com.ustadmobile.lib.db.entities.TRIGGER_CONDITION_WHERE_NEWER
-import com.ustadmobile.lib.db.entities.TRIGGER_UPSERT
 import kotlinx.serialization.Serializable
 
 /**
@@ -27,29 +20,11 @@ import kotlinx.serialization.Serializable
     primaryKeys = arrayOf("aieActivityUid", "aieHash")
 )
 @Serializable
-@ReplicateEntity(
-    tableId = ActivityInteractionEntity.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
-@Triggers(
-    arrayOf(
-        Trigger(
-            name = "activityinteractionentity_remote_insert",
-            order = Trigger.Order.INSTEAD_OF,
-            on = Trigger.On.RECEIVEVIEW,
-            events = [ Trigger.Event.INSERT ],
-            conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-            sqlStatements = [ TRIGGER_UPSERT ]
-        )
-    )
-)
 data class ActivityInteractionEntity(
     var aieActivityUid: Long = 0,
     var aieHash: Long = 0,
     var aieProp: Int = 0,
     var aieId: String? = null,
-    @ReplicateLastModified(autoSet = false)
-    @ReplicateEtag
     var aieLastMod: Long = 0,
     var aieIsDeleted: Boolean = false,
 ) {

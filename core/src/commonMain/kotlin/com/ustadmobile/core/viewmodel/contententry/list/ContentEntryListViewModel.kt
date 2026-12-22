@@ -20,6 +20,7 @@ import com.ustadmobile.core.impl.appstate.AppBarColors
 import com.ustadmobile.core.impl.appstate.AppStateIcon
 import com.ustadmobile.core.impl.appstate.Snack
 import com.ustadmobile.core.impl.appstate.UstadContextMenuItem
+import com.ustadmobile.core.items_selected
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.util.MessageIdOption2
 import com.ustadmobile.core.util.ext.onActiveLearningSpace
@@ -632,7 +633,7 @@ class ContentEntryListViewModel(
             setSelectedItems(emptySet())
 
             snackDispatcher.showSnackBar(
-                Snack(systemImpl.formatPlural(MR.plurals.items_deleted, entries.size))
+                Snack(systemImpl.formatPlural(MR.plurals.items_selected, entries.size))
             )
         }
     }

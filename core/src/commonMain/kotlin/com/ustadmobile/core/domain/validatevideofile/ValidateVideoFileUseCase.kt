@@ -1,7 +1,6 @@
 package com.ustadmobile.core.domain.validatevideofile
 
 import com.ustadmobile.core.domain.extractmediametadata.ExtractMediaMetadataUseCase
-import com.ustadmobile.door.DoorUri
 import io.github.aakira.napier.Napier
 
 /**
@@ -17,7 +16,7 @@ class ValidateVideoFileUseCase(
      *
      * @param videoUri URI to the video to check
      */
-    suspend operator fun invoke(videoUri: DoorUri): Boolean {
+    suspend operator fun invoke(videoUri: String): Boolean {
         return try {
             extractMediaMetadataUseCase(videoUri).hasVideo
         }catch(e: Throwable){

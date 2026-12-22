@@ -33,8 +33,7 @@ kotlin {
     jvm("desktop")
 
     sourceSets {
-        val commonMain by getting {
-            dependencies {
+         commonMain.dependencies {
                 api(project(":core"))
                 api(project(":lib-database"))
                 api(compose.runtime)
@@ -53,17 +52,12 @@ kotlin {
                 implementation(libs.chiptextfield)
                 implementation(libs.kotlinx.datetime)
                 implementation(libs.reorderable.compose)
-                api(libs.door.runtime)
                 api(libs.precompose)
                 api(libs.precompose.viewmodel)
                 implementation(libs.napier)
             }
-        }
 
-        val androidMain by getting {
-            dependsOn(commonMain)
-
-            dependencies {
+        androidMain.dependencies {
                 api(libs.activity.compose)
                 api(libs.androidx.appcompat)
                 api(libs.androidx.core.ktx)
@@ -95,14 +89,10 @@ kotlin {
                 implementation(libs.androidx.media3.decoder.av1)
                 implementation(libs.accompanist.drawablepainter)
                 implementation(libs.zoomable)
-            }
         }
 
-        val desktopMain by getting {
-            dependsOn(commonMain)
-
-            dependencies {
-                api(compose.desktop.common)
+        getByName("desktopMain").dependencies {
+            api(compose.desktop.common)
                 implementation(compose.desktop.currentOs)
 
                 implementation(libs.richeditor.multiplatform.compose)
@@ -116,7 +106,6 @@ kotlin {
                 implementation(libs.openeel.thriftyhttp.cache)
             }
         }
-    }
 
 }
 

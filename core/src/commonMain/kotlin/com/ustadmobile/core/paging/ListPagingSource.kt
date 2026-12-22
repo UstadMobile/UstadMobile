@@ -1,13 +1,12 @@
 package com.ustadmobile.core.paging
 
-import com.ustadmobile.door.paging.*
-import kotlin.math.max
-import kotlin.math.min
 import app.cash.paging.PagingSource
 import app.cash.paging.PagingSourceLoadParams
 import app.cash.paging.PagingSourceLoadResult
 import app.cash.paging.PagingSourceLoadResultPage
 import app.cash.paging.PagingState
+import kotlin.math.max
+import kotlin.math.min
 
 /**
  * Simple PagingSource based on a list. Useful for preview data and testing purposes.

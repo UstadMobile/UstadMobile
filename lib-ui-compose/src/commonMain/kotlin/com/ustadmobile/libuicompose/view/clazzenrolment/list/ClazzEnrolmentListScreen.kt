@@ -19,6 +19,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.MR
+import com.ustadmobile.core.edit
+import com.ustadmobile.core.in_progress
+import com.ustadmobile.core.person_enrolment_in_class
+import com.ustadmobile.core.student
+import com.ustadmobile.core.view_profile
 import com.ustadmobile.core.impl.locale.TerminologyEntry
 import com.ustadmobile.core.impl.locale.entityconstants.ClazzEnrolmentListConstants
 import com.ustadmobile.core.viewmodel.clazzenrolment.list.ClazzEnrolmentListItemUiState

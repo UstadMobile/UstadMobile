@@ -27,10 +27,10 @@ import com.ustadmobile.core.viewmodel.contententry.edit.ContentEntryEditViewMode
 import com.ustadmobile.core.viewmodel.contententry.list.ContentEntryListViewModel
 import com.ustadmobile.core.viewmodel.courseblock.edit.CourseBlockEditViewModel
 import com.ustadmobile.core.viewmodel.schedule.edit.ScheduleEditViewModel
-import com.ustadmobile.door.ext.DoorTag
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.CourseBlockAndEditEntities
 import com.ustadmobile.lib.db.entities.*
 import com.ustadmobile.lib.db.entities.Clazz.Companion.CLAZZ_FEATURE_ATTENDANCE
@@ -113,7 +113,7 @@ class ClazzEditViewModel(
     private val updateCourseBlocksOnReorderOrCommitUseCase: UpdateCourseBlocksOnReorderOrCommitUseCase =
         UpdateCourseBlocksOnReorderOrCommitUseCase(),
     private val saveContentEntryUseCase: SaveContentEntryUseCase = SaveContentEntryUseCase(
-        db = di.onActiveLearningSpace().direct.instance(tag = DoorTag.TAG_DB),
+        db = di.onActiveLearningSpace().direct.instance(tag = DatabaseTag.TAG_DB),
         repo = di.onActiveLearningSpace().direct.instance<UmAppDataLayer>().repository,
         enqueueSavePictureUseCase = di.onActiveLearningSpace().direct.instance(),
     ),
@@ -191,7 +191,7 @@ class ClazzEditViewModel(
                                 clazzUid = effectiveClazzUid
                                 clazzName = ""
                                 isClazzActive = true
-                                clazzStartTime = systemTimeInMillis()
+                                clazzStartTime = getSystemTimeInMillis()
                                 clazzTimeZone = getDefaultTimeZoneId()
                                 clazzSchoolUid = savedStateHandle[UstadView.ARG_SCHOOL_UID]?.toLong() ?: 0L
                                 terminology = activeRepoWithFallback.courseTerminologyDao()
@@ -574,7 +574,7 @@ class ClazzEditViewModel(
                 }
 
                 if(updateImage && coursePictureVal != null) {
-                    coursePictureVal.coursePictureLct = systemTimeInMillis()
+                    coursePictureVal.coursePictureLct = getSystemTimeInMillis()
                     coursePictureVal.coursePictureUid = entity.clazzUid
                     activeDb.coursePictureDao().upsertAsync(coursePictureVal)
                 }
@@ -589,7 +589,7 @@ class ClazzEditViewModel(
                 activeRepoWithFallback.scheduleDao().deactivateByUids(
                     initState.clazzSchedules.findKeysNotInOtherList(schedulesToCommit) {
                         it.scheduleUid
-                    }, systemTimeInMillis()
+                    }, getSystemTimeInMillis()
                 )
 
                 val courseBlockModulesToCommit = updateCourseBlocksOnReorderOrCommitUseCase(
@@ -600,7 +600,7 @@ class ClazzEditViewModel(
                 activeRepoWithFallback.courseBlockDao().deactivateByUids(
                     initState.courseBlockList.findKeysNotInOtherList(courseBlockModulesToCommit) {
                         it.courseBlock.cbUid
-                    }, systemTimeInMillis()
+                    }, getSystemTimeInMillis()
                 )
 
                 val assignmentsToUpsert = courseBlockListVal.mapNotNull { it.assignment }
@@ -608,7 +608,7 @@ class ClazzEditViewModel(
                 val assignmentsToDeactivate = initState.courseBlockList.mapNotNull { it.assignment}
                     .findKeysNotInOtherList(assignmentsToUpsert) { it.caUid }
                 activeRepoWithFallback.clazzAssignmentDao().takeIf { assignmentsToDeactivate.isNotEmpty() }
-                    ?.updateActiveByList(assignmentsToDeactivate, false, systemTimeInMillis())
+                    ?.updateActiveByList(assignmentsToDeactivate, false, getSystemTimeInMillis())
 
                 val currentPeerReviewAllocations = courseBlockListVal.flatMap {
                     it.assignmentPeerAllocations
@@ -622,7 +622,7 @@ class ClazzEditViewModel(
                         otherList = currentPeerReviewAllocations,
                         key = { it.praUid }
                     ),
-                    changeTime = systemTimeInMillis()
+                    changeTime = getSystemTimeInMillis()
                 )
                 activeRepoWithFallback.peerReviewerAllocationDao().upsertList(currentPeerReviewAllocations)
 

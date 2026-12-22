@@ -2,11 +2,9 @@ package com.ustadmobile.core.db.dao
 
 import androidx.room.Insert
 import androidx.room.Query
-import com.ustadmobile.door.annotation.DoorDao
 import com.ustadmobile.lib.db.entities.ExternalAppPermission
 
-@DoorDao
-expect abstract class ExternalAppPermissionDao {
+abstract class ExternalAppPermissionDao {
 
     @Insert
     abstract suspend fun insertAsync(externalAppPermission: ExternalAppPermission): Long

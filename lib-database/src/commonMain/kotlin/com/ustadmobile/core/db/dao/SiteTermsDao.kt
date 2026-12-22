@@ -1,17 +1,13 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.SiteTerms
 import com.ustadmobile.lib.db.entities.SiteTermsWithLanguage
 import kotlinx.coroutines.flow.Flow
 
-@DoorDao
-@Repository
-expect abstract class SiteTermsDao : OneToManyJoinDao<SiteTerms> {
+abstract class SiteTermsDao : OneToManyJoinDao<SiteTerms> {
 
     @Query("""
         SELECT * FROM SiteTerms WHERE sTermsUid = coalesce(
@@ -27,21 +23,6 @@ expect abstract class SiteTermsDao : OneToManyJoinDao<SiteTerms> {
     @Query("SELECT * FROM SiteTerms WHERE sTermsUid = :uid")
     abstract suspend fun findByUidAsync(uid: Long): SiteTerms?
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findAllTermsAsListFlow",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        "activeOnly",
-                        HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "0"
-                    )
-                )
-            )
-        )
-    )
     @Query("""
         SELECT SiteTerms.*
           FROM SiteTerms
@@ -52,21 +33,6 @@ expect abstract class SiteTermsDao : OneToManyJoinDao<SiteTerms> {
         activeOnly: Int
     ): Flow<List<SiteTerms>>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findAllTerms",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        "activeOnly",
-                        HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "0"
-                    )
-                )
-            )
-        )
-    )
     @Query("""
         SELECT SiteTerms.*
           FROM SiteTerms
@@ -97,21 +63,6 @@ expect abstract class SiteTermsDao : OneToManyJoinDao<SiteTerms> {
     abstract suspend fun updateActiveByUid(sTermsUid: Long, active: Boolean, changeTime: Long)
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findAllTerms",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "activeOnly",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "0"
-                    )
-                ),
-            )
-        )
-    )
     @Query("""
         SELECT SiteTerms.sTermsLang
           FROM SiteTerms

@@ -17,6 +17,7 @@ import com.ustadmobile.core.controller.SubmissionConstants
 import com.ustadmobile.core.viewmodel.clazzassignment.detail.submissionstab.listItemUiState
 import com.ustadmobile.lib.db.entities.AssignmentSubmitterSummary
 import com.ustadmobile.core.MR
+import com.ustadmobile.core.not_submitted_cap
 import com.ustadmobile.core.viewmodel.clazzassignment.avatarColorName
 import com.ustadmobile.core.viewmodel.clazzassignment.avatarName
 import com.ustadmobile.libuicompose.components.UstadPersonAvatar

@@ -41,7 +41,7 @@ allprojects {
         mavenLocal()
 
         //Primary Maven repository for artifacts built on UstadMobile Jenkins
-        // Includes Door and Jetpack Media3 AV1 decoder
+        // Includes Jetpack Media3 AV1 decoder
         maven {
             url "https://devserver3.ustadmobile.com/maven2"
         }
@@ -177,18 +177,6 @@ if(System.getenv("ACRA_BASIC_LOGIN") != null) {
 
 if(System.getenv("ACRA_BASIC_PASS") != null) {
     ext.buildConfigProperties["android.acra.auth"] = System.getenv("ACRA_BASIC_PASS")
-}
-
-if(System.getenv("DOORDB_POSTGRES_URL") != null) {
-    ext.buildConfigProperties["doordb_postgres_url"] = System.getenv("DOORDB_POSTGRES_URL")
-}
-
-if(System.getenv("DOORDB_POSTGRES_USER") != null) {
-    ext.buildConfigProperties["doordb_postgres_user"] = System.getenv("DOORDB_POSTGRES_USER")
-}
-
-if(System.getenv("DOORDB_POSTGRES_PASSWORD") != null) {
-    ext.buildConfigProperties["doordb_postgres_password"] = System.getenv("DOORDB_POSTGRES_PASSWORD")
 }
 
 //Find stable updates only as per https://github.com/ben-manes/gradle-versions-plugin

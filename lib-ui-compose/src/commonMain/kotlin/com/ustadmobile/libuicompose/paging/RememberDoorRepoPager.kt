@@ -14,11 +14,11 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import app.cash.paging.PagingConfig
 import app.cash.paging.PagingSource
 import app.cash.paging.PagingSourceLoadParamsRefresh
+import com.ustadmobile.core.paging.PagingSourceWithHttpLoader
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.door.paging.DoorOffsetLimitRemoteMediator
 import com.ustadmobile.door.paging.PagingSourceInterceptor
-import com.ustadmobile.door.paging.PagingSourceWithHttpLoader
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filter
@@ -125,7 +125,7 @@ fun <T: Any> rememberDoorRepositoryPager(
 
     LaunchedEffect(refreshCommandFlow) {
         refreshCommandFlow.filter {
-            systemTimeInMillis() - it.time < refreshCommandTimeout
+            getSystemTimeInMillis() - it.time < refreshCommandTimeout
         }.collect {
             Napier.d("rememberDoorRepositoryPager: refresh")
             //Normally, this would use lazyPagingItems.refresh, but that doesn't actually work.

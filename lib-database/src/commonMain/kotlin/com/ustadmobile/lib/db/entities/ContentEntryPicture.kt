@@ -2,26 +2,10 @@ package com.ustadmobile.lib.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import kotlinx.serialization.Serializable
 
 @Entity
 @Serializable
-@EntityWithAttachment
-@ReplicateEntity(
-    tableId = ContentEntryPicture.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
-@Triggers(arrayOf(
-    Trigger(
-        name = "ceppicture_remote_insert",
-        order = Trigger.Order.INSTEAD_OF,
-        on = Trigger.On.RECEIVEVIEW,
-        events = [Trigger.Event.INSERT],
-        conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-        sqlStatements = [TRIGGER_UPSERT],
-    )
-))
 open class ContentEntryPicture() {
 
     @PrimaryKey(autoGenerate = true)
@@ -29,17 +13,12 @@ open class ContentEntryPicture() {
 
     var cepContentEntryUid: Long = 0
 
-    @AttachmentUri
     var cepUri: String? = null
 
-    @AttachmentMd5
     var cepMd5: String? = null
 
-    @AttachmentSize
     var cepFileSize: Int = 0
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var cepTimestamp: Long = 0
 
     var cepMimeType: String? = null

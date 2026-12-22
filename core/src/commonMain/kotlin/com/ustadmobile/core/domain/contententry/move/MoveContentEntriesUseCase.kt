@@ -4,7 +4,7 @@ import com.ustadmobile.core.MR
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.core.viewmodel.contententry.list.ContentEntryListSelectedItem
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.ContentEntry
 
 /**
@@ -46,7 +46,7 @@ class MoveContentEntriesUseCase(
         repo.contentEntryParentChildJoinDao().moveListOfEntriesToNewParent(
             contentEntryUid = destContentEntry.contentEntryUid,
             selectedItems = uidsToMove,
-            updateTime = systemTimeInMillis()
+            updateTime = getSystemTimeInMillis()
         )
     }
 

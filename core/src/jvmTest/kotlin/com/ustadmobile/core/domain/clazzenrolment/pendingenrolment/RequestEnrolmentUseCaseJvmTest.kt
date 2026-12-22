@@ -4,7 +4,7 @@ import com.ustadmobile.core.db.UNSET_DISTANT_FUTURE
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.util.ext.insertPersonAndGroup
 import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Clazz
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.entities.EnrolmentRequest
@@ -118,7 +118,7 @@ class RequestEnrolmentUseCaseJvmTest {
                     personUid = requesterPerson.personUid,
                     role = ClazzEnrolment.ROLE_STUDENT
                 ).apply {
-                    clazzEnrolmentDateJoined = systemTimeInMillis()
+                    clazzEnrolmentDateJoined = getSystemTimeInMillis()
                     clazzEnrolmentDateLeft = UNSET_DISTANT_FUTURE
                 }
             )

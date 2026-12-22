@@ -61,7 +61,6 @@ kotlin {
                 implementation libs.napier
                 implementation libs.ktor.client.core
                 implementation libs.coroutines
-                implementation libs.door.runtime
                 implementation libs.xmlpullparsekmp
             }
         }

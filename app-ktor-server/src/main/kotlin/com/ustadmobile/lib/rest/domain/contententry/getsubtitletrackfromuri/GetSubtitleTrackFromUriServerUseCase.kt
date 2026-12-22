@@ -9,7 +9,7 @@ import com.ustadmobile.core.domain.interop.HttpApiException
 import com.ustadmobile.core.domain.tmpfiles.CreateTempUriUseCase
 import com.ustadmobile.core.domain.tmpfiles.DeleteUrisUseCase
 import com.ustadmobile.core.util.ext.requireBodyAsText
-import com.ustadmobile.door.ext.toFile
+import com.ustadmobile.core.io.ext.parseKmpUriStringToFile
 import com.ustadmobile.ihttp.request.IHttpRequest
 import com.ustadmobile.lib.rest.ext.requireQueryParamOrThrow
 import kotlinx.coroutines.Dispatchers
@@ -36,7 +36,7 @@ class GetSubtitleTrackFromUriServerUseCase(
         //Needs (another) use case
         val tmpUri = withContext(Dispatchers.IO) {
             createTempUriUseCase("subtitle-upload", "vtt").also {
-                it.toFile().writeText(trackText)
+                it.parseKmpUriStringToFile().writeText(trackText)
             }
         }
 

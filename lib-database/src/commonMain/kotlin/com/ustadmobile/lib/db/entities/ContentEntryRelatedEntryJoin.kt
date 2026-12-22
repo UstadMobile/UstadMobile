@@ -2,7 +2,6 @@ package com.ustadmobile.lib.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.ContentEntryRelatedEntryJoin.Companion.TABLE_ID
 import kotlinx.serialization.Serializable
 
@@ -14,21 +13,7 @@ import kotlinx.serialization.Serializable
  */
 //shortcode cerej
 @Entity
-@ReplicateEntity(
-    tableId = TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
 @Serializable
-@Triggers(arrayOf(
-     Trigger(
-         name = "contententryrelatedentryjoin_remote_insert",
-         order = Trigger.Order.INSTEAD_OF,
-         on = Trigger.On.RECEIVEVIEW,
-         events = [Trigger.Event.INSERT],
-         conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-         sqlStatements = [TRIGGER_UPSERT],
-     )
-))
 open class ContentEntryRelatedEntryJoin() {
 
 
@@ -39,7 +24,6 @@ open class ContentEntryRelatedEntryJoin() {
 
     var cerejRelatedEntryUid: Long = 0
 
-    @LastChangedBy
     var cerejLastChangedBy: Int = 0
 
     var relType: Int = 0
@@ -48,14 +32,10 @@ open class ContentEntryRelatedEntryJoin() {
 
     var cerejRelLanguageUid: Long = 0
 
-    @LocalChangeSeqNum
     var cerejLocalChangeSeqNum: Long = 0
 
-    @MasterChangeSeqNum
     var cerejMasterChangeSeqNum: Long = 0
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var cerejLct: Long = 0
 
     override fun equals(other: Any?): Boolean {

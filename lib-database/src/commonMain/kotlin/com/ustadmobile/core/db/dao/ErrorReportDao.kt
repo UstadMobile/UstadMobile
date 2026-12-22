@@ -1,14 +1,10 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Insert
 import androidx.room.Query
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.ErrorReport
 
-@DoorDao
-@Repository
-expect abstract class ErrorReportDao {
+abstract class ErrorReportDao {
 
 
     @Insert

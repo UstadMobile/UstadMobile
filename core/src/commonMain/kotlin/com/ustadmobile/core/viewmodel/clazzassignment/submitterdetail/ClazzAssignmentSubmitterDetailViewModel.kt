@@ -25,7 +25,7 @@ import com.ustadmobile.core.viewmodel.clazzassignment.combineWithSubmissionFiles
 import com.ustadmobile.core.viewmodel.clazzassignment.hasUpdatedMarks
 import com.ustadmobile.core.viewmodel.clazzassignment.latestUniqueMarksByMarker
 import com.ustadmobile.core.viewmodel.clazzassignment.submissionStatusFor
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.CommentsAndName
 import com.ustadmobile.lib.db.composites.CourseAssignmentMarkAndMarkerName
 import com.ustadmobile.lib.db.composites.CourseAssignmentSubmissionFileAndTransferJob
@@ -43,7 +43,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -357,7 +357,7 @@ class ClazzAssignmentSubmitterDetailViewModel(
                     commentsFromPersonUid = activeUserPersonUid
                     commentsEntityUid = assignmentUid
                     commentsText = _newPrivateCommentText.value
-                    commentsDateTimeAdded = systemTimeInMillis()
+                    commentsDateTimeAdded = getSystemTimeInMillis()
                 })
                 _newPrivateCommentText.value = ""
             }finally {
@@ -504,7 +504,7 @@ class ClazzAssignmentSubmitterDetailViewModel(
             activeRepoWithFallback.commentsDao().updateDeletedByCommentUid(
                 uid = comments.commentsUid,
                 deleted = true,
-                changeTime = systemTimeInMillis()
+                changeTime = getSystemTimeInMillis()
             )
             snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.deleted)))
         }

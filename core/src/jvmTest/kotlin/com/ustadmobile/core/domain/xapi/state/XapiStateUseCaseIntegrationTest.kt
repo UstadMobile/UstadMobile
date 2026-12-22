@@ -14,7 +14,7 @@ import com.ustadmobile.xxhashkmp.commonjvmimpl.XXHasher64FactoryCommonJvm
 import com.ustadmobile.xxhashkmp.XXStringHasher
 import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
 import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
+import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.ihttp.request.IHttpRequest
 import com.ustadmobile.ihttp.request.iRequestBuilder
 import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity

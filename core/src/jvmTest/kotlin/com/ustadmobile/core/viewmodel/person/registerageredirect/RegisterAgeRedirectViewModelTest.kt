@@ -9,8 +9,8 @@ import com.ustadmobile.core.MR
 import com.ustadmobile.core.impl.nav.NavigateNavCommand
 import com.ustadmobile.core.viewmodel.site.termsdetail.SiteTermsDetailViewModel
 import com.ustadmobile.core.viewmodel.person.edit.PersonEditViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
-import kotlinx.datetime.Clock
+import com.ustadmobile.lib.util.getSystemTimeInMillis
+import kotlin.time.Clock
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.minus
@@ -39,7 +39,7 @@ class RegisterAgeRedirectViewModelTest : AbstractMainDispatcherTest(){
                 RegisterAgeRedirectViewModel(di, savedStateHandle)
             }
 
-            viewModel.onSetDate(systemTimeInMillis())
+            viewModel.onSetDate(getSystemTimeInMillis())
             viewModel.onClickNext()
 
             viewModel.uiState.assertItemReceived {

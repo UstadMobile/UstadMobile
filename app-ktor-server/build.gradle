@@ -114,8 +114,6 @@ dependencies {
     implementation project(":core")
     implementation project(":sharedse")
     implementation project(":lib-database")
-    implementation libs.door.room.annotations
-    implementation libs.door.runtime
     implementation project(":lib-util")
     implementation libs.openeel.thriftyhttp.xxhash
 

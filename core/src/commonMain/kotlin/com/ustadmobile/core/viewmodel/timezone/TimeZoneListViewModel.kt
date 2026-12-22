@@ -2,15 +2,13 @@ package com.ustadmobile.core.viewmodel.timezone
 
 import com.ustadmobile.core.MR
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
-import com.ustadmobile.core.paging.ListPagingSource
 import com.ustadmobile.core.viewmodel.UstadListViewModel
-import app.cash.paging.PagingSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.offsetAt
 import org.kodein.di.DI

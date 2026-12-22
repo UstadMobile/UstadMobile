@@ -225,7 +225,6 @@ dependencies {
     implementation project(':lib-ui-compose')
     implementation libs.openeel.thriftyhttp.cache
 
-    implementation libs.door.runtime
     implementation libs.sqldelight.sqlite.driver.android
     implementation project(':lib-database')
     implementation project(':lib-util')

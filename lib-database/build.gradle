@@ -56,19 +56,23 @@ kotlin {
                 implementation kotlin('stdlib-common')
                 implementation libs.kotlinx.serialization
                 implementation libs.coroutines
+                implementation libs.androidx.room.common
+                implementation libs.paging.multiplatform.common
                 implementation project(":lib-util")
                 implementation libs.ktor.client.core
 
-                api libs.door.runtime
                 implementation libs.napier
                 implementation libs.kodein.di
-                compileOnly libs.door.room.annotations
- 
+
             }
         }
 
         commonJvmMain {
             dependsOn commonMain
+
+            dependencies {
+                api libs.androidx.room.runtime
+            }
         }
 
 
@@ -76,7 +80,6 @@ kotlin {
             dependsOn commonJvmMain
 
             dependencies {
-                api libs.androidx.room.runtime
                 api libs.androidx.room.paging
                 api libs.androidx.room.ktx
                 api libs.androidx.lifecycle.livedata.ktx
@@ -101,6 +104,7 @@ kotlin {
             dependencies {
                 implementation libs.ktor.server.core
                 implementation libs.kodein.di.framework.ktor.server.jvm
+                api libs.androidx.room.paging
             }
         }
 
@@ -119,18 +123,10 @@ configurations {
 }
 
 ksp {
-    arg("doordb_postgres_url", rootProject.ext.buildConfigProperties.getProperty("door.postgresUrl", ""))
-    arg("doordb_postgres_user", rootProject.ext.buildConfigProperties.getProperty("door.postgresUser", ""))
-    arg("doordb_postgres_password", rootProject.ext.buildConfigProperties.getProperty("door.postgresPass", ""))
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 dependencies {
-    kspJvm libs.door.compiler
-    kspJvm libs.door.shallowcopy
-    kspJs libs.door.compiler
-    kspJs libs.door.shallowcopy
-    kspAndroid libs.door.compiler
+    kspJvm libs.androidx.room.compiler
     kspAndroid libs.androidx.room.compiler
-    kspAndroid libs.door.shallowcopy
 }

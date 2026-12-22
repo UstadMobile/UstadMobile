@@ -5,9 +5,6 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import app.cash.paging.PagingSource
-import com.ustadmobile.door.annotation.DoorDao
-import com.ustadmobile.door.annotation.HttpAccessible
-import com.ustadmobile.door.annotation.Repository
 import com.ustadmobile.lib.db.composites.ClazzInviteAndClazz
 import com.ustadmobile.lib.db.entities.ClazzInvite
 import com.ustadmobile.lib.db.composites.ClazzInviteWithTimeZone
@@ -15,9 +12,7 @@ import kotlinx.coroutines.flow.Flow
 
 
 
-@DoorDao
-@Repository
-expect abstract class ClazzInviteDao : BaseDao<ClazzInvite> {
+abstract class ClazzInviteDao : BaseDao<ClazzInvite> {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     abstract suspend fun replace(entity: ClazzInvite): Long
@@ -28,16 +23,10 @@ expect abstract class ClazzInviteDao : BaseDao<ClazzInvite> {
     @Update(onConflict = OnConflictStrategy.IGNORE)
     abstract suspend fun updateAll(entity: List<ClazzInvite>)
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("SELECT * FROM ClazzInvite")
     abstract suspend fun findInviteAsync(): List<ClazzInvite>
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query(
         """
     SELECT ClazzInvite.*, 
@@ -50,9 +39,6 @@ expect abstract class ClazzInviteDao : BaseDao<ClazzInvite> {
     )
     abstract suspend fun findClazzInviteEntityForInviteToken(inviteTokenUid: String): ClazzInviteWithTimeZone?
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query(
     """
     SELECT ClazzInvite.*, Clazz.*
@@ -66,9 +52,6 @@ expect abstract class ClazzInviteDao : BaseDao<ClazzInvite> {
     ): Flow<ClazzInviteAndClazz?>
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         UPDATE ClazzInvite 
            SET inviteStatus = :status,
@@ -82,9 +65,6 @@ expect abstract class ClazzInviteDao : BaseDao<ClazzInvite> {
     )
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""SELECT * FROM ClazzInvite 
                  WHERE ciPersonUid = :ciPersonUid AND ciClazzUid = :clazzUid 
               AND inviteExpire > :currentTime AND inviteStatus = 0""")
@@ -94,9 +74,6 @@ expect abstract class ClazzInviteDao : BaseDao<ClazzInvite> {
         currentTime: Long
     ): PagingSource<Int, ClazzInvite>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         UPDATE ClazzInvite 
           SET inviteStatus = 3

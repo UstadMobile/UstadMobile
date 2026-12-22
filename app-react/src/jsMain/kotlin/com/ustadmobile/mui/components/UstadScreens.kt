@@ -11,10 +11,10 @@ import com.ustadmobile.core.impl.appstate.Snack
 import com.ustadmobile.core.impl.appstate.SnackBarDispatcher
 import com.ustadmobile.core.util.UstadAntilog
 import com.ustadmobile.core.util.ext.getOrPut
+import com.ustadmobile.core.util.uuid.randomUuidAsString
 import com.ustadmobile.door.DatabaseBuilder
 import com.ustadmobile.door.DatabaseBuilderOptions
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.util.randomUuid
+import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.lib.util.sanitizeDbNameFromUrl
 import com.ustadmobile.mui.common.Area
 import com.ustadmobile.mui.common.Sizes
@@ -254,7 +254,7 @@ val ustadScreensLoader: LoaderFunction<Any?> = { args: LoaderFunctionArgs<Any?> 
         Random.nextLong(0, Long.MAX_VALUE).toString()
     }.toLong()
     val nodeAuth = localStorage.getOrPut("${dbName}_nodeAuth") {
-        randomUuid().toString()
+        randomUuidAsString()
     }
 
     val dbNodeIdAndAuth = NodeIdAndAuth(nodeId, nodeAuth)

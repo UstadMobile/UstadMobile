@@ -7,7 +7,6 @@ import com.ustadmobile.core.impl.nav.NavigateNavCommand
 import com.ustadmobile.core.test.viewmodeltest.testViewModel
 import com.ustadmobile.core.util.test.AbstractMainDispatcherTest
 import com.ustadmobile.core.viewmodel.contententry.edit.ContentEntryEditViewModel
-import com.ustadmobile.door.DoorUri
 import com.ustadmobile.lib.db.entities.ContentEntryWithLanguage
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
@@ -57,7 +56,7 @@ class ContentEntryGetMetadataViewModelTest: AbstractMainDispatcherTest() {
             assertEquals(ContentEntryEditViewModel.DEST_NAME, navigation.viewName)
             verifyBlocking(mockContentEntryGetMetaDataFromUriUseCase) {
                 invoke(
-                    contentUri = eq(DoorUri.parse(argUri)),
+                    contentUri = eq(argUri),
                     fileName = anyOrNull(),
                     learningSpace = any(),
                     onProgress = any(),
@@ -100,7 +99,7 @@ class ContentEntryGetMetadataViewModelTest: AbstractMainDispatcherTest() {
 
             verifyBlocking(mockContentEntryGetMetaDataFromUriUseCase) {
                 invoke(
-                    contentUri = eq(DoorUri.parse(argUri)),
+                    contentUri = eq(argUri),
                     fileName = anyOrNull(),
                     learningSpace = any(),
                     onProgress = any(),

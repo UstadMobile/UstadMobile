@@ -2,7 +2,6 @@ package com.ustadmobile.lib.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.util.systemTimeInMillis
 
 /**
  * Represents the user granting permission for access to their data to an external app.

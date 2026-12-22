@@ -12,7 +12,7 @@ import com.ustadmobile.core.domain.credentials.passkey.model.AuthenticatorSelect
 import com.ustadmobile.core.domain.credentials.passkey.model.PublicKeyCredentialParameters
 import com.ustadmobile.core.domain.credentials.passkey.model.PublicKeyCredentialUserEntityJSON
 import com.ustadmobile.core.domain.credentials.username.CreateCredentialUsernameUseCase
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
+import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.lib.db.entities.PersonPasskey
 import io.ktor.http.Url
 import io.ktor.util.encodeBase64

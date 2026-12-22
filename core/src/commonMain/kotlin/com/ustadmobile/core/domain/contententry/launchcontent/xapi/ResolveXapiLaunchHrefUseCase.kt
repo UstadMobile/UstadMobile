@@ -3,7 +3,7 @@ package com.ustadmobile.core.domain.contententry.launchcontent.xapi
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.account.UstadAccountManager
 import com.ustadmobile.core.contentformats.manifest.ContentManifest
-import com.ustadmobile.core.db.UmAppDatabase
+import com.ustadmobile.core.db.UmAppDataLayer
 import com.ustadmobile.core.domain.getapiurl.GetApiUrlUseCase
 import com.ustadmobile.core.domain.xapi.ext.agent
 import com.ustadmobile.core.domain.xapi.ext.authorizationHeader
@@ -30,10 +30,10 @@ import kotlinx.serialization.json.Json
  * Xapi content in external systems (e.g. ChromeTabs, Chrome or other external browser on desktop,
  * and new window on JS) and XapiContentViewModel.
  *
- * @param activeRepoOrDb if the active account has a repository, then the repository, otherwise local db
+ * @param dataLayer provides local storage and an optional remote repository
  */
 class ResolveXapiLaunchHrefUseCase(
-    private val activeRepoOrDb: UmAppDatabase,
+    private val dataLayer: UmAppDataLayer,
     private val httpClient: HttpClient,
     private val json: Json,
     private val xppFactory: XmlPullParserFactory,
@@ -63,7 +63,7 @@ class ResolveXapiLaunchHrefUseCase(
         //ContentEntryVersion is immutable, so if available in db, no need to go to repo which would
         //make an http request
         Napier.v { "Resolving xAPI url for contentEntryVersion $contentEntryVersionUid" }
-        val contentEntryVersion = activeRepoOrDb.localFirstThenRepoIfNull {
+        val contentEntryVersion = dataLayer.localFirstThenRepoIfNull {
             it.contentEntryVersionDao().findByUidAsync(contentEntryVersionUid)
         } ?: throw IllegalArgumentException("could not load contententryversion $contentEntryVersionUid")
 

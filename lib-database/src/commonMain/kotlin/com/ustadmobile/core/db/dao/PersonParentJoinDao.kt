@@ -1,17 +1,12 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
-import com.ustadmobile.door.annotation.*
-import com.ustadmobile.door.annotation.Repository.Companion.METHOD_DELEGATE_TO_WEB
 import com.ustadmobile.lib.db.entities.*
 
-@DoorDao
-@Repository
-expect abstract class PersonParentJoinDao {
+abstract class PersonParentJoinDao {
 
 
     @Insert
@@ -20,9 +15,6 @@ expect abstract class PersonParentJoinDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     abstract suspend fun upsertAsync(entity: PersonParentJoin): Long
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT PersonParentJoin.*, Person.*
           FROM PersonParentJoin
@@ -37,7 +29,6 @@ expect abstract class PersonParentJoinDao {
      LEFT JOIN Person ON Person.personUid = PersonParentJoin.ppjMinorPersonUid    
          WHERE PersonParentJoin.ppjUid = :uid
     """)
-    @Repository(METHOD_DELEGATE_TO_WEB)
     abstract suspend fun findByUidWithMinorAsyncFromWeb(uid: Long): PersonParentJoinAndMinorPerson?
 
     @Query("""
@@ -87,12 +78,6 @@ expect abstract class PersonParentJoinDao {
     @Update
     abstract suspend fun updateAsync(personParentJoin: PersonParentJoin)
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("findByMinorPersonUid")
-        )
-    )
     @Query("""
         SELECT EXISTS(
                SELECT ppjUid

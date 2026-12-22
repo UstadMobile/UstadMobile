@@ -7,8 +7,7 @@ import com.ustadmobile.core.contentformats.manifest.ContentManifest
 import com.ustadmobile.core.contentjob.InvalidContentException
 import com.ustadmobile.core.domain.contententry.ContentConstants
 import com.ustadmobile.core.test.assertCachedBodyMatchesZipEntry
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.lib.db.entities.ContentEntry
 import com.ustadmobile.lib.db.entities.ContentEntryImportJob
 import com.ustadmobile.ihttp.request.iRequestBuilder
@@ -86,7 +85,7 @@ class EpubContentImporterCommonJvmTest : AbstractContentImporterTest() {
         )
 
         runBlocking {
-            val epubUri = DoorUri.parse(tempEpubFile.toURI().toString())
+            val epubUri = tempEpubFile.toURI().toString().toString()
             val metadata = epubPlugin.extractMetadata(
                 epubUri, "childrens-literature.epub"
             )
@@ -122,7 +121,7 @@ class EpubContentImporterCommonJvmTest : AbstractContentImporterTest() {
 
         runBlocking {
             try {
-                epubPlugin.extractMetadata(tmpEpubFile.toDoorUri(), "epub-with-no-opf.epub")
+                epubPlugin.extractMetadata(tmpEpubFile.toUriString(), "epub-with-no-opf.epub")
                 throw IllegalStateException("shouldnt get here")
             }catch(e: InvalidContentException) {
                 assertTrue(
@@ -153,7 +152,7 @@ class EpubContentImporterCommonJvmTest : AbstractContentImporterTest() {
 
         runBlocking {
             try {
-                epubPlugin.extractMetadata(tmpEpubFile.toDoorUri(), "epub-with-no-nav.epub")
+                epubPlugin.extractMetadata(tmpEpubFile.toUriString(), "epub-with-no-nav.epub")
                 throw IllegalStateException("shouldnt get here")
             }catch(e: InvalidContentException) {
                 assertTrue(
@@ -185,7 +184,7 @@ class EpubContentImporterCommonJvmTest : AbstractContentImporterTest() {
 
         runBlocking {
             try {
-                epubPlugin.extractMetadata(tmpEpubFile.toDoorUri(), "epub-with-missing-item.epub")
+                epubPlugin.extractMetadata(tmpEpubFile.toUriString(), "epub-with-missing-item.epub")
                 throw IllegalStateException("shouldnt get here")
             }catch(e: InvalidContentException) {
                 assertTrue(
@@ -213,10 +212,10 @@ class EpubContentImporterCommonJvmTest : AbstractContentImporterTest() {
         )
 
         runBlocking{
-            val doorUri = DoorUri.parse(
+            val doorUri =
                 mockWebServer.url("/com/ustadmobile/core/contenttype/childrens-literature.epub")
                     .toString()
-            )
+
 
             val uid = db.contentEntryDao().insert(ContentEntry().apply{
                 title = "hello"
@@ -225,7 +224,7 @@ class EpubContentImporterCommonJvmTest : AbstractContentImporterTest() {
 
             
             val jobItem = ContentEntryImportJob(
-                sourceUri = doorUri.uri.toString(),
+                sourceUri = doorUri,
                 cjiParentContentEntryUid = uid,
                 cjiContentEntryUid = contentEntryChildUid
             )

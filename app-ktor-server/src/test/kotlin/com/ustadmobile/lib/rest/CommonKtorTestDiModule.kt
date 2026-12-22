@@ -3,9 +3,9 @@ package com.ustadmobile.lib.rest
 import com.russhwolf.settings.PropertiesSettings
 import com.russhwolf.settings.Settings
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.ext.DoorTag
-import com.ustadmobile.door.util.randomUuid
+import com.ustadmobile.core.db.NodeIdAndAuth
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.util.uuid.randomUuidAsString
 import org.kodein.di.*
 import org.xmlpull.v1.XmlPullParserFactory
 import kotlin.random.Random
@@ -27,10 +27,10 @@ fun commonTestKtorDiModule(
     endpointScope: LearningSpaceScope
 ) = DI.Module("Common Ktor Test Module") {
     bind<NodeIdAndAuth>() with scoped(endpointScope).singleton {
-        NodeIdAndAuth(Random.nextLong(0, Long.MAX_VALUE), randomUuid().toString())
+        NodeIdAndAuth(Random.nextLong(0, Long.MAX_VALUE), randomUuidAsString())
     }
 
-    bind<UmAppDatabase>(tag = DoorTag.TAG_DB) with scoped(endpointScope).singleton {
+    bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(endpointScope).singleton {
         val nodeIdAndAuth : NodeIdAndAuth = instance()
         DatabaseBuilder.databaseBuilder(UmAppDatabase::class,
             "jdbc:sqlite:build/tmp/UmAppDatabase.sqlite", nodeId = nodeIdAndAuth.nodeId)
@@ -41,7 +41,7 @@ fun commonTestKtorDiModule(
     }
 
     bind<UmAppDataLayer>() with scoped(endpointScope).singleton {
-        UmAppDataLayer(localDb = instance(tag = DoorTag.TAG_DB), repository = null)
+        UmAppDataLayer(localDb = instance(tag = DatabaseTag.TAG_DB), repository = null)
     }
 
     bind<XmlPullParserFactory>(tag  = DiTag.XPP_FACTORY_NSAWARE) with singleton {

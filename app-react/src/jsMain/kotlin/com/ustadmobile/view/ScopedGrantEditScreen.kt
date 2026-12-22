@@ -1,6 +1,8 @@
 package com.ustadmobile.view
 
 import com.ustadmobile.core.MR
+import com.ustadmobile.core.permission_person_insert
+import com.ustadmobile.core.permission_person_update
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.model.BitmaskFlag
 import com.ustadmobile.core.viewmodel.ScopedGrantEditUiState

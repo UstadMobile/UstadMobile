@@ -13,6 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.MR
+import com.ustadmobile.core.password
+import com.ustadmobile.core.required
+import com.ustadmobile.core.signup
 import com.ustadmobile.core.viewmodel.signup.SignupEnterUsernamePasswordUiState
 import com.ustadmobile.core.viewmodel.signup.SignupEnterUsernamePasswordViewModel
 import com.ustadmobile.lib.db.entities.Person

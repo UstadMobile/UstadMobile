@@ -6,8 +6,8 @@ import com.ustadmobile.core.impl.nav.NavigateNavCommand
 import com.ustadmobile.core.impl.nav.PopNavCommand
 import com.ustadmobile.core.impl.nav.UstadNavController
 import com.ustadmobile.core.view.UstadView.Companion.CURRENT_DEST
-import com.ustadmobile.door.ext.toUrlQueryString
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.util.ext.toQueryString
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.libuicompose.util.ext.ustadDestName
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.CoroutineScope
@@ -28,13 +28,13 @@ class UstadNavControllerPreCompose(
     private val scope = CoroutineScope(Dispatchers.Main + Job())
 
     @Volatile
-    private var lastNavCommandTime = systemTimeInMillis()
+    private var lastNavCommandTime = getSystemTimeInMillis()
 
     private fun String.withQueryParams(
         map: Map<String, String>
     ) : String{
         return if(map.isNotEmpty()) {
-            "$this?${map.toUrlQueryString()}"
+            "$this?${map.toQueryString()}"
         }else {
             this
         }

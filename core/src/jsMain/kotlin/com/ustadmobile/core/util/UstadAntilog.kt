@@ -1,6 +1,6 @@
 package com.ustadmobile.core.util
 
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import io.github.aakira.napier.Antilog
 import io.github.aakira.napier.LogLevel
 import kotlin.js.console
@@ -9,7 +9,7 @@ class UstadAntilog(private val defaultTag: String = "NoTag"): Antilog() {
 
     override fun isEnable(priority: LogLevel, tag: String?): Boolean {
         return when {
-            tag == DoorTag.LOG_TAG && (priority == LogLevel.DEBUG || priority == LogLevel.VERBOSE) -> false
+            tag == DatabaseTag.LOG_TAG && (priority == LogLevel.DEBUG || priority == LogLevel.VERBOSE) -> false
             else -> true
         }
     }

@@ -2,6 +2,9 @@ package com.ustadmobile.core.util.ext
 
 import app.cash.paging.PagingSource
 import com.ustadmobile.core.MR
+import com.ustadmobile.core.db.DatabaseDialect
+import com.ustadmobile.core.db.SqlQuery
+import com.ustadmobile.core.db.UmAppDataLayer
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.db.dao.xapi.getResults
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
@@ -9,10 +12,6 @@ import com.ustadmobile.core.util.graph.LabelValueFormatter
 import com.ustadmobile.core.util.graph.MessageIdFormatter
 import com.ustadmobile.core.util.graph.TimeFormatter
 import com.ustadmobile.core.util.graph.UidAndLabelFormatter
-import com.ustadmobile.door.DoorDatabaseRepository
-import com.ustadmobile.door.DoorDbType
-import com.ustadmobile.door.SimpleDoorQuery
-import com.ustadmobile.door.ext.dbType
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.PersonGroup
 import com.ustadmobile.lib.db.entities.PersonGroupMember
@@ -62,7 +61,7 @@ suspend fun UmAppDatabase.generateChartData(
     loggedInPersonUid: Long
 ): ChartData{
 
-    val queries = report.generateSql(loggedInPersonUid, dbType())
+    val queries = report.generateSql(loggedInPersonUid, databaseDialect)
     val seriesDataList = mutableListOf<SeriesData>()
 
     var yAxisValueFormatter: LabelValueFormatter? = null
@@ -154,10 +153,10 @@ suspend fun UmAppDatabase.generateChartData(
 fun UmAppDatabase.generateStatementList(report: ReportWithSeriesWithFilters, loggedInPersonUid: Long):
         List<PagingSource<Int, StatementEntityAndDisplayDetails>> {
 
-    val queries = report.generateSql(loggedInPersonUid, dbType())
+    val queries = report.generateSql(loggedInPersonUid, databaseDialect)
     val statementDataSourceList = mutableListOf<PagingSource<Int, StatementEntityAndDisplayDetails>>()
     queries.forEach {
-        statementDataSourceList.add(statementDao().getListResults(SimpleDoorQuery(it.value.sqlListStr, it.value.queryParams)))
+        statementDataSourceList.add(statementDao().getListResults(SqlQuery(it.value.sqlListStr, it.value.queryParams)))
     }
     return statementDataSourceList.toList()
 }
@@ -178,7 +177,7 @@ data class SeriesData(val dataList: List<StatementReportData>,
  * SQLite and unlimited (-1) on Postgres
  */
 internal val UmAppDatabase.maxQueryParamListSize: Int
-    get() = if(this.dbType() == DoorDbType.SQLITE) 99 else -1
+    get() = if(databaseDialect == DatabaseDialect.SQLITE) 99 else -1
 
 
 data class ScopedGrantResult(val sgUid: Long)
@@ -202,24 +201,22 @@ suspend fun UmAppDatabase.grantScopedPermission(toPerson: Person, permissions: L
     return grantScopedPermission(toPerson.personGroupUid, permissions, scopeTableId, scopeEntityUid)
 }
 
-suspend fun <R> UmAppDatabase.localFirstThenRepoIfNull(
-    block: suspend (UmAppDatabase) -> R
-): R {
-    val localDb = (this as? DoorDatabaseRepository)?.db as? UmAppDatabase
-    val localResult: R? = localDb?.let { block(it) }
+suspend fun <R : Any> UmAppDataLayer.localFirstThenRepoIfNull(
+    block: suspend (UmAppDatabase) -> R?
+): R? {
+    val localResult = block(localDb)
     if(localResult != null)
         return localResult
 
-    return block(this)
+    return repository?.let { block(it) }
 }
 
-suspend fun UmAppDatabase.localFirstThenRepoIfFalse(
+suspend fun UmAppDataLayer.localFirstThenRepoIfFalse(
     block: suspend (UmAppDatabase) -> Boolean
 ): Boolean {
-    val localDb = (this as? DoorDatabaseRepository)?.db as? UmAppDatabase
-    val localResult = localDb?.let { block(it) }
-    if(localResult == true)
-        return localResult
+    val localResult = block(localDb)
+    if(localResult)
+        return true
 
-    return block(this)
+    return repository?.let { block(it) } ?: localResult
 }

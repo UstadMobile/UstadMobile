@@ -3,28 +3,10 @@ package com.ustadmobile.lib.db.entities
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
-import com.ustadmobile.lib.db.entities.ClazzInvite.Companion.TABLE_ID
 import kotlinx.serialization.Serializable
 
 
 @Entity
-@ReplicateEntity(
-    tableId = TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW
-)
-@Triggers(
-    arrayOf(
-        Trigger(
-            name = "clazzinvite_remote_insert",
-            order = Trigger.Order.INSTEAD_OF,
-            on = Trigger.On.RECEIVEVIEW,
-            events = [Trigger.Event.INSERT],
-            conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-            sqlStatements = [TRIGGER_UPSERT],
-        )
-    )
-)
 
 @Serializable
 data class ClazzInvite(
@@ -47,8 +29,6 @@ data class ClazzInvite(
     var inviteStatus: Int = STATUS_PENDING,
 
     var inviteExpire: Long = 0,
-    @ReplicateEtag
-    @ReplicateLastModified
     var inviteLct: Long = 0
 ) {
     companion object {

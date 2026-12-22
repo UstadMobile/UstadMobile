@@ -7,7 +7,7 @@ import com.ustadmobile.core.schedule.generateUid
 import com.ustadmobile.core.util.ext.isDateSet
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
 import com.ustadmobile.core.viewmodel.clazzlog.editattendance.ClazzLogEditAttendanceViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.ClazzLog
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import kotlinx.coroutines.flow.Flow
@@ -60,7 +60,7 @@ class ClazzLogEditViewModel(
                 makeDefault = {
                     ClazzLog().apply {
                         clazzLogClazzUid = argClazzUid
-                        logDate = systemTimeInMillis()
+                        logDate = getSystemTimeInMillis()
                     }
                 },
                 uiUpdate = {
@@ -108,7 +108,7 @@ class ClazzLogEditViewModel(
 
         val errorMsg = when {
             !clazzLog.logDate.isDateSet() ->  MR.strings.field_required_prompt
-            clazzLog.logDate > systemTimeInMillis() -> MR.strings.cannot_record_attendance_for_future_date_time
+            clazzLog.logDate > getSystemTimeInMillis() -> MR.strings.cannot_record_attendance_for_future_date_time
             else -> null
         }
 

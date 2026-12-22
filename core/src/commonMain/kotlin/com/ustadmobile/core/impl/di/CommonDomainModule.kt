@@ -23,7 +23,7 @@ import com.ustadmobile.core.domain.xapi.coursegroup.CreateXapiGroupForCourseGrou
 import com.ustadmobile.core.domain.xapi.formatresponse.FormatStatementResponseUseCase
 import com.ustadmobile.core.viewmodel.clazz.detailoverview.CopyCourseUseCase
 import com.ustadmobile.core.username.UsernameSuggestionUseCase
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import org.kodein.di.DI
 import org.kodein.di.bind
 import org.kodein.di.instance
@@ -42,7 +42,7 @@ fun commonDomainDiModule(learningSpaceScope: LearningSpaceScope) = DI.Module("Co
 
     bind<EnrolIntoCourseUseCase>() with scoped(learningSpaceScope).provider {
         EnrolIntoCourseUseCase(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
         )
     }
@@ -50,14 +50,14 @@ fun commonDomainDiModule(learningSpaceScope: LearningSpaceScope) = DI.Module("Co
     bind<IApproveOrDeclinePendingEnrolmentRequestUseCase>() with scoped(learningSpaceScope).provider {
         ApproveOrDeclinePendingEnrolmentUseCase(
             repo = instance<UmAppDataLayer>().repository,
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             enrolIntoCourseUseCase = instance(),
         )
     }
 
     bind<SaveContentEntryUseCase>() with scoped(learningSpaceScope).provider {
         SaveContentEntryUseCase(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
             enqueueSavePictureUseCase = instance(),
         )
@@ -99,7 +99,7 @@ fun commonDomainDiModule(learningSpaceScope: LearningSpaceScope) = DI.Module("Co
     bind<UsernameSuggestionUseCase>() with scoped(LearningSpaceScope.Default).provider {
         UsernameSuggestionUseCase(
             filterUsernameUseCase = instance(),
-            db = instance(tag = DoorTag.TAG_DB)
+            db = instance(tag = DatabaseTag.TAG_DB)
         )
     }
 
@@ -138,8 +138,8 @@ fun commonDomainDiModule(learningSpaceScope: LearningSpaceScope) = DI.Module("Co
 
     bind<FormatStatementResponseUseCase>() with scoped(learningSpaceScope).singleton {
         FormatStatementResponseUseCase(
-            db = instance(tag = DoorTag.TAG_DB),
-            repo = instanceOrNull(tag = DoorTag.TAG_REPO),
+            db = instance(tag = DatabaseTag.TAG_DB),
+            repo = instanceOrNull(tag = DatabaseTag.TAG_REPO),
         )
     }
 

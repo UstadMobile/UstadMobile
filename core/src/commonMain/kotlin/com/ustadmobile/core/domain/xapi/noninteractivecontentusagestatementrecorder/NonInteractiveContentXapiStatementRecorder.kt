@@ -12,7 +12,7 @@ import com.ustadmobile.core.domain.xapi.model.XapiStatement
 import com.ustadmobile.core.domain.xapi.model.XapiVerb
 import com.ustadmobile.core.domain.xapi.savestatementonclear.SaveStatementOnClearUseCase
 import com.ustadmobile.core.domain.xapi.savestatementonclear.SaveStatementOnUnloadUseCase
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity
 import io.github.aakira.napier.Napier
 import kotlinx.atomicfu.atomic
@@ -56,12 +56,12 @@ class NonInteractiveContentXapiStatementRecorder(
 
         if(active) {
             activeStartTime.update {
-                if(it == 0L) systemTimeInMillis() else it
+                if(it == 0L) getSystemTimeInMillis() else it
             }
         }else {
             val activeStarted = activeStartTime.getAndUpdate { 0L }
             if(activeStarted != 0L)
-                totalUsageTime.update { it + (systemTimeInMillis() - activeStarted) }
+                totalUsageTime.update { it + (getSystemTimeInMillis() - activeStarted) }
         }
     }
 
@@ -81,7 +81,7 @@ class NonInteractiveContentXapiStatementRecorder(
             val usageDurationVal = totalUsageTime.getAndUpdate { 0L }
             val activeStartTimeVal = activeStartTime.getAndUpdate { 0L }
             val timeSinceActive = if(activeStartTimeVal != 0L) {
-                systemTimeInMillis() - activeStartTimeVal
+                getSystemTimeInMillis() - activeStartTimeVal
             } else {
                 0L
             }

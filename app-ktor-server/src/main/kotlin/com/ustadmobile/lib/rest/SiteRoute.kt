@@ -1,7 +1,7 @@
 package com.ustadmobile.lib.rest
 
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.lib.db.entities.Site
 import io.ktor.server.application.call
 import io.ktor.http.HttpStatusCode
@@ -23,7 +23,7 @@ fun Route.SiteRoute() {
         }
         get("verify") {
             val _di = closestDI()
-            val db: UmAppDatabase by _di.on(call).instance(tag = DoorTag.TAG_DB)
+            val db: UmAppDatabase by _di.on(call).instance(tag = DatabaseTag.TAG_DB)
 
             val site = db.siteDao().getSite()
             call.respond(

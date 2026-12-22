@@ -10,12 +10,6 @@ import com.ustadmobile.core.db.dao.ContentEntryDaoCommon.SELECT_STATUS_FIELDS_FO
 import com.ustadmobile.core.db.dao.ContentEntryDaoCommon.SORT_TITLE_ASC
 import com.ustadmobile.core.db.dao.ContentEntryDaoCommon.SORT_TITLE_DESC
 import com.ustadmobile.core.db.dao.xapi.StatementDao
-import com.ustadmobile.door.annotation.DoorDao
-import com.ustadmobile.door.annotation.HttpAccessible
-import com.ustadmobile.door.annotation.HttpServerFunctionCall
-import com.ustadmobile.door.annotation.HttpServerFunctionParam
-import com.ustadmobile.door.annotation.QueryLiveTables
-import com.ustadmobile.door.annotation.Repository
 import com.ustadmobile.lib.db.composites.ContentEntryAndDetail
 import com.ustadmobile.lib.db.composites.ContentEntryAndLanguage
 import com.ustadmobile.lib.db.composites.ContentEntryAndListDetail
@@ -26,9 +20,7 @@ import com.ustadmobile.lib.db.entities.CourseBlock
 import com.ustadmobile.lib.db.entities.UidAndLabel
 import kotlinx.coroutines.flow.Flow
 
-@DoorDao
-@Repository
-expect abstract class ContentEntryDao : BaseDao<ContentEntry> {
+abstract class ContentEntryDao : BaseDao<ContentEntry> {
 
     @Insert
     abstract suspend fun insertListAsync(entityList: List<ContentEntry>)
@@ -52,7 +44,6 @@ expect abstract class ContentEntryDao : BaseDao<ContentEntry> {
         entryUuid: Long
     ): ContentEntryAndLanguage?
 
-    @HttpAccessible
     @Query(
         """
         SELECT ContentEntry.*, ContentEntryPicture2.*
@@ -67,16 +58,6 @@ expect abstract class ContentEntryDao : BaseDao<ContentEntry> {
     ): ContentEntryAndPicture?
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("findByContentEntryUidWithDetailsAsFlow"),
-            HttpServerFunctionCall(
-                functionName = "findStatusStatementsByContentEntryUid",
-                functionDao = StatementDao::class,
-            )
-        )
-    )
     @Query(
         """
               -- When the user is viewing ContentEntryDetail where the class is specified eg 
@@ -109,12 +90,6 @@ expect abstract class ContentEntryDao : BaseDao<ContentEntry> {
              WHERE ContentEntry.contentEntryUid = :contentEntryUid
             """
     )
-    @QueryLiveTables(
-        arrayOf(
-            "ContentEntry", "ContentEntryVersion", "ContentEntryPicture2", "CourseBlock",
-            "ClazzEnrolment", "StatementEntity"
-        )
-    )
     abstract fun findByContentEntryUidWithDetailsAsFlow(
         contentEntryUid: Long,
         clazzUid: Long,
@@ -125,14 +100,6 @@ expect abstract class ContentEntryDao : BaseDao<ContentEntry> {
     @Query("SELECT * FROM ContentEntry WHERE sourceUrl = :sourceUrl LIMIT 1")
     abstract fun findBySourceUrl(sourceUrl: String): ContentEntry?
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findByUidAsync",
-            )
-        )
-    )
     @Query("SELECT title FROM ContentEntry WHERE contentEntryUid = :entryUid")
     abstract suspend fun findTitleByUidAsync(entryUid: Long): String?
 
@@ -202,29 +169,6 @@ expect abstract class ContentEntryDao : BaseDao<ContentEntry> {
     )
     abstract suspend fun findBySourceUrlWithContentEntryStatusAsync(sourceUrl: String): ContentEntry?
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "getChildrenByParentUidWithCategoryFilterOrderByName",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            ),
-            HttpServerFunctionCall(
-                functionName = "findListOfChildsByParentUuid",
-                functionDao = ContentEntryParentChildJoinDao::class,
-            ),
-            HttpServerFunctionCall(
-                functionName = "findStatusStatementByParentContentEntryUid",
-                functionDao = StatementDao::class,
-            )
-        )
-    )
     @Query(
         """
             WITH IncludeResults(includeResults) AS (SELECT 1)

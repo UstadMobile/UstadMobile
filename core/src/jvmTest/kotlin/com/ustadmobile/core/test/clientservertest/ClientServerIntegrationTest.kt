@@ -28,12 +28,12 @@ import com.ustadmobile.core.util.ext.insertPersonAndGroup
 import com.ustadmobile.core.util.network.findFreePort
 import com.ustadmobile.door.DatabaseBuilder
 import com.ustadmobile.door.RepositoryConfig
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.NodeIdAndAuth
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.door.ext.asRepository
 import com.ustadmobile.door.http.DoorHttpServerConfig
 import com.ustadmobile.door.log.NapierDoorLogger
-import com.ustadmobile.door.util.randomUuid
+import com.ustadmobile.core.util.uuid.randomUuidAsString
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.UmAccount
 import com.ustadmobile.lib.rest.InsertDefaultSiteCallback
@@ -88,7 +88,7 @@ private fun clientServerCommonDiModule(
     }
 
     bind<NodeIdAndAuth>() with scoped(endpointScope).singleton {
-        NodeIdAndAuth(Random.nextLong(0, Long.MAX_VALUE), randomUuid().toString())
+        NodeIdAndAuth(Random.nextLong(0, Long.MAX_VALUE), randomUuidAsString())
     }
 
     bind<Pbkdf2Params>() with singleton {
@@ -99,7 +99,7 @@ private fun clientServerCommonDiModule(
         AuthManager(context, di)
     }
 
-    bind<UmAppDatabase>(tag = DoorTag.TAG_DB) with scoped(endpointScope).singleton() {
+    bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(endpointScope).singleton() {
         db
     }
 
@@ -190,7 +190,7 @@ fun clientServerIntegrationTest(
         )
 
         bind<UmAppDataLayer>() with scoped(serverEndpointScope).singleton {
-            UmAppDataLayer(localDb = instance(tag = DoorTag.TAG_DB), repository = null)
+            UmAppDataLayer(localDb = instance(tag = DatabaseTag.TAG_DB), repository = null)
         }
 
         registerContextTranslator { call: ApplicationCall ->

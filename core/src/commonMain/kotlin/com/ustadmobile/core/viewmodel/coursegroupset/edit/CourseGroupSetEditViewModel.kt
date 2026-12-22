@@ -10,9 +10,9 @@ import com.ustadmobile.core.util.ext.replace
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
 import com.ustadmobile.core.viewmodel.coursegroupset.detail.CourseGroupSetDetailViewModel
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.CourseGroupMember
 import com.ustadmobile.lib.db.entities.CourseGroupMemberAndName
 import com.ustadmobile.lib.db.entities.CourseGroupSet
@@ -80,7 +80,7 @@ class CourseGroupSetEditViewModel(
                             db.courseGroupMemberDao().findByCourseGroupSetAndClazz(
                                 cgsUid = entityUidArg,
                                 clazzUid = clazzUidArg,
-                                time = systemTimeInMillis(),
+                                time = getSystemTimeInMillis(),
                                 activeFilter = 0,
                                 accountPersonUid = activeUserPersonUid,
                             ).map {

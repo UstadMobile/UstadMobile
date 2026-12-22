@@ -8,8 +8,8 @@ import app.cash.paging.PagingSourceLoadResultInvalid
 import app.cash.paging.PagingSourceLoadResultPage
 import app.cash.paging.PagingState
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.paging.DelegatedInvalidationPagingSource
-import com.ustadmobile.door.paging.PagingSourceWithHttpLoader
+import com.ustadmobile.core.paging.DelegatedInvalidationPagingSource
+import com.ustadmobile.core.paging.PagingSourceWithHttpLoader
 import com.ustadmobile.lib.db.composites.PersonAndClazzMemberListDetails
 import com.ustadmobile.lib.db.composites.StudentAndBlockStatuses
 

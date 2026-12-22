@@ -1,6 +1,6 @@
 package com.ustadmobile.core.domain.cachelock
 
-import com.ustadmobile.door.DoorDbType
+import com.ustadmobile.core.db.DummyDoorDbType
 import kotlin.test.Test
 
 class AddRetainAllActiveTriggersUseCaseTest {
@@ -9,14 +9,14 @@ class AddRetainAllActiveTriggersUseCaseTest {
     fun test(){
         println("===SQLITE===")
         AddRetainAllActiveUriTriggersUseCase().invoke(
-            dbType = DoorDbType.SQLITE,
+            dbType = DummyDoorDbType.SQLITE,
         ).forEach {
             println("add(\"\"\"$it\"\"\")")
             println()
         }
         println("===POSTGRES===")
         AddRetainAllActiveUriTriggersUseCase().invoke(
-            dbType = DoorDbType.POSTGRES,
+            dbType = DummyDoorDbType.POSTGRES,
         ).forEach {
             println("add(\"\"\"$it\"\"\")")
             println()

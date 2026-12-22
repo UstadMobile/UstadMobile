@@ -13,11 +13,6 @@ import com.ustadmobile.core.db.PermissionFlags.COURSE_MANAGE_TEACHER_ENROLMENT
 import com.ustadmobile.core.db.PermissionFlags.COURSE_MODERATE
 import com.ustadmobile.core.db.PermissionFlags.COURSE_VIEW
 import com.ustadmobile.core.db.PermissionFlags.PERSON_VIEW
-import com.ustadmobile.door.annotation.ReplicateEntity
-import com.ustadmobile.door.annotation.ReplicateEtag
-import com.ustadmobile.door.annotation.ReplicateLastModified
-import com.ustadmobile.door.annotation.Trigger
-import com.ustadmobile.door.annotation.Triggers
 import kotlinx.serialization.Serializable
 
 /**
@@ -32,27 +27,11 @@ import kotlinx.serialization.Serializable
         Index("cpClazzUid", name = "idx_coursepermission_clazzuid")
     )
 )
-@ReplicateEntity(
-    tableId = CoursePermission.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
-@Triggers(arrayOf(
-    Trigger(
-        name = "coursepermission_remote_insert",
-        order = Trigger.Order.INSTEAD_OF,
-        on = Trigger.On.RECEIVEVIEW,
-        events = [Trigger.Event.INSERT],
-        conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-        sqlStatements = [TRIGGER_UPSERT],
-    )
-))
 @Serializable
 data class CoursePermission(
     @PrimaryKey(autoGenerate = true)
     var cpUid: Long = 0,
 
-    @ReplicateEtag
-    @ReplicateLastModified
     var cpLastModified: Long = 0,
 
     var cpClazzUid: Long = 0,

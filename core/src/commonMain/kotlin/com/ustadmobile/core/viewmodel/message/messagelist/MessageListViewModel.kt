@@ -12,11 +12,11 @@ import com.ustadmobile.core.util.ext.whenSubscribed
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.UstadListViewModel
 import com.ustadmobile.core.viewmodel.person.list.EmptyPagingSource
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Message
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -127,7 +127,7 @@ class MessageListViewModel(
                     messageSenderPersonUid = activeUserPersonUid,
                     messageText = _uiState.value.newMessageText.trim(),
                     messageToPersonUid = otherPersonUid,
-                    messageTimestamp = systemTimeInMillis(),
+                    messageTimestamp = getSystemTimeInMillis(),
                 )
             )
 
@@ -147,4 +147,3 @@ class MessageListViewModel(
     }
 
 }
-

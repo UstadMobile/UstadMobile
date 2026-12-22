@@ -2,17 +2,13 @@ package com.ustadmobile.core.db.dao
 
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Query
 import androidx.room.Update
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.PersonPicture
 import kotlinx.coroutines.flow.Flow
 
 
-@DoorDao
-@Repository
-expect abstract class PersonPictureDao : BaseDao<PersonPicture>, ImageDao {
+abstract class PersonPictureDao : BaseDao<PersonPicture>, ImageDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     abstract suspend fun upsert(personPicture: PersonPicture)
@@ -25,7 +21,6 @@ expect abstract class PersonPictureDao : BaseDao<PersonPicture>, ImageDao {
          """)
     abstract suspend fun findByPersonUidAsync(personUid: Long): PersonPicture?
 
-    @HttpAccessible
     @Query("""
          SELECT * 
            FROM PersonPicture 

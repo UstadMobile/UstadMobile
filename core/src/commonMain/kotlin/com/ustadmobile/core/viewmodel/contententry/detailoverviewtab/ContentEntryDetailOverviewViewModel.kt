@@ -27,7 +27,7 @@ import com.ustadmobile.core.util.ext.localFirstThenRepoIfNull
 import com.ustadmobile.core.util.ext.onActiveLearningSpace
 import com.ustadmobile.core.viewmodel.clazz.launchSetTitleFromClazzUid
 import com.ustadmobile.core.viewmodel.contententry.list.ContentEntryListViewModel
-import com.ustadmobile.door.entities.NodeIdAndAuth
+import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.lib.db.composites.ContentEntryAndDetail
 import com.ustadmobile.lib.db.composites.ContentEntryImportJobProgress
 import com.ustadmobile.lib.db.composites.OfflineItemAndState
@@ -178,7 +178,7 @@ class ContentEntryDetailOverviewViewModel(
                         val parentTitle = if(parentEntryUid == ContentEntryListViewModel.LIBRARY_ROOT_CONTENT_ENTRY_UID) {
                             systemImpl.getString(MR.strings.library)
                         }else {
-                            activeRepoWithFallback.localFirstThenRepoIfNull { db ->
+                            activeDataLayer.localFirstThenRepoIfNull { db ->
                                 db.contentEntryDao().findTitleByUidAsync(parentEntryUid)
                             }
                         }
@@ -308,7 +308,7 @@ class ContentEntryDetailOverviewViewModel(
                 loadingState = LoadingUiState.INDETERMINATE
                 Napier.d("ContentEntryDetailOverviewViewModel: onClickOpen launched")
                 _uiState.update { it.copy(openButtonEnabled = false) }
-                val latestContentEntryVersion = activeRepoWithFallback.localFirstThenRepoIfNull {
+                val latestContentEntryVersion = activeDataLayer.localFirstThenRepoIfNull {
                     it.contentEntryVersionDao().findLatestVersionUidByContentEntryUidEntity(entityUidArg)
                 }
 

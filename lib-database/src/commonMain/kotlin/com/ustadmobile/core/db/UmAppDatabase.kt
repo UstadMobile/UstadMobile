@@ -1,107 +1,24 @@
 package com.ustadmobile.core.db
 
-import com.ustadmobile.door.annotation.DoorDatabase
 import com.ustadmobile.core.db.dao.*
 import com.ustadmobile.core.db.dao.xapi.ActivityEntityDao
 import com.ustadmobile.core.db.dao.xapi.ActivityExtensionDao
 import com.ustadmobile.core.db.dao.xapi.ActivityInteractionDao
+import com.ustadmobile.core.db.dao.xapi.ActivityLangMapEntryDao
 import com.ustadmobile.core.db.dao.xapi.ActorDao
 import com.ustadmobile.core.db.dao.xapi.GroupMemberActorJoinDao
+import com.ustadmobile.core.db.dao.xapi.StateDeleteCommandDao
+import com.ustadmobile.core.db.dao.xapi.StateEntityDao
+import com.ustadmobile.core.db.dao.xapi.StatementContextActivityJoinDao
 import com.ustadmobile.core.db.dao.xapi.StatementDao
+import com.ustadmobile.core.db.dao.xapi.StatementEntityJsonDao
 import com.ustadmobile.core.db.dao.xapi.VerbDao
 import com.ustadmobile.core.db.dao.xapi.VerbLangMapEntryDao
-import com.ustadmobile.door.SyncNode
-import com.ustadmobile.door.entities.*
-import com.ustadmobile.door.room.RoomDatabase
-import com.ustadmobile.lib.db.entities.*
-import com.ustadmobile.lib.db.entities.xapi.ActorEntity
-import com.ustadmobile.lib.db.entities.xapi.GroupMemberActorJoin
-import com.ustadmobile.lib.db.entities.xapi.StatementEntity
-import com.ustadmobile.lib.db.entities.xapi.VerbEntity
-import com.ustadmobile.lib.db.entities.xapi.VerbLangMapEntry
-import com.ustadmobile.lib.db.entities.xapi.ActivityEntity
-import com.ustadmobile.lib.db.entities.xapi.ActivityInteractionEntity
-import com.ustadmobile.lib.db.entities.xapi.ActivityLangMapEntry
-import com.ustadmobile.core.db.dao.xapi.ActivityLangMapEntryDao
-import com.ustadmobile.core.db.dao.xapi.StateDeleteCommandDao
-import com.ustadmobile.lib.db.entities.xapi.StateDeleteCommand
-import com.ustadmobile.core.db.dao.xapi.StateEntityDao
-import com.ustadmobile.lib.db.entities.xapi.StatementContextActivityJoin
-import com.ustadmobile.core.db.dao.xapi.StatementContextActivityJoinDao
-import com.ustadmobile.core.db.dao.xapi.StatementEntityJsonDao
 import com.ustadmobile.core.db.dao.xapi.XapiSessionEntityDao
-import com.ustadmobile.lib.db.entities.xapi.ActivityExtensionEntity
-import com.ustadmobile.lib.db.entities.xapi.StateEntity
-import com.ustadmobile.lib.db.entities.xapi.StatementEntityJson
-import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity
 
-@DoorDatabase(entities = [
-    ClazzLog::class, ClazzLogAttendanceRecord::class,
-    Schedule::class, HolidayCalendar::class, Holiday::class,
-    Person::class,
-    Clazz::class, ClazzEnrolment::class, LeavingReason::class,ClazzInvite::class,
-    ContentEntry::class, ContentEntryContentCategoryJoin::class, ContentEntryParentChildJoin::class,
-    ContentEntryRelatedEntryJoin::class, ContentCategorySchema::class, ContentCategory::class,
-    Language::class, LanguageVariant::class,
-    PersonAuth::class,
-    PersonGroup::class, PersonGroupMember::class,
-    PersonPicture::class,
-    VerbEntity::class, ActivityEntity::class, StatementEntity::class,
-    ActorEntity::class,
-    SyncNode::class,
-    Comments::class,
-    Report::class,
-    Site::class,
-    SiteTerms::class,
-    PersonParentJoin::class,
-    ScopedGrant::class,
-    ErrorReport::class,
-    ClazzAssignment::class,  CourseAssignmentSubmission::class,
-    CourseAssignmentSubmissionFile::class, CourseAssignmentMark::class,
-    PeerReviewerAllocation::class,
-    PersonAuth2::class,
-    UserSession::class,
-    ContentJob::class, ContentEntryImportJob::class, CourseBlock::class, CourseTerminology::class,
-    CourseGroupSet::class, CourseGroupMember::class,
-    ContentEntryPicture::class,
-    ActivityInteractionEntity::class,
-    CoursePicture::class,
-    DiscussionPost::class,
-    ExternalAppPermission::class,
-    Message::class,
-    StudentResult::class,
-    ContentEntryVersion::class,
-    TransferJob::class,
-    TransferJobItem::class,
-    CacheLockJoin::class,
-    OfflineItem::class,
-    OfflineItemPendingTransferJob::class,
-    DeletedItem::class,
-    EnrolmentRequest::class,
-    CoursePermission::class,
-    SystemPermission::class,
-    CourseBlockPicture::class,
-    ContentEntryPicture2::class,
-    TransferJobError::class,
-    VerbLangMapEntry::class,
-    GroupMemberActorJoin::class,
-    ActivityLangMapEntry::class,
-    ActivityExtensionEntity::class,
-    StatementContextActivityJoin::class,
-    XapiSessionEntity::class,
-    StatementEntityJson::class,
-    PersonPasskey::class,
-    StateEntity::class,
-    StateDeleteCommand::class,
+abstract class UmAppDatabase {
 
-    //Door entities
-    OutgoingReplication::class,
-    ReplicationOperation::class,
-    PendingRepositorySession::class,
-    DoorNode::class,
-
-], version = 207)
-expect abstract class UmAppDatabase : RoomDatabase {
+    abstract val databaseDialect: DatabaseDialect
 
     abstract fun personDao(): PersonDao
 
@@ -171,8 +88,6 @@ expect abstract class UmAppDatabase : RoomDatabase {
 
     abstract fun commentsDao(): CommentsDao
 
-    abstract fun syncNodeDao(): SyncNodeDao
-
     abstract fun siteDao(): SiteDao
 
     abstract fun siteTermsDao(): SiteTermsDao
@@ -202,8 +117,6 @@ expect abstract class UmAppDatabase : RoomDatabase {
     abstract fun externalAppPermissionDao(): ExternalAppPermissionDao
 
     abstract fun contentEntryVersionDao(): ContentEntryVersionDao
-
-    abstract fun outgoingReplicationDao(): OutgoingReplicationDao
 
     abstract fun transferJobDao(): TransferJobDao
 

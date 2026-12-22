@@ -7,7 +7,6 @@ import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.util.ext.require
 import com.ustadmobile.core.viewmodel.UstadViewModel
 import com.ustadmobile.core.viewmodel.contententry.subtitleedit.SubtitleEditViewModel
-import com.ustadmobile.door.DoorUri
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -47,7 +46,7 @@ class GetSubtitleViewModel(
         viewModelScope.launch {
             try {
                 val subtitleTrack = getSubtitleTrackUseCase(
-                    subtitleTrackUri = DoorUri.parse(savedStateHandle.require(SubtitleEditViewModel.ARG_URI)),
+                    subtitleTrackUri = savedStateHandle.require(SubtitleEditViewModel.ARG_URI),
                     filename = savedStateHandle.require(SubtitleEditViewModel.ARG_FILENAME),
                 )
 

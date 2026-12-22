@@ -5,7 +5,7 @@ import com.ustadmobile.core.domain.blob.upload.BlobUploadClientUseCaseJvm
 import com.ustadmobile.core.domain.upload.ChunkedUploadClientUseCaseKtorImpl
 import com.ustadmobile.core.io.ext.readSha256
 import com.ustadmobile.core.util.ext.encodeBase64
-import com.ustadmobile.door.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.util.test.ext.newFileFromResource
 import kotlinx.coroutines.runBlocking
 import kotlinx.io.files.Path
@@ -61,7 +61,7 @@ class SaveLocalUrisAsBlobsUseCaseJvmIntegrationTest : AbstractSaveLocalUrisInteg
 
         val blobsToSave = listOf(
             SaveLocalUrisAsBlobsUseCase.SaveLocalUriAsBlobItem(
-                localUri = pdfFile.toDoorUri().toString(),
+                localUri = pdfFile.toUriString(),
                 entityUid = 42,
                 tableId = 1,
                 deleteLocalUriAfterSave = true,

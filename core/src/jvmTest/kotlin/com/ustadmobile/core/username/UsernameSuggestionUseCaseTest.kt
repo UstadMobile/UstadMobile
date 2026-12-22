@@ -1,13 +1,12 @@
 package com.ustadmobile.core.username
 
-import com.ustadmobile.door.entities.NodeIdAndAuth
+import com.ustadmobile.core.db.NodeIdAndAuth
 
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.filterusername.FilterUsernameUseCase
 import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.ext.use
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.randomUuid
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.core.util.uuid.randomUuidAsString
 import com.ustadmobile.lib.db.entities.Person
 import kotlinx.coroutines.runBlocking
 import org.junit.Test
@@ -20,7 +19,7 @@ class UsernameSuggestionUseCaseTest {
         inputName: String,
         expectedUsername: String,
     ) {
-        val nodeIdAndAuth = NodeIdAndAuth(Random.nextLong(), randomUuid().toString())
+        val nodeIdAndAuth = NodeIdAndAuth(Random.nextLong(), randomUuidAsString())
         DatabaseBuilder.databaseBuilder(
             UmAppDatabase::class,
             "jdbc:sqlite::memory:",

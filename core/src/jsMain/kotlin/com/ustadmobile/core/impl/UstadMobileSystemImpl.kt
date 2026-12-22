@@ -3,7 +3,6 @@ package com.ustadmobile.core.impl
 import com.russhwolf.settings.Settings
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
 import kotlin.js.Date
-import com.ustadmobile.door.DoorUri
 import dev.icerock.moko.resources.PluralsResource
 import dev.icerock.moko.resources.StringResource
 import dev.icerock.moko.resources.format
@@ -77,14 +76,14 @@ actual open class UstadMobileSystemImpl(
 
     override fun openFileInDefaultViewer(
         context: Any,
-        doorUri: DoorUri,
+        uri: String,
         mimeType: String?,
         fileName: String?,
     ) {
         val aElement = document.createElement("a") as HTMLAnchorElement
         GlobalScope.launch {
             aElement.asDynamic().style.display = "none"
-            aElement.href = doorUri.toString()
+            aElement.href = uri
             fileName?.also { aElement.download = it }
             aElement.click()
         }

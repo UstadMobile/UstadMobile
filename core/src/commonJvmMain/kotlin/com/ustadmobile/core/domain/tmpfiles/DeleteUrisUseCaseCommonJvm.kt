@@ -1,7 +1,7 @@
 package com.ustadmobile.core.domain.tmpfiles
 
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toFile
+import com.ustadmobile.core.io.ext.parseKmpUriStringToFile
+
 import io.github.aakira.napier.Napier
 
 class DeleteUrisUseCaseCommonJvm(
@@ -12,7 +12,7 @@ class DeleteUrisUseCaseCommonJvm(
         uris.forEach {
             if(!onlyIfTemp || isTempFileCheckerUseCase(it)) {
                 Napier.d { "DeleteUrisUseCase: delete $it" }
-                DoorUri.parse(it).toFile().delete()
+                it.parseKmpUriStringToFile().delete()
             }
         }
     }

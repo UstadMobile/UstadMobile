@@ -6,13 +6,8 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import app.cash.paging.PagingSource
-import com.ustadmobile.door.annotation.DoorDao
-import com.ustadmobile.door.annotation.Repository
 import com.ustadmobile.core.db.UNSET_DISTANT_FUTURE
 import com.ustadmobile.core.db.dao.xapi.StatementDao
-import com.ustadmobile.door.annotation.HttpAccessible
-import com.ustadmobile.door.annotation.HttpServerFunctionCall
-import com.ustadmobile.door.annotation.HttpServerFunctionParam
 import com.ustadmobile.lib.db.composites.CourseBlockAndGradebookDisplayDetails
 import com.ustadmobile.lib.db.composites.CourseBlockAndAssignment
 import com.ustadmobile.lib.db.composites.CourseBlockAndDisplayDetails
@@ -22,9 +17,7 @@ import com.ustadmobile.lib.db.composites.CourseBlockUidAndClazzUid
 import com.ustadmobile.lib.db.entities.*
 import kotlinx.coroutines.flow.Flow
 
-@Repository
-@DoorDao
-expect abstract class CourseBlockDao : BaseDao<CourseBlock>, OneToManyJoinDao<CourseBlock> {
+abstract class CourseBlockDao : BaseDao<CourseBlock>, OneToManyJoinDao<CourseBlock> {
 
     @Query("SELECT * FROM CourseBlock WHERE cbUid = :uid")
     abstract suspend fun findByUidAsync(uid: Long): CourseBlock?
@@ -45,15 +38,9 @@ expect abstract class CourseBlockDao : BaseDao<CourseBlock>, OneToManyJoinDao<Co
     abstract suspend fun replaceListAsync(list: List<CourseBlock>)
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("SELECT * FROM CourseBlock WHERE cbUid = :uid")
     abstract fun findByUidAsyncAsFlow(uid: Long): Flow<CourseBlock?>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT CourseBlock.*, CourseBlockPicture.*
           FROM CourseBlock
@@ -63,22 +50,6 @@ expect abstract class CourseBlockDao : BaseDao<CourseBlock>, OneToManyJoinDao<Co
     """)
     abstract fun findByUidWithPictureAsFlow(uid: Long): Flow<CourseBlockAndPicture?>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findAllCourseBlockByClazzUidAsync",
-                functionArgs = arrayOf(
-                    //Include inactive when fetching from server to ensure local db gets updated
-                    HttpServerFunctionParam(
-                        name = "includeInactive",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true"
-                    )
-                )
-            )
-        )
-    )
     @Query("""
         SELECT CourseBlock.*, Assignment.*, Entry.*, Language.*, CourseBlockPicture.*,
                (SELECT CourseGroupSet.cgsName
@@ -114,36 +85,6 @@ expect abstract class CourseBlockDao : BaseDao<CourseBlock>, OneToManyJoinDao<Co
      * Note: no need to pull enrolment entities: this is always used after a permission check that
      * would pull those entities
      */
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findAllCourseBlockByClazzUidAsFlow",
-                functionArgs = arrayOf(
-                    //When pulling over HTTP include inactive entities to ensure it gets updated on client db
-                    HttpServerFunctionParam(
-                        name = "includeInactive",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    ),
-                    HttpServerFunctionParam(
-                        name = "includeHidden",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    ),
-                    HttpServerFunctionParam(
-                        name = "hideUntilFilterTime",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "${UNSET_DISTANT_FUTURE}L",
-                    ),
-                )
-            ),
-            HttpServerFunctionCall(
-                functionName = "findStatusStatementsForStudentByClazzUid",
-                functionDao = StatementDao::class,
-            )
-        )
-    )
     @Query("""
         SELECT CourseBlock.*, ContentEntry.*, CourseBlockPicture.*, ContentEntryPicture2.*
           FROM CourseBlock
@@ -184,36 +125,6 @@ expect abstract class CourseBlockDao : BaseDao<CourseBlock>, OneToManyJoinDao<Co
         source version will be kept for one more version to prevent backward compatibility issues,
         after which it will be removed.
     """)
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findAllCourseBlockByClazzUidAsPagingSource",
-                functionArgs = arrayOf(
-                    //When pulling over HTTP include inactive entities to ensure it gets updated on client db
-                    HttpServerFunctionParam(
-                        name = "includeInactive",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    ),
-                    HttpServerFunctionParam(
-                        name = "includeHidden",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    ),
-                    HttpServerFunctionParam(
-                        name = "hideUntilFilterTime",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "${UNSET_DISTANT_FUTURE}L",
-                    ),
-                )
-            ),
-            HttpServerFunctionCall(
-                functionName = "findStatusStatementsForStudentByClazzUid",
-                functionDao = StatementDao::class,
-            )
-        )
-    )
     @Query("""
         SELECT CourseBlock.*, ContentEntry.*, CourseBlockPicture.*, ContentEntryPicture2.*,
                CourseBlock.cbUid NOT IN(:collapseList) AS expanded
@@ -267,9 +178,6 @@ expect abstract class CourseBlockDao : BaseDao<CourseBlock>, OneToManyJoinDao<Co
     """)
     abstract fun getTitleByAssignmentUid(assignmentUid: Long) : Flow<String?>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT CourseBlock.*
           FROM CourseBlock
@@ -278,12 +186,6 @@ expect abstract class CourseBlockDao : BaseDao<CourseBlock>, OneToManyJoinDao<Co
     abstract fun findByUidAsFlow(courseBlockUid: Long): Flow<CourseBlock?>
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("findCourseBlockByDiscussionPostUid")
-        )
-    )
     @Query("""
         SELECT COALESCE(CourseBlock.cbUid, 0) AS courseBlockUid,
                COALESCE(CourseBlock.cbClazzUid, 0) AS clazzUid
@@ -319,9 +221,6 @@ expect abstract class CourseBlockDao : BaseDao<CourseBlock>, OneToManyJoinDao<Co
         courseBlockUid: Long
     ): Long
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-    )
     @Query("""
         SELECT ClazzAssignment.*, CourseBlock.* 
           FROM ClazzAssignment
@@ -334,9 +233,6 @@ expect abstract class CourseBlockDao : BaseDao<CourseBlock>, OneToManyJoinDao<Co
         assignmentUid: Long
     ): Flow<CourseBlockAndAssignment?>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     /**
      * Find a CourseBlock using a sourcedId to search by
      */
@@ -358,7 +254,6 @@ expect abstract class CourseBlockDao : BaseDao<CourseBlock>, OneToManyJoinDao<Co
     """)
     abstract suspend fun findByClazzUid(clazzUid: Long): List<CourseBlock>
 
-    @HttpAccessible
     @Query("""
         SELECT CourseBlock.*, ContentEntry.*, CourseBlockPicture.*, ContentEntryPicture2.*
           FROM CourseBlock

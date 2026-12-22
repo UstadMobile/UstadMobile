@@ -3,7 +3,7 @@ package com.ustadmobile.core.domain.compress.list
 import com.ustadmobile.core.domain.compress.CompressParams
 import com.ustadmobile.core.domain.compress.CompressResult
 import com.ustadmobile.core.domain.compress.video.CompressVideoUseCase
-import com.ustadmobile.core.io.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.libcache.headers.FileMimeTypeHelperImpl
 import kotlinx.coroutines.runBlocking
 import kotlinx.io.files.Path
@@ -59,7 +59,7 @@ class CompressListUseCaseTest {
             )
 
             verifyBlocking(mockVideoCompressor) {
-                invoke(eq(fileList.first().path.toDoorUri().toString()), anyOrNull(), eq(compressParam), anyOrNull())
+                invoke(eq(fileList.first().path.toUriString()), anyOrNull(), eq(compressParam), anyOrNull())
             }
 
             assertEquals(

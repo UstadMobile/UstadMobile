@@ -34,8 +34,7 @@ package com.ustadmobile.core.impl
 import com.russhwolf.settings.Settings
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
 import java.util.*
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.concurrentSafeMapOf
+import com.ustadmobile.libcache.util.concurrentSafeMapOf
 import dev.icerock.moko.resources.PluralsResource
 import dev.icerock.moko.resources.StringResource
 import dev.icerock.moko.resources.format
@@ -130,7 +129,7 @@ actual open class UstadMobileSystemImpl(
 
     override fun openFileInDefaultViewer(
         context: Any,
-        doorUri: DoorUri,
+        uri: String,
         mimeType: String?,
         fileName: String?
     ) {

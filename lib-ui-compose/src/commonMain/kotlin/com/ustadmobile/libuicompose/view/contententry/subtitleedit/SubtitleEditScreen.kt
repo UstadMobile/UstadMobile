@@ -15,6 +15,8 @@ import com.ustadmobile.core.viewmodel.contententry.subtitleedit.SubtitleEditView
 import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
 import kotlinx.coroutines.Dispatchers
 import com.ustadmobile.core.MR
+import com.ustadmobile.core.language
+import com.ustadmobile.core.title
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
 import dev.icerock.moko.resources.compose.stringResource
 

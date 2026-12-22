@@ -2,11 +2,6 @@ package com.ustadmobile.lib.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.ReplicateEntity
-import com.ustadmobile.door.annotation.ReplicateEtag
-import com.ustadmobile.door.annotation.ReplicateLastModified
-import com.ustadmobile.door.annotation.Trigger
-import com.ustadmobile.door.annotation.Triggers
 import kotlinx.serialization.Serializable
 
 
@@ -27,22 +22,6 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 @Entity
-@ReplicateEntity(
-    tableId = StudentResult.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
-@Triggers(
-    arrayOf(
-        Trigger(
-            name = "studentresult_remote_insert",
-            order = Trigger.Order.INSTEAD_OF,
-            on = Trigger.On.RECEIVEVIEW,
-            events = [Trigger.Event.INSERT],
-            conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-            sqlStatements = [ TRIGGER_UPSERT ],
-        )
-    )
-)
 data class StudentResult(
     @PrimaryKey
     var srUid: Long = 0,
@@ -125,8 +104,6 @@ data class StudentResult(
 
     var srScoreDate: Long = 0,
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var srLastModified: Long = 0,
 
     /**

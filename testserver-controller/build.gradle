@@ -34,7 +34,6 @@ dependencies {
     implementation libs.xmlutil.serialization.jvm
     implementation libs.kotlinx.serialization
     implementation libs.postgresql
-    implementation libs.door.runtime
     implementation libs.okhttp
 
     testImplementation libs.junit

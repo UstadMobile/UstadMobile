@@ -3,7 +3,7 @@ package com.ustadmobile.lib.rest.domain.learningspace
 import com.ustadmobile.centralappconfigdb.sqlite.CentralAppConfigDb
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.xxhashkmp.XXStringHasher
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.ihttp.ktorserver.clientUrl
 import io.github.aakira.napier.Napier
 import io.ktor.http.CacheControl
@@ -35,7 +35,7 @@ fun Route.SystemConfigScriptRoute(
 
             val (learningSpaceExists, registrationAllowed) = if (learningSpace != null) {
                 val di: DI by closestDI()
-                val db: UmAppDatabase by di.on(call).instance(tag = DoorTag.TAG_DB)
+                val db: UmAppDatabase by di.on(call).instance(tag = DatabaseTag.TAG_DB)
                 val isRegistrationAllowed = db.siteDao().getSiteAsync()?.registrationAllowed
                 Pair(true, isRegistrationAllowed ?: false)
             } else {
