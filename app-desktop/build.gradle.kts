@@ -107,8 +107,6 @@ dependencies {
     implementation(libs.napier)
     implementation(libs.javaffmpeg)
 
-    implementation(libs.moko.resources)
-    implementation(libs.moko.resources.compose)
     implementation(libs.precompose)
     implementation(libs.precompose.viewmodel)
     implementation(libs.libphonenumber.google)

@@ -5,7 +5,8 @@ plugins {
     alias(libs.plugins.serialization)
     alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.maven.publish)
-    alias(libs.plugins.moko.resources.plugin)
+    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.composeCompiler)
 }
 
 group rootProject.group
@@ -71,7 +72,7 @@ kotlin {
 
         commonMain {
             dependencies {
-                api libs.moko.resources
+                api compose.components.resources
                 implementation kotlin('stdlib-common')
                 implementation libs.kotlinx.serialization
                 api libs.ktor.client.core
@@ -107,6 +108,8 @@ kotlin {
             dependsOn commonMain
 
             dependencies {
+                implementation compose.runtime
+                api compose.components.resources
                 implementation kotlin('stdlib-common')
                 implementation project(":lib-database")
                 implementation libs.openeel.thriftyhttp.cache
@@ -122,6 +125,8 @@ kotlin {
                 implementation libs.nanohttpd
                 implementation libs.nanohttpd.nanolets
                 implementation libs.lz4.pure.java
+                implementation libs.jsoup
+                implementation libs.jspecify
             }
         }
 
@@ -311,7 +316,7 @@ publishing {
 }
 
 
-multiplatformResources {
-    resourcesPackage.set("com.ustadmobile.core")
-    iosBaseLocalizationRegion = "en"
+compose.resources {
+    publicResClass = true
+    packageOfResClass = "com.ustadmobile.core.generated.resources"
 }

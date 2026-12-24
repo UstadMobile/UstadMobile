@@ -31,6 +31,9 @@
 
 package com.ustadmobile.core.impl
 
+import org.jetbrains.compose.resources.PluralStringResource
+import org.jetbrains.compose.resources.StringResource
+
 
 /**
  * SystemImpl provides system methods for tasks such as copying files, reading
@@ -55,6 +58,20 @@ expect open class UstadMobileSystemImpl: UstadMobileSystemCommon {
     @Deprecated("This is replaced with using the navigation controller")
     override fun go(viewName: String, args: Map<String, String?>, context: Any, flags: Int,
                     ustadGoOptions: UstadGoOptions)
+
+    override fun getString(stringResource: StringResource): String
+    override fun formatString(
+        stringResource: StringResource,
+        vararg args: Any
+    ): String
+
+    override fun formatPlural(pluralsResource: PluralStringResource, number: Int): String
+    override fun openFileInDefaultViewer(
+        context: Any,
+        uri: String,
+        mimeType: String?,
+        fileName: String?
+    )
 
     /**
      * Return absolute path of the application setup file. Asynchronous.

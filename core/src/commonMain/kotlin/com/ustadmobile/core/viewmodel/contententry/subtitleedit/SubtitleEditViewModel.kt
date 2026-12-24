@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.kodein.di.DI
 import org.kodein.di.instance
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
 
 data class SubtitleEditUiState(
@@ -42,9 +42,9 @@ class SubtitleEditViewModel(
     init {
         _appUiState.update {
             it.copy(
-                title = systemImpl.getString(MR.strings.edit_subtitles),
+                title = systemImpl.getString(Res.string.edit_subtitles),
                 actionBarButtonState = ActionBarButtonUiState(
-                    text = systemImpl.getString(MR.strings.done),
+                    text = systemImpl.getString(Res.string.done),
                     onClick = this::onClickDone
                 )
             )

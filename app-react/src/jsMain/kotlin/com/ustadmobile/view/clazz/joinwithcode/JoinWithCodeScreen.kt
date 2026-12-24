@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazz.joinwithcode
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.clazz.joinwithcode.JoinWithCodeUiState
@@ -56,12 +56,12 @@ private val JoinWithCodeScreenComponent2 = FC<JoinWithCodeScreenProps> { props -
             spacing = responsive(8.px)
 
             Typography {
-                + strings[MR.strings.join_code_instructions]
+                + strings[Res.string.join_code_instructions]
             }
 
             TextField {
                 value = props.uiState.code
-                label = ReactNode(strings[MR.strings.invite_code] + "*")
+                label = ReactNode(strings[Res.string.invite_code] + "*")
                 id = "course_code"
                 error = props.uiState.codeError != null
                 disabled = !props.uiState.fieldsEnabled
@@ -69,7 +69,7 @@ private val JoinWithCodeScreenComponent2 = FC<JoinWithCodeScreenProps> { props -
                     props.onCodeValueChange(it)
                 }
                 helperText = ReactNode(
-                    props.uiState.codeError ?: strings[MR.strings.required]
+                    props.uiState.codeError ?: strings[Res.string.required]
                 )
                 onKeyUp = {
                     if(it.key == "Enter") {
@@ -83,7 +83,7 @@ private val JoinWithCodeScreenComponent2 = FC<JoinWithCodeScreenProps> { props -
                 onClick = { props.onClickDone() }
                 variant = ButtonVariant.contained
                 disabled = !props.uiState.fieldsEnabled
-                + strings[MR.strings.submit]
+                + strings[Res.string.submit]
             }
         }
     }

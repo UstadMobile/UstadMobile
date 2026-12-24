@@ -13,7 +13,7 @@ import mui.system.StackDirection
 import mui.system.responsive
 import mui.system.sx
 import react.*
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
@@ -56,7 +56,7 @@ private val SignUpEnterUsernamePasswordComponent2 = FC<SignUpEnterUsernamePasswo
             UstadPasswordTextField {
                 id = "password"
                 value = props.uiState.password ?: ""
-                label = ReactNode(strings[MR.strings.password])
+                label = ReactNode(strings[Res.string.password])
                 onTextChange = {
                     props.onPasswordValueChange(it)
                 }
@@ -74,7 +74,7 @@ private val SignUpEnterUsernamePasswordComponent2 = FC<SignUpEnterUsernamePasswo
                 id = "signup_button"
                 onClick = { props.onClickSignUp() }
                 variant = ButtonVariant.contained
-                + strings[MR.strings.signup].uppercase()
+                + strings[Res.string.signup].uppercase()
             }
         }
     }

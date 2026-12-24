@@ -11,7 +11,7 @@ import mui.system.Stack
 import mui.system.StackDirection
 import react.FC
 import react.Props
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.viewmodel.clazzassignment.peerreviewerallocationedit.PeerReviewerAllocationEditViewModel
 import com.ustadmobile.hooks.useUstadViewModel
@@ -45,7 +45,7 @@ val PeerReviewerAllocationEditComponent2 = FC<PeerReviewerAllocationEditProps>{ 
                 onClick = { props.onAssignRandomReviewerClick() }
                 variant = ButtonVariant.contained
 
-                + strings[MR.strings.assign_random_reviewers]
+                + strings[Res.string.assign_random_reviewers]
             }
 
             props.uiState.submitterListWithAllocations.forEach { submitter ->
@@ -74,7 +74,7 @@ val PeerReviewerAllocationEditComponent2 = FC<PeerReviewerAllocationEditProps>{ 
                                 sx {
                                     backgroundColor = Color(theme.palette.background.default)
                                 }
-                                +strings.format(MR.strings.reviewer, (index + 1))
+                                +strings.format(Res.string.reviewer, (index + 1))
                             }
 
                             Select {
@@ -92,7 +92,7 @@ val PeerReviewerAllocationEditComponent2 = FC<PeerReviewerAllocationEditProps>{ 
 
                                 MenuItem {
                                     value = "0"
-                                    + "(${strings[MR.strings.unassigned]})"
+                                    + "(${strings[Res.string.unassigned]})"
                                 }
 
 

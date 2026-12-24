@@ -14,11 +14,11 @@ import com.ustadmobile.core.viewmodel.contententry.subtitleedit.SubtitleEditUiSt
 import com.ustadmobile.core.viewmodel.contententry.subtitleedit.SubtitleEditViewModel
 import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
 import kotlinx.coroutines.Dispatchers
-import com.ustadmobile.core.MR
-import com.ustadmobile.core.language
-import com.ustadmobile.core.title
+import com.ustadmobile.core.generated.resources.*
+import com.ustadmobile.core.generated.resources.language
+import com.ustadmobile.core.generated.resources.title
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun SubtitleEditScreen(
@@ -50,13 +50,13 @@ fun SubtitleEditScreen(
                     )
                 )
             },
-            label = { Text(stringResource(MR.strings.title)) }
+            label = { Text(stringResource(Res.string.title)) }
         )
 
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth().defaultItemPadding().testTag("language"),
             value = uiState.entity?.langCode ?: "",
-            label = { Text(stringResource(MR.strings.language)) },
+            label = { Text(stringResource(Res.string.language)) },
             onValueChange = {
                 onEntityChanged(
                     uiState.entity?.copy(

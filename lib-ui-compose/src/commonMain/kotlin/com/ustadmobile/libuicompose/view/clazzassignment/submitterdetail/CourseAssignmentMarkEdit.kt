@@ -14,12 +14,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.ustadmobile.lib.db.entities.CourseAssignmentMark
-import dev.icerock.moko.resources.StringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.StringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import com.ustadmobile.libuicompose.components.UstadNumberTextField
-import dev.icerock.moko.resources.compose.stringResource
-import dev.icerock.moko.resources.compose.stringResource as mrStringResource
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.stringResource as mrStringResource
 
 @Composable
 fun CourseAssignmentMarkEdit(
@@ -41,7 +41,7 @@ fun CourseAssignmentMarkEdit(
                 .testTag("mark_comment")
                 .padding(vertical = 8.dp, horizontal = 16.dp)
                 .fillMaxWidth(),
-            label = { Text(mrStringResource(MR.strings.mark_comment)) },
+            label = { Text(mrStringResource(Res.string.mark_comment)) },
             value = draftMark.camMarkerComment ?: "",
             onValueChange = {
                 onChangeDraftMark(draftMark.shallowCopy {
@@ -56,7 +56,7 @@ fun CourseAssignmentMarkEdit(
         ) {
             UstadNumberTextField(
                 value = draftMark.camMark,
-                label = { Text(mrStringResource(MR.strings.mark) + "*") },
+                label = { Text(mrStringResource(Res.string.mark) + "*") },
                 modifier = Modifier
                     .weight(1f)
                     .testTag("mark")
@@ -75,7 +75,7 @@ fun CourseAssignmentMarkEdit(
                     )
                 },
                 supportingText = {
-                    Text(scoreError ?: stringResource(MR.strings.required))
+                    Text(scoreError ?: stringResource(Res.string.required))
                 }
             )
 

@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.account.list
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.account.UserSessionWithPersonAndLearningSpace
 import com.ustadmobile.core.db.UmAppDataLayer
@@ -117,9 +117,9 @@ class AccountListViewModel(
             userAccountIconVisible = false,
             navigationVisible = false,
             title = if (savedStateHandle[UstadListViewModel.ARG_LISTMODE] == ListViewMode.PICKER.mode) {
-                systemImpl.getString(MR.strings.select_account)
+                systemImpl.getString(Res.string.select_account)
             } else {
-                systemImpl.getString(MR.strings.accounts)
+                systemImpl.getString(Res.string.accounts)
             }
         )
         _uiState.update { prev ->

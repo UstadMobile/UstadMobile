@@ -14,7 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.person.child.AddChildProfilesUiState
 import com.ustadmobile.core.viewmodel.person.child.AddChildProfilesViewModel
 import com.ustadmobile.lib.db.entities.Person
@@ -22,7 +22,7 @@ import com.ustadmobile.libuicompose.components.UstadAddListItem
 import com.ustadmobile.libuicompose.components.UstadLazyColumn
 import com.ustadmobile.libuicompose.components.UstadPersonAvatar
 import com.ustadmobile.libuicompose.view.person.addaccount.ParentAndChildrenProfileSelectionDialog
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 import java.util.UUID
@@ -45,7 +45,7 @@ fun AddChildProfilesScreen(viewModel: AddChildProfilesViewModel) {
             onDismissRequest = viewModel::onDismissLangDialog,
 
             ) {
-            Text(text = stringResource(MR.strings.which_profile_do_you_want_to_start), modifier = Modifier.padding(16.dp))
+            Text(text = stringResource(Res.string.which_profile_do_you_want_to_start), modifier = Modifier.padding(16.dp))
             uiState.personAndChildrenList.forEach { profile ->
                 ListItem(modifier = Modifier.clickable { viewModel.onProfileSelected(profile) },
                     headlineContent = { Text(profile.fullName()) },)
@@ -67,7 +67,7 @@ fun AddChildProfilesScreen(
     ) {
         item(key = "add_account") {
             UstadAddListItem(
-                text = stringResource(MR.strings.child_profile),
+                text = stringResource(Res.string.child_profile),
                 icon = Icons.Default.Add,
                 onClickAdd = { onClickAddChild() },
             )

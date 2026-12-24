@@ -20,7 +20,7 @@ import react.create
 import react.dom.html.ReactHTML
 import mui.icons.material.Error as ErrorIcon
 import mui.icons.material.Clear as ClearIcon
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.util.UMFileUtil
 import com.ustadmobile.mui.components.ThemeContext
 import mui.material.IconButton
@@ -82,7 +82,7 @@ val CourseAssignmentSubmissionFileListItem = FC<CourseAssignmentSubmissionFileLi
                                     fontSize = SvgIconSize.small
                                 }
 
-                                +strings[MR.strings.upload_failed]
+                                +strings[Res.string.upload_failed]
                             }
                         }
                     }
@@ -95,9 +95,9 @@ val CourseAssignmentSubmissionFileListItem = FC<CourseAssignmentSubmissionFileLi
 
         secondaryAction = onRemoveVal?.let { onRemoveFn ->
             Tooltip.create {
-                title = ReactNode(strings[MR.strings.remove])
+                title = ReactNode(strings[Res.string.remove])
                 IconButton {
-                    ariaLabel = strings[MR.strings.remove]
+                    ariaLabel = strings[Res.string.remove]
                     onClick = {
                         onRemoveFn(props.file)
                     }

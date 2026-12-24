@@ -14,11 +14,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.clazz.invitevialink.ClazzInviteViaLinkUiState
 import com.ustadmobile.core.viewmodel.clazz.invitevialink.ClazzInviteViaLinkViewModel
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 
 
 @Composable
@@ -46,7 +46,7 @@ fun ClazzInviteViaLinkScreen(
     )  {
 
         Text(
-            stringResource(MR.strings.invite_link_desc),
+            stringResource(Res.string.invite_link_desc),
             modifier = Modifier.defaultItemPadding(),
         )
 
@@ -65,7 +65,7 @@ fun ClazzInviteViaLinkScreen(
                 modifier = Modifier.padding(horizontal = 8.dp),
                 onClick = onClickCopyLink,
             ){
-                Text(stringResource(MR.strings.copy_link))
+                Text(stringResource(Res.string.copy_link))
             }
 
             if(uiState.showShareLinkButton) {
@@ -73,7 +73,7 @@ fun ClazzInviteViaLinkScreen(
                     modifier = Modifier.padding(horizontal = 8.dp),
                     onClick = onClickShareLink
                 ) {
-                    Text(stringResource(MR.strings.share_link))
+                    Text(stringResource(Res.string.share_link))
                 }
             }
         }

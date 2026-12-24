@@ -7,7 +7,7 @@ import com.ustadmobile.core.viewmodel.DetailViewModel
 import com.ustadmobile.core.viewmodel.systempermission.SystemPermissionConstants
 import com.ustadmobile.core.viewmodel.systempermission.personHasSystemPermissionAsFlowForUser
 import com.ustadmobile.lib.db.entities.SystemPermission
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.kodein.di.DI
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.FabUiState
 import com.ustadmobile.core.viewmodel.systempermission.edit.SystemPermissionEditViewModel
 import kotlinx.coroutines.flow.collectLatest
@@ -56,7 +56,7 @@ class SystemPermissionDetailViewModel(
         _appUiState.update {
             prev -> prev.copy(
                 fabState = FabUiState(
-                    text = systemImpl.getString(MR.strings.edit),
+                    text = systemImpl.getString(Res.string.edit),
                     onClick = this@SystemPermissionDetailViewModel::onClickEdit,
                     icon = FabUiState.FabIcon.EDIT,
                 )

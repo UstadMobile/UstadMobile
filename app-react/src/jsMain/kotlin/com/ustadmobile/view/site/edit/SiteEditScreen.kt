@@ -1,6 +1,6 @@
 package com.ustadmobile.view.site.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.UstadMobileSystemCommon
@@ -47,7 +47,7 @@ val SiteEditComponent2 = FC<SiteEditProps> { props ->
             UstadTextField {
                 value = props.uiState.site?.siteName ?: ""
                 id = "site_name"
-                label = ReactNode(strings[MR.strings.name_key] + "*")
+                label = ReactNode(strings[Res.string.name_key] + "*")
                 error = props.uiState.siteNameError != null
                 disabled = !props.uiState.fieldsEnabled
                 onTextChange = {
@@ -57,11 +57,11 @@ val SiteEditComponent2 = FC<SiteEditProps> { props ->
                         }
                     )
                 }
-                helperText = ReactNode(props.uiState.siteNameError ?: strings[MR.strings.required])
+                helperText = ReactNode(props.uiState.siteNameError ?: strings[Res.string.required])
             }
 
             UstadSwitchField {
-                label = strings[MR.strings.guest_login_enabled]
+                label = strings[Res.string.guest_login_enabled]
                 checked = props.uiState.site?.guestLogin ?: false
                 enabled = props.uiState.fieldsEnabled
                 id = "guest_login_enabled"
@@ -75,7 +75,7 @@ val SiteEditComponent2 = FC<SiteEditProps> { props ->
             }
 
             UstadSwitchField {
-                label = strings[MR.strings.registration_allowed]
+                label = strings[Res.string.registration_allowed]
                 checked = props.uiState.site?.registrationAllowed ?: false
                 enabled = props.uiState.fieldsEnabled
                 id = "registration_allowed"
@@ -90,7 +90,7 @@ val SiteEditComponent2 = FC<SiteEditProps> { props ->
             }
 
             UstadEditHeader {
-                + strings[MR.strings.terms_and_policies]
+                + strings[Res.string.terms_and_policies]
             }
 
             UstadLanguageSelect {
@@ -99,14 +99,14 @@ val SiteEditComponent2 = FC<SiteEditProps> { props ->
                 onItemSelected = props.onChangeTermsLanguage
                 fullWidth = true
                 id = "terms_lang_select"
-                label = ReactNode(strings[MR.strings.language])
+                label = ReactNode(strings[Res.string.language])
                 disabled = !props.uiState.fieldsEnabled
             }
 
             ReactQuill {
                 value = props.uiState.currentSiteTermsHtml ?: ""
                 id = "terms_html_edit"
-                placeholder = strings[MR.strings.terms_and_policies]
+                placeholder = strings[Res.string.terms_and_policies]
                 onChange = props.onChangeTermsHtml
             }
         }

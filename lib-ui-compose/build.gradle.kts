@@ -6,7 +6,6 @@ plugins {
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
-    alias(libs.plugins.moko.resources.plugin)
 }
 
 //Roughly as per compose multiplatform template
@@ -36,6 +35,7 @@ kotlin {
          commonMain.dependencies {
                 api(project(":core"))
                 api(project(":lib-database"))
+                api(project(":lib-util"))
                 api(compose.runtime)
                 api(compose.foundation)
                 api(compose.animation)
@@ -45,8 +45,6 @@ kotlin {
                 api(compose.components.resources)
                 api(libs.kodein.di)
                 api(libs.kodein.di.compose)
-                api(libs.moko.resources)
-                api(libs.moko.resources.compose)
                 api(libs.paging.multiplatform.common)
                 api(libs.paging.multiplatform.compose)
                 implementation(libs.chiptextfield)
@@ -71,7 +69,7 @@ kotlin {
                 implementation(libs.volley)
                 implementation(libs.aztec)
 
-                implementation(libs.credentials.androidx)
+            implementation(libs.credentials.androidx)
                 implementation(libs.credentialsplay)
                 implementation(libs.android.material)
                 implementation(libs.libphonenumber.android)
@@ -109,8 +107,3 @@ kotlin {
 
 }
 
-
-multiplatformResources {
-    resourcesPackage.set("com.ustadmobile.libuicompose")
-    iosBaseLocalizationRegion.set("en")
-}

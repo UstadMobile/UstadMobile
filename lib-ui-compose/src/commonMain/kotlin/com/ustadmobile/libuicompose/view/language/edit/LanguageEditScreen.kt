@@ -12,8 +12,8 @@ import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.viewmodel.LanguageEditUiState
 import com.ustadmobile.lib.db.entities.Language
 import com.ustadmobile.libuicompose.components.UstadInputFieldLayout
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
 
@@ -35,7 +35,7 @@ fun LanguageEditScreen(
                 value = uiState.language?.name ?: "",
                 modifier = Modifier.testTag("lang_name").fillMaxWidth(),
                 label = {
-                    Text(stringResource(MR.strings.name_key))
+                    Text(stringResource(Res.string.name_key))
                 },
                 isError = uiState.languageNameError != null,
                 enabled = uiState.fieldsEnabled,
@@ -55,7 +55,7 @@ fun LanguageEditScreen(
                 modifier = Modifier.testTag("two_letter_code").fillMaxWidth(),
                 value = uiState.language?.iso_639_1_standard ?: "",
                 label = {
-                    Text(stringResource(MR.strings.two_letter_code))
+                    Text(stringResource(Res.string.two_letter_code))
                 },
                 isError = uiState.twoLettersCodeError != null,
                 enabled = uiState.fieldsEnabled,
@@ -75,7 +75,7 @@ fun LanguageEditScreen(
                 modifier = Modifier.testTag("three_letter_code").fillMaxWidth(),
                 value = uiState.language?.iso_639_2_standard ?: "",
                 label = {
-                    Text(stringResource(MR.strings.three_letter_code))
+                    Text(stringResource(Res.string.three_letter_code))
                 },
                 isError = uiState.threeLettersCodeError != null,
                 enabled = uiState.fieldsEnabled,

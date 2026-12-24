@@ -6,7 +6,7 @@ import com.ustadmobile.hooks.useUstadViewModel
 import com.ustadmobile.core.hooks.useStringProvider
 import react.FC
 import react.Props
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.mui.components.UstadStandardContainer
 import com.ustadmobile.view.components.virtuallist.VirtualList
@@ -46,7 +46,7 @@ val LearningSpaceListComponent2 = FC<LearningSpaceListScreenProps> { props ->
                     }
 
                     ListItemText {
-                        primary = ReactNode(strings[MR.strings.enter_link_manually])
+                        primary = ReactNode(strings[Res.string.enter_link_manually])
 
                     }
                 }

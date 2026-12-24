@@ -12,11 +12,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.signup.OtherSignUpOptionSelectionUiState
 import com.ustadmobile.core.viewmodel.signup.OtherSignUpOptionSelectionViewModel
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
@@ -56,12 +56,12 @@ fun OtherSignUpOptionSelectionScreen(
                         leadingContent = {},
                         headlineContent = {
                             Text(
-                                text = stringResource(MR.strings.create_passkey_for_faster_and_easier_signin),
+                                text = stringResource(Res.string.create_passkey_for_faster_and_easier_signin),
                             )
                         },
                         supportingContent = {
                             Text(
-                                text = stringResource(MR.strings.with_passkeys_no_complex_passwords_needed),
+                                text = stringResource(Res.string.with_passkeys_no_complex_passwords_needed),
                             )
                         },
 
@@ -72,7 +72,7 @@ fun OtherSignUpOptionSelectionScreen(
                 onClick = onclickSignUpWithPasskey,
                 modifier = Modifier.fillMaxWidth().defaultItemPadding()
             ) {
-                Text(stringResource(MR.strings.signup_with_passkey))
+                Text(stringResource(Res.string.signup_with_passkey))
             }
         }
 
@@ -82,14 +82,14 @@ fun OtherSignUpOptionSelectionScreen(
             onClick = onclickSignUpWithUsernameAdPassword,
             modifier = Modifier.fillMaxWidth().defaultItemPadding()
         ) {
-            Text(stringResource(MR.strings.create_username_and_password))
+            Text(stringResource(Res.string.create_username_and_password))
         }
         if (uiState.showCreateLocaleAccount) {
             OutlinedButton(
                 onClick = onClickCreateLocalAccount,
                 modifier = Modifier.fillMaxWidth().defaultItemPadding()
             ) {
-                Text(stringResource(MR.strings.create_local_account))
+                Text(stringResource(Res.string.create_local_account))
             }
         }
     }

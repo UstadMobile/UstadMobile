@@ -1123,4 +1123,44 @@
     <string name="gradebook">Дафтарчаи баҳоҳо</string>
     <string name="full_screen">Экрани пурра</string>
     <string name="decrease_text_size">Андозаи матнро кам кунед</string>
+
+    <plurals name="number_of_attempts">
+        <item quantity="one">%1$d кушиш</item>
+        <item quantity="other"/>
+    </plurals>
+
+    <plurals name="duration_hours">
+        <item quantity="one">%1$d соат</item>
+        <item quantity="other"/>
+    </plurals>
+
+    <plurals name="duration_minutes">
+        <item quantity="one">%1$d дақиқа</item>
+        <item quantity="other"/>
+    </plurals>
+
+    <plurals name="duration_seconds">
+        <item quantity="one">%1$d сония</item>
+        <item quantity="other"/>
+    </plurals>
+
+    <plurals name="items_selected">
+        <item quantity="one">%1$d secs</item>
+        <item quantity="other"/>
+    </plurals>
+
+    <plurals name="items_deleted">
+        <item quantity="one">%1$d ашё нест карда шуд</item>
+        <item quantity="other"></item>
+    </plurals>
+
+    <plurals name="items_restored">
+        <item quantity="one">%1$d ашё барқарор карда шуд</item>
+        <item quantity="other"></item>
+    </plurals>
+
+    <plurals name="are_you_sure_you_want_to_permanently_delete">
+        <item quantity="one">Шумо мутмаин ҳастед, ки мехоҳед %1$d ашёро ба таври доимӣ нест кунед?</item>
+        <item quantity="other"></item>
+    </plurals>
 </resources>

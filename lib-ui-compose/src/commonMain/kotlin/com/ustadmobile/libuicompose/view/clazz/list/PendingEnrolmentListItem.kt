@@ -20,12 +20,12 @@ import androidx.compose.ui.unit.dp
 import com.ustadmobile.lib.db.composites.EnrolmentRequestAndCoursePic
 import com.ustadmobile.libuicompose.components.UstadTooltipBox
 import com.ustadmobile.libuicompose.util.rememberDayOrDate
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import java.text.DateFormat
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.lib.db.entities.EnrolmentRequest
 import com.ustadmobile.libuicompose.view.clazz.CourseImage
 
@@ -73,14 +73,14 @@ fun PendingEnrolmentListItem(
         },
         trailingContent = {
             UstadTooltipBox(
-                tooltipText = stringResource(MR.strings.cancel)
+                tooltipText = stringResource(Res.string.cancel)
             ) {
                 IconButton(
                     onClick = {
                         request.enrolmentRequest?.also(onClickCancel)
                     }
                 ) {
-                    Icon(Icons.Default.Close, contentDescription = stringResource(MR.strings.cancel))
+                    Icon(Icons.Default.Close, contentDescription = stringResource(Res.string.cancel))
                 }
             }
         }

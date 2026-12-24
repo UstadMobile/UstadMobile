@@ -17,8 +17,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
-import com.ustadmobile.core.MR
-import dev.icerock.moko.resources.compose.stringResource
+import com.ustadmobile.core.generated.resources.*
+import org.jetbrains.compose.resources.stringResource
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -96,7 +96,7 @@ actual fun UstadImageSelectButton(
 
         val content: @Composable () -> Unit = {
             Icon(
-                Icons.Default.AddAPhoto, contentDescription = stringResource(MR.strings.add)
+                Icons.Default.AddAPhoto, contentDescription = stringResource(Res.string.add)
             )
         }
 
@@ -129,7 +129,7 @@ actual fun UstadImageSelectButton(
                         galleryLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                     },
                     headlineContent = {
-                        Text(stringResource(MR.strings.select_picture_from_gallery))
+                        Text(stringResource(Res.string.select_picture_from_gallery))
                     }
                 )
 
@@ -139,7 +139,7 @@ actual fun UstadImageSelectButton(
                         fileLauncher.launch(arrayOf("image/*"))
                     },
                     headlineContent = {
-                        Text(stringResource(MR.strings.select_picture_from_files))
+                        Text(stringResource(Res.string.select_picture_from_files))
                     }
                 )
 
@@ -160,7 +160,7 @@ actual fun UstadImageSelectButton(
 
                     },
                     headlineContent = {
-                        Text(stringResource(MR.strings.take_new_photo_from_camera))
+                        Text(stringResource(Res.string.take_new_photo_from_camera))
                     }
                 )
 
@@ -171,7 +171,7 @@ actual fun UstadImageSelectButton(
                             onImageUriChanged(null)
                         },
                         headlineContent = {
-                            Text(stringResource(MR.strings.remove_picture))
+                            Text(stringResource(Res.string.remove_picture))
                         }
                     )
                 }

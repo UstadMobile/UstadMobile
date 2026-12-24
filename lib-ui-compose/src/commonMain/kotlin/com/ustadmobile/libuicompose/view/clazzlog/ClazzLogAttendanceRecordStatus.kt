@@ -5,10 +5,10 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Schedule
 import com.ustadmobile.lib.db.entities.ClazzLogAttendanceRecord
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 
 val ATTENDANCE_STATUS_MAP = mapOf(
-    ClazzLogAttendanceRecord.STATUS_ATTENDED to Pair(Icons.Default.Check, MR.strings.present),
-    ClazzLogAttendanceRecord.STATUS_ABSENT to Pair(Icons.Default.Close, MR.strings.absent),
-    ClazzLogAttendanceRecord.STATUS_PARTIAL to Pair(Icons.Default.Schedule, MR.strings.partial),
+    ClazzLogAttendanceRecord.STATUS_ATTENDED to Pair(Icons.Default.Check, Res.string.present),
+    ClazzLogAttendanceRecord.STATUS_ABSENT to Pair(Icons.Default.Close, Res.string.absent),
+    ClazzLogAttendanceRecord.STATUS_PARTIAL to Pair(Icons.Default.Schedule, Res.string.partial),
 )

@@ -9,12 +9,13 @@ import androidx.compose.material.ListItem
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import com.ustadmobile.core.generated.resources.Res
+import com.ustadmobile.core.generated.resources.num_holidays
 import com.ustadmobile.core.viewmodel.HolidayCalendarListUiState
 import com.ustadmobile.lib.db.entities.HolidayCalendarWithNumEntries
 import com.ustadmobile.port.android.util.ext.defaultScreenPadding
-import com.ustadmobile.core.R as CR
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
@@ -40,7 +41,7 @@ fun HolidayCalendarListScreen(
                     Text(text = holidayCalendar.umCalendarName ?: "")
                 },
                 secondaryText = {
-                    Text(text = stringResource(id = CR.string.num_holidays, holidayCalendar.numEntries))
+                    Text(text = stringResource(Res.string.num_holidays, holidayCalendar.numEntries))
                 }
             )
         }

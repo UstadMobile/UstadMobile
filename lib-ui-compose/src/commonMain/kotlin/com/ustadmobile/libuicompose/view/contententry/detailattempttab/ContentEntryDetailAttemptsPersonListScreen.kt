@@ -12,7 +12,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.util.SortOrderOption
 import com.ustadmobile.core.util.ext.capitalizeFirstLetter
@@ -30,7 +30,7 @@ import com.ustadmobile.libuicompose.components.ustadPagedItems
 import com.ustadmobile.libuicompose.paging.rememberDoorRepositoryPager
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
 import com.ustadmobile.libuicompose.util.rememberEmptyFlow
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.flow.Flow
 
 
@@ -60,9 +60,9 @@ fun ContentEntryDetailAttemptsPersonListScreen(
         rememberDoorRepositoryPager(uiState.attemptsPersonList, refreshCommandFlow)
 
     val attemptsPersonListItems = attemptsPersonListPager.lazyPagingItems
-    val attempts = stringResource(MR.strings.attempts)
-    val percentageScoreLabel = stringResource(MR.strings.content_score).capitalizeFirstLetter()
-    val progressLabel = stringResource(MR.strings.progress_key).capitalizeFirstLetter()
+    val attempts = stringResource(Res.string.attempts)
+    val percentageScoreLabel = stringResource(Res.string.content_score).capitalizeFirstLetter()
+    val progressLabel = stringResource(Res.string.progress_key).capitalizeFirstLetter()
 
     UstadLazyColumn(
         modifier = Modifier.fillMaxSize()

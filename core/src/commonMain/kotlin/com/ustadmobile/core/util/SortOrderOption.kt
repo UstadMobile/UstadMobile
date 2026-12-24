@@ -1,10 +1,10 @@
 package com.ustadmobile.core.util
 
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 
 data class SortOrderOption(
     /**
-     * MR.strings.constant for the field to be sorted by e.g. MR.strings.firstNames
+     * Res.string.constant for the field to be sorted by e.g. Res.string.firstNames
      */
     val fieldMessageId: StringResource,
 

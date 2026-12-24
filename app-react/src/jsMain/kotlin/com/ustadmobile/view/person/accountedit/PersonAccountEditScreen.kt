@@ -1,6 +1,6 @@
 package com.ustadmobile.view.person.accountedit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.filterusername.FilterUsernameUseCase
 import com.ustadmobile.core.domain.validateusername.ValidateUsernameUseCase
 import com.ustadmobile.core.hooks.collectAsState
@@ -39,8 +39,8 @@ val PersonAccountEditComponent2 = FC<PersonAccountEditScreenProps> { props ->
                 UstadTextField {
                     id = "username"
                     value = props.uiState.personAccount?.username ?: ""
-                    label = ReactNode(strings[MR.strings.username] + "*")
-                    helperText = ReactNode(props.uiState.usernameError ?: strings[MR.strings.required])
+                    label = ReactNode(strings[Res.string.username] + "*")
+                    helperText = ReactNode(props.uiState.usernameError ?: strings[Res.string.required])
                     error = props.uiState.usernameError != null
                     disabled = !props.uiState.fieldsEnabled
                     onKeyDown = { event ->
@@ -63,8 +63,8 @@ val PersonAccountEditComponent2 = FC<PersonAccountEditScreenProps> { props ->
                 UstadPasswordTextField {
                     id = "currentpassword"
                     value = props.uiState.personAccount?.currentPassword ?: ""
-                    label = ReactNode(strings[MR.strings.current_password] + "*")
-                    helperText = ReactNode(props.uiState.currentPasswordError ?: strings[MR.strings.required])
+                    label = ReactNode(strings[Res.string.current_password] + "*")
+                    helperText = ReactNode(props.uiState.currentPasswordError ?: strings[Res.string.required])
                     error = props.uiState.currentPasswordError != null
                     disabled = !props.uiState.fieldsEnabled
                     onTextChange = {
@@ -80,9 +80,9 @@ val PersonAccountEditComponent2 = FC<PersonAccountEditScreenProps> { props ->
             UstadPasswordTextField {
                 id = "newpassword"
                 value = props.uiState.personAccount?.newPassword
-                label = ReactNode(strings[MR.strings.new_password] + "*")
+                label = ReactNode(strings[Res.string.new_password] + "*")
                 error = props.uiState.newPasswordError != null
-                helperText = ReactNode(props.uiState.newPasswordError ?: strings[MR.strings.required])
+                helperText = ReactNode(props.uiState.newPasswordError ?: strings[Res.string.required])
                 disabled = !props.uiState.fieldsEnabled
                 onTextChange = {
                     props.onAccountChanged(

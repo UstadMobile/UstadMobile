@@ -35,7 +35,7 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import com.jcabi.manifests.Manifests
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.LearningSpaceScope
 import com.ustadmobile.core.domain.getversion.GetVersionUseCase
 import com.ustadmobile.core.domain.language.SetLanguageUseCaseJvm
@@ -53,7 +53,7 @@ import com.ustadmobile.libuicompose.theme.UstadAppTheme
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
 import com.ustadmobile.libuicompose.view.app.APP_TOP_LEVEL_NAV_ITEMS
 import com.ustadmobile.libuicompose.view.app.SizeClass
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import io.github.aakira.napier.DebugAntilog
 import io.github.aakira.napier.Napier
 import io.kamel.core.config.KamelConfig
@@ -299,7 +299,7 @@ fun main() {
                                                     horizontalAlignment = Alignment.Start
                                                 ) {
                                                     Text(
-                                                        text = "${stringResource(MR.strings.version)} $appVersion",
+                                                        text = "${stringResource(Res.string.version)} $appVersion",
                                                         style = MaterialTheme.typography.labelSmall,
                                                         modifier = Modifier.defaultItemPadding(bottom = 4.dp),
                                                     )
@@ -313,7 +313,7 @@ fun main() {
                                                                         URI("https://www.ustadmobile.com/")
                                                                     )
                                                                 },
-                                                            text = stringResource(MR.strings.powered_by),
+                                                            text = stringResource(Res.string.powered_by),
                                                             style = MaterialTheme.typography.labelSmall,
                                                             color = Color.Blue,
                                                             textDecoration = TextDecoration.Underline,

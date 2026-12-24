@@ -18,7 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.siteenterlink.LearningSpaceEnterLinkUiState
 import com.ustadmobile.core.viewmodel.siteenterlink.LearningSpaceEnterLinkViewModel
 import com.ustadmobile.libuicompose.components.UstadErrorText
@@ -26,7 +26,7 @@ import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
 import com.ustadmobile.libuicompose.images.UstadImage
 import com.ustadmobile.libuicompose.images.ustadAppImagePainter
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
@@ -68,7 +68,7 @@ fun LearningSpaceEnterLinkScreen(
         Spacer(Modifier.height(8.dp))
 
         Text(
-            stringResource(MR.strings.please_enter_the_linK),
+            stringResource(Res.string.please_enter_the_linK),
             modifier = Modifier.defaultItemPadding()
         )
 
@@ -79,7 +79,7 @@ fun LearningSpaceEnterLinkScreen(
                 .testTag("site_link")
                 ,
             value = uiState.siteLink,
-            label = { Text(stringResource(MR.strings.site_link)) },
+            label = { Text(stringResource(Res.string.site_link)) },
             onValueChange = {
                 onEditTextValueChange(it)
             },
@@ -109,7 +109,7 @@ fun LearningSpaceEnterLinkScreen(
                 .defaultItemPadding()
                 .fillMaxWidth(),
         ) {
-            Text(stringResource(MR.strings.next))
+            Text(stringResource(Res.string.next))
         }
 
         Spacer(modifier = Modifier.height(16.dp))

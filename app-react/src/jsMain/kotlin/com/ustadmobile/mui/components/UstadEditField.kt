@@ -1,6 +1,6 @@
 package com.ustadmobile.mui.components
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.util.MS_PER_HOUR
 import com.ustadmobile.core.util.MS_PER_MIN
@@ -141,7 +141,7 @@ val UstadTextEditField = FC<UstadEditFieldProps> { props ->
                 endAdornment = InputAdornment.create {
                     position = InputAdornmentPosition.end
                     IconButton {
-                        ariaLabel = strings[MR.strings.toggle_visibility]
+                        ariaLabel = strings[Res.string.toggle_visibility]
                         onClick = {
                             passwordVisible = !passwordVisible
                         }

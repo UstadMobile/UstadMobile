@@ -13,7 +13,7 @@ import react.create
 import mui.icons.material.KeyboardArrowUp
 import mui.icons.material.KeyboardArrowDown
 import react.dom.aria.ariaLabel
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.clazz.blockTypeStringResource
 import com.ustadmobile.core.viewmodel.contententry.contentTypeStringResource
@@ -147,9 +147,9 @@ val ClazzDetailOverviewCourseBlockListItem = FC<ClazzDetailOverviewCourseBlockLi
                 if(props.courseBlock?.courseBlock?.cbType == CourseBlock.BLOCK_MODULE_TYPE) {
                     Tooltip {
                         val labelText = if(props.expanded != false) {
-                            strings[MR.strings.collapse]
+                            strings[Res.string.collapse]
                         }else {
-                            strings[MR.strings.expand]
+                            strings[Res.string.expand]
                         }
 
                         title = ReactNode(labelText)

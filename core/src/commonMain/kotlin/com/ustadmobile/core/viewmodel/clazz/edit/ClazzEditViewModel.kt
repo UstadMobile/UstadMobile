@@ -3,7 +3,7 @@ package com.ustadmobile.core.viewmodel.clazz.edit
 import com.ustadmobile.core.db.dao.deactivateByUids
 import com.ustadmobile.core.domain.courseblockupdate.AddOrUpdateCourseBlockUseCase
 import com.ustadmobile.core.domain.courseblockupdate.UpdateCourseBlocksOnReorderOrCommitUseCase
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.db.UmAppDataLayer
 import com.ustadmobile.core.domain.blob.savepicture.EnqueueSavePictureUseCase
@@ -49,6 +49,7 @@ import org.kodein.di.DI
 import org.kodein.di.instance
 import io.github.aakira.napier.Napier
 import org.kodein.di.direct
+import kotlin.time.Instant
 
 @Serializable
 data class ClazzEditUiState(
@@ -141,8 +142,8 @@ class ClazzEditViewModel(
 
     init {
 
-        val title = createEditTitle(MR.strings.add_a_new_course,
-            if (clazzAction == ClazzAction.COPY) MR.strings.copy_course else MR.strings.edit_course)
+        val title = createEditTitle(Res.string.add_a_new_course,
+            if (clazzAction == ClazzAction.COPY) Res.string.copy_course else Res.string.edit_course)
 
         _appUiState.update {
             AppUiState(
@@ -355,7 +356,7 @@ class ClazzEditViewModel(
                     loadingState = LoadingUiState.NOT_LOADING,
                     actionBarButtonState = ActionBarButtonUiState(
                         visible = true,
-                        text = systemImpl.getString(MR.strings.save),
+                        text = systemImpl.getString(Res.string.save),
                         onClick = this@ClazzEditViewModel::onClickSave
                     ),
                 )
@@ -437,7 +438,7 @@ class ClazzEditViewModel(
         navigateToEditHtml(
             currentValue = _uiState.value.entity?.clazzDesc,
             resultKey = RESULT_KEY_DESCRIPTION,
-            title = systemImpl.getString(MR.strings.description)
+            title = systemImpl.getString(Res.string.description)
         )
     }
 
@@ -507,7 +508,7 @@ class ClazzEditViewModel(
             Napier.d("onClickSave: clazzstarttime = 0")
             _uiState.update { prev ->
                 prev.copy(
-                    clazzStartDateError = systemImpl.getString(MR.strings.field_required_prompt)
+                    clazzStartDateError = systemImpl.getString(Res.string.field_required_prompt)
                 )
             }
         }
@@ -515,14 +516,14 @@ class ClazzEditViewModel(
         if(initEntity.clazzEndTime <= initEntity.clazzStartTime) {
             Napier.d("onClickSave: endbeforestart")
             _uiState.update { prev ->
-                prev.copy(clazzEndDateError = systemImpl.getString(MR.strings.end_is_before_start))
+                prev.copy(clazzEndDateError = systemImpl.getString(Res.string.end_is_before_start))
             }
         }
 
         if(initEntity.clazzName.isNullOrBlank()) {
             _uiState.update { prev ->
                 prev.copy(
-                    clazzNameError = systemImpl.getString(MR.strings.required)
+                    clazzNameError = systemImpl.getString(Res.string.required)
                 )
             }
         }
@@ -535,7 +536,7 @@ class ClazzEditViewModel(
         //Entity to save
         val entity = initEntity.shallowCopy {
             this.clazzName = clazzName?.trim()
-            clazzStartTime = Instant.fromEpochMilliseconds(initEntity.clazzStartTime)
+            clazzStartTime = kotlin.time.Instant.fromEpochMilliseconds(initEntity.clazzStartTime)
                 .toLocalMidnight(initEntity.effectiveTimeZone).toEpochMilliseconds()
 
             if(clazzEndTime != Long.MAX_VALUE){

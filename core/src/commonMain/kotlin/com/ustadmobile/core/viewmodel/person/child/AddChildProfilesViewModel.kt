@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.person.child
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.impl.UstadMobileSystemCommon
@@ -63,11 +63,11 @@ class AddChildProfilesViewModel(
         }
         _appUiState.update { prev ->
             prev.copy(
-                title = systemImpl.getString(MR.strings.add_child_profiles),
+                title = systemImpl.getString(Res.string.add_child_profiles),
                 hideBottomNavigation = true,
                 actionBarButtonState = ActionBarButtonUiState(
                     visible = true,
-                    text = systemImpl.getString(MR.strings.finish),
+                    text = systemImpl.getString(Res.string.finish),
                     onClick = this@AddChildProfilesViewModel::onClickFinish,
 
                     ),

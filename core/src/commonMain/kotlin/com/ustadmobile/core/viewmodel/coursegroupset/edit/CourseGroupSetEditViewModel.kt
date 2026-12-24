@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.coursegroupset.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
 import com.ustadmobile.core.impl.appstate.LoadingUiState
@@ -51,8 +51,8 @@ class CourseGroupSetEditViewModel(
         _appUiState.update { prev ->
             prev.copy(
                 title = createEditTitle(
-                    newEntityStringResource = MR.strings.add_new_groups,
-                    editEntityStringResource = MR.strings.edit_groups
+                    newEntityStringResource = Res.string.add_new_groups,
+                    editEntityStringResource = Res.string.edit_groups
                 ),
                 hideBottomNavigation = true,
                 loadingState = LoadingUiState.INDETERMINATE,
@@ -143,7 +143,7 @@ class CourseGroupSetEditViewModel(
                 prev.copy(
                     actionBarButtonState = ActionBarButtonUiState(
                         visible = true,
-                        text = systemImpl.getString(MR.strings.save),
+                        text = systemImpl.getString(Res.string.save),
                         enabled = true,
                         onClick = this@CourseGroupSetEditViewModel::onClickSave
                     ),
@@ -242,13 +242,13 @@ class CourseGroupSetEditViewModel(
 
         val hasInvalidAssignments = membersToSave.any { it.cgmGroupNumber > courseGroupSet.cgsTotalGroups }
         if(hasInvalidAssignments){
-            snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.error)))
+            snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.error)))
         }
 
         if(courseGroupSet.cgsName.isNullOrBlank()) {
             _uiState.update { prev ->
                 prev.copy(
-                    courseTitleError = systemImpl.getString(MR.strings.field_required_prompt)
+                    courseTitleError = systemImpl.getString(Res.string.field_required_prompt)
                 )
             }
         }
@@ -256,7 +256,7 @@ class CourseGroupSetEditViewModel(
         if(courseGroupSet.cgsTotalGroups < 1) {
             _uiState.update { prev ->
                 prev.copy(
-                    numOfGroupsError = systemImpl.getString(MR.strings.score_greater_than_zero)
+                    numOfGroupsError = systemImpl.getString(Res.string.score_greater_than_zero)
                 )
             }
         }

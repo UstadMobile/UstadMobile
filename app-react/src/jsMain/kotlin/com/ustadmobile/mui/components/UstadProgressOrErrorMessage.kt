@@ -1,6 +1,6 @@
 package com.ustadmobile.mui.components
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.util.UMFileUtil
 import com.ustadmobile.hooks.useMuiAppState
@@ -64,7 +64,7 @@ val UstadProgressOrErrorMessage = FC<UstadProgressOrErrorMessageProps> { props -
             Grid {
                 item = true
 
-                + "${strings[MR.strings.uploading]}: "
+                + "${strings[Res.string.uploading]}: "
 
                 props.processedBytes?.also {
                     + "${UMFileUtil.formatFileSizeMb(it)} /"

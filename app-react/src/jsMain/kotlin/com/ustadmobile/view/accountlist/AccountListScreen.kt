@@ -2,7 +2,7 @@ package com.ustadmobile.view.accountlist
 
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.account.UserSessionWithPersonAndLearningSpace
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.account.list.AccountListUiState
@@ -141,9 +141,9 @@ val AccountListItem = FC<AccountListItemProps> { props ->
             if (props.onDeleteListItemClick != null){
                 ListItemSecondaryAction{
                     Tooltip {
-                        title = ReactNode(strings[MR.strings.remove])
+                        title = ReactNode(strings[Res.string.remove])
                         IconButton {
-                            ariaLabel = strings[MR.strings.remove]
+                            ariaLabel = strings[Res.string.remove]
                             onClick = {
                                 props.onDeleteListItemClick?.invoke(props.account)
                             }
@@ -168,7 +168,7 @@ val AccountListComponent2 = FC<AccountListProps> { props ->
     val strings = useStringProvider()
 
     val versionStr = if(props.uiState.showPoweredBy) {
-        "${props.uiState.version} ${strings[MR.strings.powered_by]}"
+        "${props.uiState.version} ${strings[Res.string.powered_by]}"
     }else {
         props.uiState.version
     }
@@ -197,7 +197,7 @@ val AccountListComponent2 = FC<AccountListProps> { props ->
                             onClick = { props.onMyProfileClick() }
                             variant = ButtonVariant.outlined
                             disabled = !props.uiState.activeAccountButtonsEnabled
-                            + strings[MR.strings.my_profile].uppercase()
+                            + strings[Res.string.my_profile].uppercase()
                         }
                     }
 
@@ -207,7 +207,7 @@ val AccountListComponent2 = FC<AccountListProps> { props ->
                         onClick = { props.onLogoutClick() }
                         variant = ButtonVariant.outlined
                         disabled = !props.uiState.activeAccountButtonsEnabled
-                        + strings[MR.strings.logout].uppercase()
+                        + strings[Res.string.logout].uppercase()
                     }
                 }
 
@@ -232,7 +232,7 @@ val AccountListComponent2 = FC<AccountListProps> { props ->
                 }
 
                 UstadAddListItem {
-                    text = strings[MR.strings.add_another_account]
+                    text = strings[Res.string.add_another_account]
                     onClickAdd = props.onAddItem
                 }
             }
@@ -250,7 +250,7 @@ val AccountListComponent2 = FC<AccountListProps> { props ->
                     }
 
                     ListItemText{
-                        primary = ReactNode(strings[MR.strings.version])
+                        primary = ReactNode(strings[Res.string.version])
                         secondary = ReactNode(versionStr)
                     }
                 }
@@ -265,7 +265,7 @@ val AccountListComponent2 = FC<AccountListProps> { props ->
                     }
 
                     ListItemText {
-                        primary = ReactNode(strings[MR.strings.licenses])
+                        primary = ReactNode(strings[Res.string.licenses])
                     }
                 }
             }

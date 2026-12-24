@@ -3,12 +3,12 @@ package com.ustadmobile.core.impl
 import com.russhwolf.settings.Settings
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
 import com.ustadmobile.core.util.ext.dayStringResource
-import dev.icerock.moko.resources.StringResource
 import kotlinx.serialization.KSerializer
 import kotlin.js.JsName
 import com.ustadmobile.core.viewmodel.clazz.list.ClazzListViewModel
-import dev.icerock.moko.resources.PluralsResource
 import kotlinx.datetime.DayOfWeek
+import org.jetbrains.compose.resources.PluralStringResource
+import org.jetbrains.compose.resources.StringResource
 
 /**
  * Class has all the shared function across all supported platforms
@@ -111,7 +111,7 @@ abstract class UstadMobileSystemCommon(
         vararg args: Any
     ): String
 
-    abstract fun formatPlural(pluralsResource: PluralsResource, number: Int): String
+    abstract fun formatPlural(pluralsResource: PluralStringResource, number: Int): String
 
     fun getDayOfWeekStrings(): Map<DayOfWeek, String> = DayOfWeek.values().associateWith {
         getString(it.dayStringResource)

@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazzenrolment.clazzmemberlist
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.paging.RefreshCommand
@@ -152,8 +152,8 @@ private val ClazzMemberListScreenComponent2 = FC<ClazzMemberListScreenProps> { p
             item {
                 ListItem.create {
                     ListItemText {
-                        + (props.uiState.terminologyStrings?.get(MR.strings.teachers_literal)
-                            ?: strings[MR.strings.teachers_literal])
+                        + (props.uiState.terminologyStrings?.get(Res.string.teachers_literal)
+                            ?: strings[Res.string.teachers_literal])
                     }
                 }
             }
@@ -161,8 +161,8 @@ private val ClazzMemberListScreenComponent2 = FC<ClazzMemberListScreenProps> { p
             if (props.uiState.addTeacherVisible){
                 item {
                     UstadAddListItem.create {
-                        text = props.uiState.terminologyStrings?.get(MR.strings.add_a_teacher)
-                            ?: strings[MR.strings.add_a_teacher]
+                        text = props.uiState.terminologyStrings?.get(Res.string.add_a_teacher)
+                            ?: strings[Res.string.add_a_teacher]
                         enabled = props.uiState.fieldsEnabled
                         icon = PersonAddIcon.create()
                         onClickAdd = { props.onClickAddNewMember(ClazzEnrolment.ROLE_TEACHER) }
@@ -197,8 +197,8 @@ private val ClazzMemberListScreenComponent2 = FC<ClazzMemberListScreenProps> { p
             item {
                 ListItem.create {
                     ListItemText {
-                        + (props.uiState.terminologyStrings?.get(MR.strings.students)
-                            ?: strings[MR.strings.students])
+                        + (props.uiState.terminologyStrings?.get(Res.string.students)
+                            ?: strings[Res.string.students])
                     }
                 }
             }
@@ -206,8 +206,8 @@ private val ClazzMemberListScreenComponent2 = FC<ClazzMemberListScreenProps> { p
             if (props.uiState.addStudentVisible){
                 item {
                     UstadAddListItem.create {
-                        text = props.uiState.terminologyStrings?.get(MR.strings.add_a_student)
-                            ?: strings[MR.strings.add_a_student]
+                        text = props.uiState.terminologyStrings?.get(Res.string.add_a_student)
+                            ?: strings[Res.string.add_a_student]
                         enabled = props.uiState.fieldsEnabled
                         icon = PersonAddIcon.create()
                         onClickAdd = { props.onClickAddNewMember(ClazzEnrolment.ROLE_STUDENT) }
@@ -230,7 +230,7 @@ private val ClazzMemberListScreenComponent2 = FC<ClazzMemberListScreenProps> { p
                 item {
                     ListItem.create {
                         ListItemText {
-                            + strings[MR.strings.pending_requests]
+                            + strings[Res.string.pending_requests]
                         }
                     }
                 }
@@ -253,7 +253,7 @@ private val ClazzMemberListScreenComponent2 = FC<ClazzMemberListScreenProps> { p
                 item {
                     ListItem.create {
                         ListItemText {
-                            strings[MR.strings.pending_invites]
+                            strings[Res.string.pending_invites]
                         }
                     }
                 }
@@ -411,9 +411,9 @@ private val PendingStudentListItem = FC<PendingStudentListItemProps> { props ->
             direction = responsive(StackDirection.row)
 
             Tooltip {
-                title = ReactNode(strings[MR.strings.accept])
+                title = ReactNode(strings[Res.string.accept])
                 IconButton {
-                    ariaLabel = strings[MR.strings.accept]
+                    ariaLabel = strings[Res.string.accept]
                     onClick = {
                         props.request?.enrolmentRequest?.also { props.onClick(it, true) }
                     }
@@ -423,9 +423,9 @@ private val PendingStudentListItem = FC<PendingStudentListItemProps> { props ->
             }
 
             Tooltip {
-                title = ReactNode(strings[MR.strings.reject])
+                title = ReactNode(strings[Res.string.reject])
                 IconButton {
-                    ariaLabel = strings[MR.strings.reject]
+                    ariaLabel = strings[Res.string.reject]
 
                     onClick = {
                         props.request?.enrolmentRequest?.also { props.onClick(it, false) }
@@ -451,7 +451,7 @@ private val PendingInvitesListItem = FC<PendingInvitesListItemProps> { props ->
 
         ListItemText {
             primary = ReactNode(props.item?.inviteContact ?: "")
-            secondary = ReactNode(strings[MR.strings.expires] + expireTime)
+            secondary = ReactNode(strings[Res.string.expires] + expireTime)
 
         }
 
@@ -486,7 +486,7 @@ private val PendingInvitesListItem = FC<PendingInvitesListItemProps> { props ->
                         overflowAnchor = null
                     }
 
-                    +strings[MR.strings.resend]
+                    +strings[Res.string.resend]
                 }
                 MenuItem {
                     onClick = {
@@ -494,7 +494,7 @@ private val PendingInvitesListItem = FC<PendingInvitesListItemProps> { props ->
                         overflowAnchor = null
                     }
 
-                    +strings[MR.strings.revoke]
+                    +strings[Res.string.revoke]
                 }
             }
         }

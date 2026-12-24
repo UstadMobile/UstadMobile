@@ -23,11 +23,11 @@ import androidx.compose.ui.unit.dp
 import com.dokar.chiptextfield.Chip
 import com.dokar.chiptextfield.m3.OutlinedChipTextField
 import com.dokar.chiptextfield.rememberChipTextFieldState
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.clazz.inviteviacontact.ClazzInviteViaContactUiState
 import com.ustadmobile.core.viewmodel.clazz.inviteviacontact.ClazzInviteViaContactViewModel
 import com.ustadmobile.libuicompose.components.UstadContactPickButton
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.LaunchedEffect
@@ -109,7 +109,7 @@ fun ClazzInviteViaContactScreen(
             chipStyle = ChipTextFieldDefaults.chipStyle(shape = RoundedCornerShape(20.dp)),
             textStyle = MaterialTheme.typography.bodySmall,
             chipLeadingIcon = { chip -> Avatar(chip, modifier = Modifier) },
-            label = { Text(text = stringResource(MR.strings.add_username_email_phone)) },
+            label = { Text(text = stringResource(Res.string.add_username_email_phone)) },
             chipHorizontalSpacing = 8.dp,
             chipVerticalSpacing = 10.dp,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),

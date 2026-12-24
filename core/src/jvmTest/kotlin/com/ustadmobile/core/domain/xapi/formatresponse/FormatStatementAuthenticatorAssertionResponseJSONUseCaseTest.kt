@@ -12,7 +12,7 @@ import kotlinx.coroutines.runBlocking
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.xxhashkmp.commonjvmimpl.XXHasher64FactoryCommonJvm
 import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
@@ -152,7 +152,7 @@ class FormatStatementAuthenticatorAssertionResponseJSONUseCaseTest {
         assertFormattedResponseForStatement(
             statementResourcePath = "/com/ustadmobile/core/domain/xapi/true-false-response-statement.json",
             expectedResponseValidator = {
-                assertEquals(MR.strings.true_key, it.stringResource)
+                assertEquals(Res.string.true_key, it.stringResource)
             }
         )
     }

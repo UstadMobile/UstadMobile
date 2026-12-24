@@ -18,12 +18,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.deleteditem.delItemContentTypeStringResource
 import com.ustadmobile.lib.db.entities.DeletedItem
 import com.ustadmobile.libuicompose.components.UstadTooltipBox
 import com.ustadmobile.libuicompose.util.rememberFormattedDateTime
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.datetime.TimeZone
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -49,12 +49,12 @@ fun DeletedItemListItem(
         supportingContent = {
             FlowRow {
                 deletedItem?.delItemContentTypeStringResource?.also {
-                    Text("${stringResource(MR.strings.type)}: ${stringResource(it)}")
+                    Text("${stringResource(Res.string.type)}: ${stringResource(it)}")
                 }
 
                 Spacer(Modifier.width(8.dp))
 
-                Text("${stringResource(MR.strings.deleted)}: $deletedTime")
+                Text("${stringResource(Res.string.deleted)}: $deletedTime")
             }
         },
         leadingContent = {
@@ -67,7 +67,7 @@ fun DeletedItemListItem(
         trailingContent = {
             Row {
                 UstadTooltipBox(
-                    tooltipText = stringResource(MR.strings.restore)
+                    tooltipText = stringResource(Res.string.restore)
                 ) {
                     IconButton(
                         onClick = {
@@ -76,13 +76,13 @@ fun DeletedItemListItem(
                     ) {
                         Icon(
                             Icons.Default.Restore,
-                            contentDescription = stringResource(MR.strings.restore)
+                            contentDescription = stringResource(Res.string.restore)
                         )
                     }
                 }
 
                 UstadTooltipBox(
-                    tooltipText = stringResource(MR.strings.delete_permanently)
+                    tooltipText = stringResource(Res.string.delete_permanently)
                 ) {
                     IconButton(
                         onClick = {
@@ -91,7 +91,7 @@ fun DeletedItemListItem(
                     ) {
                         Icon(
                             Icons.Default.DeleteForever,
-                            contentDescription = stringResource(MR.strings.delete_permanently)
+                            contentDescription = stringResource(Res.string.delete_permanently)
                         )
                     }
                 }

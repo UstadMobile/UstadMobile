@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.serialization.builtins.ListSerializer
 import org.kodein.di.DI
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.peerreviewallocation.UpdatePeerReviewAllocationUseCase
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
 import com.ustadmobile.core.util.ext.onActiveLearningSpace
@@ -80,7 +80,7 @@ class PeerReviewerAllocationEditViewModel(
 
     init {
         _appUiState.update { prev ->
-            prev.copy(title = systemImpl.getString(MR.strings.assign_reviewers))
+            prev.copy(title = systemImpl.getString(Res.string.assign_reviewers))
         }
 
         viewModelScope.launch {
@@ -100,7 +100,7 @@ class PeerReviewerAllocationEditViewModel(
                             clazzUid = clazzUid,
                             groupSetUid = groupUid,
                             date = getSystemTimeInMillis(),
-                            groupStr = systemImpl.getString(MR.strings.group)
+                            groupStr = systemImpl.getString(Res.string.group)
                         )
 
                     Napier.d("Number of submitters: ${submittersAndNames.size}")
@@ -145,7 +145,7 @@ class PeerReviewerAllocationEditViewModel(
                     hideBottomNavigation = true,
                     actionBarButtonState = ActionBarButtonUiState(
                         visible = true,
-                        text = systemImpl.getString(MR.strings.done),
+                        text = systemImpl.getString(Res.string.done),
                         onClick = this@PeerReviewerAllocationEditViewModel::onClickSave
                     )
                 )

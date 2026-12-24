@@ -1,7 +1,7 @@
 package com.ustadmobile.core.viewmodel.contententry.list
 
 import com.ustadmobile.core.db.dao.ContentEntryDaoCommon
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.FabUiState
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.util.SortOrderOption
@@ -20,7 +20,7 @@ import com.ustadmobile.core.impl.appstate.AppBarColors
 import com.ustadmobile.core.impl.appstate.AppStateIcon
 import com.ustadmobile.core.impl.appstate.Snack
 import com.ustadmobile.core.impl.appstate.UstadContextMenuItem
-import com.ustadmobile.core.items_selected
+import com.ustadmobile.core.generated.resources.items_selected
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.util.MessageIdOption2
 import com.ustadmobile.core.util.ext.onActiveLearningSpace
@@ -91,8 +91,8 @@ data class ContentEntryListUiState(
     companion object {
 
         val DEFAULT_SORT_OPTIONS = listOf(
-            SortOrderOption(MR.strings.title, ContentEntryDaoCommon.SORT_TITLE_ASC, true),
-            SortOrderOption(MR.strings.title, ContentEntryDaoCommon.SORT_TITLE_DESC, false),
+            SortOrderOption(Res.string.title, ContentEntryDaoCommon.SORT_TITLE_ASC, true),
+            SortOrderOption(Res.string.title, ContentEntryDaoCommon.SORT_TITLE_DESC, false),
         )
 
     }
@@ -213,7 +213,7 @@ class ContentEntryListViewModel(
             prev.copy(
                 fabState = FabUiState(
                     visible = false,
-                    text = systemImpl.getString(MR.strings.content),
+                    text = systemImpl.getString(Res.string.content),
                     icon = FabUiState.FabIcon.ADD,
                     onClick = {
                         _uiState.update { prev ->
@@ -237,9 +237,9 @@ class ContentEntryListViewModel(
                     importFromLinkItemVisible = true,
                     selectedChipId = savedStateHandle[KEY_FILTER_CHIP_ID]?.toInt() ?: FILTER_MY_CONTENT,
                     filterOptions = listOf(
-                        MessageIdOption2(MR.strings.my_content, FILTER_MY_CONTENT),
-                        MessageIdOption2(MR.strings.from_my_courses, FILTER_FROM_MY_COURSES),
-                        MessageIdOption2(MR.strings.library, FILTER_FROM_LIBRARY)
+                        MessageIdOption2(Res.string.my_content, FILTER_MY_CONTENT),
+                        MessageIdOption2(Res.string.from_my_courses, FILTER_FROM_MY_COURSES),
+                        MessageIdOption2(Res.string.library, FILTER_FROM_LIBRARY)
                     )
                 )
             }
@@ -252,8 +252,8 @@ class ContentEntryListViewModel(
 
         viewModelScope.launch {
             defaultTitle = when {
-                (expectedResultDest != null && !selectFolderMode) -> systemImpl.getString(MR.strings.select_content)
-                parentEntryUid == LIBRARY_ROOT_CONTENT_ENTRY_UID -> systemImpl.getString(MR.strings.library)
+                (expectedResultDest != null && !selectFolderMode) -> systemImpl.getString(Res.string.select_content)
+                parentEntryUid == LIBRARY_ROOT_CONTENT_ENTRY_UID -> systemImpl.getString(Res.string.library)
                 else -> activeRepoWithFallback.contentEntryDao().findTitleByUidAsync(parentEntryUid) ?: ""
             }
 
@@ -304,7 +304,7 @@ class ContentEntryListViewModel(
                     snackDispatcher.showSnackBar(
                         Snack(
                             message = systemImpl.formatString(
-                                MR.strings.moved_x_entries, selectedEntriesToMove.size.toString()
+                                Res.string.moved_x_entries, selectedEntriesToMove.size.toString()
                             )
                         )
                     )
@@ -334,13 +334,13 @@ class ContentEntryListViewModel(
                                 listOf(
                                     AppActionButton(
                                         icon = AppStateIcon.MOVE,
-                                        contentDescription = systemImpl.getString(MR.strings.move),
+                                        contentDescription = systemImpl.getString(Res.string.move),
                                         onClick = this@ContentEntryListViewModel::onClickMoveAction,
                                         id = "action_move"
                                     ),
                                     AppActionButton(
                                         icon = AppStateIcon.DELETE,
-                                        contentDescription = systemImpl.getString(MR.strings.delete),
+                                        contentDescription = systemImpl.getString(Res.string.delete),
                                         onClick = this@ContentEntryListViewModel::onClickDeleteAction,
                                         id = "action_delete"
                                     )
@@ -394,13 +394,13 @@ class ContentEntryListViewModel(
 
             listOf(
                 UstadContextMenuItem(
-                    label = systemImpl.getString(MR.strings.move_to),
+                    label = systemImpl.getString(Res.string.move_to),
                     onClick = {
                         selectDestinationToMoveEntries(entriesToAction())
                     },
                 ),
                 UstadContextMenuItem(
-                    label = systemImpl.getString(MR.strings.delete),
+                    label = systemImpl.getString(Res.string.delete),
                     onClick = {
                         launchDeleteEntries(entriesToAction())
                     }
@@ -572,14 +572,14 @@ class ContentEntryListViewModel(
                 userAccountIconVisible = !hasSelectedItems,
                 hideSettingsIcon = hasSelectedItems,
                 title = if(hasSelectedItems) {
-                    systemImpl.formatPlural(MR.plurals.items_selected, numItemsSelected)
+                    systemImpl.formatPlural(Res.plurals.items_selected, numItemsSelected)
                 }else {
                     defaultTitle
                 },
                 leadingActionButton = if(hasSelectedItems) {
                     AppActionButton(
                         icon = AppStateIcon.CLOSE,
-                        contentDescription = systemImpl.getString(MR.strings.clear_selection),
+                        contentDescription = systemImpl.getString(Res.string.clear_selection),
                         onClick = {
                             setSelectedItems(emptySet())
                         },
@@ -633,7 +633,7 @@ class ContentEntryListViewModel(
             setSelectedItems(emptySet())
 
             snackDispatcher.showSnackBar(
-                Snack(systemImpl.formatPlural(MR.plurals.items_selected, entries.size))
+                Snack(systemImpl.formatPlural(Res.plurals.items_selected, entries.size))
             )
         }
     }

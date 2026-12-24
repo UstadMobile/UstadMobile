@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.clazzlog.attendancelist
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.impl.appstate.FabUiState
 import com.ustadmobile.core.impl.appstate.LoadingUiState
@@ -15,7 +15,7 @@ import com.ustadmobile.core.viewmodel.clazzlog.edit.ClazzLogEditViewModel
 import com.ustadmobile.core.viewmodel.clazzlog.editattendance.ClazzLogEditAttendanceViewModel
 import com.ustadmobile.core.viewmodel.person.list.EmptyPagingSource
 import com.ustadmobile.lib.db.entities.ClazzLog
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -45,9 +45,9 @@ data class ClazzLogListAttendanceUiState(
     val selectedChipId: Int = 7,
 
     val viewIdToNumDays: List<MessageIdOption2> = listOf(
-        MessageIdOption2(MR.strings.last_week, 7),
-        MessageIdOption2(MR.strings.last_month, 30),
-        MessageIdOption2(MR.strings.last_three_months, 90)
+        MessageIdOption2(Res.string.last_week, 7),
+        MessageIdOption2(Res.string.last_month, 30),
+        MessageIdOption2(Res.string.last_three_months, 90)
     ),
 
     val createNewOptionsVisible: Boolean = false,
@@ -70,8 +70,8 @@ class ClazzLogListAttendanceViewModel(
 ) {
 
     enum class RecordAttendanceOption(val stringResource: StringResource ) {
-        RECORD_ATTENDANCE_MOST_RECENT_SCHEDULE(MR.strings.record_attendance_for_most_recent_occurrence),
-        RECORD_ATTENDANCE_NEW_SCHEDULE(MR.strings.add_a_new_occurrence);
+        RECORD_ATTENDANCE_MOST_RECENT_SCHEDULE(Res.string.record_attendance_for_most_recent_occurrence),
+        RECORD_ATTENDANCE_NEW_SCHEDULE(Res.string.add_a_new_occurrence);
     }
 
     //List of points to plot.
@@ -154,7 +154,7 @@ class ClazzLogListAttendanceViewModel(
                             prev.copy(
                                 fabState = FabUiState(
                                     visible = options.isNotEmpty(),
-                                    text = systemImpl.getString(MR.strings.record_attendance),
+                                    text = systemImpl.getString(Res.string.record_attendance),
                                     icon = FabUiState.FabIcon.ADD,
                                     onClick = {
                                         if(options.size > 1) {

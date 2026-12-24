@@ -89,7 +89,7 @@ kotlin {
                 implementation libs.nanohttpd
                 implementation libs.nanohttpd.nanolets
                 implementation libs.okhttp
-                implementation libs.kxml2
+                compileOnly libs.kxml2
                 implementation libs.kotlinx.serialization
                 implementation libs.nv.i18n
                 implementation libs.ktor.client.okhttp

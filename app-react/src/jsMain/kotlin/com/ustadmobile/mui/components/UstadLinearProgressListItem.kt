@@ -6,7 +6,7 @@ import mui.material.ListItemText
 import react.FC
 import react.Props
 import react.ReactNode
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import js.objects.jso
 import mui.material.IconButton
 import mui.material.LinearProgress
@@ -35,7 +35,7 @@ val UstadLinearProgressListItem = FC<UstadLinearProgressListItemProps> {props ->
     ListItem {
         if(errorVal != null) {
             ListItemText {
-                primary = ReactNode(strings[MR.strings.import_error])
+                primary = ReactNode(strings[Res.string.import_error])
                 secondary = ReactNode(errorVal)
             }
         }else {
@@ -65,10 +65,10 @@ val UstadLinearProgressListItem = FC<UstadLinearProgressListItemProps> {props ->
 
         if(showSecondaryAction) {
             secondaryAction = Tooltip.create {
-                title = ReactNode(strings[MR.strings.cancel])
+                title = ReactNode(strings[Res.string.cancel])
 
                 IconButton {
-                    ariaLabel = strings[MR.strings.cancel]
+                    ariaLabel = strings[Res.string.cancel]
 
                     onClick = {
                         if(errorVal != null && onDismissErrorVal != null) {

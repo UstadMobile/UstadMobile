@@ -1,8 +1,8 @@
 package com.ustadmobile.core.util.graph
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 
 class MessageIdFormatter(
     val map: Map<String, StringResource>,
@@ -11,7 +11,7 @@ class MessageIdFormatter(
 ) : LabelValueFormatter {
 
     override fun format(option: Any): String {
-        return systemImpl.getString(map[(option as String)] ?: MR.strings.unset)
+        return systemImpl.getString(map[(option as String)] ?: Res.string.unset)
     }
 
     override fun formatAsList(option: List<Any>): List<String> {

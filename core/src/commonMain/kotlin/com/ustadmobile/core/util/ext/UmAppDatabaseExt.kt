@@ -1,7 +1,7 @@
 package com.ustadmobile.core.util.ext
 
 import app.cash.paging.PagingSource
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.DatabaseDialect
 import com.ustadmobile.core.db.SqlQuery
 import com.ustadmobile.core.db.UmAppDataLayer
@@ -139,7 +139,7 @@ suspend fun UmAppDatabase.generateChartData(
         Report.ENROLMENT_LEAVING_REASON -> {
             val reasonLabelList = leavingReasonDao().getReasonsFromUids(xAxisList
                     .map { it.toLong() }).map { it.uid to it.labelName }.toMap()
-                    .plus(0L to impl.getString(MR.strings.unset))
+                    .plus(0L to impl.getString(Res.string.unset))
             UidAndLabelFormatter(reasonLabelList)
         }
         else ->{

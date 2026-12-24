@@ -11,8 +11,8 @@ import com.ustadmobile.core.viewmodel.discussionpost.edit.DiscussionPostEditUiSt
 import com.ustadmobile.core.viewmodel.discussionpost.edit.DiscussionPostEditViewModel
 import com.ustadmobile.lib.db.entities.DiscussionPost
 import com.ustadmobile.libuicompose.components.UstadErrorText
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import com.ustadmobile.libuicompose.components.UstadRichTextEdit
 import com.ustadmobile.libuicompose.components.isDesktop
@@ -49,7 +49,7 @@ fun DiscussionPostEditScreen(
             value = uiState.discussionPost?.discussionPostTitle ?: "",
             singleLine = true,
             modifier = Modifier.testTag("title").fillMaxWidth().defaultItemPadding(),
-            label = { Text(stringResource(MR.strings.title) + "*") },
+            label = { Text(stringResource(Res.string.title) + "*") },
             isError = uiState.discussionPostTitleError != null,
             enabled = uiState.fieldsEnabled,
             onValueChange = {
@@ -58,7 +58,7 @@ fun DiscussionPostEditScreen(
                 })
             },
             supportingText = {
-                Text(uiState.discussionPostTitleError ?: stringResource(MR.strings.required))
+                Text(uiState.discussionPostTitleError ?: stringResource(Res.string.required))
             }
         )
 
@@ -79,7 +79,7 @@ fun DiscussionPostEditScreen(
             onHtmlChange = onDiscussionPostBodyChanged,
             editInNewScreen = false,
             onClickToEditInNewScreen = { },
-            placeholderText = stringResource(MR.strings.compose_post),
+            placeholderText = stringResource(Res.string.compose_post),
         )
         HideSoftInputEffect()
     }

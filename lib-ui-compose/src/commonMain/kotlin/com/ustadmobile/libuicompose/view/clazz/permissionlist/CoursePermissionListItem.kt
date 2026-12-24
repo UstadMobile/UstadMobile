@@ -7,8 +7,8 @@ import com.ustadmobile.core.impl.locale.TerminologyEntry
 import com.ustadmobile.lib.db.composites.CoursePermissionAndListDetail
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.libuicompose.components.UstadPermissionListItem
-import dev.icerock.moko.resources.StringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.StringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.lib.db.entities.CoursePermission
 import com.ustadmobile.libuicompose.util.compose.courseTerminologyEntryResource
 
@@ -33,8 +33,8 @@ fun CoursePermissionListItem(
                     courseTerminologyEntryResource(
                         courseTerminologyEntries,
                         when(toRole) {
-                            ClazzEnrolment.ROLE_TEACHER -> MR.strings.teachers_literal
-                            else -> MR.strings.students
+                            ClazzEnrolment.ROLE_TEACHER -> Res.string.teachers_literal
+                            else -> Res.string.students
                         }
                     )
                 }else {

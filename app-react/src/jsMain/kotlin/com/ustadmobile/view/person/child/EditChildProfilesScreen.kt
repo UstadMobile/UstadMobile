@@ -12,7 +12,7 @@ import mui.system.StackDirection
 import mui.system.responsive
 import mui.system.sx
 import react.*
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.UstadMobileConstants
 import com.ustadmobile.lib.db.entities.Person
@@ -59,7 +59,7 @@ private val EditChildProfileComponent2 = FC<EditChildProfileProps> { props ->
             UstadTextField {
                 id = "first_names"
                 value = props.uiState.person?.firstNames ?: ""
-                label = ReactNode(strings[MR.strings.first_names] + "*")
+                label = ReactNode(strings[Res.string.first_names] + "*")
                 onTextChange = {
                     props.onPersonChanged(props.uiState.person?.copy(firstNames = it) ?: Person())
                 }
@@ -70,7 +70,7 @@ private val EditChildProfileComponent2 = FC<EditChildProfileProps> { props ->
             UstadTextField {
                 id = "last_name"
                 value = props.uiState.person?.lastName ?: ""
-                label = ReactNode(strings[MR.strings.last_name] + "*")
+                label = ReactNode(strings[Res.string.last_name] + "*")
                 onTextChange = {
                     props.onPersonChanged(props.uiState.person?.copy(lastName = it) ?: Person())
                 }
@@ -88,7 +88,7 @@ private val EditChildProfileComponent2 = FC<EditChildProfileProps> { props ->
                     sx {
                         backgroundColor = Color(theme.palette.background.default)
                     }
-                    + ReactNode(strings[MR.strings.gender_literal] + "*")
+                    + ReactNode(strings[Res.string.gender_literal] + "*")
                 }
 
                 Select {
@@ -106,7 +106,7 @@ private val EditChildProfileComponent2 = FC<EditChildProfileProps> { props ->
                     }
 
                     props.uiState.genderOptions.filter {
-                        it.stringResource != MR.strings.blank || props.uiState.person?.gender == 0
+                        it.stringResource != Res.string.blank || props.uiState.person?.gender == 0
                     }.forEach { option ->
                         MenuItem {
                             value = option.value.toString()
@@ -116,13 +116,13 @@ private val EditChildProfileComponent2 = FC<EditChildProfileProps> { props ->
                 }
 
                 FormHelperText {
-                    +ReactNode(props.uiState.genderError?: strings[MR.strings.required])
+                    +ReactNode(props.uiState.genderError?: strings[Res.string.required])
                 }
             }
             UstadDateField {
                 id = "person_date_of_birth"
                 timeInMillis = props.uiState.person?.dateOfBirth ?: 0
-                label = ReactNode(strings[MR.strings.birthday])
+                label = ReactNode(strings[Res.string.birthday])
                 timeZoneId = UstadMobileConstants.UTC
                 error = props.uiState.dateOfBirthError != null
                 helperText = ReactNode(props.uiState.dateOfBirthError)

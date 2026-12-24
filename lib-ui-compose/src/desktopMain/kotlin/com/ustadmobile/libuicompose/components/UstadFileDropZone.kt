@@ -20,10 +20,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.DragData
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.onExternalDrag
 import androidx.compose.ui.unit.dp
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.libcache.headers.MimeTypeHelper
 import org.kodein.di.compose.localDI
 import org.kodein.di.instance
@@ -103,7 +102,7 @@ actual fun UstadFileDropZone(
                     )
 
                     Text(
-                        text= stringResource(MR.strings.drop_files_to_import),
+                        text= stringResource(Res.string.drop_files_to_import),
                         color = MaterialTheme.colorScheme.onPrimary
                     )
                 }

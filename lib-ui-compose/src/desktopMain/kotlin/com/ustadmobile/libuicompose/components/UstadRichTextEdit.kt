@@ -59,9 +59,9 @@ import androidx.compose.ui.unit.sp
 import com.mohamedrejeb.richeditor.model.RichTextState
 import com.mohamedrejeb.richeditor.model.rememberRichTextState
 import com.mohamedrejeb.richeditor.ui.material3.OutlinedRichTextEditor
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -327,7 +327,7 @@ private fun RichTextStyleRow(
                             }
                         ) {
                             Text(
-                                stringResource(MR.strings.cancel),
+                                stringResource(Res.string.cancel),
                             )
                         }
                     },
@@ -339,14 +339,14 @@ private fun RichTextStyleRow(
                             }
                         ) {
                             Text(
-                                stringResource(MR.strings.add),
+                                stringResource(Res.string.add),
                             )
                         }
                     },
                     title = {
                         Text(
                             modifier = Modifier.defaultItemPadding(),
-                            text = stringResource(MR.strings.enter_link)
+                            text = stringResource(Res.string.enter_link)
                         )
                     },
                     text = {
@@ -360,7 +360,7 @@ private fun RichTextStyleRow(
                                 },
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                                 singleLine = true,
-                                label = { Text(stringResource(MR.strings.link)) },
+                                label = { Text(stringResource(Res.string.link)) },
                             )
 
                             OutlinedTextField(
@@ -371,7 +371,7 @@ private fun RichTextStyleRow(
                                     linkDialogText = it
                                 },
                                 singleLine = true,
-                                label = { Text(stringResource(MR.strings.text)) },
+                                label = { Text(stringResource(Res.string.text)) },
                                 keyboardOptions = KeyboardOptions(
                                     imeAction = ImeAction.Done
                                 ),

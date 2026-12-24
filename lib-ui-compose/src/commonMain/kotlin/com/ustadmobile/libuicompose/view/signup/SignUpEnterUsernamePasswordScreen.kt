@@ -12,10 +12,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
-import com.ustadmobile.core.password
-import com.ustadmobile.core.required
-import com.ustadmobile.core.signup
+import com.ustadmobile.core.generated.resources.*
+import com.ustadmobile.core.generated.resources.password
+import com.ustadmobile.core.generated.resources.required
+import com.ustadmobile.core.generated.resources.signup
 import com.ustadmobile.core.viewmodel.signup.SignupEnterUsernamePasswordUiState
 import com.ustadmobile.core.viewmodel.signup.SignupEnterUsernamePasswordViewModel
 import com.ustadmobile.lib.db.entities.Person
@@ -23,7 +23,7 @@ import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import com.ustadmobile.libuicompose.components.UstadPasswordField
 import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
@@ -59,14 +59,14 @@ fun SignUpEnterUsernamePasswordScreen(
         UstadPasswordField(
             modifier = Modifier.testTag("password").fillMaxWidth().defaultItemPadding(),
             value = uiState.password ?: "",
-            label = { Text(stringResource(MR.strings.password)) },
+            label = { Text(stringResource(Res.string.password)) },
             isError = uiState.passwordError != null,
 
             onValueChange = {
                 onPasswordChanged(it)
             },
             supportingText = {
-                Text(uiState.passwordError ?: stringResource(MR.strings.required))
+                Text(uiState.passwordError ?: stringResource(Res.string.required))
             }
         )
 
@@ -79,7 +79,7 @@ fun SignUpEnterUsernamePasswordScreen(
         ) {
             Text(
 
-                stringResource(MR.strings.signup)
+                stringResource(Res.string.signup)
 
             )
         }

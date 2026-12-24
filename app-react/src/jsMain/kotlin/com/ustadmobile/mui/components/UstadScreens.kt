@@ -5,7 +5,6 @@ import com.ustadmobile.core.components.DIModule
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.db.UmAppDatabaseJsImplementations
 import com.ustadmobile.core.db.ext.addSyncCallback
-import com.ustadmobile.core.db.ext.migrationList
 import com.ustadmobile.core.impl.appstate.AppUiState
 import com.ustadmobile.core.impl.appstate.Snack
 import com.ustadmobile.core.impl.appstate.SnackBarDispatcher
@@ -44,15 +43,9 @@ import react.*
 import react.router.useLoaderData
 import ustadJsDi
 import kotlin.random.Random
-import com.ustadmobile.core.MR
-import com.ustadmobile.core.db.MIGRATE_USERNAME_CLIENT
+import com.ustadmobile.core.generated.resources.*
 import web.cssom.None
 import com.ustadmobile.core.account.UstadAccountManager
-import com.ustadmobile.core.db.ext.MIGRATION_144_145_CLIENT
-import com.ustadmobile.core.db.ext.MIGRATION_148_149_NO_OFFLINE_ITEMS
-import com.ustadmobile.core.db.ext.MIGRATION_155_156_CLIENT
-import com.ustadmobile.core.db.ext.MIGRATION_161_162_CLIENT
-import com.ustadmobile.core.db.ext.MIGRATION_169_170_CLIENT
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
 import com.ustadmobile.util.ext.deleteDatabaseAsync
@@ -269,13 +262,6 @@ val ustadScreensLoader: LoaderFunction<Any?> = { args: LoaderFunctionArgs<Any?> 
 
     val dbBuilder = DatabaseBuilder.databaseBuilder(builderOptions)
         .addSyncCallback(dbNodeIdAndAuth)
-        .addMigrations(*migrationList().toTypedArray())
-        .addMigrations(MIGRATION_144_145_CLIENT)
-        .addMigrations(MIGRATION_148_149_NO_OFFLINE_ITEMS)
-        .addMigrations(MIGRATION_155_156_CLIENT)
-        .addMigrations(MIGRATION_161_162_CLIENT)
-        .addMigrations(MIGRATION_169_170_CLIENT)
-        .addMigrations(MIGRATE_USERNAME_CLIENT)
         .addMigrations()
 
     @OptIn(DelicateCoroutinesApi::class)
@@ -308,14 +294,11 @@ val ustadScreensLoader: LoaderFunction<Any?> = { args: LoaderFunctionArgs<Any?> 
         }
 
 
-        val jsStringsProvider = MR.stringsLoader.getOrLoad()
-
         val di = ustadJsDi(
             dbBuilt = dbBuilt,
             dbNodeIdAndAuth = dbNodeIdAndAuth,
             json = json,
             httpClient = httpClient,
-            stringsProvider = jsStringsProvider,
         )
 
         document.getElementById("loading")?.remove()

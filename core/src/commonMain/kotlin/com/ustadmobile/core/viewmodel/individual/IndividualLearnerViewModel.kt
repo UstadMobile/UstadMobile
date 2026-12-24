@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.individual
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.UstadMobileSystemCommon
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.core.impl.appstate.LoadingUiState
@@ -45,7 +45,7 @@ class IndividualLearnerViewModel(
     init {
         _appUiState.update { prev ->
             prev.copy(
-                title = impl.getString(MR.strings.individual_action_title),
+                title = impl.getString(Res.string.individual_action_title),
                 userAccountIconVisible = false,
                 navigationVisible = false,
                 hideBottomNavigation = true,

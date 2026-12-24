@@ -40,8 +40,11 @@ import androidx.core.net.toFile
 import com.russhwolf.settings.Settings
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
 import com.ustadmobile.core.io.ext.isGzipped
-import dev.icerock.moko.resources.PluralsResource
-import dev.icerock.moko.resources.StringResource
+import kotlinx.coroutines.runBlocking
+import org.jetbrains.compose.resources.PluralStringResource
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.getPluralString as composeGetPluralString
+import org.jetbrains.compose.resources.getString as composeGetString
 import org.kodein.di.DI
 import org.kodein.di.android.closestDI
 import org.kodein.di.direct
@@ -144,16 +147,18 @@ actual open class UstadMobileSystemImpl(
         throw IllegalStateException("This should not be used")
     }
 
-    override fun getString(stringResource: StringResource): String {
-        return stringResource.getString(applicationContext)
+    // TODO: Remove runBlocking by making these methods suspend functions to avoid blocking the calling thread when retrieving Compose Resources.
+
+    actual override fun getString(stringResource: StringResource): String {
+        return runBlocking { composeGetString(stringResource) }
     }
 
-    override fun formatString(stringResource: StringResource, vararg args: Any): String {
-        return applicationContext.getString(stringResource.resourceId, *args)
+    actual override fun formatString(stringResource: StringResource, vararg args: Any): String {
+        return runBlocking { composeGetString(stringResource, *args) }
     }
 
-    override fun formatPlural(pluralsResource: PluralsResource, number: Int): String {
-        return pluralsResource.getQuantityString(applicationContext, number).format(number)
+    actual override fun formatPlural(pluralsResource: PluralStringResource, number: Int): String {
+        return runBlocking { composeGetPluralString(pluralsResource, number, number) }
     }
 
     /**
@@ -205,9 +210,9 @@ actual open class UstadMobileSystemImpl(
     }
 
 
-    override fun openFileInDefaultViewer(
+    actual override fun openFileInDefaultViewer(
         context: Any,
-        uriString: String,
+        uri: String,
         mimeType: String?,
         fileName: String?,
     ) {
@@ -215,7 +220,7 @@ actual open class UstadMobileSystemImpl(
         val ctx = context as Context
         val intent = Intent(Intent.ACTION_VIEW)
         intent.flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
-        val parsedUri = Uri.parse(uriString)
+        val parsedUri = Uri.parse(uri)
         val uri = if(parsedUri.scheme == "content") {
             parsedUri
         }else{

@@ -1,7 +1,7 @@
 package com.ustadmobile.core.viewmodel.person.detail
 
 import com.ustadmobile.core.account.UstadAccountManager
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.domain.phonenumber.IPhoneNumberUtil
 import com.ustadmobile.core.domain.phonenumber.OnClickPhoneNumUseCase
@@ -118,7 +118,7 @@ class PersonDetailViewModel(
                 loadingState = INDETERMINATE,
                 fabState = FabUiState(
                     visible = false,
-                    text = systemImpl.getString(MR.strings.edit),
+                    text = systemImpl.getString(Res.string.edit),
                     icon = FabUiState.FabIcon.EDIT,
                     onClick = this::onClickEdit,
                 )
@@ -194,7 +194,7 @@ class PersonDetailViewModel(
                                 fabState = if(it.hasEditPermission) {
                                     FabUiState(
                                         visible = true,
-                                        text = systemImpl.getString(MR.strings.edit),
+                                        text = systemImpl.getString(Res.string.edit),
                                         icon = FabUiState.FabIcon.EDIT,
                                         onClick = this@PersonDetailViewModel::onClickEdit
                                     )

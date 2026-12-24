@@ -28,10 +28,8 @@ import com.ustadmobile.libuicompose.components.UstadEditHeader
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
 import com.ustadmobile.libuicompose.util.ext.defaultScreenPadding
 import com.ustadmobile.libuicompose.util.rememberFormattedTime
-import dev.icerock.moko.parcelize.Parcelable
-import dev.icerock.moko.parcelize.Parcelize
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.lib.db.composites.CourseBlockAndEditEntities
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import com.ustadmobile.libuicompose.components.UstadBlockIcon
@@ -47,6 +45,8 @@ import com.ustadmobile.libuicompose.util.compose.stringIdOptionListResource
 import kotlinx.coroutines.Dispatchers
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 import org.burnoutcrew.reorderable.*
+
+private const val COURSE_BLOCK_KEY_PREFIX = "courseblock_"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,7 +76,7 @@ fun ClazzEditScreen(viewModel: ClazzEditViewModel) {
             Text(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 style = MaterialTheme.typography.headlineSmall,
-                text = stringResource(MR.strings.add_block)
+                text = stringResource(Res.string.add_block)
             )
 
             HorizontalDivider(thickness = 1.dp)
@@ -88,33 +88,33 @@ fun ClazzEditScreen(viewModel: ClazzEditViewModel) {
             ) {
                 UstadBottomSheetOption(
                     modifier = Modifier.addCourseBlockClickable(CourseBlock.BLOCK_MODULE_TYPE),
-                    headlineContent = { Text(stringResource(MR.strings.module)) },
+                    headlineContent = { Text(stringResource(Res.string.module)) },
                     leadingContent = { Icon(Icons.Default.Folder, contentDescription = null) },
-                    secondaryContent = { Text(stringResource(MR.strings.course_module)) },
+                    secondaryContent = { Text(stringResource(Res.string.course_module)) },
                 )
                 UstadBottomSheetOption(
                     modifier = Modifier.addCourseBlockClickable(CourseBlock.BLOCK_TEXT_TYPE),
-                    headlineContent = { Text(stringResource(MR.strings.text)) },
+                    headlineContent = { Text(stringResource(Res.string.text)) },
                     leadingContent = { Icon(Icons.AutoMirrored.Filled.Article, contentDescription = null) },
-                    secondaryContent = { Text(stringResource(MR.strings.formatted_text_to_show_to_course_participants ))},
+                    secondaryContent = { Text(stringResource(Res.string.formatted_text_to_show_to_course_participants ))},
                 )
                 UstadBottomSheetOption(
                     modifier = Modifier.addCourseBlockClickable(CourseBlock.BLOCK_CONTENT_TYPE),
-                    headlineContent = { Text(stringResource(MR.strings.content)) },
+                    headlineContent = { Text(stringResource(Res.string.content)) },
                     leadingContent = { Icon(Icons.Default.Collections, contentDescription = null) },
-                    secondaryContent = { Text(stringResource(MR.strings.add_course_block_content_desc)) },
+                    secondaryContent = { Text(stringResource(Res.string.add_course_block_content_desc)) },
                 )
                 UstadBottomSheetOption(
                     modifier = Modifier.addCourseBlockClickable(CourseBlock.BLOCK_ASSIGNMENT_TYPE),
-                    headlineContent = { Text(stringResource(MR.strings.assignment)) },
+                    headlineContent = { Text(stringResource(Res.string.assignment)) },
                     leadingContent = { Icon(Icons.AutoMirrored.Filled.Assignment, contentDescription = null)},
-                    secondaryContent = { Text(stringResource(MR.strings.add_assignment_block_content_desc))}
+                    secondaryContent = { Text(stringResource(Res.string.add_assignment_block_content_desc))}
                 )
                 UstadBottomSheetOption(
                     modifier = Modifier.addCourseBlockClickable(CourseBlock.BLOCK_DISCUSSION_TYPE),
-                    headlineContent = { Text(stringResource(MR.strings.discussion_board)) },
+                    headlineContent = { Text(stringResource(Res.string.discussion_board)) },
                     leadingContent = { Icon(Icons.Default.Forum, contentDescription = null) },
-                    secondaryContent = { Text(stringResource(MR.strings.add_discussion_board_desc)) }
+                    secondaryContent = { Text(stringResource(Res.string.add_discussion_board_desc)) }
                 )
             }
 
@@ -146,16 +146,9 @@ fun ClazzEditScreen(viewModel: ClazzEditViewModel) {
 
 }
 
-@Parcelize
-class CourseBlockKey(val cbUid: Long): Parcelable {
-    override fun equals(other: Any?): Boolean {
-        return other === this || (other as? CourseBlockKey)?.cbUid == cbUid
-    }
+//Updated CourseBlockKey to remove the Moko @Parcelize dependency and use a manual implementation instead.
 
-    override fun hashCode(): Int {
-        return cbUid.hashCode()
-    }
-}
+private fun courseBlockKey(cbUid: Long) = "$COURSE_BLOCK_KEY_PREFIX$cbUid"
 
 @Composable
 fun ClazzEditScreen(
@@ -189,8 +182,8 @@ fun ClazzEditScreen(
                 ItemPosition(to.index - courseBlockIndexOffset, to.key),
             )
         },
-        canDragOver = { draggedOver, dragging ->
-            draggedOver.key is CourseBlockKey
+        canDragOver = { draggedOver, _ ->
+            (draggedOver.key as? String)?.startsWith(COURSE_BLOCK_KEY_PREFIX) == true
         },
         onDragEnd = { start, end  ->
 //            validate the result
@@ -216,7 +209,7 @@ fun ClazzEditScreen(
 
         item {
             ReorderableItem(reorderableState = reorderLazyListState, key = 2) {
-                UstadEditHeader(stringResource(MR.strings.course_blocks))
+                UstadEditHeader(stringResource(Res.string.course_blocks))
             }
 
         }
@@ -233,7 +226,7 @@ fun ClazzEditScreen(
                     modifier = Modifier.clickable {
                         onClickAddCourseBlock()
                     }.testTag("add_block_button"),
-                    headlineContent = { Text(stringResource(MR.strings.add_block)) },
+                    headlineContent = { Text(stringResource(Res.string.add_block)) },
                 )
             }
 
@@ -241,13 +234,13 @@ fun ClazzEditScreen(
 
         items (
             items = uiState.courseBlockList,
-            key = {  CourseBlockKey(it.courseBlock.cbUid) }
+            key = { courseBlockKey(it.courseBlock.cbUid) }
         ) { block ->
             val courseBlockEditAlpha: Float = if (block.courseBlock.cbHidden) 0.5F else 1F
             val startPadding = ((block.courseBlock.cbIndentLevel * 24) + 8).dp
             ReorderableItem(
                 state = reorderLazyListState,
-                key = CourseBlockKey(block.courseBlock.cbUid)
+                key = courseBlockKey(block.courseBlock.cbUid)
             ) { dragging ->
                 ListItem(
                     modifier = Modifier
@@ -293,7 +286,7 @@ fun ClazzEditScreen(
         }
 
         item {
-            UstadEditHeader(text = stringResource(MR.strings.schedule))
+            UstadEditHeader(text = stringResource(Res.string.schedule))
         }
 
         item {
@@ -301,7 +294,7 @@ fun ClazzEditScreen(
                 modifier = Modifier.clickable {
                     onClickAddSchedule()
                 }.testTag("add_a_schedule"),
-                headlineContent = { Text(stringResource(MR.strings.add_a_schedule)) },
+                headlineContent = { Text(stringResource(Res.string.add_a_schedule)) },
                 leadingContent ={
                     Icon(
                         imageVector = Icons.Filled.Add,
@@ -340,7 +333,7 @@ fun ClazzEditScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Delete,
-                            contentDescription = stringResource(MR.strings.delete),
+                            contentDescription = stringResource(Res.string.delete),
                         )
                     }
                 }
@@ -348,7 +341,7 @@ fun ClazzEditScreen(
         }
 
         item {
-            UstadEditHeader(text = stringResource(MR.strings.course_setup))
+            UstadEditHeader(text = stringResource(Res.string.course_setup))
         }
 
         item {
@@ -357,7 +350,7 @@ fun ClazzEditScreen(
                     .testTag("timezone")
                     .fillMaxWidth()
                     .defaultItemPadding(),
-                label = { Text(stringResource(MR.strings.timezone)) },
+                label = { Text(stringResource(Res.string.timezone)) },
                 value = uiState.entity?.clazzTimeZone ?: "",
                 onClick = onClickTimezone,
                 enabled = uiState.fieldsEnabled,
@@ -368,7 +361,7 @@ fun ClazzEditScreen(
 
         item {
             UstadSwitchField(
-                label = stringResource(MR.strings.attendance),
+                label = stringResource(Res.string.attendance),
                 checked = uiState.clazzEditAttendanceChecked,
                 onChange = { onCheckedAttendance(it) },
                 enabled = uiState.fieldsEnabled,
@@ -379,7 +372,7 @@ fun ClazzEditScreen(
         item {
             UstadClickableTextField(
                 value = uiState.entity?.terminology?.ctTitle ?: "",
-                label = { Text(stringResource(MR.strings.terminology)) },
+                label = { Text(stringResource(Res.string.terminology)) },
                 enabled = uiState.fieldsEnabled,
                 onValueChange = {},
                 onClick = onClickTerminology,
@@ -423,7 +416,7 @@ private fun ClazzEditBasicDetails(
             )
         }
 
-        UstadEditHeader(text = stringResource(MR.strings.basic_details))
+        UstadEditHeader(text = stringResource(Res.string.basic_details))
 
         OutlinedTextField(
             modifier = Modifier
@@ -431,12 +424,12 @@ private fun ClazzEditBasicDetails(
                 .testTag("name")
                 .defaultItemPadding(),
             value = uiState.entity?.clazzName ?: "",
-            label = { Text(stringResource(MR.strings.name_key ) + "*") },
+            label = { Text(stringResource(Res.string.name_key ) + "*") },
             enabled = uiState.fieldsEnabled,
             isError = uiState.clazzNameError != null,
             singleLine = true,
             supportingText = {
-                 Text(uiState.clazzNameError ?: stringResource(MR.strings.required))
+                 Text(uiState.clazzNameError ?: stringResource(Res.string.required))
             },
             onValueChange = {
                 onClazzChanged(
@@ -455,8 +448,8 @@ private fun ClazzEditBasicDetails(
                 .testTag("description"),
             html = uiState.entity?.clazzDesc ?: "",
             onClickToEditInNewScreen = onClickEditDescription,
-            editInNewScreenLabel = stringResource(MR.strings.description),
-            placeholderText = stringResource(MR.strings.description),
+            editInNewScreenLabel = stringResource(Res.string.description),
+            placeholderText = stringResource(Res.string.description),
             onHtmlChange = {
                 uiState.entity?.also { entity ->
                     onClazzChanged(
@@ -473,7 +466,7 @@ private fun ClazzEditBasicDetails(
                 value = uiState.entity?.clazzStartTime ?: 0,
                 modifier = Modifier.testTag("start_date").weight(1f)
                     .defaultItemPadding(end = 8.dp),
-                label = { Text(stringResource(MR.strings.start_date) + "*") } ,
+                label = { Text(stringResource(Res.string.start_date) + "*") } ,
                 isError = uiState.clazzStartDateError != null,
                 enabled = uiState.fieldsEnabled,
                 timeZoneId = uiState.entity?.clazzTimeZone ?: "UTC",
@@ -485,7 +478,7 @@ private fun ClazzEditBasicDetails(
                     )
                 },
                 supportingText = {
-                    Text(uiState.clazzStartDateError ?: stringResource(MR.strings.required))
+                    Text(uiState.clazzStartDateError ?: stringResource(Res.string.required))
                 }
             )
 
@@ -495,7 +488,7 @@ private fun ClazzEditBasicDetails(
                     .weight(1f)
                     .defaultItemPadding(start = 8.dp)
                     .testTag("end_date"),
-                label = { Text(stringResource(MR.strings.end_date)) },
+                label = { Text(stringResource(Res.string.end_date)) },
                 isError = uiState.clazzEndDateError != null,
                 enabled = uiState.fieldsEnabled,
                 unsetDefault = UNSET_DISTANT_FUTURE,
@@ -535,7 +528,7 @@ private fun PopUpMenu(
             onClick = { expanded = true },
             enabled = enabled
         ) {
-            Icon(Icons.Default.MoreVert, contentDescription = stringResource(MR.strings.more_options))
+            Icon(Icons.Default.MoreVert, contentDescription = stringResource(Res.string.more_options))
         }
         DropdownMenu(
             expanded = expanded,
@@ -547,7 +540,7 @@ private fun PopUpMenu(
                         expanded = false
                         onClickHideBlockPopupMenu(uiState.block)
                     },
-                    text = {Text(stringResource(MR.strings.hide)) }
+                    text = {Text(stringResource(Res.string.hide)) }
                 )
             }
 
@@ -557,7 +550,7 @@ private fun PopUpMenu(
                         expanded = false
                         onClickUnHideBlockPopupMenu(uiState.block)
                     },
-                    text = { Text(stringResource(MR.strings.unhide)) }
+                    text = { Text(stringResource(Res.string.unhide)) }
                 )
             }
 
@@ -567,7 +560,7 @@ private fun PopUpMenu(
                         expanded = false
                         onClickIndentBlockPopupMenu(uiState.block)
                     },
-                    text = { Text(stringResource(MR.strings.indent)) }
+                    text = { Text(stringResource(Res.string.indent)) }
                 )
             }
 
@@ -578,7 +571,7 @@ private fun PopUpMenu(
                             expanded = false
                             onClickUnIndentBlockPopupMenu(uiState.block)
                         },
-                        text = { Text(stringResource(MR.strings.unindent)) }
+                        text = { Text(stringResource(Res.string.unindent)) }
                     )
                 }
             }
@@ -588,7 +581,7 @@ private fun PopUpMenu(
                     expanded = false
                     onClickDeleteBlockPopupMenu(uiState.block)
                 },
-                text = {  Text(stringResource(MR.strings.delete)) }
+                text = {  Text(stringResource(Res.string.delete)) }
             )
         }
     }

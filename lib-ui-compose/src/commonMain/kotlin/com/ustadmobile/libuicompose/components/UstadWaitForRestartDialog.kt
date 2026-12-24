@@ -18,9 +18,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.process.CloseProcessUseCase
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.delay
 import org.kodein.di.compose.localDI
 import org.kodein.di.instance
@@ -54,11 +54,11 @@ fun UstadWaitForRestartDialog(){
             if(!showManualRestart) {
                 Text(
                     modifier = Modifier.padding(16.dp),
-                    text = stringResource(MR.strings.restarting)
+                    text = stringResource(Res.string.restarting)
                 )
             }else {
                 Column {
-                    Text(stringResource(MR.strings.could_not_restart), modifier = Modifier.padding(16.dp))
+                    Text(stringResource(Res.string.could_not_restart), modifier = Modifier.padding(16.dp))
 
                     OutlinedButton(
                         modifier = Modifier.padding(16.dp).fillMaxWidth(),
@@ -66,7 +66,7 @@ fun UstadWaitForRestartDialog(){
                             closeProcessUseCase()
                         }
                     ) {
-                        Text(stringResource(MR.strings.close_now))
+                        Text(stringResource(Res.string.close_now))
                     }
                 }
             }

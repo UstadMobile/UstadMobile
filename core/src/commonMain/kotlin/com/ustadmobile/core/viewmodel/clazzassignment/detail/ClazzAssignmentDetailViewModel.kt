@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.clazzassignment.detail
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.impl.appstate.TabItem
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
@@ -53,15 +53,15 @@ class ClazzAssignmentDetailViewModel(
                 )
                 val tabs = mutableListOf(
                     TabItem(ClazzAssignmentDetailOverviewViewModel.DEST_NAME, tabArgs,
-                        systemImpl.getString(MR.strings.clazz_assignment))
+                        systemImpl.getString(Res.string.clazz_assignment))
                 )
                 if(hasSubmissionsTab) {
                     val tabName = if(!hasLearnerRecordPermission &&
                         clazzAssignment?.caMarkingType == ClazzAssignment.MARKED_BY_PEERS
                     ) {
-                        systemImpl.getString(MR.strings.peers_to_review)
+                        systemImpl.getString(Res.string.peers_to_review)
                     }else {
-                        systemImpl.getString(MR.strings.submissions)
+                        systemImpl.getString(Res.string.submissions)
                     }
                     tabs.add(
                         TabItem(

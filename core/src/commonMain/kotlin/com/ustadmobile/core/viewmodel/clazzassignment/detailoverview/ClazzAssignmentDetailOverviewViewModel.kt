@@ -2,7 +2,7 @@ package com.ustadmobile.core.viewmodel.clazzassignment.detailoverview
 
 import com.ustadmobile.core.db.dao.CourseAssignmentMarkDaoCommon
 import com.ustadmobile.core.domain.assignment.submitassignment.SubmitAssignmentUseCase
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.LoadingUiState
 import com.ustadmobile.core.impl.appstate.Snack
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
@@ -106,8 +106,8 @@ data class ClazzAssignmentDetailOverviewUiState(
     val selectedChipId: Int = CourseAssignmentMarkDaoCommon.ARG_FILTER_RECENT_SCORES,
 
     val gradeFilterChips: List<MessageIdOption2> = listOf(
-        MessageIdOption2(MR.strings.most_recent, CourseAssignmentMarkDaoCommon.ARG_FILTER_RECENT_SCORES),
-        MessageIdOption2(MR.strings.all, CourseAssignmentMarkDaoCommon.ARG_FILTER_ALL_SCORES)
+        MessageIdOption2(Res.string.most_recent, CourseAssignmentMarkDaoCommon.ARG_FILTER_RECENT_SCORES),
+        MessageIdOption2(Res.string.all, CourseAssignmentMarkDaoCommon.ARG_FILTER_ALL_SCORES)
     ),
 
     val submissionHeaderUiState: UstadAssignmentSubmissionHeaderUiState =
@@ -373,7 +373,7 @@ class ClazzAssignmentDetailOverviewViewModel(
                                 submitterUid = assignmentData?.submitterUid ?: 0,
                                 courseGroupSet = assignmentData?.courseGroupSet,
                                 unassignedError = if(isEnrolledButNotInGroup) {
-                                    systemImpl.getString(MR.strings.unassigned_error)
+                                    systemImpl.getString(Res.string.unassigned_error)
                                 }else {
                                     null
                                 },
@@ -579,7 +579,7 @@ class ClazzAssignmentDetailOverviewViewModel(
     ) {
         val assignmentSizeLimit = _uiState.value.assignment?.caSizeLimit ?: 0
         if(size > (assignmentSizeLimit * 1024 * 1024)) {
-            snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.import_link_big_size)))
+            snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.import_link_big_size)))
             return
         }
 
@@ -655,7 +655,7 @@ class ClazzAssignmentDetailOverviewViewModel(
                     )
                 }
 
-                snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.submitted_key)))
+                snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.submitted_key)))
             }catch(e: Exception) {
                 Napier.e("Exception submitting assignment: $e", e)
                 _uiState.update { prev ->
@@ -744,7 +744,7 @@ class ClazzAssignmentDetailOverviewViewModel(
                 deleted = true,
                 changeTime = getSystemTimeInMillis()
             )
-            snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.deleted)))
+            snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.deleted)))
         }
     }
 

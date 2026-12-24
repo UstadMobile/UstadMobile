@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.discussionpost.detail
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.LoadingUiState
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.viewmodel.DetailViewModel
@@ -136,8 +136,8 @@ class DiscussionPostDetailViewModel(
             currentValue = _replyText.value,
             resultKey = RESULT_KEY_REPLY_TEXT,
             extraArgs = mapOf(
-                HtmlEditViewModel.ARG_DONE_STR to systemImpl.getString(MR.strings.post),
-                HtmlEditViewModel.ARG_TITLE to systemImpl.getString(MR.strings.add_a_reply),
+                HtmlEditViewModel.ARG_DONE_STR to systemImpl.getString(Res.string.post),
+                HtmlEditViewModel.ARG_TITLE to systemImpl.getString(Res.string.add_a_reply),
             )
         )
     }
@@ -170,7 +170,7 @@ class DiscussionPostDetailViewModel(
             if(clazzAndBlockUids == null || clazzAndBlockUids.courseBlockUid == 0L ||
                 clazzAndBlockUids.clazzUid == 0L
             ) {
-                snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.error)))
+                snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.error)))
                 return
             }
 
@@ -200,7 +200,7 @@ class DiscussionPostDetailViewModel(
             activeRepoWithFallback.discussionPostDao().setDeletedAsync(
                 uid = post.discussionPostUid, deleted = true, updateTime = getSystemTimeInMillis()
             )
-            snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.deleted)))
+            snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.deleted)))
         }
     }
 

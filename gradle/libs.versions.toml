@@ -1,17 +1,16 @@
 [versions]
-agp = "9.4.0"
+agp = "9.4.1"
 
 android-compileSdk = "37"
 android-minSdk = "24"
 android-targetSdk = "36"
 jvm-toolchain = "17"
 
-version-moko-resources = "0.27.1"
-jetbrains-compose = "1.12.2"
+jetbrains-compose = "1.11.1"
 androidx-activity = "1.13.0"
 version-androidx-appcompat = "1.8.0"
 androidx-core = "1.19.1"
-kotlin = "2.4.21"
+kotlin = "2.4.10"
 okhttp = "5.5.1"
 coroutines = "1.11.0"
 atomicfu = "0.33.0"
@@ -159,7 +158,6 @@ application = { id = "application" }
 maven-publish = { id = "maven-publish" }
 java-library = { id = "java-library" }
 shadow = { id = "com.github.johnrengelman.shadow", version.ref = "shadow-plugin" }
-moko-resources-plugin = { id = "dev.icerock.mobile.multiplatform-resources", version.ref = "version-moko-resources" }
 composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "jetbrains-compose" }
 atomicfu = { id = "org.jetbrains.kotlin.plugin.atomicfu", version.ref = "kotlin" }
 serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
@@ -173,8 +171,6 @@ android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.
 
 [libraries]
 
-moko-resources = { module = "dev.icerock.moko:resources", version.ref = "version-moko-resources" }
-moko-resources-compose = { module = "dev.icerock.moko:resources-compose", version.ref = "version-moko-resources" }
 activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
 androidx-activity = { module = "androidx.activity:activity", version.ref = "androidx-activity" }
 androidx-activity-ktx = { module = "androidx.activity:activity-ktx", version.ref = "androidx-activity" }

@@ -7,8 +7,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.ustadmobile.core.MR
-import dev.icerock.moko.resources.compose.stringResource
+import com.ustadmobile.core.generated.resources.*
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun UstadOutlinedCommentTextField(
@@ -33,7 +33,7 @@ fun UstadOutlinedCommentTextField(
                 ) {
                     Icon(
                         Icons.Filled.Send,
-                        contentDescription = stringResource(MR.strings.send)
+                        contentDescription = stringResource(Res.string.send)
                     )
                 }
             }

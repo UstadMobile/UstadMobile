@@ -1,11 +1,11 @@
 package com.ustadmobile.core.viewmodel.contententry.detailattemptlisttab
 
 import app.cash.paging.PagingSource
-import com.ustadmobile.core.MR
-import com.ustadmobile.core.by_completion
-import com.ustadmobile.core.by_score
-import com.ustadmobile.core.least_recent
-import com.ustadmobile.core.most_recent
+import com.ustadmobile.core.generated.resources.*
+import com.ustadmobile.core.generated.resources.by_completion
+import com.ustadmobile.core.generated.resources.by_score
+import com.ustadmobile.core.generated.resources.least_recent
+import com.ustadmobile.core.generated.resources.most_recent
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.util.SortOrderOption
@@ -25,12 +25,12 @@ data class ContentEntryDetailAttemptsSessionListUiState(
 
     val attemptsSessionList: () -> PagingSource<Int, SessionTimeAndProgressInfo> = { EmptyPagingSource() },
     val sortOptions: List<SortOrderOption> = listOf(
-        SortOrderOption(MR.strings.most_recent, SessionTimeAndProgressInfoConst.SORT_BY_TIMESTAMP_DESC, null),
-        SortOrderOption(MR.strings.least_recent, SessionTimeAndProgressInfoConst.SORT_BY_TIMESTAMP_ASC, null),
-        SortOrderOption(MR.strings.by_score, SessionTimeAndProgressInfoConst.SORT_BY_SCORE_ASC, true),
-        SortOrderOption(MR.strings.by_score, SessionTimeAndProgressInfoConst.SORT_BY_SCORE_DESC, false),
-        SortOrderOption(MR.strings.by_completion, SessionTimeAndProgressInfoConst.SORT_BY_COMPLETION_ASC, true),
-        SortOrderOption(MR.strings.by_completion, SessionTimeAndProgressInfoConst.SORT_BY_COMPLETION_DESC, false),
+        SortOrderOption(Res.string.most_recent, SessionTimeAndProgressInfoConst.SORT_BY_TIMESTAMP_DESC, null),
+        SortOrderOption(Res.string.least_recent, SessionTimeAndProgressInfoConst.SORT_BY_TIMESTAMP_ASC, null),
+        SortOrderOption(Res.string.by_score, SessionTimeAndProgressInfoConst.SORT_BY_SCORE_ASC, true),
+        SortOrderOption(Res.string.by_score, SessionTimeAndProgressInfoConst.SORT_BY_SCORE_DESC, false),
+        SortOrderOption(Res.string.by_completion, SessionTimeAndProgressInfoConst.SORT_BY_COMPLETION_ASC, true),
+        SortOrderOption(Res.string.by_completion, SessionTimeAndProgressInfoConst.SORT_BY_COMPLETION_DESC, false),
     ),
     val sortOption: SortOrderOption = sortOptions.first(),
     val showSortOptions: Boolean = true,

@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.serialization)
-    alias(libs.plugins.moko.resources.plugin)
     alias(libs.plugins.buildconfig)
 }
 
@@ -53,7 +52,6 @@ kotlin {
                 implementation project(":core")
                 implementation project(":lib-util")
                 implementation project(":lib-database")
-                api libs.moko.resources
 
                 implementation(project.dependencies.enforcedPlatform("org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom:${libs.versions.kotlin.wrappers.get()}"))
                 implementation libs.kotlin.wrappers.kotlin.react
@@ -122,9 +120,4 @@ buildConfig {
     buildConfigField("String", "PASSKEY_RP_ID", "\"${rootProject.ext.buildConfigProperties.getProperty("com.ustadmobile.system.passkeyRpId")}\"")
     buildConfigField("String", "PRESET_LEARNING_SPACE_URL", "\"${rootProject.ext.buildConfigProperties.getProperty("com.ustadmobile.system.presetLsUrl")}\"")
     buildConfigField("String", "NEW_PERSONAL_ACCOUNT_LEARNING_SPACE_URL", "\"${rootProject.ext.buildConfigProperties.getProperty("com.ustadmobile.system.newPersonalAccountsLsUrl")}\"")
-}
-
-
-multiplatformResources {
-    resourcesPackage.set("com.ustadmobile.appreact")
 }

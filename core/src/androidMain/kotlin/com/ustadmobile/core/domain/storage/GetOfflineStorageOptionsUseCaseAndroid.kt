@@ -1,13 +1,13 @@
 package com.ustadmobile.core.domain.storage
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 
 class GetOfflineStorageOptionsUseCaseAndroid(
     private val getAndroidSdCardDirUseCase: GetAndroidSdCardDirUseCase,
 ): GetOfflineStorageOptionsUseCase {
 
     private val internalStorage = OfflineStorageOption(
-        label = MR.strings.phone_memory,
+        label = Res.string.phone_memory,
         value = INTERNAL,
     )
 
@@ -15,7 +15,7 @@ class GetOfflineStorageOptionsUseCaseAndroid(
         return if(getAndroidSdCardDirUseCase() != null) {
             listOf(
                 internalStorage,
-                OfflineStorageOption(MR.strings.memory_card, EXTERNAL),
+                OfflineStorageOption(Res.string.memory_card, EXTERNAL),
             )
         }else {
             listOf(internalStorage)

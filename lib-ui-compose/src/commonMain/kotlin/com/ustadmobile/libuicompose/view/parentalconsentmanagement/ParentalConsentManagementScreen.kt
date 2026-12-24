@@ -13,7 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.UstadMobileConstants
 import com.ustadmobile.core.impl.locale.entityconstants.PersonParentJoinConstants
 import com.ustadmobile.core.viewmodel.parentalconsentmanagement.ParentalConsentManagementUiState
@@ -27,7 +27,7 @@ import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
 import com.ustadmobile.libuicompose.util.rememberFormattedDate
 import com.ustadmobile.libuicompose.util.rememberFormattedDateTime
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.datetime.TimeZone
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
@@ -80,7 +80,7 @@ fun ParentalConsentManagementScreen(
         }
 
         Text(
-            text = stringResource(MR.strings.parent_consent_explanation,
+            text = stringResource(Res.string.parent_consent_explanation,
                 uiState.parentJoinAndMinor?.minorPerson?.fullName() ?: "",
                 minorDateOfBirth, uiState.appName),
             modifier = Modifier.defaultItemPadding(),
@@ -92,7 +92,7 @@ fun ParentalConsentManagementScreen(
             UstadMessageIdOptionExposedDropDownMenuField(
                 modifier = Modifier.fillMaxWidth().defaultItemPadding().testTag("relationship"),
                 value = uiState.parentJoinAndMinor?.personParentJoin?.ppjRelationship ?: 0,
-                label = stringResource(MR.strings.relationship) + "*",
+                label = stringResource(Res.string.relationship) + "*",
                 options = PersonParentJoinConstants.RELATIONSHIP_MESSAGE_IDS,
                 onOptionSelected = {
                     onChangeRelation(uiState.parentJoinAndMinor?.personParentJoin?.shallowCopy{
@@ -102,13 +102,13 @@ fun ParentalConsentManagementScreen(
                 isError = uiState.relationshipError != null,
                 enabled = uiState.fieldsEnabled,
                 supportingText = {
-                    Text(uiState.relationshipError ?: stringResource(MR.strings.required))
+                    Text(uiState.relationshipError ?: stringResource(Res.string.required))
                 }
             )
         }
 
         UstadDetailHeader {
-            Text(stringResource(MR.strings.terms_and_policies))
+            Text(stringResource(Res.string.terms_and_policies))
         }
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -129,7 +129,7 @@ fun ParentalConsentManagementScreen(
                     .fillMaxWidth().defaultItemPadding(),
                 enabled = uiState.fieldsEnabled,
             ) {
-                Text(stringResource(MR.strings.i_consent))
+                Text(stringResource(Res.string.i_consent))
             }
         }
 
@@ -140,7 +140,7 @@ fun ParentalConsentManagementScreen(
                     .fillMaxWidth().defaultItemPadding(),
                 enabled = uiState.fieldsEnabled,
             ) {
-                Text(stringResource(MR.strings.i_do_not_consent))
+                Text(stringResource(Res.string.i_do_not_consent))
             }
         }
 

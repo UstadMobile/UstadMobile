@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.discussionpost.courediscussiondetail
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.impl.appstate.FabUiState
 import com.ustadmobile.core.impl.appstate.Snack
@@ -72,7 +72,7 @@ class CourseDiscussionDetailViewModel(
                             prev.copy(
                                 fabState = FabUiState(
                                     visible = true,
-                                    text = systemImpl.getString(MR.strings.post),
+                                    text = systemImpl.getString(Res.string.post),
                                     icon = FabUiState.FabIcon.ADD,
                                     onClick = this@CourseDiscussionDetailViewModel::onClickAdd
                                 )
@@ -140,7 +140,7 @@ class CourseDiscussionDetailViewModel(
             activeRepoWithFallback.discussionPostDao().setDeletedAsync(
                 uid = post.discussionPostUid, deleted = true, updateTime = getSystemTimeInMillis()
             )
-            snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.deleted)))
+            snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.deleted)))
         }
     }
 

@@ -13,7 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.site.detail.SiteDetailUiState
 import com.ustadmobile.core.viewmodel.site.detail.SiteDetailViewModel
 import com.ustadmobile.lib.db.composites.SiteTermsAndLangName
@@ -21,7 +21,7 @@ import com.ustadmobile.libuicompose.components.UstadDetailField2
 import com.ustadmobile.libuicompose.components.UstadDetailHeader
 import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
 import com.ustadmobile.libuicompose.util.compose.yesNoStringResource
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
 @Composable
@@ -47,21 +47,21 @@ fun SiteDetailScreen(
     ) {
         UstadDetailField2(
             valueText = uiState.site?.siteName ?: "",
-            labelText = stringResource(MR.strings.name_key),
+            labelText = stringResource(Res.string.name_key),
             icon = Icons.Default.DriveFileRenameOutline,
         )
         UstadDetailField2(
             valueText = yesNoStringResource(uiState.site?.guestLogin == true),
-            labelText = stringResource(MR.strings.guest_login_enabled),
+            labelText = stringResource(Res.string.guest_login_enabled),
             icon = Icons.Default.Luggage,
         )
         UstadDetailField2(
             valueText = yesNoStringResource(uiState.site?.registrationAllowed == true),
-            labelText = stringResource(MR.strings.registration_allowed),
+            labelText = stringResource(Res.string.registration_allowed),
             icon = Icons.Default.HowToReg,
         )
 
-        UstadDetailHeader { Text(stringResource(MR.strings.terms_and_policies)) }
+        UstadDetailHeader { Text(stringResource(Res.string.terms_and_policies)) }
 
         uiState.siteTerms.forEach { siteTermsWithLanguage ->
             ListItem(

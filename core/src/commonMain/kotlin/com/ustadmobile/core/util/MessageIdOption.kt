@@ -1,7 +1,7 @@
 package com.ustadmobile.core.util
 
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import org.kodein.di.DI
 import org.kodein.di.direct
 import org.kodein.di.instance

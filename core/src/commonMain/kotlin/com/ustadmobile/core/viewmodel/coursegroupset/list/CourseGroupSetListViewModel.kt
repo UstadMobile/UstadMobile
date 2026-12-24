@@ -1,7 +1,7 @@
 package com.ustadmobile.core.viewmodel.coursegroupset.list
 
 import com.ustadmobile.core.db.dao.CourseGroupSetDaoConstants
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.util.SortOrderOption
 import com.ustadmobile.core.util.ext.toQueryLikeParam
@@ -36,8 +36,8 @@ data class CourseGroupSetListUiState(
     companion object {
 
         val DEFAULT_SORT_OPTIONS = listOf(
-            SortOrderOption(MR.strings.name_key, CourseGroupSetDaoConstants.SORT_NAME_ASC, true),
-            SortOrderOption(MR.strings.name_key, CourseGroupSetDaoConstants.SORT_NAME_DESC, false),
+            SortOrderOption(Res.string.name_key, CourseGroupSetDaoConstants.SORT_NAME_ASC, true),
+            SortOrderOption(Res.string.name_key, CourseGroupSetDaoConstants.SORT_NAME_DESC, false),
         )
 
     }
@@ -81,7 +81,7 @@ class CourseGroupSetListViewModel(
                         activeUserPersonUid, clazzUid, PermissionFlags.COURSE_MANAGE_STUDENT_ENROLMENT
                     )
                 },
-                fabStringResource = MR.strings.groups,
+                fabStringResource = Res.string.groups,
                 onSetAddListItemVisibility = { visible ->
                     _uiState.update { prev ->
                         Napier.v { "CourseGroupSetList: set showAddItem visible = $visible" }

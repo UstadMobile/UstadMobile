@@ -1,9 +1,9 @@
 package com.ustadmobile.libuicompose.util.ext
 
 import androidx.compose.runtime.Composable
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.util.SortOrderOption
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Description of sort order option - used in both UstadListSortHeader and UstadSortOptionsBottomSheet
@@ -15,9 +15,9 @@ fun SortOrderOption.description() : String  {
         order?.also { orderVal ->
             append(" (")
             if(orderVal) {
-                append(stringResource(MR.strings.ascending))
+                append(stringResource(Res.string.ascending))
             }else {
-                append(stringResource(MR.strings.descending))
+                append(stringResource(Res.string.descending))
             }
             append(")")
         }

@@ -13,12 +13,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.person.registerageredirect.RegisterAgeRedirectUiState
 import com.ustadmobile.core.viewmodel.person.registerageredirect.RegisterAgeRedirectViewModel
 import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
@@ -57,7 +57,7 @@ fun RegisterAgeRedirectScreen(
             date = uiState.dateOfBirth,
             onSetDate = onSetDate,
             supportingText = {
-                Text(uiState.dateOfBirthError ?: stringResource(MR.strings.required))
+                Text(uiState.dateOfBirthError ?: stringResource(Res.string.required))
             },
             isError = uiState.dateOfBirthError != null,
             maxDate = uiState.maxDate,

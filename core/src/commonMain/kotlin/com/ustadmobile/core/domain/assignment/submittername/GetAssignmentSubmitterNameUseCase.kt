@@ -1,6 +1,6 @@
 package com.ustadmobile.core.domain.assignment.submittername
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.lib.db.entities.CourseAssignmentSubmission
@@ -14,7 +14,7 @@ class GetAssignmentSubmitterNameUseCase(
 
     suspend operator fun invoke(submitterUid: Long) : String {
         return if(submitterUid < CourseAssignmentSubmission.MIN_SUBMITTER_UID_FOR_PERSON) {
-            systemImpl.getString(MR.strings.group) + " " + submitterUid
+            systemImpl.getString(Res.string.group) + " " + submitterUid
         }else {
             repo.personDao().getNamesByUid(submitterUid).filter {
                 it?.firstNames != null

@@ -6,7 +6,7 @@ import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.entities.ClazzInvite
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.withDoorTransactionAsync
 
 data class ClazzRedeemResult(
@@ -29,18 +29,18 @@ class ClazzInviteRedeemUseCase(
         val clazzInviteWithTimeZone = effectiveDb.clazzInviteDao()
             .findClazzInviteEntityForInviteToken(inviteCode)
         val clazzInvite = clazzInviteWithTimeZone?.clazzInvite ?:
-            throw ClazzInviteRedeemException("Invite not found", MR.strings.invalid_invite_code)
+            throw ClazzInviteRedeemException("Invite not found", Res.string.invalid_invite_code)
 
         if(clazzInvite.inviteStatus==ClazzInvite.STATUS_REVOKED){
-            throw ClazzInviteRedeemException("Invite code is revoked",MR.strings.invitation_is_revoked)
+            throw ClazzInviteRedeemException("Invite code is revoked",Res.string.invitation_is_revoked)
         }
 
         if(clazzInvite.inviteStatus != ClazzInvite.STATUS_PENDING) {
-            throw ClazzInviteRedeemException("Invite already used", MR.strings.invite_has_been_used)
+            throw ClazzInviteRedeemException("Invite already used", Res.string.invite_has_been_used)
         }
 
         if (clazzInvite.inviteExpire < getSystemTimeInMillis()){
-            throw ClazzInviteRedeemException("Invite code is expired",MR.strings.invite_code_expired)
+            throw ClazzInviteRedeemException("Invite code is expired",Res.string.invite_code_expired)
         }
         if (isAccepting) {
             val enrolmentUid = enrolIntoCourseUseCase(
@@ -66,7 +66,7 @@ class ClazzInviteRedeemUseCase(
                 )
             }
 
-            return ClazzRedeemResult(systemImpl.getString(MR.strings.invite_code_redeemed))
+            return ClazzRedeemResult(systemImpl.getString(Res.string.invite_code_redeemed))
         }else{
             //Update the status of clazz invite that invite code is declined
             effectiveDb.clazzInviteDao().updateInviteStatus(
@@ -75,7 +75,7 @@ class ClazzInviteRedeemUseCase(
                 updateTime = getSystemTimeInMillis(),
             )
 
-            return ClazzRedeemResult(systemImpl.getString(MR.strings.invite_declined))
+            return ClazzRedeemResult(systemImpl.getString(Res.string.invite_declined))
         }
     }
 }

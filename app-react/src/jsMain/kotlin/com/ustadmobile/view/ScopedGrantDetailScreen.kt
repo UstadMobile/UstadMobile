@@ -1,6 +1,6 @@
 package com.ustadmobile.view
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.model.BitmaskFlag
 import com.ustadmobile.core.viewmodel.ScopedGrantDetailUiState
@@ -27,9 +27,9 @@ val ScopedGrantDetailComponent2 = FC<ScopedGrantDetailProps> { props ->
                 ListItemSecondaryAction {
                     Icon {
                         ariaLabel = if(bitmask.enabled) {
-                            strings[MR.strings.enabled]
+                            strings[Res.string.enabled]
                         }else {
-                            strings[MR.strings.disabled]
+                            strings[Res.string.disabled]
                         }
 
                         if (bitmask.enabled) Check() else Close()
@@ -51,12 +51,12 @@ val ScopedGrantDetailScreenPreview = FC<Props> {
         uiState = ScopedGrantDetailUiState(
             bitmaskList = listOf(
                 BitmaskFlag(
-                    stringResource = MR.strings.incident_id,
+                    stringResource = Res.string.incident_id,
                     flagVal = 0,
                     enabled = true
                 ),
                 BitmaskFlag(
-                    stringResource = MR.strings.message,
+                    stringResource = Res.string.message,
                     flagVal = 0,
                     enabled = false
                 )

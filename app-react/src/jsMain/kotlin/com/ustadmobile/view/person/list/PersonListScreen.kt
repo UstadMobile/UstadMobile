@@ -1,7 +1,7 @@
 package com.ustadmobile.view.person.list
 
 import app.cash.paging.PagingSourceLoadResult
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.hooks.ustadViewName
@@ -91,7 +91,7 @@ val PersonListComponent2 = FC<PersonListProps> { props ->
             if(props.uiState.showAddItem) {
                 item("add_new_person") {
                     UstadAddListItem.create {
-                        text = strings[MR.strings.add_a_new_person]
+                        text = strings[Res.string.add_a_new_person]
                         onClickAdd = props.onClickAddItem
                     }
                 }
@@ -111,7 +111,7 @@ val PersonListComponent2 = FC<PersonListProps> { props ->
                             }
 
                             ListItemText {
-                                primary = ReactNode(strings[MR.strings.copy_invite_code])
+                                primary = ReactNode(strings[Res.string.copy_invite_code])
                             }
                         }
                     }
@@ -131,7 +131,7 @@ val PersonListComponent2 = FC<PersonListProps> { props ->
                             }
 
                             ListItemText {
-                                primary = ReactNode(strings[MR.strings.invite_via_contact])
+                                primary = ReactNode(strings[Res.string.invite_via_contact])
                             }
                         }
                     }
@@ -152,7 +152,7 @@ val PersonListComponent2 = FC<PersonListProps> { props ->
                             }
 
                             ListItemText {
-                                primary = ReactNode(strings[MR.strings.invite_with_link])
+                                primary = ReactNode(strings[Res.string.invite_with_link])
                             }
                         }
                     }
@@ -245,7 +245,7 @@ val PersonListScreen = FC<Props> {
                     }
 
                     ListItemText {
-                        primary = ReactNode(strings[MR.strings.add_person])
+                        primary = ReactNode(strings[Res.string.add_person])
                     }
                 }
             }
@@ -263,7 +263,7 @@ val PersonListScreen = FC<Props> {
                     }
 
                     ListItemText {
-                        primary = ReactNode(strings[MR.strings.bulk_import])
+                        primary = ReactNode(strings[Res.string.bulk_import])
                     }
                 }
             }

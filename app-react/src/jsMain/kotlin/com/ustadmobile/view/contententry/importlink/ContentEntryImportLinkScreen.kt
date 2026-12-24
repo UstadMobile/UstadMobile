@@ -1,6 +1,6 @@
 package com.ustadmobile.view.contententry.importlink
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.contententry.importlink.ContentEntryImportLinkUiState
@@ -40,7 +40,7 @@ val ContentEntryImportLinkComponent2 = FC<ContentEntryImportLinkProps> { props -
             UstadTextField {
                 id = "import_url"
                 value = props.uiState.url
-                label = ReactNode(strings[MR.strings.enter_url])
+                label = ReactNode(strings[Res.string.enter_url])
                 error = props.uiState.linkError != null
                 disabled = !props.uiState.fieldsEnabled
                 helperText = props.uiState.linkError?.let { ReactNode(it) }
@@ -60,7 +60,7 @@ val ContentEntryImportLinkComponent2 = FC<ContentEntryImportLinkProps> { props -
                     paddingRight = theme.spacing(1)
                 }
                 variant = TypographyVariant.body2
-                + strings[MR.strings.supported_link]
+                + strings[Res.string.supported_link]
             }
         }
     }

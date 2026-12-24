@@ -1131,4 +1131,60 @@
     <string name="space_available">%1$s доступно</string>
     <string name="decrease_text_size">Уменьшить размер текста</string>
     <string name="select_picture_from_files">Выбрать картинку из файлов</string>
+
+    <plurals name="number_of_attempts">
+        <item quantity="one">%1$d попытка</item>
+        <item quantity="few">%1$d попыток</item>
+        <item quantity="many">%1$d попытки</item>
+        <item quantity="other">%1$d попытки</item>
+    </plurals>
+
+    <plurals name="duration_hours">
+        <item quantity="one">%1$d час</item>
+        <item quantity="few">%1$d часа</item>
+        <item quantity="many">%1$d часов</item>
+        <item quantity="other">%1$d часов</item>
+    </plurals>
+
+    <plurals name="duration_minutes">
+        <item quantity="one">%1$d минута</item>
+        <item quantity="few">%1$d минуты</item>
+        <item quantity="many">%1$d минут</item>
+        <item quantity="other">%1$d минут</item>
+    </plurals>
+
+    <plurals name="duration_seconds">
+        <item quantity="one">%1$d секунда</item>
+        <item quantity="few">%1$d секунды</item>
+        <item quantity="many">%1$d секунд</item>
+        <item quantity="other">%1$d секунд</item>
+    </plurals>
+
+    <plurals name="items_selected">
+        <item quantity="one">%1$d элемент выделен</item>
+        <item quantity="few">%1$d элемента выделено</item>
+        <item quantity="many">%1$d элементов выделено</item>
+        <item quantity="other">%1$d элементов выделено</item>
+    </plurals>
+
+    <plurals name="items_deleted">
+        <item quantity="one">%1$d элементов удален</item>
+        <item quantity="few">%1$d элементов удалены</item>
+        <item quantity="many">%1$d элементов удалено</item>
+        <item quantity="other">%1$d элементов удалено</item>
+    </plurals>
+
+    <plurals name="items_restored">
+        <item quantity="one">%1$d элементов восстановлен</item>
+        <item quantity="few">%1$d элементов восстановлено</item>
+        <item quantity="many">%1$d элементов восстановлено</item>
+        <item quantity="other">%1$d элементов восстановлено</item>
+    </plurals>
+
+    <plurals name="are_you_sure_you_want_to_permanently_delete">
+        <item quantity="one">Вы уверены, что хотите навсегда удалить %1$d элемент?</item>
+        <item quantity="few">Вы уверены, что хотите навсегда удалить %1$d элементов?</item>
+        <item quantity="many">Вы уверены, что хотите навсегда удалить %1$d элементов?</item>
+        <item quantity="other">Вы уверены, что хотите навсегда удалить %1$d элементов?</item>
+    </plurals>
 </resources>

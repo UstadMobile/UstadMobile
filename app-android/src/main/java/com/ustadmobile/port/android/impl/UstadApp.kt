@@ -20,20 +20,12 @@ import com.ustadmobile.core.contentformats.pdf.PdfContentImporterAndroid
 import com.ustadmobile.core.contentformats.video.VideoContentImporterCommonJvm
 import com.ustadmobile.core.contentformats.xapi.XapiZipContentImporter
 import com.ustadmobile.core.db.*
-import com.ustadmobile.core.db.ext.MIGRATION_144_145_CLIENT
-import com.ustadmobile.core.db.ext.MIGRATION_148_149_CLIENT_WITH_OFFLINE_ITEMS
-import com.ustadmobile.core.db.ext.MIGRATION_155_156_CLIENT
-import com.ustadmobile.core.db.ext.MIGRATION_161_162_CLIENT
-import com.ustadmobile.core.db.ext.MIGRATION_169_170_CLIENT
 import com.ustadmobile.core.impl.*
 import com.ustadmobile.core.util.DiTag
-import com.ustadmobile.door.*
 import com.ustadmobile.port.android.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.core.db.DatabaseTag
-import com.ustadmobile.door.ext.asRepository
 import com.ustadmobile.lib.util.sanitizeDbNameFromUrl
-import com.ustadmobile.core.db.ext.migrationList
 import com.ustadmobile.core.domain.account.CreateNewLocalAccountUseCase
 import com.ustadmobile.core.domain.account.SetPasswordUseCase
 import com.ustadmobile.core.domain.account.SetPasswordUseCaseCommonJvm
@@ -217,6 +209,8 @@ import com.ustadmobile.centralappconfigdb.datasource.network.CentralAppConfigDbD
 import com.ustadmobile.centralappconfigdb.sqlite.CentralAppConfigDb
 import com.ustadmobile.core.domain.invite.ClazzInviteRedeemUseCase
 import com.ustadmobile.core.domain.invite.EnrollToCourseFromInviteCodeUseCase
+import com.ustadmobile.port.android.db.DummyRepositoryConfig
+import com.ustadmobile.port.android.db.asRepository
 
 
 class UstadApp : Application(), DIAware, ImageLoaderFactory{
@@ -394,13 +388,6 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
                 nodeId = nodeIdAndAuth.nodeId
             ).addSyncCallback(nodeIdAndAuth)
                 .addCallback(AddOfflineItemInactiveTriggersCallback())
-                .addMigrations(*migrationList().toTypedArray())
-                .addMigrations(MIGRATION_144_145_CLIENT)
-                .addMigrations(MIGRATION_148_149_CLIENT_WITH_OFFLINE_ITEMS)
-                .addMigrations(MIGRATION_155_156_CLIENT)
-                .addMigrations(MIGRATION_161_162_CLIENT)
-                .addMigrations(MIGRATION_169_170_CLIENT)
-                .addMigrations(MIGRATE_USERNAME_CLIENT)
                 .build()
 
 
@@ -424,11 +411,11 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
             val repo: UmAppDatabase? = if(!context.isLocal) {
                 val nodeIdAndAuth: NodeIdAndAuth = instance()
                 db.asRepository(
-                    RepositoryConfig.repositoryConfig(
+                    DummyRepositoryConfig.repositoryConfig(
                         context = applicationContext,
                         endpoint = "${context.url}UmAppDatabase/",
                         nodeId = nodeIdAndAuth.nodeId,
-                        auth = nodeIdAndAuth.auth,
+                        auth = nodeIdAndAuth.nodeAuth,
                         httpClient = instance(),
                         okHttpClient = instance(),
                         json = instance()

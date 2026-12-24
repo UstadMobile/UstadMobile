@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import org.kodein.di.DI
 import org.kodein.di.instance
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 
 data class DeveloperSettingsUiState(
     val developerInfo: GetDeveloperInfoUseCase.DeveloperInfo = GetDeveloperInfoUseCase.DeveloperInfo(
@@ -47,7 +47,7 @@ class DeveloperSettingsViewModel(
 
     fun onClickDeveloperInfo(entry: Map.Entry<String, String>) {
         setClipboardStringUseCase(entry.value)
-        snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.copied_to_clipboard)))
+        snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.copied_to_clipboard)))
     }
 
 

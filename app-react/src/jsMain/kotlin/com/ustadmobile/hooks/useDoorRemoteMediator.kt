@@ -13,7 +13,9 @@ import react.useMemo
 import react.useState
 import com.ustadmobile.lib.util.getSystemTimeInMillis
 import io.github.aakira.napier.Napier
+import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.launch
 import react.useEffect
 
 data class DoorRemoteMediatorResult<T: Any>(
@@ -58,9 +60,11 @@ fun <T:Any> useDoorRemoteMediator(
                 }
 
                 Napier.v { "useDoorRemoteMediator: fetch remote offset=$offset limit=$limit pagingSourceType=$pagingSourceType" }
-                (currentPagingSourceVal as? PagingSourceWithHttpLoader<Int>)?.loadHttp(
-                    PagingSourceLoadParamsRefresh(offset, limit, false)
-                )
+                MainScope().launch {
+                    (currentPagingSourceVal as? PagingSourceWithHttpLoader<Int>)?.loadHttp(
+                        PagingSourceLoadParamsRefresh(offset, limit, false)
+                    )
+                }
             }
         )
     }

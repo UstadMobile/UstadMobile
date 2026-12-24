@@ -1,7 +1,7 @@
 package com.ustadmobile.core.viewmodel.contententry.edit
 
 import com.ustadmobile.core.contentjob.MetadataResult
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.contentformats.ContentImporter
 import com.ustadmobile.core.contentformats.media.SubtitleTrack
 import com.ustadmobile.core.db.PermissionFlags
@@ -177,7 +177,7 @@ class ContentEntryEditViewModel(
                                 cepUid = newContentEntryUid,
                             )
                         ).also {
-                            savedStateHandle[KEY_TITLE] = systemImpl.formatString(MR.strings.importing,
+                            savedStateHandle[KEY_TITLE] = systemImpl.formatString(Res.string.importing,
                                 (importedMetaData.originalFilename ?: importedMetaData.entry.sourceUrl ?: ""))
                         }
                     }else {
@@ -210,9 +210,9 @@ class ContentEntryEditViewModel(
 
             val title = when {
                 savedStateTitle != null -> savedStateTitle
-                entityUidArg == 0L && !isLeaf -> systemImpl.getString(MR.strings.content_editor_create_new_category)
-                entityUidArg != 0L && !isLeaf -> systemImpl.getString(MR.strings.edit_folder)
-                else -> systemImpl.getString(MR.strings.edit_content)
+                entityUidArg == 0L && !isLeaf -> systemImpl.getString(Res.string.content_editor_create_new_category)
+                entityUidArg != 0L && !isLeaf -> systemImpl.getString(Res.string.edit_folder)
+                else -> systemImpl.getString(Res.string.edit_content)
             }
 
             _appUiState.update { prev ->
@@ -224,9 +224,9 @@ class ContentEntryEditViewModel(
                             //If the CourseBlock arg is provided, then the actual save to db is
                             // done by ClazzEdit, not here
                             when (goToOnContentEntryDone) {
-                                GO_TO_COURSE_BLOCK_EDIT -> MR.strings.next
-                                FINISH_WITHOUT_SAVE_TO_DB -> MR.strings.done
-                                else -> MR.strings.save
+                                GO_TO_COURSE_BLOCK_EDIT -> Res.string.next
+                                FINISH_WITHOUT_SAVE_TO_DB -> Res.string.done
+                                else -> Res.string.save
                             }
                         ),
                         onClick = this@ContentEntryEditViewModel::onClickSave,
@@ -342,7 +342,7 @@ class ContentEntryEditViewModel(
         navigateToEditHtml(
             currentValue = _uiState.value.entity?.entry?.description ?: "",
             resultKey = KEY_HTML_DESCRIPTION,
-            title = systemImpl.getString(MR.strings.description),
+            title = systemImpl.getString(Res.string.description),
         )
     }
 
@@ -392,7 +392,7 @@ class ContentEntryEditViewModel(
         val contentEntry = _uiState.value.entity?.entry
         _uiState.update { prev ->
             prev.copy(
-                titleError = if(contentEntry?.title.isNullOrBlank()) systemImpl.getString(MR.strings.required) else null
+                titleError = if(contentEntry?.title.isNullOrBlank()) systemImpl.getString(Res.string.required) else null
             )
         }
 

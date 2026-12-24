@@ -8,7 +8,7 @@ import com.ustadmobile.core.impl.nav.UstadNavController
 import com.ustadmobile.core.viewmodel.epubcontent.EpubContentViewModel
 import com.ustadmobile.lib.db.entities.ContentEntryVersion
 import net.thauvin.erik.urlencoder.UrlEncoderUtil
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.getapiurl.GetApiUrlUseCase
 import com.ustadmobile.core.domain.openlink.OpenExternalLinkUseCase
 
@@ -43,7 +43,7 @@ class LaunchEpubUseCaseJvm(
         val cevOpenUri = contentEntryVersion.cevOpenUri ?:
             throw IllegalStateException("ContentEntryVersion $contentEntryVersion openUri is null")
 
-        val tocString = systemImpl.getString(MR.strings.table_of_contents)
+        val tocString = systemImpl.getString(Res.string.table_of_contents)
         val url = getApiUrlUseCase(
              path = "umapp/#/${EpubContentViewModel.DEST_NAME}?" +
                     "${EpubContentViewModel.ARG_MANIFEST_URL}=${UrlEncoderUtil.encode(localManifestUrl)}&" +

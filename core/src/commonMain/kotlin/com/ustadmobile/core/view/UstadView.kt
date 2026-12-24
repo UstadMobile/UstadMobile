@@ -30,7 +30,7 @@
  */
 package com.ustadmobile.core.view
 
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 
 enum class GetResultMode {
     EDITORNEW, FROMLIST

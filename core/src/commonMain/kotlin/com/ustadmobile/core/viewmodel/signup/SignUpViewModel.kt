@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.signup
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.domain.blob.savepicture.EnqueueSavePictureUseCase
 import com.ustadmobile.core.domain.credentials.CreatePasskeyUseCase
@@ -131,7 +131,7 @@ class SignUpViewModel(
 
     init {
         loadingState = LoadingUiState.INDETERMINATE
-        val title = systemImpl.getString(MR.strings.create_account)
+        val title = systemImpl.getString(Res.string.create_account)
         _appUiState.update {
             AppUiState(
                 title = title,
@@ -356,7 +356,7 @@ class SignUpViewModel(
 
         val savePerson = _uiState.value.person ?: return
 
-        val requiredFieldMessage = systemImpl.getString(MR.strings.field_required_prompt)
+        val requiredFieldMessage = systemImpl.getString(Res.string.field_required_prompt)
 
         _uiState.update { prev ->
             prev.copy(
@@ -464,7 +464,7 @@ class SignUpViewModel(
             } catch (e: Exception) {
                 Napier.d { "exception ${e.message}" }
                 snackDispatcher.showSnackBar(
-                    Snack(systemImpl.getString(MR.strings.error) + ":" + e.message)
+                    Snack(systemImpl.getString(Res.string.error) + ":" + e.message)
                 )
                 return@launch
             } finally {
@@ -514,7 +514,7 @@ class SignUpViewModel(
 
         val savePerson = _uiState.value.person ?: return
 
-        val requiredFieldMessage = systemImpl.getString(MR.strings.field_required_prompt)
+        val requiredFieldMessage = systemImpl.getString(Res.string.field_required_prompt)
 
         _uiState.update { prev ->
             prev.copy(

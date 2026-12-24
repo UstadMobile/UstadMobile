@@ -3,7 +3,7 @@ package com.ustadmobile.mui.components
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.util.ext.hasFlag
 import com.ustadmobile.view.components.UstadSwitchField
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import mui.material.Stack
 import mui.material.StackDirection
 import mui.system.responsive

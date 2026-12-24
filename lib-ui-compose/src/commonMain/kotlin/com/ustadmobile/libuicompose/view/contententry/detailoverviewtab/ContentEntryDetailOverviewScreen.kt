@@ -31,7 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.util.UMFileUtil
 import com.ustadmobile.core.viewmodel.contententry.detailoverviewtab.ContentEntryDetailOverviewUiState
 import com.ustadmobile.core.viewmodel.contententry.detailoverviewtab.ContentEntryDetailOverviewViewModel
@@ -47,7 +47,7 @@ import com.ustadmobile.libuicompose.components.UstadLinearProgressListItem
 import com.ustadmobile.libuicompose.components.UstadOfflineItemStatusQuickActionButton
 import com.ustadmobile.libuicompose.components.UstadQuickActionButton
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlin.math.max
 
 @Composable
@@ -121,7 +121,7 @@ fun ContentEntryDetailOverviewScreen(
                     onClick = onClickOpen,
                     modifier = Modifier.fillMaxWidth().defaultItemPadding().testTag("open_content_button"),
                 ) {
-                    Text(stringResource(MR.strings.open))
+                    Text(stringResource(Res.string.open))
                 }
             }
         }
@@ -149,13 +149,13 @@ fun ContentEntryDetailOverviewScreen(
             UstadLinearProgressListItem(
                 progress = (item.transferred.toFloat() / max(item.totalSize.toFloat(), 1f)),
                 supportingContent = {
-                    Text(stringResource(MR.strings.uploading))
+                    Text(stringResource(Res.string.uploading))
                 },
                 onCancel = {
 
                 },
                 error = item.latestErrorStr,
-                errorTitle = stringResource(MR.strings.upload_error),
+                errorTitle = stringResource(Res.string.upload_error),
                 onDismissError = {
                     onDismissUploadError(item.transferJob?.tjUid ?: 0)
                 }
@@ -169,7 +169,7 @@ fun ContentEntryDetailOverviewScreen(
             UstadLinearProgressListItem(
                 progress = contentJobItem.progress,
                 supportingContent = {
-                    Text(stringResource(MR.strings.importing))
+                    Text(stringResource(Res.string.importing))
                 },
                 onCancel = {
                     onCancelImport(contentJobItem.cjiUid)
@@ -190,7 +190,7 @@ fun ContentEntryDetailOverviewScreen(
             UstadLinearProgressListItem(
                 progress = contentJobItem.progress,
                 supportingContent = {
-                    Text(stringResource(MR.strings.importing))
+                    Text(stringResource(Res.string.importing))
                 },
                 onCancel = if(canCancel) {
                     { onCancelRemoteImport(contentJobItem.cjiUid) }
@@ -228,7 +228,7 @@ fun ContentEntryDetailOverviewScreen(
 
         if (uiState.translationVisibile){
             item {
-                Text(text = stringResource(MR.strings.also_available_in))
+                Text(text = stringResource(Res.string.also_available_in))
             }
 
             item {
@@ -264,7 +264,7 @@ fun ContentDetailRightColumn(
         if(uiState.compressedSizeVisible) {
             Text(
                 text = stringResource(
-                    MR.strings.size_compressed_was,
+                    Res.string.size_compressed_was,
                     UMFileUtil.formatFileSize(uiState.latestContentEntryVersion?.cevStorageSize ?: 0),
                     UMFileUtil.formatFileSize(uiState.latestContentEntryVersion?.cevOriginalSize ?: 0),
                 ),
@@ -273,7 +273,7 @@ fun ContentDetailRightColumn(
         }else if(uiState.sizeVisible) {
             Text(
                 text = stringResource(
-                    MR.strings.size,
+                    Res.string.size,
                     UMFileUtil.formatFileSize(uiState.latestContentEntryVersion?.cevStorageSize ?: 0),
                 ),
                 style = MaterialTheme.typography.labelSmall,
@@ -298,7 +298,7 @@ fun ContentDetailRightColumn(
             Row{
 
                 Text(
-                    text = stringResource(MR.strings.entry_details_license),
+                    text = stringResource(Res.string.entry_details_license),
                     style = MaterialTheme.typography.labelSmall,
                 )
 
@@ -324,14 +324,14 @@ fun QuickActionBarsRow(
         if (uiState.markCompleteVisible){
             UstadQuickActionButton(
                 imageVector = Icons.Default.CheckBox,
-                labelText = stringResource(MR.strings.mark_complete),
+                labelText = stringResource(Res.string.mark_complete),
                 onClick = onClickMarkComplete
             )
         }
 
         if (uiState.contentEntryButtons?.showDeleteButton == true){
             UstadQuickActionButton(
-                labelText = stringResource(MR.strings.delete),
+                labelText = stringResource(Res.string.delete),
                 imageVector = Icons.Default.Delete,
                 onClick = onClickDelete,
             )
@@ -339,7 +339,7 @@ fun QuickActionBarsRow(
 
         if (uiState.contentEntryButtons?.showManageDownloadButton == true){
             UstadQuickActionButton(
-                labelText = stringResource(MR.strings.manage_download),
+                labelText = stringResource(Res.string.manage_download),
                 imageVector = Icons.Default.FileDownload,
                 onClick = onClickManageDownload,
             )

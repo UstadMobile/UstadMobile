@@ -8,7 +8,7 @@ import react.FC
 import react.Props
 import react.ReactNode
 import mui.icons.material.Close as CloseIcon
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.hooks.useDayOrDate
 import com.ustadmobile.lib.db.composites.EnrolmentRequestAndCoursePic
 import com.ustadmobile.lib.db.entities.EnrolmentRequest
@@ -98,10 +98,10 @@ val PendingEnrolmentListItem = FC<PendingEnrolmentListItemProps> { props ->
         }
 
         secondaryAction = Tooltip.create {
-            title = ReactNode(strings[MR.strings.cancel])
+            title = ReactNode(strings[Res.string.cancel])
             IconButton {
                 onClick = {  props.request.enrolmentRequest?.also(props.onClickCancel)  }
-                ariaLabel = strings[MR.strings.cancel]
+                ariaLabel = strings[Res.string.cancel]
                 CloseIcon()
             }
         }

@@ -12,7 +12,7 @@ import mui.material.StackDirection
 import mui.system.responsive
 import react.FC
 import react.Props
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.util.ext.textLength
 import com.ustadmobile.wrappers.quill.ReactQuill
 import react.useMemo
@@ -54,9 +54,9 @@ val CourseAssignmentSubmissionEditComponent = FC<CourseAssignmentSubmissionEditP
 
         if(submissionLength != null) {
             val limitTypeMessageId = if(props.overviewUiState.assignment?.caTextLimitType == ClazzAssignment.TEXT_CHAR_LIMIT) {
-                MR.strings.characters
+                Res.string.characters
             }else {
-                MR.strings.words
+                Res.string.words
             }
             + "${strings[limitTypeMessageId]}: $submissionLength / "
             + "${props.overviewUiState.assignment?.caTextLimit} "

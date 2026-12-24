@@ -23,7 +23,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.utf16CodePoint
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.validateusername.ValidateUsernameUseCase
 import com.ustadmobile.core.viewmodel.signup.SignUpUiState
 import com.ustadmobile.core.viewmodel.signup.SignUpViewModel
@@ -33,7 +33,7 @@ import com.ustadmobile.libuicompose.components.UstadImageSelectButton
 import com.ustadmobile.libuicompose.components.UstadMessageIdOptionExposedDropDownMenuField
 import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
@@ -93,14 +93,14 @@ fun SignUpScreen(
                 onFullNameFocusedChanged(it.hasFocus)
             },
             value = uiState.fullName ?: "",
-            label = { Text(stringResource(MR.strings.full_name) + "*") },
+            label = { Text(stringResource(Res.string.full_name) + "*") },
             isError = uiState.fullNameError != null,
             singleLine = true,
             onValueChange = { fullName ->
                 onFullNameValueChange(fullName)
             },
             supportingText = {
-                Text(uiState.fullNameError ?: stringResource(MR.strings.required))
+                Text(uiState.fullNameError ?: stringResource(Res.string.required))
             }
         )
 
@@ -110,8 +110,8 @@ fun SignUpScreen(
                 .testTag("gender")
                 .defaultItemPadding()
                 .fillMaxWidth(),
-            label = stringResource(MR.strings.gender_literal) + "*",
-            options = uiState.genderOptions.filter { it.stringResource != MR.strings.blank },
+            label = stringResource(Res.string.gender_literal) + "*",
+            options = uiState.genderOptions.filter { it.stringResource != Res.string.blank },
             onOptionSelected = {
                 onPersonChanged(uiState.person?.shallowCopy {
                     gender = it.value
@@ -119,7 +119,7 @@ fun SignUpScreen(
             },
             isError = uiState.genderError != null,
             supportingText = {
-                Text(uiState.genderError ?: stringResource(MR.strings.required))
+                Text(uiState.genderError ?: stringResource(Res.string.required))
             }
         )
 
@@ -131,12 +131,12 @@ fun SignUpScreen(
                 } else false
             },
             value = uiState.person?.username ?: "",
-            label = { Text(stringResource(MR.strings.username)) },
+            label = { Text(stringResource(Res.string.username)) },
             isError = uiState.usernameError != null,
             singleLine = true,
             onValueChange = onUsernameValueChange,
             supportingText = {
-                Text(uiState.usernameError ?: stringResource(MR.strings.required))
+                Text(uiState.usernameError ?: stringResource(Res.string.required))
             }
         )
 
@@ -154,7 +154,7 @@ fun SignUpScreen(
                 )
 
                 Text(
-                    text = stringResource(MR.strings.i_am_teacher),
+                    text = stringResource(Res.string.i_am_teacher),
                     modifier = Modifier.padding(start = 4.dp, end = 16.dp)
                 )
 
@@ -165,7 +165,7 @@ fun SignUpScreen(
                     }
                 )
                 Text(
-                    text = stringResource(MR.strings.i_am_parent),
+                    text = stringResource(Res.string.i_am_parent),
                     modifier = Modifier.padding(start = 4.dp)
                 )
             }
@@ -179,9 +179,9 @@ fun SignUpScreen(
         ) {
             Text(
                 text = if (uiState.passkeySupported) {
-                    stringResource(MR.strings.signup_with_passkey)
+                    stringResource(Res.string.signup_with_passkey)
                 } else {
-                    stringResource(MR.strings.next)
+                    stringResource(Res.string.next)
                 }
             )
         }
@@ -189,7 +189,7 @@ fun SignUpScreen(
             onClick = onclickOtherOptions,
             modifier = Modifier.fillMaxWidth().defaultItemPadding().testTag("other_option_button"),
         ) {
-            Text(stringResource(MR.strings.other_options))
+            Text(stringResource(Res.string.other_options))
         }
 
 

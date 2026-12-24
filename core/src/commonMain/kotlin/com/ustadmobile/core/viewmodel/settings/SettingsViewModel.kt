@@ -2,7 +2,7 @@ package com.ustadmobile.core.viewmodel.settings
 
 import com.russhwolf.settings.Settings
 import com.russhwolf.settings.set
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.domain.backup.FileToZip
 import com.ustadmobile.core.domain.backup.ZipFileUseCase
@@ -130,7 +130,7 @@ class SettingsViewModel(
 
         _appUiState.update { prev ->
             prev.copy(
-                title = systemImpl.getString(MR.strings.settings),
+                title = systemImpl.getString(Res.string.settings),
                 hideBottomNavigation = true,
             )
         }

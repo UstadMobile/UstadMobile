@@ -26,7 +26,7 @@ import org.kodein.di.DI
 import org.kodein.di.direct
 import org.kodein.di.ktor.closestDI
 import kotlin.IllegalStateException
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.doubleEncryptWithPbkdf2V2
 import com.ustadmobile.core.domain.person.AddNewPersonUseCase
 import com.ustadmobile.core.viewmodel.parentalconsentmanagement.ParentalConsentManagementViewModel
@@ -116,20 +116,20 @@ fun Route.personAuthRegisterRoute() {
                 mParentJoinVal.ppjUid = db.personParentJoinDao().upsertAsync(mParentJoinVal)
 
                 val systemImpl: UstadMobileSystemImpl by closestDI().instance()
-                val appName = systemImpl.getString(MR.strings.app_name, mLangCode)
+                val appName = systemImpl.getString(Res.string.app_name, mLangCode)
                 val linkArgs : Map<String, String> = mapOf(UstadView.ARG_ENTITY_UID to
                         mParentJoinVal.ppjUid.toString())
                 val linkUrl = (UMFileUtil.joinPaths(registerRequest.learningSpaceUrl,
                     LINK_ENDPOINT_VIEWNAME_DIVIDER) + ParentalConsentManagementViewModel.DEST_NAME)
                     .appendQueryArgs(linkArgs.toQueryString())
 
-                val emailText = systemImpl.getString(MR.strings.parent_child_register_message,
+                val emailText = systemImpl.getString(Res.string.parent_child_register_message,
                         mLangCode)
                     .replace("%1\$s", mPerson.fullName())
                     .replace("%2\$s", appName)
                     .replace("%3\$s", linkUrl)
                 val subjectText = systemImpl.getString(
-                    MR.strings.parent_child_register_message_subject, mLangCode)
+                    Res.string.parent_child_register_message_subject, mLangCode)
                     .replace("%1\$s", appName)
 
                 val notificationSender: NotificationSender by closestDI().instance()

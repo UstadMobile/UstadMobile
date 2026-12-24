@@ -5,7 +5,7 @@ import com.ustadmobile.core.impl.locale.StringProvider
 import com.ustadmobile.core.util.ext.toTerminologyEntries
 import com.ustadmobile.lib.db.entities.CourseTerminology
 import com.ustadmobile.core.impl.locale.TerminologyEntry
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import org.kodein.di.direct
 import org.kodein.di.instance
 import react.useMemo
@@ -18,7 +18,7 @@ import react.useRequiredContext
  *
  * val terminologyEntries = useCourseTerminologyEntries(courseTerminology)
  * Typography {
- *    + courseTerminologyResource(terminologyEntries, stringsXml, MR.strings.teacher)
+ *    + courseTerminologyResource(terminologyEntries, stringsXml, Res.string.teacher)
  * }
  * @param courseTerminology the CourseTerminology entity
  */
@@ -42,8 +42,8 @@ fun useCourseTerminologyEntries(
  *
  * @param terminologyEntries the list of Terminology Entries as per useCourseTerminologyEntries
  * @param stringProvider the StringProvider being used
- * @param stringResource The MR.strings string resource constant e.g. MR.strings.teacher,
- * MR.strings.student etc. If this is null (e.g. because the value has not been looked up yet etc)
+ * @param stringResource The MR.strings string resource constant e.g. Res.string.teacher,
+ * Res.string.student etc. If this is null (e.g. because the value has not been looked up yet etc)
  * then the fallbackValue will be used
  * @param fallbackValue the string to use if the stringResource is null
  */

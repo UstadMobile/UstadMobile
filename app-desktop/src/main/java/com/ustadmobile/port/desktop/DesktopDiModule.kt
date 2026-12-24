@@ -411,13 +411,6 @@ val DesktopDiModule = DI.Module("Desktop-Main") {
         Napier.i("db url for UmAppDatabase"+dbUrl)
         val db = DatabaseBuilder.databaseBuilder(UmAppDatabase::class, dbUrl, nodeIdAndAuth.nodeId)
             .addSyncCallback(nodeIdAndAuth)
-            .addMigrations(*migrationList().toTypedArray())
-            .addMigrations(MIGRATION_144_145_CLIENT)
-            .addMigrations(MIGRATION_148_149_CLIENT_WITH_OFFLINE_ITEMS)
-            .addMigrations(MIGRATION_155_156_CLIENT)
-            .addMigrations(MIGRATION_161_162_CLIENT)
-            .addMigrations(MIGRATION_169_170_CLIENT)
-            .addMigrations(MIGRATE_USERNAME_CLIENT)
             .addCallback(AddOfflineItemInactiveTriggersCallback())
             .build()
 

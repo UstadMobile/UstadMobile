@@ -52,7 +52,7 @@ import com.ustadmobile.core.util.ext.navigateToLink
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.UstadViewModel
 import com.ustadmobile.core.viewmodel.redirect.RedirectViewModel
-import com.ustadmobile.door.NanoHttpdCall
+import com.ustadmobile.port.android.db.DummyNanoHttpdCall
 import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.libuicompose.theme.UstadAppTheme
 import com.ustadmobile.core.domain.credentials.passkey.CreatePasskeyUseCaseImpl
@@ -226,7 +226,7 @@ abstract class AbstractAppActivity : AppCompatActivity(), DIAware {
                 systemUrlConfig = instance(),
             )
         }
-        registerContextTranslator { call: NanoHttpdCall -> LearningSpace(call.urlParams["endpoint"] ?: "notfound") }
+        registerContextTranslator { call: DummyNanoHttpdCall -> LearningSpace(call.urlParams["endpoint"] ?: "notfound") }
 
         onReady {
             instance<ConnectionManager>().start()

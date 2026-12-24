@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazz.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.clazz.edit.ClazzEditUiState
 import com.ustadmobile.lib.db.composites.CourseBlockAndEditEntities
@@ -71,7 +71,7 @@ val PopUpMenu = FC<PopUpMenuProps> { props ->
         IconButton{
             disabled = !(props.fieldsEnabled)
             onClick = handleContextMenu
-            ariaLabel = strings[MR.strings.more_options]
+            ariaLabel = strings[Res.string.more_options]
             className = ClassName("courseblockpopup")
 
             + MoreVert.create()
@@ -97,7 +97,7 @@ val PopUpMenu = FC<PopUpMenuProps> { props ->
                         props.onClickHideBlockPopupMenu(props.uiState.block)
                         point = null
                     }
-                    + strings[MR.strings.hide]
+                    + strings[Res.string.hide]
                 }
             }
 
@@ -107,7 +107,7 @@ val PopUpMenu = FC<PopUpMenuProps> { props ->
                         props.onClickUnHideBlockPopupMenu(props.uiState.block)
                         point = null
                     }
-                    + strings[MR.strings.unhide]
+                    + strings[Res.string.unhide]
                 }
             }
 
@@ -117,7 +117,7 @@ val PopUpMenu = FC<PopUpMenuProps> { props ->
                         props.onClickIndentBlockPopupMenu(props.uiState.block)
                         point = null
                     }
-                    + strings[MR.strings.indent]
+                    + strings[Res.string.indent]
                 }
             }
 
@@ -127,7 +127,7 @@ val PopUpMenu = FC<PopUpMenuProps> { props ->
                         props.onClickUnIndentBlockPopupMenu(props.uiState.block)
                         point = null
                     }
-                    + strings[MR.strings.unindent]
+                    + strings[Res.string.unindent]
                 }
             }
 
@@ -136,7 +136,7 @@ val PopUpMenu = FC<PopUpMenuProps> { props ->
                     props.onClickDeleteBlockPopupMenu(props.uiState.block)
                     point = null
                 }
-                + strings[MR.strings.delete]
+                + strings[Res.string.delete]
             }
         }
     }

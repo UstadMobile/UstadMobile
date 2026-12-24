@@ -19,7 +19,7 @@ import web.cssom.Contain
 import web.cssom.Height
 import web.cssom.Overflow
 import web.cssom.pct
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.mui.components.ThemeContext
 import js.objects.jso
 import mui.material.ButtonVariant
@@ -90,7 +90,7 @@ val SiteTermsDetailComponent = FC<SiteTermsDetailProps> { props ->
             props.onClickAccept()
         }
 
-        + strings[MR.strings.accept]
+        + strings[Res.string.accept]
     }
 }
 

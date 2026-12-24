@@ -17,8 +17,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.viewmodel.clazzassignment.peerreviewerallocationedit.PeerReviewerAllocationEditUIState
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.clazzassignment.peerreviewerallocationedit.PeerReviewerAllocationEditViewModel
 import com.ustadmobile.lib.db.entities.AssignmentSubmitterAndAllocations
 import com.ustadmobile.lib.db.entities.AssignmentSubmitterSummary
@@ -55,7 +55,7 @@ fun PeerReviewerAllocationEditScreen(
     val UNASSIGNED = AssignmentSubmitterAndAllocations(
         submitter = AssignmentSubmitterSummary(
             submitterUid = 0,
-            name = "(${stringResource(MR.strings.unassigned)})"
+            name = "(${stringResource(Res.string.unassigned)})"
         ),
         allocations = emptyList(),
     )
@@ -68,7 +68,7 @@ fun PeerReviewerAllocationEditScreen(
                 onClick = onAssignRandomReviewerClick,
                 modifier = Modifier.fillMaxWidth().defaultItemPadding(),
             ) {
-                Text(stringResource(MR.strings.assign_random_reviewers))
+                Text(stringResource(Res.string.assign_random_reviewers))
             }
         }
 
@@ -99,7 +99,7 @@ fun PeerReviewerAllocationEditScreen(
                             readOnly = true,
                             value = allocatedName,
                             label = {
-                                Text(stringResource(MR.strings.reviewer).format(index + 1))
+                                Text(stringResource(Res.string.reviewer).format(index + 1))
                             },
                             onValueChange = { },
                             trailingIcon = {

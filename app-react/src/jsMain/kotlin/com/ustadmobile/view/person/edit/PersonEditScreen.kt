@@ -1,6 +1,6 @@
 package com.ustadmobile.view.person.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.filterusername.FilterUsernameUseCase
 import com.ustadmobile.core.domain.validateusername.ValidateUsernameUseCase
 import com.ustadmobile.core.hooks.collectAsState
@@ -72,10 +72,10 @@ val PersonEditComponent2 = FC <PersonEditScreenProps> { props ->
             TextField {
                 id = "person_first_names"
                 value = props.uiState.person?.firstNames ?: ""
-                label = ReactNode(strings[MR.strings.first_names] + "*")
+                label = ReactNode(strings[Res.string.first_names] + "*")
                 error = props.uiState.firstNameError != null
                 disabled = !props.uiState.fieldsEnabled
-                helperText = ReactNode(props.uiState.firstNameError ?: strings[MR.strings.required])
+                helperText = ReactNode(props.uiState.firstNameError ?: strings[Res.string.required])
                 onTextChange = {
                     props.onPersonChanged(
                         props.uiState.person?.shallowCopy {
@@ -88,10 +88,10 @@ val PersonEditComponent2 = FC <PersonEditScreenProps> { props ->
             TextField {
                 id = "person_last_names"
                 value = props.uiState.person?.lastName ?: ""
-                label = ReactNode(strings[MR.strings.last_name] + "*")
+                label = ReactNode(strings[Res.string.last_name] + "*")
                 error = props.uiState.lastNameError != null
                 disabled = !props.uiState.fieldsEnabled
-                helperText = ReactNode(props.uiState.lastNameError ?: strings[MR.strings.required])
+                helperText = ReactNode(props.uiState.lastNameError ?: strings[Res.string.required])
                 disabled = !props.uiState.fieldsEnabled
                 onChange = {
                     props.onPersonChanged(
@@ -112,7 +112,7 @@ val PersonEditComponent2 = FC <PersonEditScreenProps> { props ->
                     sx {
                         backgroundColor = Color(theme.palette.background.default)
                     }
-                    + ReactNode(strings[MR.strings.gender_literal] + "*")
+                    + ReactNode(strings[Res.string.gender_literal] + "*")
                 }
 
                 Select {
@@ -131,7 +131,7 @@ val PersonEditComponent2 = FC <PersonEditScreenProps> { props ->
                     }
 
                     props.uiState.genderOptions.filter {
-                        it.stringResource != MR.strings.blank || props.uiState.person?.gender == 0
+                        it.stringResource != Res.string.blank || props.uiState.person?.gender == 0
                     }.forEach { option ->
                         MenuItem {
                             value = option.value.toString()
@@ -141,7 +141,7 @@ val PersonEditComponent2 = FC <PersonEditScreenProps> { props ->
                 }
 
                 FormHelperText {
-                    +ReactNode(props.uiState.genderError?: strings[MR.strings.required])
+                    +ReactNode(props.uiState.genderError?: strings[Res.string.required])
                 }
             }
 
@@ -150,7 +150,7 @@ val PersonEditComponent2 = FC <PersonEditScreenProps> { props ->
                 TextField {
                     id = "person_parent_email"
                     value = props.uiState.approvalPersonParentJoin?.ppjEmail ?: ""
-                    label = ReactNode(strings[MR.strings.parents_email_address] + "*")
+                    label = ReactNode(strings[Res.string.parents_email_address] + "*")
                     error = props.uiState.parentContactError != null
                     disabled = !props.uiState.fieldsEnabled
                     onTextChange = {
@@ -160,7 +160,7 @@ val PersonEditComponent2 = FC <PersonEditScreenProps> { props ->
                             }
                         )
                     }
-                    helperText = ReactNode(props.uiState.parentContactError ?: strings[MR.strings.required])
+                    helperText = ReactNode(props.uiState.parentContactError ?: strings[Res.string.required])
                 }
             }
 
@@ -168,7 +168,7 @@ val PersonEditComponent2 = FC <PersonEditScreenProps> { props ->
                 UstadDateField {
                     id = "person_date_of_birth"
                     timeInMillis = props.uiState.person?.dateOfBirth ?: 0
-                    label = ReactNode(strings[MR.strings.birthday])
+                    label = ReactNode(strings[Res.string.birthday])
                     timeZoneId = UstadMobileConstants.UTC
                     error = props.uiState.dateOfBirthError != null
                     helperText = ReactNode(props.uiState.dateOfBirthError)
@@ -185,7 +185,7 @@ val PersonEditComponent2 = FC <PersonEditScreenProps> { props ->
                 MuiTelInput {
                     id = "person_phone_num"
                     value = props.uiState.person?.phoneNum ?: ""
-                    label = ReactNode(strings[MR.strings.phone_number])
+                    label = ReactNode(strings[Res.string.phone_number])
                     disabled = !props.uiState.fieldsEnabled
                     onChange = { number, telInfo ->
                         props.onPersonChanged(
@@ -206,7 +206,7 @@ val PersonEditComponent2 = FC <PersonEditScreenProps> { props ->
                 TextField {
                     id = "person_email_addr"
                     value = props.uiState.person?.emailAddr ?: ""
-                    label = ReactNode(strings[MR.strings.email])
+                    label = ReactNode(strings[Res.string.email])
                     error = props.uiState.emailError != null
                     disabled = !props.uiState.fieldsEnabled
                     helperText = ReactNode(props.uiState.emailError)
@@ -223,7 +223,7 @@ val PersonEditComponent2 = FC <PersonEditScreenProps> { props ->
                 TextField {
                     id = "person_address"
                     value = props.uiState.person?.personAddress ?: ""
-                    label = ReactNode(strings[MR.strings.address])
+                    label = ReactNode(strings[Res.string.address])
                     disabled = !props.uiState.fieldsEnabled
                     onTextChange = {
                         props.onPersonChanged(
@@ -239,10 +239,10 @@ val PersonEditComponent2 = FC <PersonEditScreenProps> { props ->
                 TextField {
                     id = "person_username"
                     value = props.uiState.person?.username ?: ""
-                    label = ReactNode(strings[MR.strings.username] + "*")
+                    label = ReactNode(strings[Res.string.username] + "*")
                     disabled = !props.uiState.fieldsEnabled
                     error = props.uiState.usernameError != null
-                    helperText = ReactNode(props.uiState.usernameError ?: strings[MR.strings.required])
+                    helperText = ReactNode(props.uiState.usernameError ?: strings[Res.string.required])
                     onKeyDown = { event ->
                         val char = event.key.singleOrNull()
                         if(char != null && !ValidateUsernameUseCase.isValidUsernameChar(char)) {
@@ -262,13 +262,13 @@ val PersonEditComponent2 = FC <PersonEditScreenProps> { props ->
                 UstadPasswordTextField {
                     id = "person_password"
                     value = props.uiState.password ?: ""
-                    label = ReactNode(strings[MR.strings.password] + "*")
+                    label = ReactNode(strings[Res.string.password] + "*")
                     disabled = !props.uiState.fieldsEnabled
                     onTextChange = {
                         props.onPasswordChanged(it)
                     }
                     error = props.uiState.passwordError != null
-                    helperText = ReactNode(props.uiState.passwordError ?: strings[MR.strings.required])
+                    helperText = ReactNode(props.uiState.passwordError ?: strings[Res.string.required])
                 }
             }
         }

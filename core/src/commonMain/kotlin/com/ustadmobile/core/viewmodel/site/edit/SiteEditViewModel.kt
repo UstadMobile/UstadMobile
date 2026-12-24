@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.kodein.di.DI
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.impl.UstadMobileSystemCommon
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
@@ -66,7 +66,7 @@ class SiteEditViewModel(
         _appUiState.update { prev ->
             prev.copy(
                 hideBottomNavigation = true,
-                title = systemImpl.getString(MR.strings.edit_site)
+                title = systemImpl.getString(Res.string.edit_site)
             )
         }
 
@@ -144,7 +144,7 @@ class SiteEditViewModel(
                 prev.copy(
                     actionBarButtonState = ActionBarButtonUiState(
                         visible = true,
-                        text = systemImpl.getString(MR.strings.save),
+                        text = systemImpl.getString(Res.string.save),
                         onClick = this@SiteEditViewModel::onClickSave
                     )
                 )
@@ -204,7 +204,7 @@ class SiteEditViewModel(
         navigateToEditHtml(
             currentValue = _uiState.value.currentSiteTermsHtml ?: "",
             resultKey = RESULT_KEY_TERMS_HTML,
-            title = systemImpl.getString(MR.strings.terms_and_policies)
+            title = systemImpl.getString(Res.string.terms_and_policies)
         )
     }
 
@@ -231,7 +231,7 @@ class SiteEditViewModel(
         if(siteToSave.siteName.isNullOrBlank()) {
             _uiState.update { prev ->
                 prev.copy(
-                    siteNameError = systemImpl.getString(MR.strings.required)
+                    siteNameError = systemImpl.getString(Res.string.required)
                 )
             }
         }
@@ -243,7 +243,7 @@ class SiteEditViewModel(
         if(siteToSave.registrationAllowed && siteTermsPlainText.all { it.value.isBlank() }) {
             _uiState.update { prev ->
                 prev.copy(
-                    registrationEnabledError = systemImpl.getString(MR.strings.terms_required_if_registration_enabled)
+                    registrationEnabledError = systemImpl.getString(Res.string.terms_required_if_registration_enabled)
                 )
             }
         }

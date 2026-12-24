@@ -1,8 +1,8 @@
 package com.ustadmobile.util.ext
 
 import com.ustadmobile.core.impl.locale.StringProviderJs
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 
 fun StringProviderJs.yesOrNoString(yes: Boolean?): String {
-    return this[ if(yes == true) MR.strings.yes else MR.strings.no ]
+    return this[ if(yes == true) Res.string.yes else Res.string.no ]
 }

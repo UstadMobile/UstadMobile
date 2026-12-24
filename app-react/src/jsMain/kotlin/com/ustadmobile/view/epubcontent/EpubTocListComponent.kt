@@ -1,6 +1,6 @@
 package com.ustadmobile.view.epubcontent
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.hooks.useMuiAppState
 import com.ustadmobile.mui.components.ThemeContext
@@ -78,7 +78,7 @@ val EpubTocListComponent = FC<EpubContentProps> { props ->
                     ListItemSecondaryAction {
                         val collapsed = tocItem.uid in props.uiState.collapsedTocUids
                         val text =
-                            strings[if (collapsed) MR.strings.expand else MR.strings.collapse]
+                            strings[if (collapsed) Res.string.expand else Res.string.collapse]
                         Tooltip {
                             title = ReactNode(text)
 

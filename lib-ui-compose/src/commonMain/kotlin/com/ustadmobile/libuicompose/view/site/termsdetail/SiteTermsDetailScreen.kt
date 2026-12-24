@@ -14,9 +14,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.viewmodel.site.termsdetail.SiteTermsDetailUiState
 import com.ustadmobile.core.viewmodel.site.termsdetail.SiteTermsDetailViewModel
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.libuicompose.components.UstadErrorText
 import com.ustadmobile.libuicompose.components.UstadHtmlText
 import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
@@ -57,7 +57,7 @@ fun SiteTermsDetailScreen(
                 onClick = onClickAccept,
                 modifier = Modifier.defaultItemPadding().testTag("accept_button").fillMaxWidth(),
             ) {
-                Text(stringResource(MR.strings.accept))
+                Text(stringResource(Res.string.accept))
             }
         }
 

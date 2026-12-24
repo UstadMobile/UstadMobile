@@ -13,15 +13,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
-import dev.icerock.moko.resources.compose.stringResource
+import com.ustadmobile.core.generated.resources.*
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun UstadLinearProgressListItem(
     progress: Float?,
     supportingContent: @Composable () -> Unit,
     onCancel: (() -> Unit)?,
-    errorTitle: String = stringResource(MR.strings.import_error),
+    errorTitle: String = stringResource(Res.string.import_error),
     error: String? = null,
     onDismissError: (() -> Unit)? = { },
     modifier: Modifier = Modifier,
@@ -63,7 +63,7 @@ fun UstadLinearProgressListItem(
                     onCancel != null
             if(showButton){
                 UstadTooltipBox(
-                    tooltipText = stringResource(MR.strings.cancel),
+                    tooltipText = stringResource(Res.string.cancel),
                 ) {
                     IconButton(
                         onClick = if(error != null && onDismissError != null) {
@@ -72,7 +72,7 @@ fun UstadLinearProgressListItem(
                             { onCancel?.invoke() }
                         }
                     ) {
-                        Icon(Icons.Default.Close, contentDescription = stringResource(MR.strings.cancel))
+                        Icon(Icons.Default.Close, contentDescription = stringResource(Res.string.cancel))
                     }
                 }
             }

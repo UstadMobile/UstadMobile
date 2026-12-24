@@ -16,13 +16,13 @@ import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.controller.SubmissionConstants
 import com.ustadmobile.core.viewmodel.clazzassignment.detail.submissionstab.listItemUiState
 import com.ustadmobile.lib.db.entities.AssignmentSubmitterSummary
-import com.ustadmobile.core.MR
-import com.ustadmobile.core.not_submitted_cap
+import com.ustadmobile.core.generated.resources.*
+import com.ustadmobile.core.generated.resources.not_submitted_cap
 import com.ustadmobile.core.viewmodel.clazzassignment.avatarColorName
 import com.ustadmobile.core.viewmodel.clazzassignment.avatarName
 import com.ustadmobile.libuicompose.components.UstadPersonAvatar
 import com.ustadmobile.libuicompose.view.clazzassignment.detailoverview.ClazzAssignmentDetailOverviewConstants.ASSIGNMENT_STATUS_MAP
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun SubmitterSummaryListItem (
@@ -72,7 +72,7 @@ fun SubmitterSummaryListItem (
                 Text(
                     stringResource(
                     SubmissionConstants.STATUS_MAP[submitterSummary?.fileSubmissionStatus]
-                        ?: MR.strings.not_submitted_cap
+                        ?: Res.string.not_submitted_cap
                 )
                 )
 

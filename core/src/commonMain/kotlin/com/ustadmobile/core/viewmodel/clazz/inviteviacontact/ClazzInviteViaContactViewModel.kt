@@ -3,7 +3,7 @@ package com.ustadmobile.core.viewmodel.clazz.inviteviacontact
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import kotlinx.coroutines.flow.update
 import org.kodein.di.DI
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.hidekeyboard.HideKeyboardUseCase
 import com.ustadmobile.core.domain.invite.ParseInviteUseCase
 import com.ustadmobile.core.domain.invite.SendClazzInvitesUseCase
@@ -59,7 +59,7 @@ class ClazzInviteViaContactViewModel(
     init {
         _appUiState.update {
             AppUiState(
-                title = systemImpl.getString(MR.strings.invite_to_course),
+                title = systemImpl.getString(Res.string.invite_to_course),
                 hideBottomNavigation = true,
             )
         }
@@ -68,7 +68,7 @@ class ClazzInviteViaContactViewModel(
             prev.copy(
                 actionBarButtonState = ActionBarButtonUiState(
                     visible = true,
-                    text = systemImpl.getString(MR.strings.send),
+                    text = systemImpl.getString(Res.string.send),
                     onClick = this@ClazzInviteViaContactViewModel::onClickSend
                 )
             )
@@ -89,7 +89,7 @@ class ClazzInviteViaContactViewModel(
                      return@launch
                  }
 
-                val noContactFoundMessage = systemImpl.getString(MR.strings.no_contact_found)
+                val noContactFoundMessage = systemImpl.getString(Res.string.no_contact_found)
 
                 _uiState.update { prev ->
                     prev.copy(contactError = noContactFoundMessage)
@@ -108,7 +108,7 @@ class ClazzInviteViaContactViewModel(
         val validContacts = contacts.filter { it.isValid }
 
         if (validContacts.isEmpty()) {
-            val noValidContactFoundMessage = systemImpl.getString(MR.strings.no_valid_contact_found)
+            val noValidContactFoundMessage = systemImpl.getString(Res.string.no_valid_contact_found)
             _uiState.update { prev ->
                 prev.copy(contactError = noValidContactFoundMessage)
             }
@@ -125,7 +125,7 @@ class ClazzInviteViaContactViewModel(
                     personUid = accountManager.currentUserSession.person.personUid
                 )
             )
-            snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.invitations_sent)))
+            snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.invitations_sent)))
 
             navController.popBackStack(
                 viewName = PersonListViewModel.DEST_NAME,
@@ -133,7 +133,7 @@ class ClazzInviteViaContactViewModel(
             )
         }catch(e: Throwable) {
             snackDispatcher.showSnackBar(
-                Snack("${systemImpl.getString(MR.strings.error)}: ${e.message ?: ""}")
+                Snack("${systemImpl.getString(Res.string.error)}: ${e.message ?: ""}")
             )
         }
     }

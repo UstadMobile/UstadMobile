@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.coursegroupset.detail
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.impl.appstate.FabUiState
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
@@ -77,7 +77,7 @@ class CourseGroupSetDetailViewModel(
                             prev.copy(
                                 fabState = FabUiState(
                                     visible = hasManageStudentPermission,
-                                    text = systemImpl.getString(MR.strings.edit),
+                                    text = systemImpl.getString(Res.string.edit),
                                     icon = FabUiState.FabIcon.EDIT,
                                     onClick = this@CourseGroupSetDetailViewModel::onClickEdit
                                 )

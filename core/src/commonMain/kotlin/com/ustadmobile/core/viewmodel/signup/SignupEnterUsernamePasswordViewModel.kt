@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.signup
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.domain.blob.savepicture.EnqueueSavePictureUseCase
 import com.ustadmobile.core.domain.invite.EnrollToCourseFromInviteCodeUseCase
@@ -108,7 +108,7 @@ class SignupEnterUsernamePasswordViewModel(
 
     init {
         loadingState = LoadingUiState.INDETERMINATE
-        val title = systemImpl.getString(MR.strings.create_account)
+        val title = systemImpl.getString(Res.string.create_account)
         viewModelScope.launch {
             val person = savedStateHandle.getJson(
                 OtherSignUpOptionSelectionViewModel.ARG_PERSON, Person.serializer(),
@@ -212,7 +212,7 @@ class SignupEnterUsernamePasswordViewModel(
             prev.copy(
 
                 passwordError = if (prev.password.isNullOrEmpty()) {
-                    systemImpl.getString(MR.strings.field_required_prompt)
+                    systemImpl.getString(Res.string.field_required_prompt)
                 } else {
                     null
                 }
@@ -278,11 +278,11 @@ class SignupEnterUsernamePasswordViewModel(
             } catch (e: Exception) {
                 if (e is IllegalStateException) {
                     _uiState.update { prev ->
-                        prev.copy(passwordError = systemImpl.getString(MR.strings.person_exists))
+                        prev.copy(passwordError = systemImpl.getString(Res.string.person_exists))
                     }
                 } else {
                     snackDispatcher.showSnackBar(
-                        Snack(systemImpl.getString(MR.strings.login_network_error))
+                        Snack(systemImpl.getString(Res.string.login_network_error))
                     )
                 }
                 return@launch

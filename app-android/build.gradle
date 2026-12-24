@@ -26,7 +26,6 @@ if (keyStorePropertiesExists) {
 }
 
 configurations.all {
-    exclude group: "net.sf.kxml", module: "kxml2"
     exclude group: "org.json", module: "json"
 
     /*
@@ -228,9 +227,6 @@ dependencies {
     implementation libs.sqldelight.sqlite.driver.android
     implementation project(':lib-database')
     implementation project(':lib-util')
-
-    api libs.moko.resources
-    api libs.moko.resources.compose
 
     implementation libs.napier
     implementation libs.androidx.activity

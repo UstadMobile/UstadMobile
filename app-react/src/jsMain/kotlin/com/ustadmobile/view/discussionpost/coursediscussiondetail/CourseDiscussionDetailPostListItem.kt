@@ -1,6 +1,6 @@
 package com.ustadmobile.view.discussionpost.coursediscussiondetail
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.util.ext.htmlToPlainText
 import com.ustadmobile.hooks.useDayOrDate
@@ -139,7 +139,7 @@ val CourseDiscussionDetailPostListItem = FC<CourseDiscussionDetailPostListItemPr
                                 overflowAnchor = null
                             }
 
-                            + strings[MR.strings.delete]
+                            + strings[Res.string.delete]
                         }
                     }
                 }
@@ -195,7 +195,7 @@ val CourseDiscussionDetailPostListItem = FC<CourseDiscussionDetailPostListItemPr
 
                         Typography {
                             variant = TypographyVariant.body2
-                            +strings.format(MR.strings.num_replies,
+                            +strings.format(Res.string.num_replies,
                                 props.discussionPost?.postRepliesCount ?: 0)
                         }
                     }

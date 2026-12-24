@@ -2,7 +2,7 @@ package com.ustadmobile.core.viewmodel.clazzassignment.edit
 
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.peerreviewallocation.UpdatePeerReviewAllocationUseCase
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
 import com.ustadmobile.core.impl.appstate.LoadingUiState
@@ -123,7 +123,7 @@ class ClazzAssignmentEditViewModel(
                 hideBottomNavigation = true,
                 userAccountIconVisible = false,
                 loadingState = LoadingUiState.INDETERMINATE,
-                title = createEditTitle(MR.strings.new_assignment, MR.strings.edit_assignment),
+                title = createEditTitle(Res.string.new_assignment, Res.string.edit_assignment),
             )
         }
 
@@ -183,7 +183,7 @@ class ClazzAssignmentEditViewModel(
                     loadingState = LoadingUiState.NOT_LOADING,
                     actionBarButtonState = ActionBarButtonUiState(
                         visible = true,
-                        text = systemImpl.getString(MR.strings.done),
+                        text = systemImpl.getString(Res.string.done),
                         onClick = this@ClazzAssignmentEditViewModel::onClickSave,
                     )
                 )
@@ -269,7 +269,7 @@ class ClazzAssignmentEditViewModel(
         navigateToEditHtml(
             currentValue = _uiState.value.entity?.courseBlock?.cbDescription,
             resultKey = CourseBlockEditViewModel.KEY_HTML_DESCRIPTION,
-            title = systemImpl.getString(MR.strings.description),
+            title = systemImpl.getString(Res.string.description),
         )
     }
 
@@ -466,7 +466,7 @@ class ClazzAssignmentEditViewModel(
 
             if(!assignment.caRequireFileSubmission && !assignment.caRequireTextSubmission) {
                 _uiState.update { prev ->
-                    prev.copy(submissionRequiredError = systemImpl.getString(MR.strings.text_file_submission_error))
+                    prev.copy(submissionRequiredError = systemImpl.getString(Res.string.text_file_submission_error))
                 }
             }
 
@@ -474,7 +474,7 @@ class ClazzAssignmentEditViewModel(
                 _uiState.update { prev ->
                     prev.copy(
                         courseBlockEditUiState = prev.courseBlockEditUiState.copy(
-                            caMaxPointsError = systemImpl.getString(MR.strings.field_required_prompt)
+                            caMaxPointsError = systemImpl.getString(Res.string.field_required_prompt)
                         )
                     )
                 }
@@ -484,7 +484,7 @@ class ClazzAssignmentEditViewModel(
                 _uiState.update { prev ->
                     prev.copy(
                         courseBlockEditUiState = prev.courseBlockEditUiState.copy(
-                            caDeadlineError = systemImpl.getString(MR.strings.end_is_before_start_error)
+                            caDeadlineError = systemImpl.getString(Res.string.end_is_before_start_error)
                         )
                     )
                 }
@@ -494,7 +494,7 @@ class ClazzAssignmentEditViewModel(
                 _uiState.update { prev ->
                     prev.copy(
                         courseBlockEditUiState = prev.courseBlockEditUiState.copy(
-                            caGracePeriodError = systemImpl.getString(MR.strings.after_deadline_date_error)
+                            caGracePeriodError = systemImpl.getString(Res.string.after_deadline_date_error)
                         )
                     )
                 }
@@ -503,7 +503,7 @@ class ClazzAssignmentEditViewModel(
             if(assignment.caSizeLimit !in ATTACHMENT_LIMIT_MIN..ATTACHMENT_LIMIT_MAX){
                 _uiState.update {   prev ->
                     prev.copy(
-                        sizeLimitError = systemImpl.formatString(MR.strings.size_limit_error,
+                        sizeLimitError = systemImpl.formatString(Res.string.size_limit_error,
                             ATTACHMENT_LIMIT_MIN.toString(), ATTACHMENT_LIMIT_MAX.toString())
                     )
                 }
@@ -513,7 +513,7 @@ class ClazzAssignmentEditViewModel(
                 _uiState.update { prev ->
                     prev.copy(
                         courseBlockEditUiState = prev.courseBlockEditUiState.copy(
-                            caTitleError = systemImpl.getString(MR.strings.required)
+                            caTitleError = systemImpl.getString(Res.string.required)
                         )
                     )
                 }
@@ -522,7 +522,7 @@ class ClazzAssignmentEditViewModel(
             if(_uiState.value.groupSubmissionOn && assignment.caGroupUid == 0L) {
                 _uiState.update { prev ->
                     prev.copy(
-                        groupSetError = systemImpl.getString(MR.strings.field_required_prompt)
+                        groupSetError = systemImpl.getString(Res.string.field_required_prompt)
                     )
                 }
             }
@@ -532,20 +532,20 @@ class ClazzAssignmentEditViewModel(
             if(initState.entity?.assignment?.caGroupUid != assignment.caGroupUid &&
                 !checkNoSubmissionsMade()
             ) {
-                errorSnack = systemImpl.getString(MR.strings.error) + "Cannot change groups after submissions made"
+                errorSnack = systemImpl.getString(Res.string.error) + "Cannot change groups after submissions made"
             }
 
             if(initState.entity?.assignment?.caMarkingType != assignment.caMarkingType &&
                 errorSnack == null && !checkNoSubmissionsMade()
             ) {
-                errorSnack = systemImpl.getString(MR.strings.error) + "Cannot change marking type after submissions made"
+                errorSnack = systemImpl.getString(Res.string.error) + "Cannot change marking type after submissions made"
             }
 
             if(assignment.caMarkingType == ClazzAssignment.MARKED_BY_PEERS &&
                 assignment.caPeerReviewerCount < 1
             ) {
                 _uiState.update { prev ->
-                    prev.copy(reviewerCountError = systemImpl.getString(MR.strings.score_greater_than_zero))
+                    prev.copy(reviewerCountError = systemImpl.getString(Res.string.score_greater_than_zero))
                 }
             }
 

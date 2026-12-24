@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.kodein.di.DI
 import org.kodein.di.instance
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -54,7 +54,7 @@ class BulkAddPersonRunImportViewModel(
 
     init {
         _appUiState.update {
-            it.copy(title = systemImpl.getString(MR.strings.bulk_import))
+            it.copy(title = systemImpl.getString(Res.string.bulk_import))
         }
 
         viewModelScope.launch {

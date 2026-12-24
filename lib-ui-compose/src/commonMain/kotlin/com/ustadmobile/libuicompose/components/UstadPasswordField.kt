@@ -16,8 +16,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import com.ustadmobile.core.MR
-import dev.icerock.moko.resources.compose.stringResource
+import com.ustadmobile.core.generated.resources.*
+import org.jetbrains.compose.resources.stringResource
 
 
 @Composable
@@ -62,7 +62,7 @@ fun UstadPasswordField(
                     }else {
                         Icons.Filled.Visibility
                     },
-                    contentDescription = stringResource(MR.strings.toggle_visibility)
+                    contentDescription = stringResource(Res.string.toggle_visibility)
                 )
             }
         },

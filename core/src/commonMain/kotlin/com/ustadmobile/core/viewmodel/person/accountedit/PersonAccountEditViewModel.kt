@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.person.accountedit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.AuthManager
 import com.ustadmobile.core.account.UnauthorizedException
 import com.ustadmobile.core.db.PermissionFlags
@@ -144,7 +144,7 @@ class PersonAccountEditViewModel(
                 prev.copy(
                     actionBarButtonState = ActionBarButtonUiState(
                         visible = true,
-                        text = systemImpl.getString(MR.strings.save),
+                        text = systemImpl.getString(Res.string.save),
                         onClick = this@PersonAccountEditViewModel::onClickSave
                     ),
                     loadingState = LoadingUiState.NOT_LOADING,
@@ -225,7 +225,7 @@ class PersonAccountEditViewModel(
 
             if(entity.newPassword.isBlank()) {
                 _uiState.update { prev ->
-                    prev.copy(newPasswordError = systemImpl.getString(MR.strings.field_required_prompt))
+                    prev.copy(newPasswordError = systemImpl.getString(Res.string.field_required_prompt))
                 }
             }
 
@@ -261,14 +261,14 @@ class PersonAccountEditViewModel(
                     }else {
                         _uiState.update { prev ->
                             prev.copy(
-                                usernameError = systemImpl.getString(MR.strings.person_exists)
+                                usernameError = systemImpl.getString(Res.string.person_exists)
                             )
                         }
                     }
                 }catch(e: Exception) {
                     _uiState.update { prev ->
                         prev.copy(
-                            usernameError = systemImpl.getString(MR.strings.login_network_error)
+                            usernameError = systemImpl.getString(Res.string.login_network_error)
                         )
                     }
                 }finally {
@@ -290,13 +290,13 @@ class PersonAccountEditViewModel(
                             null
                     )
 
-                    snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.password_updated)))
+                    snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.password_updated)))
                     finishWithResult(null)
                 }catch(e: Exception) {
                     if(e is UnauthorizedException) {
                         _uiState.update { prev ->
                             prev.copy(
-                                currentPasswordError = systemImpl.getString(MR.strings.wrong_user_pass_combo),
+                                currentPasswordError = systemImpl.getString(Res.string.wrong_user_pass_combo),
                             )
                         }
                     }else {

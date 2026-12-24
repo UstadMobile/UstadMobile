@@ -44,25 +44,25 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
-import com.ustadmobile.core.address
-import com.ustadmobile.core.basic_details
-import com.ustadmobile.core.birthday
-import com.ustadmobile.core.call
-import com.ustadmobile.core.chat
-import com.ustadmobile.core.contact_details
-import com.ustadmobile.core.courses
-import com.ustadmobile.core.create_account
-import com.ustadmobile.core.email
-import com.ustadmobile.core.gender_literal
-import com.ustadmobile.core.manage_account
-import com.ustadmobile.core.manage_parental_consent
-import com.ustadmobile.core.message
-import com.ustadmobile.core.organization_id
-import com.ustadmobile.core.permissions
-import com.ustadmobile.core.phone
-import com.ustadmobile.core.text
-import com.ustadmobile.core.username
+import com.ustadmobile.core.generated.resources.*
+import com.ustadmobile.core.generated.resources.address
+import com.ustadmobile.core.generated.resources.basic_details
+import com.ustadmobile.core.generated.resources.birthday
+import com.ustadmobile.core.generated.resources.call
+import com.ustadmobile.core.generated.resources.chat
+import com.ustadmobile.core.generated.resources.contact_details
+import com.ustadmobile.core.generated.resources.courses
+import com.ustadmobile.core.generated.resources.create_account
+import com.ustadmobile.core.generated.resources.email
+import com.ustadmobile.core.generated.resources.gender_literal
+import com.ustadmobile.core.generated.resources.manage_account
+import com.ustadmobile.core.generated.resources.manage_parental_consent
+import com.ustadmobile.core.generated.resources.message
+import com.ustadmobile.core.generated.resources.organization_id
+import com.ustadmobile.core.generated.resources.permissions
+import com.ustadmobile.core.generated.resources.phone
+import com.ustadmobile.core.generated.resources.text
+import com.ustadmobile.core.generated.resources.username
 import com.ustadmobile.core.controller.PersonConstants
 import com.ustadmobile.core.viewmodel.person.detail.PersonDetailUiState
 import com.ustadmobile.core.viewmodel.person.detail.PersonDetailViewModel
@@ -75,7 +75,7 @@ import com.ustadmobile.libuicompose.components.UstadTransferStatusIcon
 import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
 import com.ustadmobile.libuicompose.util.compose.stringIdMapResource
 import com.ustadmobile.libuicompose.util.rememberFormattedDate
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
@@ -158,7 +158,7 @@ fun PersonDetailScreen(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        UstadEditHeader(stringResource(MR.strings.basic_details))
+        UstadEditHeader(stringResource(Res.string.basic_details))
 
         DetailFields(uiState)
 
@@ -166,7 +166,7 @@ fun PersonDetailScreen(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        UstadEditHeader(stringResource(MR.strings.contact_details))
+        UstadEditHeader(stringResource(Res.string.contact_details))
 
         ContactDetails(uiState,
             onClickDial,
@@ -177,7 +177,7 @@ fun PersonDetailScreen(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        UstadEditHeader(stringResource(MR.strings.courses))
+        UstadEditHeader(stringResource(Res.string.courses))
 
         Classes(uiState.clazzes, onClickClazz)
     }
@@ -200,7 +200,7 @@ private fun QuickActionBar(
     ) {
         if (uiState.phoneNumVisible){
             UstadQuickActionButton(
-                labelText = stringResource(MR.strings.call),
+                labelText = stringResource(Res.string.call),
                 imageVector = Icons.Filled.Call,
                 onClick = onClickDial
             )
@@ -208,7 +208,7 @@ private fun QuickActionBar(
 
         if(uiState.sendSmsVisible) {
             UstadQuickActionButton(
-                labelText = stringResource(MR.strings.text),
+                labelText = stringResource(Res.string.text),
                 imageVector = Icons.Filled.Sms,
                 onClick = onClickSms
             )
@@ -217,7 +217,7 @@ private fun QuickActionBar(
 
         if (uiState.emailVisible){
             UstadQuickActionButton(
-                labelText = stringResource(MR.strings.email),
+                labelText = stringResource(Res.string.email),
                 imageVector = Icons.Filled.Email,
                 onClick = onClickEmail
             )
@@ -225,7 +225,7 @@ private fun QuickActionBar(
 
         if(uiState.showCreateAccountVisible){
             UstadQuickActionButton(
-                labelText = stringResource(MR.strings.create_account),
+                labelText = stringResource(Res.string.create_account),
                 imageVector = Icons.Filled.Person,
                 onClick = onClickCreateAccount
             )
@@ -233,7 +233,7 @@ private fun QuickActionBar(
 
         if(uiState.manageAccountVisible){
             UstadQuickActionButton(
-                labelText = stringResource(MR.strings.manage_account),
+                labelText = stringResource(Res.string.manage_account),
                 imageVector = Icons.Default.Key,
                 onClick = onClickManageAccount
             )
@@ -241,7 +241,7 @@ private fun QuickActionBar(
 
         if(uiState.showPermissionButton) {
             UstadQuickActionButton(
-                labelText = stringResource(MR.strings.permissions),
+                labelText = stringResource(Res.string.permissions),
                 imageVector = Icons.Default.Shield,
                 onClick = onClickPermissions
             )
@@ -249,7 +249,7 @@ private fun QuickActionBar(
 
         if (uiState.manageParentalConsentVisible){
             UstadQuickActionButton(
-                labelText = stringResource(MR.strings.manage_parental_consent),
+                labelText = stringResource(Res.string.manage_parental_consent),
                 imageVector = Icons.Filled.SupervisedUserCircle,
                 onClick = onClickManageParentalConsent
             )
@@ -257,7 +257,7 @@ private fun QuickActionBar(
 
         if (uiState.chatVisible){
             UstadQuickActionButton(
-                labelText = stringResource(MR.strings.chat),
+                labelText = stringResource(Res.string.chat),
                 imageVector = Icons.Filled.Chat,
                 onClick = onClickChat
             )
@@ -289,14 +289,14 @@ private fun DetailFields(uiState: PersonDetailUiState){
                     )
                 },
                 headlineContent = { Text(dateOfBirth)},
-                supportingContent = { Text(stringResource(MR.strings.birthday)) }
+                supportingContent = { Text(stringResource(Res.string.birthday)) }
             )
         }
 
         if (uiState.personGenderVisible){
             ListItem(
                 headlineContent = { Text(gender)},
-                supportingContent = { Text(stringResource(MR.strings.gender_literal)) }
+                supportingContent = { Text(stringResource(Res.string.gender_literal)) }
             )
         }
 
@@ -309,7 +309,7 @@ private fun DetailFields(uiState: PersonDetailUiState){
                     )
                 },
                 headlineContent = { Text(uiState.person?.person?.personOrgId ?: "")},
-                supportingContent = { Text(stringResource(MR.strings.organization_id)) }
+                supportingContent = { Text(stringResource(Res.string.organization_id)) }
             )
         }
 
@@ -322,7 +322,7 @@ private fun DetailFields(uiState: PersonDetailUiState){
                     )
                 },
                 headlineContent = { Text(uiState.person?.person?.username ?: "")},
-                supportingContent = { Text(stringResource(MR.strings.username)) }
+                supportingContent = { Text(stringResource(Res.string.username)) }
             )
         }
     }
@@ -351,7 +351,7 @@ private fun ContactDetails(
                     )
                 },
                 headlineContent = { Text(uiState.displayPhoneNum ?: uiState.person?.person?.phoneNum ?: "")},
-                supportingContent = { Text(stringResource(MR.strings.phone)) },
+                supportingContent = { Text(stringResource(Res.string.phone)) },
                 trailingContent = if(uiState.sendSmsVisible) {
                     {
                         IconButton(
@@ -359,7 +359,7 @@ private fun ContactDetails(
                         ) {
                             Icon(
                                 imageVector = Icons.Filled.Message,
-                                contentDescription = stringResource(MR.strings.message),
+                                contentDescription = stringResource(Res.string.message),
                             )
                         }
                     }
@@ -381,7 +381,7 @@ private fun ContactDetails(
                     )
                 },
                 headlineContent = { Text(uiState.person?.person?.emailAddr ?: "")},
-                supportingContent = { Text(stringResource(MR.strings.email)) }
+                supportingContent = { Text(stringResource(Res.string.email)) }
             )
         }
 
@@ -394,7 +394,7 @@ private fun ContactDetails(
                     )
                 },
                 headlineContent = { Text(uiState.person?.person?.personAddress ?: "")},
-                supportingContent = { Text(stringResource(MR.strings.address)) }
+                supportingContent = { Text(stringResource(Res.string.address)) }
             )
         }
     }

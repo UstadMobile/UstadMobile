@@ -4,6 +4,7 @@ import com.ustadmobile.lib.db.entities.DateRangeMoment
 import com.ustadmobile.lib.db.entities.Moment
 import kotlinx.datetime.*
 import kotlin.math.abs
+import kotlin.time.Clock
 
 fun DateRangeMoment.toFixedDatePair(): Pair<Long, Long>{
 

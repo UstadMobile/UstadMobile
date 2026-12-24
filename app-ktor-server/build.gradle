@@ -128,8 +128,6 @@ dependencies {
     implementation libs.javaffmpeg
     implementation libs.webauthn4j
 
-    api libs.moko.resources
-
     implementation libs.openeel.thriftyhttp.cache
 
     implementation(libs.libphonenumber.google)

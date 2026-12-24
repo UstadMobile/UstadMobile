@@ -1,6 +1,6 @@
 package com.ustadmobile.mui.components
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.util.ext.assignPropsTo
 import js.objects.jso
@@ -55,7 +55,7 @@ val UstadSendTextField = FC<UstadSendTextFieldProps> { props ->
                         props.id?.also {
                             id = "${it}_send_button"
                         }
-                        ariaLabel = strings[MR.strings.send]
+                        ariaLabel = strings[Res.string.send]
                         SendIcon()
                     }
                 }

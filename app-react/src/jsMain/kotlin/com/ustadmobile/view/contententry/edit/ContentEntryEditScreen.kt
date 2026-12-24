@@ -1,6 +1,6 @@
 package com.ustadmobile.view.contententry.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.contentformats.media.SubtitleTrack
 import com.ustadmobile.core.domain.compress.CompressionLevel
 import com.ustadmobile.core.hooks.collectAsState
@@ -97,9 +97,9 @@ private val ContentEntryEditScreenComponent = FC<ContentEntryEditScreenProps> { 
     val strings = useStringProvider()
     val updateContentText =
         if (!props.uiState.importError.isNullOrBlank())
-            strings[MR.strings.file_required_prompt]
+            strings[Res.string.file_required_prompt]
         else
-            strings[MR.strings.file_selected]
+            strings[Res.string.file_selected]
 
     val fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -128,7 +128,7 @@ private val ContentEntryEditScreenComponent = FC<ContentEntryEditScreenProps> { 
                     onClick = { props.onClickUpdateContent }
                     variant = ButtonVariant.contained
 
-                    + strings[MR.strings.update_content].uppercase()
+                    + strings[Res.string.update_content].uppercase()
                 }
 
                 Typography {
@@ -145,7 +145,7 @@ private val ContentEntryEditScreenComponent = FC<ContentEntryEditScreenProps> { 
 
             if (props.uiState.entity?.entry?.leaf == true){
                 Typography {
-                    + strings[MR.strings.supported_files]
+                    + strings[Res.string.supported_files]
                 }
             }
 
@@ -153,8 +153,8 @@ private val ContentEntryEditScreenComponent = FC<ContentEntryEditScreenProps> { 
             TextField {
                 value = props.uiState.entity?.entry?.title ?: ""
                 id = "content_title"
-                label = ReactNode(strings[MR.strings.title]  + "*")
-                helperText = ReactNode(props.uiState.titleError ?: strings[MR.strings.required])
+                label = ReactNode(strings[Res.string.title]  + "*")
+                helperText = ReactNode(props.uiState.titleError ?: strings[Res.string.required])
                 error = props.uiState.titleError != null
                 disabled = !props.uiState.fieldsEnabled
                 onTextChange = {
@@ -171,7 +171,7 @@ private val ContentEntryEditScreenComponent = FC<ContentEntryEditScreenProps> { 
             ReactQuill {
                 value = props.uiState.entity?.entry?.description ?: ""
                 id = "description_quill"
-                placeholder = strings[MR.strings.description]
+                placeholder = strings[Res.string.description]
                 readOnly = !props.uiState.fieldsEnabled
                 onChange = {
                     props.onContentEntryChanged(
@@ -185,7 +185,7 @@ private val ContentEntryEditScreenComponent = FC<ContentEntryEditScreenProps> { 
             if(props.uiState.canModifySubtitles) {
                 List {
                     UstadAddListItem {
-                        text = strings[MR.strings.add_subtitles]
+                        text = strings[Res.string.add_subtitles]
                         enabled = props.uiState.fieldsEnabled && fileInputRef.current != null
                         onClickAdd = {
                             fileInputRef.current?.click()
@@ -210,7 +210,7 @@ private val ContentEntryEditScreenComponent = FC<ContentEntryEditScreenProps> { 
 
                             ListItemSecondaryAction {
                                 IconButton {
-                                    ariaLabel = strings[MR.strings.delete]
+                                    ariaLabel = strings[Res.string.delete]
 
                                     onClick = {
                                         props.onClickDeleteSubtitleTrack(subtitleTrack)
@@ -226,7 +226,7 @@ private val ContentEntryEditScreenComponent = FC<ContentEntryEditScreenProps> { 
 
             UstadTextEditField {
                 value = props.uiState.entity?.entry?.author ?: ""
-                label = strings[MR.strings.entry_details_author]
+                label = strings[Res.string.entry_details_author]
                 id = "content_author"
                 enabled = props.uiState.fieldsEnabled
                 onChange = {
@@ -240,7 +240,7 @@ private val ContentEntryEditScreenComponent = FC<ContentEntryEditScreenProps> { 
 
             UstadTextEditField {
                 value = props.uiState.entity?.entry?.publisher ?: ""
-                label = strings[MR.strings.entry_details_publisher]
+                label = strings[Res.string.entry_details_publisher]
                 id = "content_publisher"
                 enabled = props.uiState.fieldsEnabled
                 onChange = {
@@ -255,7 +255,7 @@ private val ContentEntryEditScreenComponent = FC<ContentEntryEditScreenProps> { 
             UstadMessageIdSelectField {
                 value = props.uiState.entity?.entry?.licenseType ?: ContentEntry.LICENSE_TYPE_UNSPECIFIED
                 options = LicenceConstants.LICENSE_MESSAGE_IDS
-                label = strings[MR.strings.licence]
+                label = strings[Res.string.licence]
                 id = "content_license"
                 onChange = {
                     props.onContentEntryChanged(
@@ -271,7 +271,7 @@ private val ContentEntryEditScreenComponent = FC<ContentEntryEditScreenProps> { 
 
                 InputLabel {
                     id = "compression_label"
-                    + strings[MR.strings.compression]
+                    + strings[Res.string.compression]
                 }
 
                 Select {
@@ -279,7 +279,7 @@ private val ContentEntryEditScreenComponent = FC<ContentEntryEditScreenProps> { 
                         ?: CompressionLevel.MEDIUM.value.toString()
                     id = "compression"
                     labelId = "compression_label"
-                    label = ReactNode(strings[MR.strings.compression])
+                    label = ReactNode(strings[Res.string.compression])
                     disabled = !props.uiState.fieldsEnabled
                     fullWidth = true
                     onChange = { event, _ ->

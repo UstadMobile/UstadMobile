@@ -1,8 +1,8 @@
 package com.ustadmobile.view
 
-import com.ustadmobile.core.MR
-import com.ustadmobile.core.permission_person_insert
-import com.ustadmobile.core.permission_person_update
+import com.ustadmobile.core.generated.resources.*
+import com.ustadmobile.core.generated.resources.permission_person_insert
+import com.ustadmobile.core.generated.resources.permission_person_update
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.model.BitmaskFlag
 import com.ustadmobile.core.viewmodel.ScopedGrantEditUiState
@@ -54,11 +54,11 @@ val ScopedGrantEditScreenPreview = FC<Props> {
         ScopedGrantEditUiState(
             bitmaskList = listOf(
                 BitmaskFlag(
-                    stringResource = MR.strings.permission_person_insert,
+                    stringResource = Res.string.permission_person_insert,
                     flagVal = 0
                 ),
                 BitmaskFlag(
-                    stringResource = MR.strings.permission_person_update,
+                    stringResource = Res.string.permission_person_update,
                     flagVal = 0
                 )
             )

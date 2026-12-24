@@ -1,6 +1,6 @@
 package com.ustadmobile.view.contententry.detailattemptstab
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.util.ext.capitalizeFirstLetter
 import com.ustadmobile.core.viewmodel.contententry.detailattemptlisttab.descriptionStringRes
@@ -114,14 +114,14 @@ val ContentEntryDetailAttemptsListSessionListItem = FC<ContentEntryDetailAttempt
                     props.sessionTimeAndProgressInfo?.maxProgress?.also { maxProgressVal ->
                         UstadProgressBarWithLabel {
                             progressValue = maxProgressVal
-                            label = ReactNode(stringsXml[MR.strings.progress_key])
+                            label = ReactNode(stringsXml[Res.string.progress_key])
                         }
                     }
 
                     props.sessionTimeAndProgressInfo?.maxScore?.also { maxScoreVal ->
                         UstadProgressBarWithLabel {
                             progressValue = (maxScoreVal * 100).toInt()
-                            label = ReactNode(stringsXml[MR.strings.content_score].capitalizeFirstLetter())
+                            label = ReactNode(stringsXml[Res.string.content_score].capitalizeFirstLetter())
                         }
                     }
                 }

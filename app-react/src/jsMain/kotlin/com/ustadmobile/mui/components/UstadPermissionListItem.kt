@@ -5,7 +5,7 @@ import com.ustadmobile.core.util.ext.filterByFlags
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.PersonPicture
 import com.ustadmobile.view.components.UstadPersonAvatar
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import mui.material.ListItem
 import mui.material.ListItemButton
 import mui.material.ListItemIcon
@@ -16,7 +16,7 @@ import react.Props
 import react.ReactNode
 import react.useMemo
 import mui.icons.material.Group as GroupIcon
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.util.ext.useLineClamp
 import emotion.react.css
 import js.objects.jso
@@ -59,10 +59,10 @@ val UstadPermissionListItem = FC<UstadPermissionListItemProps> { props ->
     ListItem {
         if(props.showDelete) {
             secondaryAction = Tooltip.create {
-                title = ReactNode(strings[MR.strings.delete])
+                title = ReactNode(strings[Res.string.delete])
 
                 IconButton {
-                    ariaLabel = strings[MR.strings.delete]
+                    ariaLabel = strings[Res.string.delete]
                     onClick = {
                         props.onClickDelete()
                     }

@@ -1,7 +1,7 @@
 package com.ustadmobile.core.viewmodel.clazz.list
 
 import com.ustadmobile.core.db.dao.ClazzDaoCommon
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.util.MessageIdOption2
 import com.ustadmobile.core.util.SortOrderOption
@@ -53,8 +53,8 @@ data class ClazzListUiState(
     val pendingEnrolments: List<EnrolmentRequestAndCoursePic> = emptyList(),
 
     val filterOptions: List<MessageIdOption2> = listOf(
-        MessageIdOption2(MR.strings.currently_enrolled, ClazzDaoCommon.FILTER_CURRENTLY_ENROLLED),
-        MessageIdOption2(MR.strings.all, 0)
+        MessageIdOption2(Res.string.currently_enrolled, ClazzDaoCommon.FILTER_CURRENTLY_ENROLLED),
+        MessageIdOption2(Res.string.all, 0)
     ),
 
     val dayOfWeekStrings: Map<DayOfWeek, String> = emptyMap(),
@@ -67,10 +67,10 @@ data class ClazzListUiState(
     companion object {
 
         val DEFAULT_SORT_OTIONS = listOf(
-            SortOrderOption(MR.strings.name_key, ClazzDaoCommon.SORT_CLAZZNAME_ASC, true),
-            SortOrderOption(MR.strings.name_key, ClazzDaoCommon.SORT_CLAZZNAME_DESC, false),
-            SortOrderOption(MR.strings.attendance, ClazzDaoCommon.SORT_ATTENDANCE_ASC, true),
-            SortOrderOption(MR.strings.attendance, ClazzDaoCommon.SORT_ATTENDANCE_DESC, false)
+            SortOrderOption(Res.string.name_key, ClazzDaoCommon.SORT_CLAZZNAME_ASC, true),
+            SortOrderOption(Res.string.name_key, ClazzDaoCommon.SORT_CLAZZNAME_DESC, false),
+            SortOrderOption(Res.string.attendance, ClazzDaoCommon.SORT_ATTENDANCE_ASC, true),
+            SortOrderOption(Res.string.attendance, ClazzDaoCommon.SORT_ATTENDANCE_DESC, false)
         )
 
     }
@@ -111,10 +111,10 @@ class ClazzListViewModel(
             prev.copy(
                 navigationVisible = true,
                 searchState = createSearchEnabledState(),
-                title = listTitle(MR.strings.courses, MR.strings.courses),
+                title = listTitle(Res.string.courses, Res.string.courses),
                 fabState = createFabState(
                     hasAddPermission = activeUserPersonUid != 0L,
-                    stringResource = MR.strings.course,
+                    stringResource = Res.string.course,
                 )
             )
         }
@@ -202,7 +202,7 @@ class ClazzListViewModel(
                 status = EnrolmentRequest.STATUS_CANCELED,
                 updateTime = getSystemTimeInMillis(),
             )
-            snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.canceled_enrolment_request)))
+            snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.canceled_enrolment_request)))
         }
     }
 

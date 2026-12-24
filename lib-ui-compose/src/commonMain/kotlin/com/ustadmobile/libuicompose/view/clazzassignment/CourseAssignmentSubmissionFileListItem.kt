@@ -22,8 +22,8 @@ import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.util.ext.progressAsFloat
 import com.ustadmobile.lib.db.composites.CourseAssignmentSubmissionFileAndTransferJob
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.util.UMFileUtil
 import com.ustadmobile.libuicompose.components.UstadTooltipBox
 
@@ -65,7 +65,7 @@ fun CourseAssignmentSubmissionFileListItem(
                             Row {
                                 Icon(Icons.Default.Error, contentDescription = null)
                                 Spacer(Modifier.width(8.dp))
-                                Text(stringResource(MR.strings.error))
+                                Text(stringResource(Res.string.error))
                             }
                         }
                     }
@@ -76,14 +76,14 @@ fun CourseAssignmentSubmissionFileListItem(
         trailingContent = {
             onRemove?.also { onRemoveFn ->
                 UstadTooltipBox(
-                    tooltipText = stringResource(MR.strings.remove)
+                    tooltipText = stringResource(Res.string.remove)
                 ) {
                     IconButton(
                         onClick = {
                             onRemoveFn(fileAndTransferJob)
                         }
                     ) {
-                        Icon(Icons.Default.Clear, contentDescription = stringResource(MR.strings.remove))
+                        Icon(Icons.Default.Clear, contentDescription = stringResource(Res.string.remove))
                     }
                 }
             }
@@ -94,7 +94,7 @@ fun CourseAssignmentSubmissionFileListItem(
                         onSendFn(fileAndTransferJob)
                     }
                 ) {
-                    Icon(Icons.Default.Share, contentDescription = stringResource(MR.strings.send))
+                    Icon(Icons.Default.Share, contentDescription = stringResource(Res.string.send))
                 }
             }
         }

@@ -22,8 +22,8 @@ import com.ustadmobile.libuicompose.util.linkify.rememberLinkExtractor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import uk.co.caprica.vlcj.factory.discovery.NativeDiscovery
-import com.ustadmobile.core.MR
-import dev.icerock.moko.resources.compose.stringResource
+import com.ustadmobile.core.generated.resources.*
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Checks to ensure that VLC native is found. If not, then show an error message. Once found, then
@@ -67,7 +67,7 @@ fun VlcCheck(
                         contentDescription = null
                     )
                     UstadLinkifyText(
-                        text = stringResource(MR.strings.could_not_load_vlc),
+                        text = stringResource(Res.string.could_not_load_vlc),
                         linkExtractor = rememberLinkExtractor(),
                         modifier = Modifier.width(450.dp)
                     )

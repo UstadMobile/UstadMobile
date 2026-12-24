@@ -1,6 +1,6 @@
 package com.ustadmobile.core.domain.contententry.move
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.core.viewmodel.contententry.list.ContentEntryListSelectedItem
@@ -24,7 +24,7 @@ class MoveContentEntriesUseCase(
         if(selectedEntriesToMove.any {
                 it.contentEntryUid == destContentEntry.contentEntryUid
         }) {
-            throw IllegalArgumentException(systemImpl.getString(MR.strings.cannot_move_to_subfolder_of_self))
+            throw IllegalArgumentException(systemImpl.getString(Res.string.cannot_move_to_subfolder_of_self))
         }
 
         if(
@@ -32,7 +32,7 @@ class MoveContentEntriesUseCase(
                 it.parentContentEntryUid == destContentEntry.contentEntryUid
             }
         ) {
-            throw IllegalArgumentException(systemImpl.getString(MR.strings.cannot_move_already_in_same_folder))
+            throw IllegalArgumentException(systemImpl.getString(Res.string.cannot_move_already_in_same_folder))
         }
 
         val uidsToMove = selectedEntriesToMove.map {

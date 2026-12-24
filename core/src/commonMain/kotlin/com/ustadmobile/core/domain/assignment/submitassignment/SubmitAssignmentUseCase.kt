@@ -9,7 +9,7 @@ import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.ClazzAssignment
 import com.ustadmobile.lib.db.entities.CourseAssignmentSubmission
 import io.github.aakira.napier.Napier
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 
 /**
@@ -51,11 +51,11 @@ class SubmitAssignmentUseCase(
         if(assignment.caSubmissionPolicy == ClazzAssignment.SUBMISSION_POLICY_SUBMIT_ALL_AT_ONCE
             && repo.courseAssignmentSubmissionDao().doesUserHaveSubmissions(accountPersonUid, assignmentUid)
         ) {
-            throw AssignmentAlreadySubmittedException(systemImpl.getString(MR.strings.already_submitted))
+            throw AssignmentAlreadySubmittedException(systemImpl.getString(Res.string.already_submitted))
         }
 
         if(courseBlock.lastPossibleSubmissionTime() < getSystemTimeInMillis()) {
-            throw AssignmentDeadlinePassedException(systemImpl.getString(MR.strings.deadline_has_passed))
+            throw AssignmentDeadlinePassedException(systemImpl.getString(Res.string.deadline_has_passed))
         }
 
         if(assignment.caRequireTextSubmission) {
@@ -63,14 +63,14 @@ class SubmitAssignmentUseCase(
                 val wordCount = (submission.casText?.htmlToPlainText()?.countWords()?: 0)
                 if(wordCount > assignment.caTextLimit) {
                     throw AssignmentTextTooLongException(systemImpl.formatString(
-                        MR.strings.exceeds_word_limit, wordCount.toString(),
+                        Res.string.exceeds_word_limit, wordCount.toString(),
                         assignment.caTextLimit.toString()))
                 }
             }else if(assignment.caTextLimitType == ClazzAssignment.TEXT_CHAR_LIMIT) {
                 val charCount = (submission.casText?.htmlToPlainText()?.length ?: 0)
                 if(charCount > assignment.caTextLimit) {
                     throw AssignmentTextTooLongException(systemImpl.formatString(
-                        MR.strings.exceeds_char_limit, charCount.toString(),
+                        Res.string.exceeds_char_limit, charCount.toString(),
                         assignment.caTextLimit.toString()))
                 }
             }

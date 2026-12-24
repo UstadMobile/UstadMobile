@@ -14,7 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.ustadmobile.core.util.MessageIdOption2
-import dev.icerock.moko.resources.compose.stringResource as mrStringResource
+import org.jetbrains.compose.resources.stringResource as mrStringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

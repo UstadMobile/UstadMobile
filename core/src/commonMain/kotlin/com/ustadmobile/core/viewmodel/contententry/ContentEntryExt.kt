@@ -1,23 +1,23 @@
 package com.ustadmobile.core.viewmodel.contententry
 
 import com.ustadmobile.lib.db.entities.ContentEntry
-import dev.icerock.moko.resources.StringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.StringResource
+import com.ustadmobile.core.generated.resources.*
 
 val ContentEntry.contentTypeStringResource: StringResource
     get() {
         return if(!leaf) {
-            MR.strings.folder
+            Res.string.folder
         }else {
             when(contentTypeFlag) {
-                ContentEntry.TYPE_COLLECTION -> MR.strings.collection
-                ContentEntry.TYPE_EBOOK -> MR.strings.ebook
-                ContentEntry.TYPE_INTERACTIVE_EXERCISE -> MR.strings.interactive
-                ContentEntry.TYPE_VIDEO -> MR.strings.video
-                ContentEntry.TYPE_AUDIO -> MR.strings.audio
-                ContentEntry.TYPE_DOCUMENT -> MR.strings.document
-                ContentEntry.TYPE_ARTICLE -> MR.strings.article
-                else -> MR.strings.blank
+                ContentEntry.TYPE_COLLECTION -> Res.string.collection
+                ContentEntry.TYPE_EBOOK -> Res.string.ebook
+                ContentEntry.TYPE_INTERACTIVE_EXERCISE -> Res.string.interactive
+                ContentEntry.TYPE_VIDEO -> Res.string.video
+                ContentEntry.TYPE_AUDIO -> Res.string.audio
+                ContentEntry.TYPE_DOCUMENT -> Res.string.document
+                ContentEntry.TYPE_ARTICLE -> Res.string.article
+                else -> Res.string.blank
             }
         }
     }

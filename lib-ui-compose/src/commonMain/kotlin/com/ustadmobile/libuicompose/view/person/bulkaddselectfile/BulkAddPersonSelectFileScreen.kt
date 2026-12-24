@@ -18,8 +18,8 @@ import com.ustadmobile.core.viewmodel.person.bulkaddselectfile.BulkAddPersonSele
 import com.ustadmobile.libuicompose.components.UstadFileDropZone
 import com.ustadmobile.libuicompose.components.UstadPickFileOpts
 import com.ustadmobile.libuicompose.components.rememberUstadFilePickLauncher
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
 
 @Composable
@@ -57,7 +57,7 @@ fun BulkAddPersonSelectFileScreen(
 
     Column {
         Text(
-            text = stringResource(MR.strings.you_can_import_users_using_a_csv_file),
+            text = stringResource(Res.string.you_can_import_users_using_a_csv_file),
             modifier = Modifier.defaultItemPadding(),
         )
 
@@ -72,10 +72,10 @@ fun BulkAddPersonSelectFileScreen(
                         Icon(Icons.Default.InsertDriveFile, contentDescription = null)
                     },
                     headlineContent = {
-                        Text(uiState.selectedFileName ?: stringResource(MR.strings.none_key))
+                        Text(uiState.selectedFileName ?: stringResource(Res.string.none_key))
                     },
                     supportingContent = {
-                        Text(stringResource(MR.strings.file_selected))
+                        Text(stringResource(Res.string.file_selected))
                     },
                 )
 
@@ -84,7 +84,7 @@ fun BulkAddPersonSelectFileScreen(
                     modifier = Modifier.defaultItemPadding().fillMaxWidth(),
                     enabled = uiState.fieldsEnabled,
                 ) {
-                    Text(stringResource(MR.strings.select_file))
+                    Text(stringResource(Res.string.select_file))
                 }
 
                 OutlinedButton(
@@ -92,7 +92,7 @@ fun BulkAddPersonSelectFileScreen(
                     enabled = uiState.fieldsEnabled,
                     modifier = Modifier.defaultItemPadding().fillMaxWidth(),
                 ) {
-                    Text(stringResource(MR.strings.get_template))
+                    Text(stringResource(Res.string.get_template))
                 }
 
                 Button(
@@ -100,7 +100,7 @@ fun BulkAddPersonSelectFileScreen(
                     enabled = uiState.importButtonEnabled,
                     modifier = Modifier.defaultItemPadding().fillMaxWidth(),
                 ) {
-                    Text(stringResource(MR.strings.import_key))
+                    Text(stringResource(Res.string.import_key))
                 }
             }
         }

@@ -7,7 +7,7 @@ import com.ustadmobile.core.viewmodel.person.list.EmptyPagingSource
 import com.ustadmobile.lib.db.entities.DeletedItem
 import kotlinx.coroutines.flow.update
 import org.kodein.di.DI
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.deleteditem.DeletePermanentlyUseCase
 import com.ustadmobile.core.domain.deleteditem.RestoreDeletedItemUseCase
 import com.ustadmobile.core.impl.appstate.Snack
@@ -50,7 +50,7 @@ class DeletedItemListViewModel(
 
         _appUiState.update { prev ->
             prev.copy(
-                title = systemImpl.getString(MR.strings.deleted_items)
+                title = systemImpl.getString(Res.string.deleted_items)
             )
         }
     }
@@ -79,12 +79,12 @@ class DeletedItemListViewModel(
             try {
                 deletePermanentlyUseCase(itemsToDelete)
                 snackDispatcher.showSnackBar(
-                    Snack(systemImpl.formatPlural(MR.plurals.items_deleted, itemsToDelete.size))
+                    Snack(systemImpl.formatPlural(Res.plurals.items_deleted, itemsToDelete.size))
                 )
             }catch(e: Throwable) {
                 Napier.e("Exception deleting", e)
                 snackDispatcher.showSnackBar(
-                    Snack("${systemImpl.getString(MR.strings.error)}: ${e.message}")
+                    Snack("${systemImpl.getString(Res.string.error)}: ${e.message}")
                 )
             }
         }
@@ -96,7 +96,7 @@ class DeletedItemListViewModel(
        viewModelScope.launch {
            restoreDeletedItemUseCase(items)
            snackDispatcher.showSnackBar(
-               Snack(systemImpl.formatPlural(MR.plurals.items_restored, items.size))
+               Snack(systemImpl.formatPlural(Res.plurals.items_restored, items.size))
            )
        }
     }
@@ -110,7 +110,7 @@ class DeletedItemListViewModel(
             prev.copy(
                 itemsToConfirmDeletion = listOf(item),
                 deleteConfirmText = systemImpl.formatPlural(
-                    MR.plurals.are_you_sure_you_want_to_permanently_delete, 1
+                    Res.plurals.are_you_sure_you_want_to_permanently_delete, 1
                 ),
                 confirmDialogVisible = true
             )

@@ -34,7 +34,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.util.ext.UNSET_DISTANT_FUTURE
 import com.ustadmobile.core.util.ext.capitalizeFirstLetter
 import com.ustadmobile.core.util.ext.htmlToPlainText
@@ -59,7 +59,7 @@ import com.ustadmobile.libuicompose.util.rememberFormattedTime
 import com.ustadmobile.libuicompose.view.clazz.blockTypeImageVector
 import com.ustadmobile.libuicompose.view.clazz.gradebook.ClazzGradebookCell
 import com.ustadmobile.libuicompose.view.clazz.paddingCourseBlockIndent
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import com.ustadmobile.libuicompose.view.clazz.painterForDefaultCourseImage
 import com.ustadmobile.libuicompose.view.contententry.contentTypeImageVector
 
@@ -129,14 +129,14 @@ fun ClazzDetailOverviewScreen(
                         if(uiState.managePermissionVisible) {
                             UstadQuickActionButton(
                                 imageVector = Icons.Default.Shield,
-                                labelText = stringResource(MR.strings.permissions),
+                                labelText = stringResource(Res.string.permissions),
                                 onClick = onClickPermissions,
                             )
                         }
                         if (uiState.canAddNewCourse) {
                             UstadQuickActionButton(
                                 imageVector = Icons.Default.FileCopy,
-                                labelText = stringResource(MR.strings.copy),
+                                labelText = stringResource(Res.string.copy),
                                 onClick = onClickCopyCourse ,
                             )
                         }
@@ -158,7 +158,7 @@ fun ClazzDetailOverviewScreen(
         item(key = "members") {
             UstadDetailField2(
                 valueText = uiState.membersString ,
-                labelText = stringResource(MR.strings.members_key).capitalizeFirstLetter(),
+                labelText = stringResource(Res.string.members_key).capitalizeFirstLetter(),
                 icon = Icons.Filled.Group,
             )
         }
@@ -168,7 +168,7 @@ fun ClazzDetailOverviewScreen(
                 UstadDetailField2(
                     modifier = Modifier.clickable { onClickClassCode(uiState.clazz?.clazzCode ?: "") },
                     valueContent = { Text(uiState.clazz?.clazzCode ?: "") },
-                    labelContent = { Text(stringResource(MR.strings.invite_code)) },
+                    labelContent = { Text(stringResource(Res.string.invite_code)) },
                     leadingContent = {
                         Icon(Icons.AutoMirrored.Filled.Login, contentDescription = null)
                     },
@@ -180,8 +180,8 @@ fun ClazzDetailOverviewScreen(
             item(key = "daterange") {
                 UstadDetailField2(
                     valueText = clazzDateRange,
-                    labelText = "${stringResource(MR.strings.start_date)} - " +
-                            stringResource(MR.strings.end_date),
+                    labelText = "${stringResource(Res.string.start_date)} - " +
+                            stringResource(Res.string.end_date),
                     icon = Icons.Filled.Event
                 )
             }
@@ -198,7 +198,7 @@ fun ClazzDetailOverviewScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .defaultItemPadding(),
-                    text = stringResource(MR.strings.schedule)
+                    text = stringResource(Res.string.schedule)
                 )
             }
         }
@@ -343,9 +343,9 @@ fun CourseBlockListItem(
                                 imageVector = trailingIcon,
                                 contentDescription = stringResource(
                                     if(expanded)
-                                        MR.strings.collapse
+                                        Res.string.collapse
                                     else
-                                        MR.strings.expand
+                                        Res.string.expand
                                 )
                             )
                         }

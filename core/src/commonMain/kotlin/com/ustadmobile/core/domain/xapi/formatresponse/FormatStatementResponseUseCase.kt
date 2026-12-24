@@ -3,12 +3,10 @@ package com.ustadmobile.core.domain.xapi.formatresponse
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.lib.db.entities.xapi.ActivityEntity
 import com.ustadmobile.lib.db.entities.xapi.StatementEntity
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import com.ustadmobile.core.MR
-import com.ustadmobile.core.false_key
-import com.ustadmobile.core.true_key
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.util.ext.htmlToPlainText
 
 /**
@@ -139,9 +137,9 @@ class FormatStatementResponseUseCase(
                     FormattedStatementResponse(
                         string = null,
                         stringResource = if(responseBoolVal == true) {
-                            MR.strings.true_key
+                            Res.string.true_key
                         }else if(responseBoolVal == false) {
-                            MR.strings.false_key
+                            Res.string.false_key
                         }else {
                             null
                         }

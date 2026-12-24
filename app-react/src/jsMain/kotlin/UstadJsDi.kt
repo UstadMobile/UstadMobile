@@ -49,7 +49,6 @@ import com.ustadmobile.centralappconfigdb.datasource.network.CentralAppConfigDbD
 import com.ustadmobile.core.domain.invite.EnrollToCourseFromInviteCodeUseCase
 import com.ustadmobile.core.impl.di.commonClientDomainDiModule
 import com.ustadmobile.util.resolveEndpoint
-import dev.icerock.moko.resources.provider.JsStringProvider
 import nl.adaptivity.xmlutil.ExperimentalXmlUtilApi
 import nl.adaptivity.xmlutil.serialization.XML
 import nl.adaptivity.xmlutil.serialization.XmlConfig
@@ -66,7 +65,6 @@ internal fun ustadJsDi(
     dbNodeIdAndAuth: NodeIdAndAuth,
     json: Json,
     httpClient: HttpClient,
-    stringsProvider: JsStringProvider,
 ) = DI {
     import(commonDomainDiModule(LearningSpaceScope.Default))
     import(commonClientDomainDiModule(LearningSpaceScope.Default))
@@ -125,14 +123,9 @@ internal fun ustadJsDi(
         }
     }
 
-    bind<JsStringProvider>() with singleton {
-        stringsProvider
-    }
-
     bind<StringProviderJs>() with singleton {
-        val jsStringProvider: JsStringProvider = instance()
         val localeConfig: SupportedLanguagesConfig = instance()
-        StringProviderJs(localeConfig.displayedLocale, jsStringProvider)
+        StringProviderJs(localeConfig.displayedLocale)
     }
 
     bind<SupportedLanguagesConfig>() with singleton {
@@ -152,11 +145,10 @@ internal fun ustadJsDi(
     }
 
     bind<UstadMobileSystemImpl>() with singleton {
-        val jsStringProvider: JsStringProvider = instance()
         UstadMobileSystemImpl(
             settings = instance(),
             langConfig = instance(),
-            jsStringProvider = jsStringProvider,
+            stringProvider = instance(),
         )
     }
 

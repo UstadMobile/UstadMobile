@@ -1,7 +1,7 @@
 package com.ustadmobile.core.impl.locale
 
 import com.ustadmobile.core.util.MessageIdOption2
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 
 fun StringProvider.mapLookup(
     key: Int,

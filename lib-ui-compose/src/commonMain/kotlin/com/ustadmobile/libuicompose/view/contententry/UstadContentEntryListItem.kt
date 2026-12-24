@@ -23,7 +23,7 @@ import com.ustadmobile.libuicompose.components.UstadContextMenuArea
 import com.ustadmobile.libuicompose.components.UstadSelectableListItem
 import com.ustadmobile.libuicompose.components.UstadSelectedIcon
 import com.ustadmobile.libuicompose.util.rememberHtmlToPlainText
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun UstadContentEntryListItem(

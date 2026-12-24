@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 import org.kodein.di.DI
 import org.kodein.di.instance
 import org.kodein.di.on
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 
 data class GetSubtitleUiState(
     val error: String? = null,
@@ -40,7 +40,7 @@ class GetSubtitleViewModel(
 
     init {
         _appUiState.update {
-            it.copy(title = systemImpl.getString(MR.strings.importing))
+            it.copy(title = systemImpl.getString(Res.string.importing))
         }
 
         viewModelScope.launch {
@@ -69,7 +69,7 @@ class GetSubtitleViewModel(
             }catch(e: Throwable) {
                 _uiState.update {
                     it.copy(
-                        error = "${systemImpl.getString(MR.strings.error)}: ${e.message}",
+                        error = "${systemImpl.getString(Res.string.error)}: ${e.message}",
                     )
                 }
             }

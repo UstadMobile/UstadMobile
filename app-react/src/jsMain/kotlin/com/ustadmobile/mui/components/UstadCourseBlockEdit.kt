@@ -1,6 +1,6 @@
 package com.ustadmobile.mui.components
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.util.ext.capitalizeFirstLetter
 import com.ustadmobile.core.viewmodel.courseblock.CourseBlockViewModelConstants.CompletionCriteria
@@ -59,12 +59,12 @@ val UstadCourseBlockEdit = FC<UstadCourseBlockEditProps> { props ->
 
                 ListItemText {
                     primary = ReactNode(selectedContentEntry.title ?: "")
-                    secondary = ReactNode(strings[MR.strings.selected_content])
+                    secondary = ReactNode(strings[Res.string.selected_content])
                 }
 
                 if(props.uiState.canEditSelectedContentEntry) {
                     secondaryAction = Tooltip.create {
-                        title = ReactNode(strings[MR.strings.edit])
+                        title = ReactNode(strings[Res.string.edit])
                         IconButton {
                             onClick = {
                                 props.onClickEditSelectedContentEntry()
@@ -88,11 +88,11 @@ val UstadCourseBlockEdit = FC<UstadCourseBlockEditProps> { props ->
         UstadTextField {
             id = "title"
             value = props.uiState.block?.courseBlock?.cbTitle ?: ""
-            label = ReactNode(strings[MR.strings.title] + "*")
+            label = ReactNode(strings[Res.string.title] + "*")
             disabled = !props.uiState.fieldsEnabled
             fullWidth = true
             error = props.uiState.caTitleError != null
-            helperText =  ReactNode(props.uiState.caTitleError ?: strings[MR.strings.required])
+            helperText =  ReactNode(props.uiState.caTitleError ?: strings[Res.string.required])
             onTextChange = {
                 props.onCourseBlockChange(
                     props.uiState.block?.courseBlock?.copy(
@@ -106,7 +106,7 @@ val UstadCourseBlockEdit = FC<UstadCourseBlockEditProps> { props ->
         ReactQuill {
             value = props.uiState.block?.courseBlock?.cbDescription ?: ""
             id = "description_quill"
-            placeholder = strings[MR.strings.description]
+            placeholder = strings[Res.string.description]
             onChange = {
                 props.uiState.block?.also { courseBlock ->
                     props.onCourseBlockChange(
@@ -121,7 +121,7 @@ val UstadCourseBlockEdit = FC<UstadCourseBlockEditProps> { props ->
 
         UstadDateTimeField {
             timeInMillis = props.uiState.block?.courseBlock?.cbHideUntilDate ?: 0
-            label = ReactNode(strings[MR.strings.dont_show_before])
+            label = ReactNode(strings[Res.string.dont_show_before])
             id = "hide_until_date"
             disabled = !props.uiState.fieldsEnabled
             helperText = props.uiState.caHideUntilDateError?.let { ReactNode(it) }
@@ -145,7 +145,7 @@ val UstadCourseBlockEdit = FC<UstadCourseBlockEditProps> { props ->
                 UstadSelectField<CompletionCriteria> {
                     id = "cbCompletionCriteria"
                     value = CompletionCriteria.valueOf(props.uiState.block?.courseBlock?.cbCompletionCriteria ?: 0)
-                    label = strings[MR.strings.completion_criteria]
+                    label = strings[Res.string.completion_criteria]
                     options = props.uiState.completionCriteriaOptions
                     itemValue = { it.value.toString() }
                     itemLabel = { ReactNode(strings[it.stringResource].capitalizeFirstLetter()) }
@@ -167,10 +167,10 @@ val UstadCourseBlockEdit = FC<UstadCourseBlockEditProps> { props ->
                     asDynamic().InputProps = jso<InputBaseProps> {
                         endAdornment = InputAdornment.create {
                             position = InputAdornmentPosition.end
-                            + strings[MR.strings.points]
+                            + strings[Res.string.points]
                         }
                     }
-                    label = ReactNode(strings[MR.strings.points])
+                    label = ReactNode(strings[Res.string.points])
                     disabled = !props.uiState.fieldsEnabled
                     onChange = {
                         props.onCourseBlockChange(
@@ -189,7 +189,7 @@ val UstadCourseBlockEdit = FC<UstadCourseBlockEditProps> { props ->
                 numValue = props.uiState.block?.courseBlock?.cbMaxPoints
                 label = ReactNode(
                     buildString {
-                        append(strings[MR.strings.maximum_points])
+                        append(strings[Res.string.maximum_points])
                         if(props.uiState.maxPointsRequired)
                             append("*")
                     }
@@ -197,7 +197,7 @@ val UstadCourseBlockEdit = FC<UstadCourseBlockEditProps> { props ->
                 error = (props.uiState.caMaxPointsError != null)
                 helperText = props.uiState.caMaxPointsError?.let { ReactNode(it) }
                     ?: if(props.uiState.maxPointsRequired) {
-                        ReactNode(strings[MR.strings.required])
+                        ReactNode(strings[Res.string.required])
                     } else {
                         null
                     }
@@ -219,7 +219,7 @@ val UstadCourseBlockEdit = FC<UstadCourseBlockEditProps> { props ->
                 timeInMillis = props.uiState.block?.courseBlock?.cbDeadlineDate ?: 0
                 timeZoneId = props.uiState.timeZone
                 unsetDefault = Long.MAX_VALUE
-                label = ReactNode(strings[MR.strings.deadline])
+                label = ReactNode(strings[Res.string.deadline])
                 disabled = !props.uiState.fieldsEnabled
                 helperText = props.uiState.caDeadlineError?.let { ReactNode(it) }
                 error = props.uiState.caDeadlineError != null
@@ -240,7 +240,7 @@ val UstadCourseBlockEdit = FC<UstadCourseBlockEditProps> { props ->
                 timeInMillis = props.uiState.block?.courseBlock?.cbGracePeriodDate ?: 0
                 timeZoneId = props.uiState.timeZone
                 unsetDefault = Long.MAX_VALUE
-                label = ReactNode(strings[MR.strings.end_of_grace_period])
+                label = ReactNode(strings[Res.string.end_of_grace_period])
                 disabled = !props.uiState.fieldsEnabled
                 helperText = props.uiState.caGracePeriodError?.let { ReactNode(it) }
                 error = props.uiState.caGracePeriodError != null
@@ -259,9 +259,9 @@ val UstadCourseBlockEdit = FC<UstadCourseBlockEditProps> { props ->
             UstadNumberTextField {
                 id = "cbLateSubmissionPenalty"
                 numValue = (props.uiState.block?.courseBlock?.cbLateSubmissionPenalty ?: 0).toFloat()
-                label = ReactNode(strings[MR.strings.late_submission_penalty])
+                label = ReactNode(strings[Res.string.late_submission_penalty])
                 disabled = !props.uiState.fieldsEnabled
-                helperText = ReactNode(strings[MR.strings.penalty_label])
+                helperText = ReactNode(strings[Res.string.penalty_label])
                 asDynamic().InputProps = jso<InputBaseProps> {
                     endAdornment = InputAdornment.create {
                         position = InputAdornmentPosition.end

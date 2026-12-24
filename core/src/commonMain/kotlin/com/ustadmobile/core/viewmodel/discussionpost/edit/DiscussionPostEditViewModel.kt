@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.discussionpost.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
 import com.ustadmobile.core.impl.appstate.AppUiState
 import com.ustadmobile.core.impl.appstate.LoadingUiState
@@ -53,9 +53,9 @@ class DiscussionPostEditViewModel (
         loadingState = LoadingUiState.INDETERMINATE
 
         val title = if(discussionPostUid == 0L)
-            systemImpl.getString(MR.strings.add_new_post)
+            systemImpl.getString(Res.string.add_new_post)
         else
-            systemImpl.getString(MR.strings.edit)
+            systemImpl.getString(Res.string.edit)
 
         _appUiState.update {
             AppUiState(
@@ -103,7 +103,7 @@ class DiscussionPostEditViewModel (
                 prev.copy(
                     actionBarButtonState = ActionBarButtonUiState(
                         visible = true,
-                        text = systemImpl.getString(MR.strings.post),
+                        text = systemImpl.getString(Res.string.post),
                         onClick = this@DiscussionPostEditViewModel::onClickSave
                     ),
                     loadingState = LoadingUiState.NOT_LOADING
@@ -157,12 +157,12 @@ class DiscussionPostEditViewModel (
         _uiState.update { prev ->
             prev.copy(
                 discussionPostTitleError = if(post.discussionPostTitle.isNullOrEmpty()){
-                    systemImpl.getString(MR.strings.field_required_prompt)
+                    systemImpl.getString(Res.string.field_required_prompt)
                 }else{
                     null
                 },
                 discussionPostDescError =  if(post.discussionPostMessage.isNullOrEmpty()){
-                    systemImpl.getString(MR.strings.field_required_prompt)
+                    systemImpl.getString(Res.string.field_required_prompt)
                 }else{
                     null
                 }

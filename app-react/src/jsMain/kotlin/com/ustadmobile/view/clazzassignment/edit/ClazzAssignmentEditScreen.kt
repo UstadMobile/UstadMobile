@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazzassignment.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.locale.entityconstants.*
@@ -72,7 +72,7 @@ private val ClazzAssignmentEditScreenComponent2 = FC<ClazzAssignmentEditScreenPr
 
 
             UstadSwitchField {
-                label = strings[MR.strings.group_assignment]
+                label = strings[Res.string.group_assignment]
                 checked = props.uiState.groupSubmissionOn
                 onChanged = props.onGroupSubmissionOnChanged
                 enabled = props.uiState.fieldsEnabled
@@ -89,22 +89,22 @@ private val ClazzAssignmentEditScreenComponent2 = FC<ClazzAssignmentEditScreenPr
                     }
                     variant = FormControlVariant.outlined
                     value = props.uiState.entity?.assignmentCourseGroupSetName
-                        ?: "(${strings[MR.strings.unset]})"
-                    label = ReactNode(strings[MR.strings.groups])
+                        ?: "(${strings[Res.string.unset]})"
+                    label = ReactNode(strings[Res.string.groups])
                     disabled = !props.uiState.groupSetEnabled
                     inputProps = jso {
                         readOnly = true
                     }
                     onClick = { props.onClickSubmissionType() }
                     error = props.uiState.groupSetError != null
-                    helperText = ReactNode(props.uiState.groupSetError ?: strings[MR.strings.required])
+                    helperText = ReactNode(props.uiState.groupSetError ?: strings[Res.string.required])
                 }
             }
 
 
             UstadSwitchField {
                 id = "caRequireFileSubmission"
-                label = strings[MR.strings.require_file_submission]
+                label = strings[Res.string.require_file_submission]
                 checked = props.uiState.entity?.assignment?.caRequireFileSubmission ?: false
                 error = props.uiState.submissionRequiredError
                 onChanged = {
@@ -120,7 +120,7 @@ private val ClazzAssignmentEditScreenComponent2 = FC<ClazzAssignmentEditScreenPr
                 UstadMessageIdSelectField {
                     id = "caFileType"
                     value = props.uiState.entity?.assignment?.caFileType ?: 0
-                    label = strings[MR.strings.file_type]
+                    label = strings[Res.string.file_type]
                     options = FileTypeConstants.FILE_TYPE_MESSAGE_IDS
                     enabled = props.uiState.fieldsEnabled
                     onChange = {
@@ -136,7 +136,7 @@ private val ClazzAssignmentEditScreenComponent2 = FC<ClazzAssignmentEditScreenPr
                     id = "caSizeLimit"
                     variant = FormControlVariant.outlined
                     numValue = (props.uiState.entity?.assignment?.caSizeLimit ?: 0).toFloat()
-                    label = ReactNode(strings[MR.strings.size_limit])
+                    label = ReactNode(strings[Res.string.size_limit])
                     disabled = !props.uiState.fieldsEnabled
                     error = props.uiState.sizeLimitError != null
                     helperText = props.uiState.sizeLimitError?.let { ReactNode(it) }
@@ -153,7 +153,7 @@ private val ClazzAssignmentEditScreenComponent2 = FC<ClazzAssignmentEditScreenPr
                     id = "caNumberOfFiles"
                     variant = FormControlVariant.outlined
                     numValue = (props.uiState.entity?.assignment?.caNumberOfFiles ?: 0).toFloat()
-                    label = ReactNode(strings[MR.strings.number_of_files])
+                    label = ReactNode(strings[Res.string.number_of_files])
                     disabled = !props.uiState.fieldsEnabled
                     onChange = {
                         props.onAssignmentChanged(
@@ -167,7 +167,7 @@ private val ClazzAssignmentEditScreenComponent2 = FC<ClazzAssignmentEditScreenPr
 
             UstadSwitchField {
                 id = "caRequireTextSubmission"
-                label = strings[MR.strings.require_text_submission]
+                label = strings[Res.string.require_text_submission]
                 checked = props.uiState.entity?.assignment?.caRequireTextSubmission ?: false
                 error = props.uiState.submissionRequiredError
                 onChanged = {
@@ -187,7 +187,7 @@ private val ClazzAssignmentEditScreenComponent2 = FC<ClazzAssignmentEditScreenPr
                     } ?: TextLimitType.LIMIT_WORDS
                     itemValue = { it.value.toString() }
                     itemLabel = { ReactNode(strings[it.stringResource]) }
-                    label = strings[MR.strings.limit]
+                    label = strings[Res.string.limit]
                     enabled = props.uiState.fieldsEnabled
                     onChange = {
                         props.onAssignmentChanged(
@@ -201,8 +201,8 @@ private val ClazzAssignmentEditScreenComponent2 = FC<ClazzAssignmentEditScreenPr
                 UstadNumberTextField {
                     id = "caTextLimit"
                     numValue = (props.uiState.entity?.assignment?.caTextLimit ?: 0).toFloat()
-                    label = ReactNode(strings[MR.strings.maximum])
-                    placeholder = strings[MR.strings.maximum]
+                    label = ReactNode(strings[Res.string.maximum])
+                    placeholder = strings[Res.string.maximum]
                     disabled = !props.uiState.fieldsEnabled
 
                     onChange = {
@@ -219,7 +219,7 @@ private val ClazzAssignmentEditScreenComponent2 = FC<ClazzAssignmentEditScreenPr
                 id = "caSubmissionPolicy"
                 value = props.uiState.entity?.assignment?.caSubmissionPolicy
                     ?: ClazzAssignment.SUBMISSION_POLICY_SUBMIT_ALL_AT_ONCE
-                label = strings[MR.strings.submission_policy]
+                label = strings[Res.string.submission_policy]
                 options = SubmissionPolicyConstants.SUBMISSION_POLICY_MESSAGE_IDS
                 enabled = props.uiState.fieldsEnabled
                 onChange = {
@@ -234,14 +234,14 @@ private val ClazzAssignmentEditScreenComponent2 = FC<ClazzAssignmentEditScreenPr
             UstadSelectField<MarkingType> {
                 id = "caMarkingType"
                 value = MarkingType.valueOf(props.uiState.entity?.assignment?.caMarkingType ?: 0)
-                label = strings[MR.strings.marked_by]
+                label = strings[Res.string.marked_by]
                 options = MarkingType.entries
                 enabled = props.uiState.markingTypeEnabled
                 itemLabel = { markingType ->
                     val text = if(markingType == MarkingType.PEERS){
-                        strings[MR.strings.peers]
+                        strings[Res.string.peers]
                     }else {
-                        courseTerminologyResource(terminologyEntries, strings, MR.strings.teacher)
+                        courseTerminologyResource(terminologyEntries, strings, Res.string.teacher)
                     }
 
                     ReactNode(text)
@@ -266,7 +266,7 @@ private val ClazzAssignmentEditScreenComponent2 = FC<ClazzAssignmentEditScreenPr
                         fullWidth = true
                         variant = FormControlVariant.outlined
                         numValue = (props.uiState.entity?.assignment?.caPeerReviewerCount ?: 0).toFloat()
-                        label = ReactNode(strings[MR.strings.reviews_per_user_group])
+                        label = ReactNode(strings[Res.string.reviews_per_user_group])
                         disabled = !props.uiState.fieldsEnabled
                         error = props.uiState.reviewerCountError != null
                         helperText = props.uiState.reviewerCountError?.let { ReactNode(it) }
@@ -285,14 +285,14 @@ private val ClazzAssignmentEditScreenComponent2 = FC<ClazzAssignmentEditScreenPr
                         onClick = { props.onClickAssignReviewers() }
                         disabled = !props.uiState.fieldsEnabled
                         variant = ButtonVariant.outlined
-                        + strings[MR.strings.assign_reviewers]
+                        + strings[Res.string.assign_reviewers]
                     }
                 }
             }
 
             UstadSwitchField {
                 id = "caClassCommentEnabled"
-                label = strings[MR.strings.allow_class_comments]
+                label = strings[Res.string.allow_class_comments]
                 checked = props.uiState.entity?.assignment?.caClassCommentEnabled ?: false
                 onChanged = {
                     props.onAssignmentChanged(props.uiState.entity?.assignment?.shallowCopy {
@@ -304,7 +304,7 @@ private val ClazzAssignmentEditScreenComponent2 = FC<ClazzAssignmentEditScreenPr
 
             UstadSwitchField {
                 id = "caPrivateCommentsEnabled"
-                label = strings[MR.strings.allow_private_comments_from_students]
+                label = strings[Res.string.allow_private_comments_from_students]
                 checked = props.uiState.entity?.assignment?.caPrivateCommentsEnabled ?: false
                 onChanged = {
                     props.onAssignmentChanged(props.uiState.entity?.assignment?.shallowCopy {

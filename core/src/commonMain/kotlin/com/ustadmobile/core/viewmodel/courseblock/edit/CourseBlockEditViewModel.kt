@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.courseblock.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
@@ -173,17 +173,17 @@ class CourseBlockEditViewModel(
                 prev.copy(
                     title = when(blockVal?.cbType) {
                         CourseBlock.BLOCK_MODULE_TYPE ->
-                            createEditTitle(MR.strings.add_module, MR.strings.edit_module)
+                            createEditTitle(Res.string.add_module, Res.string.edit_module)
                         CourseBlock.BLOCK_TEXT_TYPE ->
-                            createEditTitle(MR.strings.add_text, MR.strings.edit_text)
+                            createEditTitle(Res.string.add_text, Res.string.edit_text)
                         CourseBlock.BLOCK_DISCUSSION_TYPE ->
-                            createEditTitle(MR.strings.add_discussion, MR.strings.edit_discussion)
-                        CourseBlock.BLOCK_CONTENT_TYPE -> systemImpl.getString(MR.strings.edit_content_block)
+                            createEditTitle(Res.string.add_discussion, Res.string.edit_discussion)
+                        CourseBlock.BLOCK_CONTENT_TYPE -> systemImpl.getString(Res.string.edit_content_block)
                         else -> ""
                     },
                     actionBarButtonState = ActionBarButtonUiState(
                         visible = true,
-                        text = systemImpl.getString(MR.strings.done),
+                        text = systemImpl.getString(Res.string.done),
                         onClick = this@CourseBlockEditViewModel::onClickSave,
                     )
                 )
@@ -243,10 +243,14 @@ class CourseBlockEditViewModel(
 
     //Take the user to a separate screen with rich text editor.
     fun onClickEditDescription() {
+        viewModelScope.launch { onClickEditDescriptionSuspending() }
+    }
+
+    private suspend fun onClickEditDescriptionSuspending() {
         navigateToEditHtml(
             currentValue = _uiState.value.block?.courseBlock?.cbDescription,
             resultKey = KEY_HTML_DESCRIPTION,
-            title = systemImpl.getString(MR.strings.description),
+            title = systemImpl.getString(Res.string.description),
         )
     }
 
@@ -290,7 +294,7 @@ class CourseBlockEditViewModel(
         if(courseBlockVal.courseBlock.cbTitle.isNullOrBlank()) {
             _uiState.update { prev ->
                 prev.copy(
-                    caTitleError = systemImpl.getString(MR.strings.required)
+                    caTitleError = systemImpl.getString(Res.string.required)
                 )
             }
         }

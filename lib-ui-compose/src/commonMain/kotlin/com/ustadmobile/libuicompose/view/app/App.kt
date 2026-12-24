@@ -32,7 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.UstadAccountManager
 import com.ustadmobile.core.impl.appstate.AppUiState
 import com.ustadmobile.core.impl.appstate.FabUiState
@@ -43,8 +43,8 @@ import com.ustadmobile.core.viewmodel.contententry.list.ContentEntryListViewMode
 import com.ustadmobile.core.viewmodel.message.conversationlist.ConversationListViewModel
 import com.ustadmobile.core.viewmodel.person.list.PersonListViewModel
 import com.ustadmobile.core.viewmodel.redirect.RedirectViewModel
-import dev.icerock.moko.resources.StringResource
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import moe.tlaster.precompose.navigation.NavOptions
@@ -65,22 +65,22 @@ val APP_TOP_LEVEL_NAV_ITEMS = listOf(
     TopNavigationItem(
         destRoute = ClazzListViewModel.DEST_NAME_HOME,
         icon = Icons.Outlined.School,
-        label = MR.strings.courses,
+        label = Res.string.courses,
     ),
     TopNavigationItem(
         destRoute = ContentEntryListViewModel.DEST_NAME_HOME,
         icon = Icons.Outlined.LocalLibrary,
-        label = MR.strings.library,
+        label = Res.string.library,
     ),
     TopNavigationItem(
         destRoute = ConversationListViewModel.DEST_NAME_HOME,
         icon = Icons.AutoMirrored.Outlined.Chat,
-        label = MR.strings.messages,
+        label = Res.string.messages,
     ),
     TopNavigationItem(
         destRoute = PersonListViewModel.DEST_NAME_HOME,
         icon = Icons.Outlined.Person,
-        label = MR.strings.people,
+        label = Res.string.people,
     )
 )
 

@@ -1,6 +1,6 @@
 package com.ustadmobile.view
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.locale.entityconstants.PersonParentJoinConstants
@@ -70,7 +70,7 @@ val ParentalConsentManagementComponent2 = FC<ParentalConsentManagementScreenProp
             }
 
             UstadRawHtml {
-                html = strings.format(MR.strings.parent_consent_explanation,
+                html = strings.format(Res.string.parent_consent_explanation,
                     props.uiState.parentJoinAndMinor?.minorPerson?.fullName() ?: "",
                     minorDateOfBirth,
                     props.uiState.appName).replace("\\n", "<br/>")
@@ -81,7 +81,7 @@ val ParentalConsentManagementComponent2 = FC<ParentalConsentManagementScreenProp
                 UstadMessageIdSelectField {
                     value = props.uiState.parentJoinAndMinor?.personParentJoin?.ppjRelationship ?: 0
                     options = PersonParentJoinConstants.RELATIONSHIP_MESSAGE_IDS
-                    label = strings[MR.strings.relationship] + "*"
+                    label = strings[Res.string.relationship] + "*"
                     onChange = {
                         props.onChangeRelation(
                             props.uiState.parentJoinAndMinor?.personParentJoin?.shallowCopy {
@@ -90,12 +90,12 @@ val ParentalConsentManagementComponent2 = FC<ParentalConsentManagementScreenProp
                         )
                     }
                     error = props.uiState.relationshipError
-                    helperText = ReactNode(props.uiState.relationshipError ?: strings[MR.strings.required])
+                    helperText = ReactNode(props.uiState.relationshipError ?: strings[Res.string.required])
                 }
             }
 
             UstadDetailHeader {
-                header = ReactNode(strings[MR.strings.terms_and_policies])
+                header = ReactNode(strings[Res.string.terms_and_policies])
             }
 
             Divider()
@@ -112,7 +112,7 @@ val ParentalConsentManagementComponent2 = FC<ParentalConsentManagementScreenProp
                     variant = ButtonVariant.contained
                     disabled = !props.uiState.fieldsEnabled
 
-                    + strings[MR.strings.i_consent].uppercase()
+                    + strings[Res.string.i_consent].uppercase()
                 }
             }
 
@@ -122,7 +122,7 @@ val ParentalConsentManagementComponent2 = FC<ParentalConsentManagementScreenProp
                     variant = ButtonVariant.outlined
                     disabled = !props.uiState.fieldsEnabled
 
-                    + strings[MR.strings.i_do_not_consent].uppercase()
+                    + strings[Res.string.i_do_not_consent].uppercase()
                 }
             }
 

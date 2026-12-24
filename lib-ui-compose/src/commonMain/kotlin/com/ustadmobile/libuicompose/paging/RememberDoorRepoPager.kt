@@ -9,56 +9,70 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.PagingSource
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
-import app.cash.paging.PagingConfig
-import app.cash.paging.PagingSource
-import app.cash.paging.PagingSourceLoadParamsRefresh
 import com.ustadmobile.core.paging.PagingSourceWithHttpLoader
 import com.ustadmobile.core.paging.RefreshCommand
-import com.ustadmobile.door.paging.DoorOffsetLimitRemoteMediator
-import com.ustadmobile.door.paging.PagingSourceInterceptor
-import com.ustadmobile.lib.util.getSystemTimeInMillis
 import io.github.aakira.napier.Napier
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.launch
 import java.util.concurrent.atomic.AtomicReference
+
+class SimpleOffsetLimitMediator(
+    private val onRemoteLoad: (offset: Int, limit: Int) -> Unit,
+) {
+    data class OffsetLimitMediatorState(
+        val loadingStarted: Boolean = false,
+        val loadingRangesInProgress: Set<IntRange> = emptySet(),
+    )
+
+    private val _state = MutableStateFlow(OffsetLimitMediatorState())
+    val state: StateFlow<OffsetLimitMediatorState> = _state
+
+    fun onLoad(offset: Int, limit: Int) {
+        val range: IntRange = offset until (offset + limit)
+        val current = _state.value
+        _state.value = current.copy(
+            loadingStarted = true,
+            loadingRangesInProgress = current.loadingRangesInProgress.plusElement(range)
+        )
+        onRemoteLoad(offset, limit)
+    }
+
+    fun invalidate() {
+        _state.value = OffsetLimitMediatorState()
+    }
+
+    fun cancel() {
+        _state.value = OffsetLimitMediatorState()
+    }
+}
 
 class DoorRepositoryPagerResult<T : Any>(
     val pager: Pager<Int, T>,
     val lazyPagingItems: LazyPagingItems<T>,
-    val mediatorState: DoorOffsetLimitRemoteMediator.OffsetLimitMediatorState,
+    val mediatorState: SimpleOffsetLimitMediator.OffsetLimitMediatorState,
 ) {
-
-    /**
-     * True when loading has been finished and the list is empty.
-     */
     val isSettledEmpty: Boolean
         get() = lazyPagingItems.itemCount == 0 && mediatorState.loadingStarted &&
                 mediatorState.loadingRangesInProgress.isEmpty()
-
 }
 
-/**
- * Use DoorOffsetLimitRemoteMediator to trigger remote paged loads as required
- */
 @Composable
-fun <T: Any> rememberDoorRepositoryPager(
+fun <T : Any> rememberDoorRepositoryPager(
     pagingSourceFactory: () -> PagingSource<Int, T>,
     refreshCommandFlow: Flow<RefreshCommand>,
     config: PagingConfig = PagingConfig(20, maxSize = 200),
     refreshCommandTimeout: Long = 2_000,
 ): DoorRepositoryPagerResult<T> {
-
-    /**
-     * When mutableState is used, then the state is set asynchronously. This could (in theory)
-     * be a problem because if the currentPagingSource is set by the interceptor, but not yet
-     * taken effect when the onRemoteLoad function is called, then the onRemoteLoad will missed
-     * or possibly invoked on the wrong object.
-     *
-     * currentPagingSource is not used as part of the layout. It is used only by events that happen
-     * outside the composition, so there is no safety issue with setting it immediately.
-     */
     val currentPagingSource: AtomicReference<PagingSource<*, *>?> = remember {
         AtomicReference(null)
     }
@@ -67,35 +81,35 @@ fun <T: Any> rememberDoorRepositoryPager(
         mutableStateOf(pagingSourceFactory)
     }
 
-    //Unchecked cast is unavoidable here, and will always be correct.
+    // Scope used to call suspend loadHttp from the non-suspend onRemoteLoad callback
+    val scope = remember { CoroutineScope(Dispatchers.Main) }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            scope.cancel()
+        }
+    }
+
     @Suppress("UNCHECKED_CAST")
     val offsetLimitMediator = remember {
-        DoorOffsetLimitRemoteMediator(
+        SimpleOffsetLimitMediator(
             onRemoteLoad = { offset, limit ->
                 Napier.v { "rememberDoorRepositoryPager: fetch remote offset=$offset limit=$limit" }
-                (currentPagingSource.get() as? PagingSourceWithHttpLoader<Int>)?.loadHttp(
-                    PagingSourceLoadParamsRefresh(offset, limit, false)
-                )
+                scope.launch {
+                    (currentPagingSource.get() as? PagingSourceWithHttpLoader<Int>)?.loadHttp(
+                        app.cash.paging.PagingSourceLoadParamsRefresh(offset, limit, false)
+                    )
+                }
             }
         )
     }
 
     val mediatorState by offsetLimitMediator.state.collectAsState(
-        DoorOffsetLimitRemoteMediator.OffsetLimitMediatorState()
+        SimpleOffsetLimitMediator.OffsetLimitMediatorState()
     )
 
-    DisposableEffect(Unit) {
-        onDispose {
-            offsetLimitMediator.cancel()
-        }
-    }
-
-    /**
-     * Detect when PagingSourceFactory has been changed. If that happens, then invalidate the
-     * offsetLimitMediator.
-     */
     LaunchedEffect(pagingSourceFactory) {
-        if(pagingSourceFactoryState !== pagingSourceFactory) {
+        if (pagingSourceFactoryState !== pagingSourceFactory) {
             Napier.v {
                 "rememberDoorRepositoryPager: new pagingSourceFactory set, invalidating offset limit mediator"
             }
@@ -104,20 +118,10 @@ fun <T: Any> rememberDoorRepositoryPager(
         }
     }
 
-
     val pager = remember(pagingSourceFactory) {
         Pager(
             config = config,
-            pagingSourceFactory = {
-                PagingSourceInterceptor(
-                    src = pagingSourceFactory().also { pagingSource ->
-                        currentPagingSource.set(pagingSource)
-                    },
-                    onLoad = {
-                        offsetLimitMediator.onLoad(it)
-                    }
-                )
-            },
+            pagingSourceFactory = pagingSourceFactory,
         )
     }
 
@@ -125,11 +129,9 @@ fun <T: Any> rememberDoorRepositoryPager(
 
     LaunchedEffect(refreshCommandFlow) {
         refreshCommandFlow.filter {
-            getSystemTimeInMillis() - it.time < refreshCommandTimeout
+            System.currentTimeMillis() - it.time < refreshCommandTimeout
         }.collect {
             Napier.d("rememberDoorRepositoryPager: refresh")
-            //Normally, this would use lazyPagingItems.refresh, but that doesn't actually work.
-
             offsetLimitMediator.invalidate()
             currentPagingSource.get()?.invalidate()
         }

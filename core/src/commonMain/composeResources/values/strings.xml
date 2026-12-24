@@ -1062,7 +1062,7 @@
     <string name="add_folder">Add all from folder</string>
     <!-- Used to show a notification when user is importing a file or folder
          %1$s will be replaced with the title of the file/folder -->
-    <string name="importing">Importing %1$s</string>
+    <string name="importing_x">Importing %1$s</string>
     <!-- Used to show a notification when user is downloading a file or folder
        %1$s will be replaced with the title of the file/folder -->
     <string name="downloading_content">Downloading %1$s</string>
@@ -1816,11 +1816,6 @@
     <!--
     Used in the context of permission management
     -->
-    <string name="edit_course">Edit course</string>
-
-    <!--
-    Used in the context of permission management
-    -->
     <string name="moderate">Moderate</string>
 
     <!--
@@ -2000,19 +1995,14 @@
     <string name="join_learning_space">Join Learning Space</string>
 
     <string name="learning_space">Learning Space</string>
-
-    <string name="individual">Individual</string>
-
-    <string name="eg_for_your_school_organization">e.g. for your school/organization</string>
-
-    <string name="new_learning_space">New learning space</string>
     <string name="full_name">Full name</string>
+    <string name="new_learning_space">New learning space</string>
+    <string name="eg_for_your_school_organization">e.g. for your school/organization</string>
 
     <string name="which_profile_do_you_want_to_start">Which profile do you want to start with?</string>
     <string name="create_passkey_for_faster_and_easier_signin">Create a passkey for faster, easier sign-in</string>
     <string name="create_username_and_password">Create username and password</string>
     <string name="create_local_account">Create local account</string>
-    <string name="create_passkey_for_faster_and_easier_signin">Create a passkey for faster, easier sign-in</string>
     <string name="with_passkeys_no_complex_passwords_needed">With passkeys, you don\'t need to remember complex passwords. Instead, you can use your fingerprint, face, or screen to sign in.</string>
     <string name="enter_link_manually">Enter link manually</string>
     <string name="registration_not_allowed">Learning space does not allow new user registration</string>
@@ -2107,4 +2097,52 @@
     <string name="invitation_sent">Invitation sent</string>
 
 
+
+
+    <plurals name="number_of_attempts">
+        <item quantity="one">%1$d attempt</item>
+        <item quantity="other">%1$d attempts</item>
+    </plurals>
+
+    <plurals name="duration_hours">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+
+    <plurals name="duration_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d mins</item>
+    </plurals>
+
+    <plurals name="duration_seconds">
+        <item quantity="one">%1$d sec</item>
+        <item quantity="other">%1$d secs</item>
+    </plurals>
+
+    <plurals name="items_selected">
+        <item quantity="zero">%1$d items selected</item>
+        <item quantity="one">%1$d item selected</item>
+        <item quantity="two">%1$d item selected</item>
+        <item quantity="few">%1$d items selected</item>
+        <item quantity="many">%1$d items selected</item>
+        <item quantity="other">%1$d items selected</item>
+    </plurals>
+
+
+    <plurals name="items_deleted">
+        <item quantity="one">%1$d item deleted</item>
+        <item quantity="other">%1$d items deleted</item>
+    </plurals>
+
+
+    <plurals name="items_restored">
+        <item quantity="one">%1$d item restored</item>
+        <item quantity="other">%1$d items restored</item>
+    </plurals>
+
+
+    <plurals name="are_you_sure_you_want_to_permanently_delete">
+        <item quantity="one">Are you sure you want to permanently delete %1$d item?</item>
+        <item quantity="other">Are you sure you want to permanently delete %1$d items?</item>
+    </plurals>
 </resources>
