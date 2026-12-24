@@ -2,15 +2,13 @@ package com.ustadmobile.core.impl
 
 import com.russhwolf.settings.Settings
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
+import com.ustadmobile.core.impl.locale.StringProviderJs
 import kotlin.js.Date
-import com.ustadmobile.door.DoorUri
-import dev.icerock.moko.resources.PluralsResource
-import dev.icerock.moko.resources.StringResource
-import dev.icerock.moko.resources.format
-import dev.icerock.moko.resources.provider.JsStringProvider
 import kotlinx.browser.document
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.PluralStringResource
+import org.jetbrains.compose.resources.StringResource
 import org.w3c.dom.HTMLAnchorElement
 
 /**
@@ -19,31 +17,26 @@ import org.w3c.dom.HTMLAnchorElement
  *
  *
  * @author mike, kileha3
- * @param jsStringProvider Moko resources JsStringProvider
  */
 actual open class UstadMobileSystemImpl(
     settings: Settings,
     langConfig: SupportedLanguagesConfig,
-    private val jsStringProvider: JsStringProvider,
+    private val stringProvider: StringProviderJs,
 ): UstadMobileSystemCommon(settings, langConfig) {
 
-    override fun getString(stringResource: StringResource): String {
-        return stringResource.localized(
-            provider = jsStringProvider,
-            locale = langConfig.displayedLocale
-        )
+    actual override fun getString(stringResource: StringResource): String {
+        return stringProvider.get(stringResource)
     }
 
-    override fun formatString(stringResource: StringResource, vararg args: Any): String {
-        return stringResource.localized(
-            provider = jsStringProvider,
-            locale = langConfig.displayedLocale,
-            args = args
-        )
+    actual override fun formatString(stringResource: StringResource, vararg args: Any): String {
+        return stringProvider.format(stringResource, *args)
     }
 
-    override fun formatPlural(pluralsResource: PluralsResource, number: Int): String {
-        return pluralsResource.format(number, number).localized(jsStringProvider)
+    actual override fun formatPlural(
+        pluralsResource: PluralStringResource,
+        number: Int
+    ): String {
+        return stringProvider.getPlural(pluralsResource, number)
     }
 
     /**
@@ -75,16 +68,16 @@ actual open class UstadMobileSystemImpl(
     actual fun getBuildTimestamp(context: Any): Long = Date().getTime().toLong()
 
 
-    override fun openFileInDefaultViewer(
+    actual override fun openFileInDefaultViewer(
         context: Any,
-        doorUri: DoorUri,
+        uri: String,
         mimeType: String?,
         fileName: String?,
     ) {
         val aElement = document.createElement("a") as HTMLAnchorElement
         GlobalScope.launch {
             aElement.asDynamic().style.display = "none"
-            aElement.href = doorUri.toString()
+            aElement.href = uri
             fileName?.also { aElement.download = it }
             aElement.click()
         }

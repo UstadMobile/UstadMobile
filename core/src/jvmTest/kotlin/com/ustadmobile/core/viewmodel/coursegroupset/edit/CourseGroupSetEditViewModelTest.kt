@@ -8,9 +8,9 @@ import com.ustadmobile.core.test.viewmodeltest.testViewModel
 import com.ustadmobile.core.util.ext.awaitItemWhere
 import com.ustadmobile.core.util.test.AbstractMainDispatcherTest
 import com.ustadmobile.core.view.UstadView
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.door.flow.doorFlow
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Clazz
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.entities.CoursePermission
@@ -131,7 +131,7 @@ class CourseGroupSetEditViewModelTest : AbstractMainDispatcherTest()  {
                 val members = activeDb.courseGroupMemberDao().findByCourseGroupSetAndClazz(
                     cgsUid = courseGroupSetUid,
                     clazzUid = testContext.clazz.clazzUid,
-                    time = systemTimeInMillis(),
+                    time = getSystemTimeInMillis(),
                     activeFilter = 0,
                     accountPersonUid = activeUserPersonUid
                 )

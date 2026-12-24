@@ -11,6 +11,7 @@ fun useStringProvider(): StringProviderJs {
     val di = useRequiredContext(DIContext)
 
     val stringProvider: StringProviderJs = di.direct.instance()
+    stringProvider.version.collectAsState(0)
     return useMemo(dependencies = emptyArray()) {
         stringProvider
     }

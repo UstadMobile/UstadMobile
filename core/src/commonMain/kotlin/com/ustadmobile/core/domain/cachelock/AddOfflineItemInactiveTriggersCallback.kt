@@ -1,7 +1,7 @@
 package com.ustadmobile.core.domain.cachelock
 
-import com.ustadmobile.door.DoorDatabaseCallbackStatementList
-import com.ustadmobile.door.DoorSqlDatabase
+import com.ustadmobile.core.db.DummyDoorDatabaseCallbackStatementList
+import com.ustadmobile.core.db.DummyDoorSqlDatabase
 import com.ustadmobile.lib.db.entities.CacheLockJoin
 
 /**
@@ -10,9 +10,9 @@ import com.ustadmobile.lib.db.entities.CacheLockJoin
  * PENDING_DELETE . This will be picked up by UpdateCacheLockJoinUseCase which will remove the
  * retention locks from the cache.
  */
-class AddOfflineItemInactiveTriggersCallback: DoorDatabaseCallbackStatementList {
+class AddOfflineItemInactiveTriggersCallback: DummyDoorDatabaseCallbackStatementList {
 
-    override fun onCreate(db: DoorSqlDatabase): List<String> {
+    override fun onCreate(db: DummyDoorSqlDatabase): List<String> {
         return listOf(
             """
                 CREATE TRIGGER IF NOT EXISTS offline_item_inactive_trig 
@@ -27,7 +27,7 @@ class AddOfflineItemInactiveTriggersCallback: DoorDatabaseCallbackStatementList 
         )
     }
 
-    override fun onOpen(db: DoorSqlDatabase): List<String> {
+    override fun onOpen(db: DummyDoorSqlDatabase): List<String> {
         return emptyList()
     }
 }

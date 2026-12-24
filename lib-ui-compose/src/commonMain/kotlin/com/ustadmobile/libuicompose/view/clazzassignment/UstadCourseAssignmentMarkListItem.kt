@@ -18,8 +18,8 @@ import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.util.ext.penaltyPercentage
 import com.ustadmobile.core.util.ext.roundTo
 import com.ustadmobile.core.viewmodel.clazzassignment.UstadCourseAssignmentMarkListItemUiState
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.libuicompose.components.UstadPersonAvatar
 import com.ustadmobile.libuicompose.util.rememberDayOrDate
 import java.text.DateFormat
@@ -35,7 +35,7 @@ fun UstadCourseAssignmentMarkListItem(
     var text = uiState.markerName
 
     if (uiState.markerGroupNameVisible){
-        text += "  (${stringResource(MR.strings.group_number, uiState.peerGroupNumber)})"
+        text += "  (${stringResource(Res.string.group_number, uiState.peerGroupNumber)})"
     }
 
     val dayOrDate = rememberDayOrDate(
@@ -71,7 +71,7 @@ fun UstadCourseAssignmentMarkListItem(
                         buildAnnotatedString {
                             append("${uiState.mark.courseAssignmentMark?.camMark?.roundTo(2)}")
                             append("/${uiState.mark.courseAssignmentMark?.camMaxMark?.roundTo(2)}")
-                            append(" ${stringResource(MR.strings.points)}")
+                            append(" ${stringResource(Res.string.points)}")
 
                             if (uiState.camPenaltyVisible){
                                 withStyle(
@@ -80,7 +80,7 @@ fun UstadCourseAssignmentMarkListItem(
                                     append(" ")
                                     append(
                                         stringResource(
-                                            MR.strings.late_penalty,
+                                            Res.string.late_penalty,
                                             (uiState.mark.courseAssignmentMark?.penaltyPercentage() ?: 0).toString() + "%"
                                         )
                                     )

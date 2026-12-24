@@ -1,6 +1,6 @@
 package com.ustadmobile.core.util
 
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import org.kodein.di.DI
 
 open class ObjectMessageIdOption<T>(

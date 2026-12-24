@@ -18,8 +18,8 @@ import com.ustadmobile.core.util.isimplerequest.StringSimpleTextRequest
 import com.ustadmobile.core.util.stringvalues.asIStringValues
 import com.ustadmobile.core.util.uuid.randomUuidAsString
 import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Clazz as ClazzEntity
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.entities.CourseBlock
@@ -230,11 +230,11 @@ class OneRosterEndpointTest {
             val newLineItem = LineItem(
                 sourcedId = "${clazz.clazzUid}_lesson001",
                 status = Status.ACTIVE,
-                dateLastModified = format8601Timestamp(systemTimeInMillis()),
+                dateLastModified = format8601Timestamp(getSystemTimeInMillis()),
                 title = "Lesson 001",
                 description = "Lesson 001 result",
                 assignDate = format8601Timestamp(0),
-                dueDate = format8601Timestamp(systemTimeInMillis()),
+                dueDate = format8601Timestamp(getSystemTimeInMillis()),
                 `class` = GUIDRef(
                     href = "http://localhost/",
                     sourcedId = clazz.clazzUid.toString(),
@@ -276,7 +276,7 @@ class OneRosterEndpointTest {
             val oneRosterResult = OneRosterResult(
                 sourcedId = randomUuidAsString(),
                 status = Status.ACTIVE,
-                dateLastModified = format8601Timestamp(systemTimeInMillis()),
+                dateLastModified = format8601Timestamp(getSystemTimeInMillis()),
                 metaData = null,
                 lineItem = GUIDRef(
                     sourcedId = lineItemSourcedId,
@@ -289,7 +289,7 @@ class OneRosterEndpointTest {
                     type = GuidRefType.student
                 ),
                 score = 5.toFloat(),
-                scoreDate = format8601Timestamp(systemTimeInMillis()),
+                scoreDate = format8601Timestamp(getSystemTimeInMillis()),
                 comment = "OK, not great, not terrible"
             )
 

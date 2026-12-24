@@ -23,10 +23,9 @@ import com.ustadmobile.core.io.ext.*
 import com.ustadmobile.core.uri.UriHelper
 import com.ustadmobile.core.util.ext.substringUntilLastIndexOfInclusive
 import com.ustadmobile.core.viewmodel.epubcontent.EpubContentViewModel
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.ext.toDoorUri
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.core.io.ext.toUriString
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.*
 import com.ustadmobile.libcache.UstadCache
 import com.ustadmobile.libcache.io.unzipTo
@@ -94,7 +93,7 @@ class EpubContentImporterCommonJvm(
     }
 
     override suspend fun extractMetadata(
-        uri: DoorUri,
+        uri: String,
         originalFilename: String?,
     ): MetadataResult? {
         val mimeType = uriHelper.getMimeType(uri)
@@ -110,7 +109,7 @@ class EpubContentImporterCommonJvm(
         return withContext(Dispatchers.IO) {
             try {
                 val opfPath = ZipInputStream(
-                    uriHelper.openSource(localUri).asInputStream()
+                    uriHelper.openSource(localUri.toString()).asInputStream()
                 ).use {
                     it.findFirstOpfPath()
                 } ?: throw IllegalStateException("Container.xml not found in EPUB / cant find path for opf")
@@ -118,7 +117,7 @@ class EpubContentImporterCommonJvm(
                 val entryNames = mutableListOf<String>()
                 var opfPackage: PackageDocument? = null
 
-                ZipInputStream(uriHelper.openSource(localUri).asInputStream()).use { zipIn ->
+                ZipInputStream(uriHelper.openSource(localUri.toString()).asInputStream()).use { zipIn ->
                     lateinit var zipEntry: ZipEntry
                     while(zipIn.nextEntry?.also { zipEntry = it } != null) {
                         entryNames += zipEntry.name
@@ -145,7 +144,7 @@ class EpubContentImporterCommonJvm(
                     opfPackage = opfPackageVal,
                     readItemText = { item ->
                         val pathInZip = itemPathInZip(item.href)
-                        ZipInputStream(uriHelper.openSource(localUri).asInputStream()).use { zipIn ->
+                        ZipInputStream(uriHelper.openSource(localUri.toString()).asInputStream()).use { zipIn ->
                             if(zipIn.skipToEntry { it.name == pathInZip } != null)
                                 zipIn.bufferedReader().readText()
                             else
@@ -170,7 +169,7 @@ class EpubContentImporterCommonJvm(
                     val coverTmpPath = Path(tmpPath, randomUuid())
                     fileSystem.takeIf { !it.exists(tmpPath) }?.createDirectories(tmpPath)
 
-                    val unzippedCoverPath = ZipInputStream(uriHelper.openSource(localUri).asInputStream()).use { zipIn ->
+                    val unzippedCoverPath = ZipInputStream(uriHelper.openSource(localUri.toString()).asInputStream()).use { zipIn ->
                         val coverItemZipEntry = zipIn.skipToEntry {
                             it.name == opfBasePath + coverImg.href
                         }
@@ -191,7 +190,7 @@ class EpubContentImporterCommonJvm(
                         saveLocalUrisAsBlobsUseCase?.invoke(
                             listOf(
                                 SaveLocalUrisAsBlobsUseCase.SaveLocalUriAsBlobItem(
-                                    localUri = File(path.toString()).toDoorUri().toString(),
+                                    localUri = File(path.toString()).toUriString(),
                                     mimeType = coverImg.mediaType,
                                 )
                             )
@@ -213,7 +212,7 @@ class EpubContentImporterCommonJvm(
                     author = opfPackageVal.metadata.creators.joinToString { it.content }
                     description = opfPackageVal.metadata.descriptions.firstOrNull()?.content ?: ""
                     leaf = true
-                    sourceUrl = uri.uri.toString()
+                    sourceUrl = uri
                     entryId = opfPackageVal.uniqueIdentifierContent()
                     val languageCode = opfPackageVal.metadata.languages.firstOrNull()?.content
                     if (languageCode != null) {
@@ -245,7 +244,8 @@ class EpubContentImporterCommonJvm(
         jobItem: ContentEntryImportJob,
         progressListener: ContentImportProgressListener,
     ): ContentEntryVersion = withContext(Dispatchers.IO) {
-        val jobUri = jobItem.sourceUri?.let { DoorUri.parse(it) }
+        val jobUri = jobItem.sourceUri
+            ?: throw IllegalArgumentException("no sourceUri")
             ?: throw IllegalArgumentException("no sourceUri")
         val localUri =  getStoragePathForUrlUseCase.getLocalUriIfRemote(jobUri)
         val compressParams = CompressParams(
@@ -256,13 +256,13 @@ class EpubContentImporterCommonJvm(
         val urlPrefix = createContentUrlPrefix(contentEntryVersionUid)
         val manifestUrl = "$urlPrefix${ContentConstants.MANIFEST_NAME}"
 
-        val opfPath = ZipInputStream(uriHelper.openSource(localUri).asInputStream()).use {
+        val opfPath = ZipInputStream(uriHelper.openSource(localUri.toString()).asInputStream()).use {
             it.findFirstOpfPath()
         } ?: throw IllegalArgumentException("No OPF found")
 
-        val workPath = Path(tmpPath, "epub-import-${systemTimeInMillis()}")
+        val workPath = Path(tmpPath, "epub-import-${getSystemTimeInMillis()}")
 
-        uriHelper.openSource(localUri).use { zipSource ->
+        uriHelper.openSource(localUri.toString()).use { zipSource ->
             val unzippedEntries = zipSource.unzipTo(workPath)
             val opfEntry = unzippedEntries.first { it.name == opfPath }
             val opfStr = fileSystem.source(opfEntry.path).buffered().readString()
@@ -332,7 +332,7 @@ class EpubContentImporterCommonJvm(
                         )
                     } + SaveLocalUriAsBlobAndManifestUseCase.SaveLocalUriAsBlobAndManifestItem(
                         blobItem = SaveLocalUrisAsBlobsUseCase.SaveLocalUriAsBlobItem(
-                            localUri = opfEntry.path.toDoorUri().toString(),
+                            localUri = opfEntry.path.toUriString(),
                             entityUid = contentEntryVersionUid,
                             tableId = ContentEntryVersion.TABLE_ID,
                             mimeType = "application/oebps-package+xml",
@@ -359,7 +359,7 @@ class EpubContentImporterCommonJvm(
                     cevContentEntryUid = jobItem.cjiContentEntryUid,
                     cevManifestUrl = manifestUrl,
                     cevOpenUri = opfPath,
-                    cevOriginalSize = uriHelper.getSize(jobUri),
+                    cevOriginalSize = uriHelper.getSize(jobUri.toString()),
                     cevStorageSize = manifestedItems.totalStorageSize(),
                 )
             }catch(e: Exception) {

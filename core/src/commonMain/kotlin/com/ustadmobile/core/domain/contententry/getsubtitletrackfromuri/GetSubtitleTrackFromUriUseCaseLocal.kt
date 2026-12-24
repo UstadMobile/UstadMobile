@@ -6,7 +6,6 @@ import com.ustadmobile.core.domain.contententry.getsubtitletrackfromuri.GetSubti
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
 import com.ustadmobile.core.uri.UriHelper
 import com.ustadmobile.core.util.ext.removeFileExtension
-import com.ustadmobile.door.DoorUri
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import kotlinx.io.readString
@@ -19,11 +18,11 @@ class GetSubtitleTrackFromUriUseCaseLocal(
 ): GetSubtitleTrackFromUriUseCase {
 
     override suspend fun invoke(
-        subtitleTrackUri: DoorUri,
+        subtitleTrackUri: String,
         filename: String,
         locale: String?
     ): SubtitleTrack = withContext(dispatcher){
-        val text = uriHelper.openSource(subtitleTrackUri).readString(byteCount = HEADER_BYTECOUNT)
+        val text = uriHelper.openSource(subtitleTrackUri.toString()).readString(byteCount = HEADER_BYTECOUNT)
         if(!text.trimStart().startsWith(VTT_HEADER_LINE, ignoreCase = true)) {
             throw IllegalArgumentException("Text does not start with WEBVTT")
         }

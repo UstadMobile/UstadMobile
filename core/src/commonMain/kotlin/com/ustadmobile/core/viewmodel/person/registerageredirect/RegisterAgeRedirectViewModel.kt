@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import org.kodein.di.DI
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
 import com.ustadmobile.core.util.MS_PER_HOUR
 import com.ustadmobile.core.util.ext.isDateOfBirthAMinor
@@ -15,7 +15,7 @@ import com.ustadmobile.core.viewmodel.site.termsdetail.SiteTermsDetailViewModel
 import com.ustadmobile.core.viewmodel.UstadViewModel
 import com.ustadmobile.core.viewmodel.person.edit.PersonEditViewModel
 import com.ustadmobile.core.viewmodel.signup.SignUpViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import kotlinx.datetime.Instant
 
 data class RegisterAgeRedirectUiState(
@@ -47,7 +47,7 @@ class RegisterAgeRedirectViewModel(
 
     private val _uiState = MutableStateFlow(
         RegisterAgeRedirectUiState(
-            maxDate = systemTimeInMillis()
+            maxDate = getSystemTimeInMillis()
         )
     )
 
@@ -57,11 +57,11 @@ class RegisterAgeRedirectViewModel(
         _appUiState.update { prev ->
             prev.copy(
                 navigationVisible = false,
-                title = systemImpl.getString(MR.strings.your_date_of_birth),
+                title = systemImpl.getString(Res.string.your_date_of_birth),
                 userAccountIconVisible = false,
                 actionBarButtonState = ActionBarButtonUiState(
                     visible = true,
-                    text = systemImpl.getString(MR.strings.next),
+                    text = systemImpl.getString(Res.string.next),
                     onClick = this::onClickNext
                 )
             )
@@ -81,19 +81,19 @@ class RegisterAgeRedirectViewModel(
         val date = _uiState.value.dateOfBirth
         if (date == 0L) {
             _uiState.update { prev ->
-                prev.copy(dateOfBirthError = systemImpl.getString(MR.strings.field_required_prompt))
+                prev.copy(dateOfBirthError = systemImpl.getString(Res.string.field_required_prompt))
             }
             return
         }
 
-        if (date > (systemTimeInMillis() - (24 * MS_PER_HOUR))) {
+        if (date > (getSystemTimeInMillis() - (24 * MS_PER_HOUR))) {
             _uiState.update { prev ->
-                prev.copy(dateOfBirthError = systemImpl.getString(MR.strings.invalid))
+                prev.copy(dateOfBirthError = systemImpl.getString(Res.string.invalid))
             }
             return
         }
 
-        val dateOfBirthInstant = Instant.fromEpochMilliseconds(date)
+        val dateOfBirthInstant = kotlin.time.Instant.fromEpochMilliseconds(date)
         val isMinor = dateOfBirthInstant.isDateOfBirthAMinor()
 
         val args = buildMap {

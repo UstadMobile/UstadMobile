@@ -11,10 +11,10 @@ import com.ustadmobile.core.viewmodel.clazzlog.edit.ClazzLogEditUiState
 import com.ustadmobile.core.viewmodel.clazzlog.edit.ClazzLogEditViewModel
 import com.ustadmobile.lib.db.entities.ClazzLog
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import com.ustadmobile.libuicompose.components.UstadDateTimeField
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ClazzLogEditScreen(viewModel: ClazzLogEditViewModel){
@@ -38,8 +38,8 @@ fun ClazzLogEditScreen(
             .testTag("date"),
         value = uiState.clazzLog?.logDate ?: 0L,
         isError = uiState.dateError != null,
-        dateLabel = { Text(stringResource(MR.strings.date) + "*") },
-        timeLabel = { Text(stringResource(MR.strings.time) + "*") },
+        dateLabel = { Text(stringResource(Res.string.date) + "*") },
+        timeLabel = { Text(stringResource(Res.string.time) + "*") },
         timeZoneId = uiState.timeZone,
         onValueChange = {
             onChangeClazzLog(uiState.clazzLog?.shallowCopy {
@@ -47,10 +47,10 @@ fun ClazzLogEditScreen(
             })
         },
         dateSupportingText = {
-            Text(uiState.dateError ?: stringResource(MR.strings.required))
+            Text(uiState.dateError ?: stringResource(Res.string.required))
         },
         timeSupportingText = {
-            Text(stringResource(MR.strings.required))
+            Text(stringResource(Res.string.required))
         },
         baseTestTag = "date",
     )

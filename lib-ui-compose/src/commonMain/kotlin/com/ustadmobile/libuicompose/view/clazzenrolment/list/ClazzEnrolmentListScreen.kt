@@ -18,7 +18,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
+import com.ustadmobile.core.generated.resources.edit
+import com.ustadmobile.core.generated.resources.in_progress
+import com.ustadmobile.core.generated.resources.person_enrolment_in_class
+import com.ustadmobile.core.generated.resources.student
+import com.ustadmobile.core.generated.resources.view_profile
 import com.ustadmobile.core.impl.locale.TerminologyEntry
 import com.ustadmobile.core.impl.locale.entityconstants.ClazzEnrolmentListConstants
 import com.ustadmobile.core.viewmodel.clazzenrolment.list.ClazzEnrolmentListItemUiState
@@ -30,7 +35,7 @@ import com.ustadmobile.libuicompose.components.UstadQuickActionButton
 import com.ustadmobile.libuicompose.util.compose.courseTerminologyEntryResource
 import com.ustadmobile.libuicompose.util.compose.rememberCourseTerminologyEntries
 import com.ustadmobile.libuicompose.util.rememberFormattedDateRange
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ClazzEnrolmentListScreen(
@@ -60,7 +65,7 @@ fun ClazzEnrolmentListScreen(
 
         item{
             UstadQuickActionButton(
-                labelText = stringResource(MR.strings.view_profile),
+                labelText = stringResource(Res.string.view_profile),
                 imageVector = Icons.Filled.Person,
                 onClick = onViewProfileClick
             )
@@ -75,7 +80,7 @@ fun ClazzEnrolmentListScreen(
 
         item{
             Text(
-                text = stringResource(MR.strings.person_enrolment_in_class,
+                text = stringResource(Res.string.person_enrolment_in_class,
                     uiState.personName ?: "", uiState.courseName ?: ""),
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier
@@ -116,9 +121,9 @@ private fun ClazzEnrolmentListItem(
     val itemPrimaryText = buildString {
         val roleMessageId = ClazzEnrolmentListConstants
             .ROLE_TO_STRING_RESOURCE_MAP[enrolment.clazzEnrolmentRole]
-            ?: MR.strings.student
+            ?: Res.string.student
         val outcomeMessageId = ClazzEnrolmentListConstants
-            .OUTCOME_TO_STRING_RESOURCE_MAP[enrolment.clazzEnrolmentOutcome] ?: MR.strings.in_progress
+            .OUTCOME_TO_STRING_RESOURCE_MAP[enrolment.clazzEnrolmentOutcome] ?: Res.string.in_progress
 
         append(courseTerminologyEntryResource(terminologyEntries, roleMessageId))
         append(" - ")
@@ -142,7 +147,7 @@ private fun ClazzEnrolmentListItem(
                 ) {
                     Icon(
                         Icons.Filled.Edit,
-                        contentDescription = stringResource(MR.strings.edit)
+                        contentDescription = stringResource(Res.string.edit)
                     )
                 }
             }

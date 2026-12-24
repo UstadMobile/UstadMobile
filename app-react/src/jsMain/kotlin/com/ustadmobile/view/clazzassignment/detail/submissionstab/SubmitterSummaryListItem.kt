@@ -1,7 +1,7 @@
 package com.ustadmobile.view.clazzassignment.detail.submissionstab
 
 import com.ustadmobile.core.controller.SubmissionConstants
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.clazzassignment.avatarColorName
 import com.ustadmobile.core.viewmodel.clazzassignment.avatarName
@@ -93,7 +93,7 @@ val SubmitterSummaryListItem = FC<SubmitterSummaryListItemProps> { props ->
             Typography {
                 + (" "+strings[SubmissionConstants.STATUS_MAP[
                     props.submitterSummary?.fileSubmissionStatus]
-                    ?: MR.strings.not_submitted_cap])
+                    ?: Res.string.not_submitted_cap])
             }
 
         }

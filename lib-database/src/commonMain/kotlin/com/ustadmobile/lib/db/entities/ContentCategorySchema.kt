@@ -2,7 +2,6 @@ package com.ustadmobile.lib.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.ContentCategorySchema.Companion.TABLE_ID
 import kotlinx.serialization.Serializable
 
@@ -11,20 +10,6 @@ import kotlinx.serialization.Serializable
  * Represents a schema (list) of categories.
  */
 @Entity
-@Triggers(arrayOf(
-     Trigger(
-         name = "contentcategoryschema_remote_insert",
-         order = Trigger.Order.INSTEAD_OF,
-         on = Trigger.On.RECEIVEVIEW,
-         events = [Trigger.Event.INSERT],
-         conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-         sqlStatements = [ TRIGGER_UPSERT ]
-     )
- ))
-@ReplicateEntity(
-    tableId = TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
 @Serializable
 class ContentCategorySchema() {
 
@@ -35,17 +20,12 @@ class ContentCategorySchema() {
 
     var schemaUrl: String? = null
 
-    @LocalChangeSeqNum
     var contentCategorySchemaLocalChangeSeqNum: Long = 0
 
-    @MasterChangeSeqNum
     var contentCategorySchemaMasterChangeSeqNum: Long = 0
 
-    @LastChangedBy
     var contentCategorySchemaLastChangedBy: Int = 0
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var contentCategorySchemaLct: Long = 0
 
     override fun equals(other: Any?): Boolean {

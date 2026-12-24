@@ -3,7 +3,7 @@ package com.ustadmobile.core.domain.xapi.model
 import com.ustadmobile.core.domain.xapi.XapiException
 import com.ustadmobile.xxhashkmp.XXHasher64Factory
 import com.ustadmobile.xxhashkmp.XXStringHasher
-import com.ustadmobile.door.DoorPrimaryKeyManager
+import com.ustadmobile.core.db.DummyDoorPrimaryKeyManager
 import com.ustadmobile.lib.db.entities.xapi.ActorEntity
 import com.ustadmobile.lib.db.entities.xapi.GroupMemberActorJoin
 import kotlinx.serialization.DeserializationStrategy
@@ -61,7 +61,7 @@ data class ActorEntities(
 
 fun XapiActor.toEntities(
     stringHasher: XXStringHasher,
-    primaryKeyManager: DoorPrimaryKeyManager,
+    primaryKeyManager: DummyDoorPrimaryKeyManager,
     hasherFactory: XXHasher64Factory,
     knownActorUidToPersonUidMap: Map<Long, Long> = emptyMap(),
 ): ActorEntities {

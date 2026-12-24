@@ -3,7 +3,7 @@ package com.ustadmobile.core.viewmodel.clazz.invitevialink
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import kotlinx.coroutines.flow.update
 import org.kodein.di.DI
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.clipboard.SetClipboardStringUseCase
 import com.ustadmobile.core.domain.makelink.MakeLinkUseCase
 import com.ustadmobile.core.domain.share.ShareTextUseCase
@@ -54,7 +54,7 @@ class ClazzInviteViaLinkViewModel (
 
         _appUiState.update { prev ->
             prev.copy(
-                title = systemImpl.getString(MR.strings.invite_with_link)
+                title = systemImpl.getString(Res.string.invite_with_link)
             )
         }
 
@@ -68,7 +68,7 @@ class ClazzInviteViaLinkViewModel (
 
     fun onClickCopy() {
         setClipboardStringUseCase(inviteLink)
-        snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.copied_to_clipboard)))
+        snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.copied_to_clipboard)))
     }
 
     fun onClickShare(){

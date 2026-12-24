@@ -1,6 +1,6 @@
 package com.ustadmobile.mui.components
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.components.DIContext
 import com.ustadmobile.core.domain.getversion.GetVersionUseCase
 import com.ustadmobile.core.domain.showpoweredby.GetShowPoweredByUseCase
@@ -42,7 +42,7 @@ val UstadSidebarBottomBox = FC<Props> {
         Typography {
             align = TypographyAlign.center
             variant = TypographyVariant.caption
-            + "${strings[MR.strings.version]} $version"
+            + "${strings[Res.string.version]} $version"
         }
 
         ReactHTML.br()

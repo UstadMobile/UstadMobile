@@ -1,11 +1,11 @@
 package com.ustadmobile.core.domain.blob.transferjobitem
 
 import com.ustadmobile.core.db.UmAppDatabase
+import com.ustadmobile.core.db.DummyDoorDatabaseRepository
 import com.ustadmobile.core.domain.blob.BlobTransferProgressUpdate
 import com.ustadmobile.core.domain.blob.BlobTransferStatusUpdate
 import com.ustadmobile.core.util.ext.lastDistinctBy
-import com.ustadmobile.door.DoorDatabaseRepository
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus
 import io.github.aakira.napier.Napier
 import kotlinx.atomicfu.atomic
@@ -79,7 +79,7 @@ class TransferJobItemStatusUpdater(
             it.transferItem.transferJobItemUid
         }
 
-        val repoNodeId = (repo as? DoorDatabaseRepository)?.remoteNodeIdOrFake()
+        val repoNodeId = (repo as? DummyDoorDatabaseRepository)?.remoteNodeIdOrFake()
 
         db.takeIf {
             progressUpdatesToCommit.isNotEmpty() || statusUpdatesToCommit.isNotEmpty()

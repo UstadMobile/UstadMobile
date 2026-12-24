@@ -1,7 +1,7 @@
 package com.ustadmobile.core.viewmodel.person.edit
 
 import com.ustadmobile.core.account.AccountRegisterOptions
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.domain.blob.savepicture.EnqueueSavePictureUseCase
@@ -30,8 +30,8 @@ import com.ustadmobile.core.viewmodel.person.edit.PersonEditViewModel.Companion.
 import com.ustadmobile.core.viewmodel.person.edit.PersonEditViewModel.Companion.REGISTER_MODE_MINOR
 import com.ustadmobile.core.viewmodel.person.registerageredirect.RegisterAgeRedirectViewModel
 import com.ustadmobile.core.viewmodel.person.registerminorwaitforparent.RegisterMinorWaitForParentViewModel
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.Person.Companion.GENDER_UNSET
 import com.ustadmobile.lib.db.entities.PersonParentJoin
@@ -173,12 +173,12 @@ class PersonEditViewModel(
 
 
         val title = if(registrationModeFlags.hasFlag(REGISTER_MODE_ENABLED)) {
-            systemImpl.getString(MR.strings.my_profile)
+            systemImpl.getString(Res.string.my_profile)
         }else {
             if(entityUid == 0L)
-                systemImpl.getString(MR.strings.add_a_new_person)
+                systemImpl.getString(Res.string.add_a_new_person)
             else
-                systemImpl.getString(MR.strings.edit_person)
+                systemImpl.getString(Res.string.edit_person)
         }
         _appUiState.update {
             AppUiState(
@@ -268,9 +268,9 @@ class PersonEditViewModel(
                     actionBarButtonState = ActionBarButtonUiState(
                         visible = true,
                         text = if(registrationModeFlags.hasFlag(REGISTER_MODE_ENABLED)) {
-                            systemImpl.getString(MR.strings.register)
+                            systemImpl.getString(Res.string.register)
                         }else {
-                            systemImpl.getString(MR.strings.save)
+                            systemImpl.getString(Res.string.save)
                         },
                         onClick = this@PersonEditViewModel::onClickSave
                     )
@@ -392,8 +392,8 @@ class PersonEditViewModel(
             emailAddr = emailAddr?.trim()
         } ?: return
 
-        val requiredFieldMessage = systemImpl.getString(MR.strings.field_required_prompt)
-        val currentTime = systemTimeInMillis()
+        val requiredFieldMessage = systemImpl.getString(Res.string.field_required_prompt)
+        val currentTime = getSystemTimeInMillis()
         val isRegistrationMode = registrationModeFlags.hasFlag(REGISTER_MODE_ENABLED)
         val validatedEmailAddr = savePerson.emailAddr?.let { validateEmailUseCase(it) }
         val validationResult = if(isRegistrationMode) {
@@ -403,18 +403,18 @@ class PersonEditViewModel(
         _uiState.update { prev ->
             prev.copy(
                 usernameError = if(isRegistrationMode) {
-                    validationResult?.errorMessage?.let { systemImpl.getString(MR.strings.invalid) }
+                    validationResult?.errorMessage?.let { systemImpl.getString(Res.string.invalid) }
                 } else null,
                 passwordError = if(isRegistrationMode && savePerson.username.isNullOrBlank()) {
-                    systemImpl.getString(MR.strings.field_required_prompt)
+                    systemImpl.getString(Res.string.field_required_prompt)
                 }else {
                     null
                 },
                 confirmError = null,
                 dateOfBirthError = if(savePerson.dateOfBirth > currentTime) {
-                    systemImpl.getString(MR.strings.invalid)
+                    systemImpl.getString(Res.string.invalid)
                 }else if(isRegistrationMode && !savePerson.dateOfBirth.isDateSet()) {
-                    systemImpl.getString(MR.strings.field_required_prompt)
+                    systemImpl.getString(Res.string.field_required_prompt)
                 }else {
                     null
                 },
@@ -425,12 +425,12 @@ class PersonEditViewModel(
                 phoneNumError = if(_uiState.value.nationalPhoneNumSet &&
                     savePerson.phoneNum?.let { phoneNumValidatorUseCase.isValid(it) } != true
                 ) {
-                    systemImpl.getString(MR.strings.invalid)
+                    systemImpl.getString(Res.string.invalid)
                 }else {
                     null
                 },
                 emailError = if(!savePerson.emailAddr.isNullOrBlank() && validatedEmailAddr == null) {
-                    systemImpl.getString(MR.strings.invalid)
+                    systemImpl.getString(Res.string.invalid)
                 }else {
                     null
                 }
@@ -463,7 +463,7 @@ class PersonEditViewModel(
                             !registrationModeFlags.hasFlag(REGISTER_MODE_MINOR) -> null
                             parentJoin?.ppjEmail.isNullOrEmpty() -> requiredFieldMessage
                             parentJoin?.ppjEmail?.let { validateEmailUseCase(it) } == null -> {
-                                systemImpl.getString(MR.strings.invalid_email)
+                                systemImpl.getString(Res.string.invalid_email)
                             }
                             else -> null
                         },
@@ -519,11 +519,11 @@ class PersonEditViewModel(
                 } catch (e: Exception) {
                     if (e is IllegalStateException) {
                         _uiState.update { prev ->
-                            prev.copy(usernameError = systemImpl.getString(MR.strings.person_exists))
+                            prev.copy(usernameError = systemImpl.getString(Res.string.person_exists))
                         }
                     } else {
                         snackDispatcher.showSnackBar(
-                            Snack(systemImpl.getString(MR.strings.login_network_error))
+                            Snack(systemImpl.getString(Res.string.login_network_error))
                         )
                     }
 
@@ -538,8 +538,8 @@ class PersonEditViewModel(
                 //If updating an existing person, and the person was not a minor before but is now,
                 //and there is no existing consent entity, then we need to create one
                 val consentToUpsert = if(entityUidArg != 0L &&
-                    Instant.fromEpochMilliseconds(savePerson.dateOfBirth).isDateOfBirthAMinor() &&
-                    !Instant.fromEpochMilliseconds(
+                    kotlin.time.Instant.fromEpochMilliseconds(savePerson.dateOfBirth).isDateOfBirthAMinor() &&
+                    !kotlin.time.Instant.fromEpochMilliseconds(
                         savedStateHandle[KEY_INIT_DATE_OF_BIRTH]?.toLong() ?: 0
                     ).isDateOfBirthAMinor() &&
                     !activeRepoWithFallback.personParentJoinDao().isMinorApproved(savePerson.personUid)
@@ -548,7 +548,7 @@ class PersonEditViewModel(
                         ppjMinorPersonUid = savePerson.personUid
                         ppjParentPersonUid = accountManager.currentAccount.personUid
                         ppjStatus = PersonParentJoin.STATUS_APPROVED
-                        ppjApprovalTiemstamp = systemTimeInMillis()
+                        ppjApprovalTiemstamp = getSystemTimeInMillis()
                     }
                 }else {
                     null
@@ -573,7 +573,7 @@ class PersonEditViewModel(
 
                 if(personPictureVal != null) {
                     personPictureVal.personPictureUid = savePerson.personUid
-                    personPictureVal.personPictureLct = systemTimeInMillis()
+                    personPictureVal.personPictureLct = getSystemTimeInMillis()
                     val initPictureUri = savedStateHandle[INIT_PIC_URI] ?: ""
                     val personPictureUriVal = personPictureVal.personPictureUri
                     if(initPictureUri != personPictureUriVal) {

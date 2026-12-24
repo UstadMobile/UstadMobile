@@ -7,7 +7,7 @@ import com.ustadmobile.core.domain.clazzenrolment.pendingenrolment.EnrolIntoCour
 import com.ustadmobile.xxhashkmp.XXStringHasher
 import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
 import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.lib.db.entities.Clazz
 import com.ustadmobile.lib.db.entities.ClazzAssignment
 import com.ustadmobile.lib.db.entities.ClazzEnrolment

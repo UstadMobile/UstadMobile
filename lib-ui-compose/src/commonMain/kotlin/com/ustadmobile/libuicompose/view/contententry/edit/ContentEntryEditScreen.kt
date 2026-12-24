@@ -26,7 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.contentformats.media.SubtitleTrack
 import com.ustadmobile.core.domain.compress.CompressionLevel
 import com.ustadmobile.core.impl.locale.entityconstants.LicenceConstants
@@ -43,7 +43,7 @@ import com.ustadmobile.libuicompose.components.UstadAddListItem
 import com.ustadmobile.libuicompose.components.UstadFileDropZone
 import com.ustadmobile.libuicompose.components.UstadImageSelectButton
 import com.ustadmobile.libuicompose.components.UstadPickFileOpts
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import com.ustadmobile.libuicompose.components.rememberUstadFilePickLauncher
 
 @Composable
@@ -91,9 +91,9 @@ fun ContentEntryEditScreen(
 
         val updateContentText =
             if (!uiState.importError.isNullOrBlank())
-                stringResource(MR.strings.file_required_prompt)
+                stringResource(Res.string.file_required_prompt)
             else
-                stringResource(MR.strings.file_selected)
+                stringResource(Res.string.file_selected)
 
         if (uiState.updateContentVisible){
             Button(
@@ -102,7 +102,7 @@ fun ContentEntryEditScreen(
                     .defaultItemPadding()
                     .fillMaxWidth(),
             ) {
-                Text(stringResource(MR.strings.update_content))
+                Text(stringResource(Res.string.update_content))
             }
 
             Text(
@@ -127,7 +127,7 @@ fun ContentEntryEditScreen(
                 .defaultItemPadding()
                 .fillMaxWidth(),
             value = uiState.entity?.entry?.title ?: "",
-            label = { Text(stringResource(MR.strings.title) + "*") },
+            label = { Text(stringResource(Res.string.title) + "*") },
             isError = uiState.titleError != null,
             enabled = uiState.fieldsEnabled,
             singleLine = true,
@@ -139,7 +139,7 @@ fun ContentEntryEditScreen(
                 )
             },
             supportingText = {
-                Text(uiState.titleError ?: stringResource(MR.strings.required))
+                Text(uiState.titleError ?: stringResource(Res.string.required))
             }
         )
 
@@ -157,8 +157,8 @@ fun ContentEntryEditScreen(
                 }
             },
             onClickToEditInNewScreen = onClickEditDescription,
-            editInNewScreenLabel = stringResource(MR.strings.description),
-            placeholderText = stringResource(MR.strings.description),
+            editInNewScreenLabel = stringResource(Res.string.description),
+            placeholderText = stringResource(Res.string.description),
         )
 
         if(uiState.canModifySubtitles) {
@@ -168,7 +168,7 @@ fun ContentEntryEditScreen(
                 }
             ) {
                 UstadAddListItem(
-                    text = stringResource(MR.strings.add_subtitles),
+                    text = stringResource(Res.string.add_subtitles),
                     onClickAdd = {
                         fileLauncher(UstadPickFileOpts())
                     }
@@ -191,7 +191,7 @@ fun ContentEntryEditScreen(
                     IconButton(
                         onClick = { onClickDeleteSubtitleTrack(it) },
                     ) {
-                        Icon(Icons.Default.Delete, contentDescription = stringResource(MR.strings.delete))
+                        Icon(Icons.Default.Delete, contentDescription = stringResource(Res.string.delete))
                     }
                 }
             )
@@ -200,7 +200,7 @@ fun ContentEntryEditScreen(
         OutlinedTextField(
             modifier = Modifier.testTag("author").fillMaxWidth().defaultItemPadding(),
             value = uiState.entity?.entry?.author ?: "",
-            label = { Text(stringResource(MR.strings.entry_details_author)) },
+            label = { Text(stringResource(Res.string.entry_details_author)) },
             enabled = uiState.fieldsEnabled,
             onValueChange = {
                 onContentEntryChanged(
@@ -214,7 +214,7 @@ fun ContentEntryEditScreen(
         OutlinedTextField(
             modifier = Modifier.testTag("publisher").fillMaxWidth().defaultItemPadding(),
             value = uiState.entity?.entry?.publisher ?: "",
-            label = { Text(stringResource(MR.strings.entry_details_publisher)) },
+            label = { Text(stringResource(Res.string.entry_details_publisher)) },
             enabled = uiState.fieldsEnabled,
             onValueChange = {
                 onContentEntryChanged(
@@ -229,7 +229,7 @@ fun ContentEntryEditScreen(
             modifier = Modifier.testTag("license").defaultItemPadding(),
             value = uiState.entity?.entry?.licenseType ?: 0,
             options = LicenceConstants.LICENSE_MESSAGE_IDS,
-            label = stringResource(MR.strings.licence),
+            label = stringResource(Res.string.licence),
             enabled = uiState.fieldsEnabled,
             onOptionSelected = {
                 onContentEntryChanged(
@@ -257,7 +257,7 @@ fun ContentEntryEditScreen(
                     enabled = uiState.fieldsEnabled,
                     value = stringResource(compressionLevel.stringResource),
                     label = {
-                        Text(stringResource(MR.strings.compression))
+                        Text(stringResource(Res.string.compression))
                     },
                     onValueChange = { },
                     trailingIcon = {

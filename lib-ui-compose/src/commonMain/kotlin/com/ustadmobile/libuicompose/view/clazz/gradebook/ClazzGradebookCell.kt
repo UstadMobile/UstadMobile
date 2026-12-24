@@ -20,8 +20,8 @@ import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.viewmodel.clazz.gradebook.displayMarkFor
 import com.ustadmobile.lib.db.composites.BlockStatus
 import com.ustadmobile.libuicompose.components.scaledTextStyle
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.util.ext.maxScoreSummedIfModule
 import com.ustadmobile.core.util.ext.toDisplayString
 import com.ustadmobile.core.viewmodel.clazz.gradebook.aggregateIfModule
@@ -91,12 +91,12 @@ fun ClazzGradebookCell(
              */
             blockStatus?.sIsCompleted == true || blockStatus?.sIsSuccess == true -> {
                 UstadTooltipBox(
-                    tooltipText = stringResource(MR.strings.completed),
+                    tooltipText = stringResource(Res.string.completed),
                     modifier = Modifier.align(Alignment.Center)
                 ) {
                     Icon(
                         imageVector = Icons.Default.Check,
-                        contentDescription = stringResource(MR.strings.completed),
+                        contentDescription = stringResource(Res.string.completed),
                     )
                 }
             }
@@ -106,12 +106,12 @@ fun ClazzGradebookCell(
              */
             blockStatus?.sIsSuccess == false -> {
                 UstadTooltipBox(
-                    tooltipText = stringResource(MR.strings.failed),
+                    tooltipText = stringResource(Res.string.failed),
                     modifier = Modifier.align(Alignment.Center)
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = stringResource(MR.strings.failed),
+                        contentDescription = stringResource(Res.string.failed),
                     )
                 }
             }

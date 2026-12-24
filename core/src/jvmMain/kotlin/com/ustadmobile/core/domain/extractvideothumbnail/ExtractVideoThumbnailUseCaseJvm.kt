@@ -1,8 +1,7 @@
 package com.ustadmobile.core.domain.extractvideothumbnail
 
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toDoorUri
-import com.ustadmobile.door.ext.toFile
+import com.ustadmobile.core.io.ext.toUriString
+import com.ustadmobile.core.io.ext.parseKmpUriStringToFile
 import kotlinx.coroutines.CompletableDeferred
 import uk.co.caprica.vlcj.factory.MediaPlayerFactory
 import uk.co.caprica.vlcj.player.base.MediaPlayer
@@ -18,7 +17,7 @@ import java.io.File
 class ExtractVideoThumbnailUseCaseJvm : ExtractVideoThumbnailUseCase{
 
     override suspend fun invoke(
-        videoUri: DoorUri,
+        videoUri: String,
         position: Float,
         destinationFilePath: String,
     ): ExtractVideoThumbnailUseCase.VideoThumbnailResult {
@@ -41,10 +40,11 @@ class ExtractVideoThumbnailUseCaseJvm : ExtractVideoThumbnailUseCase{
                 }
             })
 
-            val mrl = if(videoUri.uri.scheme == "file") {
-                videoUri.toFile().absolutePath
+            val parsedUri = java.net.URI(videoUri)
+            val mrl = if(parsedUri.scheme == "file") {
+                videoUri.parseKmpUriStringToFile().absolutePath
             }else {
-                videoUri.toString()
+                videoUri
             }
 
             if(mediaPlayer.media().start(mrl)) {
@@ -55,7 +55,7 @@ class ExtractVideoThumbnailUseCaseJvm : ExtractVideoThumbnailUseCase{
                 snapshotTakenCompletable.await()
                 mediaPlayer.controls().stop()
                 return ExtractVideoThumbnailUseCase.VideoThumbnailResult(
-                    uri = destFile.toDoorUri(),
+                    uri = destFile.toUriString(),
                     mimeType = "image/png",
                 )
             }else {

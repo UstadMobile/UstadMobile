@@ -5,7 +5,6 @@ import com.ustadmobile.core.contentformats.manifest.ContentManifest
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.contententry.importcontent.CreateRetentionLocksForManifestUseCase
 import com.ustadmobile.core.util.ext.bodyAsDecodedText
-import com.ustadmobile.door.room.InvalidationTrackerObserver
 import com.ustadmobile.lib.db.entities.CacheLockJoin
 import com.ustadmobile.lib.db.entities.ContentEntryVersion
 import io.ktor.client.HttpClient
@@ -46,18 +45,18 @@ class CreateCacheLocksForActiveContentEntryVersionUseCase(
         capacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST
     )
 
-    private val observer: InvalidationTrackerObserver = object: InvalidationTrackerObserver(
-        arrayOf("ContentEntryVersion")
-    ) {
-        override fun onInvalidated(tables: Set<String>) {
-            signalChannel.trySend(Unit)
-        }
-    }
+//    private val observer: InvalidationTrackerObserver = object: InvalidationTrackerObserver(
+//        arrayOf("ContentEntryVersion")
+//    ) {
+//        override fun onInvalidated(tables: Set<String>) {
+//            signalChannel.trySend(Unit)
+//        }
+//    }
 
     private val scope = CoroutineScope(Dispatchers.Default + Job())
 
     init {
-        db.invalidationTracker.addObserver(observer)
+//        db.invalidationTracker.addObserver(observer)
         scope.launch {
             for(signal in signalChannel) {
                 invoke()

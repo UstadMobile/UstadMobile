@@ -1,64 +1,13 @@
 
 plugins {
-    id 'org.jetbrains.kotlin.multiplatform'
-    id 'org.jetbrains.kotlin.plugin.atomicfu'
-    id 'org.jetbrains.kotlin.plugin.serialization'
-    id 'com.android.library'
-    id 'maven-publish'
-    alias(libs.plugins.moko.resources.plugin)
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.atomicfu)
+    alias(libs.plugins.serialization)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
+    alias(libs.plugins.maven.publish)
+    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.composeCompiler)
 }
-
-
-android {
-    compileSdkVersion rootProject.ext.version_android_compile_sdk
-
-    buildTypes {
-        release {
-            consumerProguardFiles 'proguard-rules.pro'
-        }
-    }
-
-    defaultConfig {
-        minSdkVersion 21
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-    }
-    packagingOptions {
-        resources {
-            // .kotlin_metadata files come from multiplatform modules, but are not needed unless we
-            // use kotlin reflection, which we don't.
-            excludes += ['META-INF/INDEX.LIST', '**/*.kotlin_metadata', 'META-INF/*.kotlin_module', 'licenses/**.TXT']
-        }
-    }
-
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-        coreLibraryDesugaringEnabled = true
-    }
-
-    testOptions {
-        unitTests {
-            includeAndroidResources = true
-        }
-    }
-
-    namespace 'com.ustadmobile.core'
-    lint {
-        disable 'MissingTranslation', 'ExtraTranslation'
-    }
-
-    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile) {
-        kotlinOptions {
-            jvmTarget = "17"
-            freeCompilerArgs += "-Xexpect-actual-classes"
-        }
-    }
-
-}
-
-sourceCompatibility = '17'
-targetCompatibility = '17'
 
 group rootProject.group
 version rootProject.version
@@ -82,7 +31,30 @@ kotlin {
         }
     }
 
-    android()
+    android {
+        namespace = "com.ustadmobile.core"
+
+        compileSdk {
+            version = release(
+                    libs.versions.android.compileSdk.get().toInteger()
+            )
+        }
+
+        minSdk = libs.versions.android.minSdk.get().toInteger()
+
+        compilerOptions {
+            jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+            freeCompilerArgs.add("-Xexpect-actual-classes")
+        }
+        packaging {
+            resources {
+                excludes += ['META-INF/INDEX.LIST', '**/*.kotlin_metadata', 'META-INF/*.kotlin_module', 'licenses/**.TXT']
+            }
+        }
+        lint {
+            disable 'MissingTranslation', 'ExtraTranslation'
+        }
+    }
 
     js(IR) {
         useCommonJs()
@@ -100,7 +72,7 @@ kotlin {
 
         commonMain {
             dependencies {
-                api libs.moko.resources
+                api compose.components.resources
                 implementation kotlin('stdlib-common')
                 implementation libs.kotlinx.serialization
                 api libs.ktor.client.core
@@ -109,13 +81,11 @@ kotlin {
                 api libs.ktor.io
                 implementation libs.napier
                 implementation libs.coroutines
-                implementation libs.door.runtime
                 implementation libs.kodein.di
                 api project(':lib-database')
                 api project(':lib-centralappconfigdb-common')
-                api project(":lib-ihttp-core")
-                api project(":lib-xxhashkmp")
-                implementation libs.door.runtime
+                api libs.openeel.thriftyhttp.ihttp.core
+                api libs.openeel.thriftyhttp.xxhash
                 implementation project(":lib-util")
                 implementation libs.xmlpullparsekmp
                 implementation libs.atomicfu
@@ -125,6 +95,7 @@ kotlin {
                 api libs.xmlutil.serialization
                 api libs.precompose
                 api libs.precompose.viewmodel
+                api libs.paging.multiplatform.common
                 api libs.multiplatformsettings
                 api libs.cache4k
                 implementation libs.urlencoder
@@ -137,11 +108,13 @@ kotlin {
             dependsOn commonMain
 
             dependencies {
+                implementation compose.runtime
+                api compose.components.resources
                 implementation kotlin('stdlib-common')
                 implementation project(":lib-database")
-                implementation project(":lib-cache")
-                implementation project(":lib-ihttp-okhttp")
-                implementation project(":lib-ihttp-nanohttpd")
+                implementation libs.openeel.thriftyhttp.cache
+                implementation libs.openeel.thriftyhttp.ihttp.okhttp
+                implementation libs.openeel.thriftyhttp.nanohttpd
                 implementation libs.coroutines
                 implementation libs.ktor.client.okhttp
                 implementation libs.kodein.di
@@ -152,6 +125,8 @@ kotlin {
                 implementation libs.nanohttpd
                 implementation libs.nanohttpd.nanolets
                 implementation libs.lz4.pure.java
+                implementation libs.jsoup
+                implementation libs.jspecify
             }
         }
 
@@ -224,6 +199,7 @@ kotlin {
             dependsOn commonJvmMain
 
             dependencies {
+                implementation libs.androidx.credentials
                 implementation libs.kotlin.stdlib.jdk8
                 implementation libs.kotlinx.coroutines.android
                 implementation libs.androidx.lifecycle.livedata.ktx
@@ -294,7 +270,7 @@ kotlin {
                 implementation libs.ktor.client.json.js
                 implementation libs.ktor.client.serialization.js
 
-                implementation enforcedPlatform("org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom:$kotlinWrappersVersion")
+                implementation(project.dependencies.platform("org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom:${libs.versions.kotlin.wrappers.get()}"))
                 implementation libs.kotlin.wrappers.kotlin.extensions
                 implementation libs.kotlin.wrappers.kotlin.react
                 implementation libs.kotlin.wrappers.kotlin.react.router.dom
@@ -316,7 +292,6 @@ kotlin {
 }
 
 dependencies {
-    implementation libs.androidx.credentials
     coreLibraryDesugaring libs.android.desugar.libs
 }
 
@@ -341,7 +316,7 @@ publishing {
 }
 
 
-multiplatformResources {
-    multiplatformResourcesPackage = "com.ustadmobile.core"
-    iosBaseLocalizationRegion = "en"
+compose.resources {
+    publicResClass = true
+    packageOfResClass = "com.ustadmobile.core.generated.resources"
 }

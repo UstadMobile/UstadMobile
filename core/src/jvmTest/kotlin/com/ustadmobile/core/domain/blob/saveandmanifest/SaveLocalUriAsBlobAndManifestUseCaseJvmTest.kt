@@ -10,7 +10,7 @@ import com.ustadmobile.core.domain.tmpfiles.IsTempFileCheckerUseCaseJvm
 import com.ustadmobile.core.io.ext.readSha256
 import com.ustadmobile.core.uri.UriHelper
 import com.ustadmobile.core.uri.UriHelperJvm
-import com.ustadmobile.door.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.libcache.UstadCache
 import com.ustadmobile.libcache.UstadCacheBuilder
 import com.ustadmobile.libcache.headers.FileMimeTypeHelperImpl
@@ -124,7 +124,7 @@ class SaveLocalUriAsBlobAndManifestUseCaseJvmTest {
                 testFiles.map {  file ->
                     SaveLocalUriAsBlobAndManifestUseCase.SaveLocalUriAsBlobAndManifestItem(
                         blobItem = SaveLocalUrisAsBlobsUseCase.SaveLocalUriAsBlobItem(
-                            localUri = file.toDoorUri().toString(),
+                            localUri = file.toUriString(),
                             mimeType = "image/png"
                         ),
                         manifestUri = file.name
@@ -134,7 +134,7 @@ class SaveLocalUriAsBlobAndManifestUseCaseJvmTest {
 
             testFiles.forEach { testFile ->
                 val resultEntry = result.first {
-                    it.savedBlob.localUri == testFile.toDoorUri().toString()
+                    it.savedBlob.localUri == testFile.toUriString()
                 }
 
                 val cacheResponse = cache.retrieve(

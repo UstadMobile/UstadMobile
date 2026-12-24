@@ -4,7 +4,7 @@ import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.db.ext.addSyncCallback
 import com.ustadmobile.core.db.ext.migrationList
 import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.entities.NodeIdAndAuth
+import com.ustadmobile.core.db.NodeIdAndAuth
 import org.junit.Assert
 import org.junit.Test
 

@@ -11,8 +11,7 @@ import com.ustadmobile.core.domain.blob.upload.BlobUploadClientUseCase.Companion
 import com.ustadmobile.core.domain.upload.ChunkedUploadClientLocalUriUseCase
 import com.ustadmobile.core.util.stringvalues.asIStringValues
 import com.ustadmobile.core.util.uuid.randomUuidAsString
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus
 import com.ustadmobile.lib.db.entities.TransferJob
 import com.ustadmobile.lib.db.entities.TransferJobItem
@@ -99,7 +98,7 @@ class SaveLocalUrisAsBlobUseCaseJs(
 
                     val response = chunkedUploadClientLocalUriUseCase(
                         uploadUuid = randomUuidAsString(),
-                        localUri = DoorUri.parse(uriToSaveQueueItem.uriToSaveItem.localUri),
+                        localUri = uriToSaveQueueItem.uriToSaveItem.localUri,
                         remoteUrl = "${learningSpace.url}api/blob/upload-item",
                         lastChunkHeaders = buildMap {
                             uriToSaveQueueItem.uriToSaveItem.mimeType?.also { blobMimeType ->

@@ -3,9 +3,6 @@ package com.ustadmobile.lib.db.entities.xapi
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
-import com.ustadmobile.lib.db.entities.TRIGGER_CONDITION_WHERE_NEWER
-import com.ustadmobile.lib.db.entities.TRIGGER_UPSERT
 import com.ustadmobile.lib.db.entities.xapi.XapiEntityObjectTypeFlags.AGENT
 import kotlinx.serialization.Serializable
 
@@ -17,22 +14,6 @@ import kotlinx.serialization.Serializable
         //All queries that connect a statement and a person need to check the actor type to see if it
         //is a group, so index this
         Index("actorObjectType", name= "idx_actorentity_actorobjecttype")
-    )
-)
-@ReplicateEntity(
-    tableId = ActorEntity.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
-@Triggers(
-    arrayOf(
-        Trigger(
-            name = "agententity_remote_insert",
-            order = Trigger.Order.INSTEAD_OF,
-            on = Trigger.On.RECEIVEVIEW,
-            events = [Trigger.Event.INSERT],
-            conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-            sqlStatements = [TRIGGER_UPSERT]
-        )
     )
 )
 /**
@@ -83,10 +64,8 @@ data class ActorEntity(
 
     var actorAccountHomePage: String? = null,
 
-    @ReplicateEtag
     var actorEtag: Long = 0,
 
-    @ReplicateLastModified(autoSet = false)
     var actorLct: Long = 0,
 
     var actorObjectType: Int = AGENT,

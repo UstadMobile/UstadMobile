@@ -1,6 +1,6 @@
 package com.ustadmobile.core.util
 
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import io.github.aakira.napier.Antilog
 import io.github.aakira.napier.LogLevel
 import java.io.PrintWriter
@@ -35,7 +35,7 @@ class NapierAntilogJvm(val logLevel: Level): Antilog() {
 
     override fun isEnable(priority: LogLevel, tag: String?): Boolean {
         return priority.ordinal >= LogLevel.DEBUG.ordinal
-                || tag != DoorTag.LOG_TAG
+                || tag != DatabaseTag.LOG_TAG
     }
 
     internal fun createStackElementTag(className: String): String {

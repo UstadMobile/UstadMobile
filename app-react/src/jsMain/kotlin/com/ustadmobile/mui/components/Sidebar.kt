@@ -1,13 +1,13 @@
 package com.ustadmobile.mui.components
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.clazz.list.ClazzListViewModel
 import com.ustadmobile.core.viewmodel.contententry.list.ContentEntryListViewModel
 import com.ustadmobile.core.viewmodel.message.conversationlist.ConversationListViewModel
 import com.ustadmobile.core.viewmodel.person.list.PersonListViewModel
 import com.ustadmobile.mui.common.Area
 import com.ustadmobile.mui.common.Sizes
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import js.objects.jso
 import mui.icons.material.Chat
 import web.cssom.Display
@@ -41,10 +41,10 @@ data class RootScreen(
 )
 
 val ROOT_SCREENS = listOf(
-    RootScreen(ClazzListViewModel.DEST_NAME_HOME, MR.strings.courses, SchoolIcon),
-    RootScreen(ContentEntryListViewModel.DEST_NAME_HOME, MR.strings.library, LibraryBooks),
-    RootScreen(ConversationListViewModel.DEST_NAME_HOME, MR.strings.messages, Chat),
-    RootScreen(PersonListViewModel.DEST_NAME_HOME, MR.strings.people, Person)
+    RootScreen(ClazzListViewModel.DEST_NAME_HOME, Res.string.courses, SchoolIcon),
+    RootScreen(ContentEntryListViewModel.DEST_NAME_HOME, Res.string.library, LibraryBooks),
+    RootScreen(ConversationListViewModel.DEST_NAME_HOME, Res.string.messages, Chat),
+    RootScreen(PersonListViewModel.DEST_NAME_HOME, Res.string.people, Person)
 )
 
 val Sidebar = FC<SidebarProps> { props ->

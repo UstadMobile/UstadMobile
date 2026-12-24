@@ -14,8 +14,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.ustadmobile.core.domain.blob.openblob.OpeningBlobState
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.util.UMFileUtil
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
 
@@ -34,7 +34,7 @@ fun UstadOpeningBlobInfoBottomSheet(
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             if(errorVal == null) {
                 Text(
-                    text = stringResource(MR.strings.opening_name, openingBlobState.item.fileName),
+                    text = stringResource(Res.string.opening_name, openingBlobState.item.fileName),
                     modifier = Modifier.defaultItemPadding(),
                 )
 

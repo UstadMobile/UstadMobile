@@ -12,7 +12,7 @@ import com.ustadmobile.core.domain.xapi.state.activityUid
 import com.ustadmobile.core.domain.xapi.state.hash
 import com.ustadmobile.xxhashkmp.XXHasher64Factory
 import com.ustadmobile.xxhashkmp.XXStringHasher
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.ihttp.request.IHttpRequest
 import com.ustadmobile.ihttp.request.IHttpRequestWithFormUrlEncodedData
 import com.ustadmobile.ihttp.response.IHttpResponse
@@ -119,7 +119,7 @@ class H5PUserDataEndpointUseCase(
                     seActivityUid = xapiStateParams.activityUid(xxStringHasher),
                     seStateId = xapiStateParams.stateId,
                     seContentType = "application/json; charset=utf-8",
-                    seLastMod = systemTimeInMillis(),
+                    seLastMod = getSystemTimeInMillis(),
                     seContent = requestData["data"]?.firstOrNull()
                         ?: throw HttpApiException(400, "PUT H5P state: no data"),
                     seDeleted = false,

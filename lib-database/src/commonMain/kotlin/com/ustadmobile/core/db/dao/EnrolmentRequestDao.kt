@@ -3,19 +3,12 @@ package com.ustadmobile.core.db.dao
 import androidx.room.Insert
 import androidx.room.Query
 import app.cash.paging.PagingSource
-import com.ustadmobile.door.annotation.DoorDao
-import com.ustadmobile.door.annotation.HttpAccessible
-import com.ustadmobile.door.annotation.HttpServerFunctionCall
-import com.ustadmobile.door.annotation.HttpServerFunctionParam
-import com.ustadmobile.door.annotation.Repository
 import com.ustadmobile.lib.db.composites.EnrolmentRequestAndCoursePic
 import com.ustadmobile.lib.db.composites.EnrolmentRequestAndPersonDetails
 import com.ustadmobile.lib.db.entities.EnrolmentRequest
 import kotlinx.coroutines.flow.Flow
 
-@DoorDao
-@Repository
-expect abstract class EnrolmentRequestDao {
+abstract class EnrolmentRequestDao {
 
     @Insert
     abstract suspend fun insert(enrolmentRequest: EnrolmentRequest)
@@ -33,21 +26,6 @@ expect abstract class EnrolmentRequestDao {
         statusFilter: Int,
     ): List<EnrolmentRequest>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findByClazzAndPerson",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "statusFilter",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = EnrolmentRequest.STATUS_PENDING.toString(),
-                    )
-                )
-            )
-        )
-    )
     @Query("""
         SELECT EXISTS(
                SELECT EnrolmentRequest.erUid
@@ -61,21 +39,6 @@ expect abstract class EnrolmentRequestDao {
         clazzUid: Long,
     ): Boolean
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findRequestsForUserAsFlow",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "statusFilter",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "0",
-                    )
-                )
-            )
-        )
-    )
     @Query("""
         SELECT EnrolmentRequest.*, CoursePicture.*
           FROM EnrolmentRequest
@@ -102,26 +65,6 @@ expect abstract class EnrolmentRequestDao {
     )
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findPendingEnrolmentsForCourse",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true"
-                    ),
-                    HttpServerFunctionParam(
-                        name = "statusFilter",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "0",
-                    )
-                )
-            )
-        )
-    )
     @Query("""
         SELECT EnrolmentRequest.*, PersonPicture.*, Person.*
           FROM EnrolmentRequest

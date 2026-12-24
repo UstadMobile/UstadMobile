@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazzlog.editattendance
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.util.ext.personFullName
@@ -16,7 +16,7 @@ import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import com.ustadmobile.mui.common.xs
 import com.ustadmobile.mui.components.UstadStandardContainer
 import com.ustadmobile.view.components.UstadPersonAvatar
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import web.cssom.TextAlign
 import web.cssom.px
 import mui.material.*
@@ -143,7 +143,7 @@ private val ClazzLogEditAttendanceScreenComponent = FC<ClazzLogEditAttendanceScr
                             }
 
                             ListItemText {
-                                primary = ReactNode(strings[MR.strings.mark_all_present])
+                                primary = ReactNode(strings[Res.string.mark_all_present])
                             }
                         }
                     }
@@ -161,7 +161,7 @@ private val ClazzLogEditAttendanceScreenComponent = FC<ClazzLogEditAttendanceScr
                             }
 
                             ListItemText {
-                                primary = ReactNode(strings[MR.strings.mark_all_absent])
+                                primary = ReactNode(strings[Res.string.mark_all_absent])
                             }
                         }
                     }
@@ -215,7 +215,7 @@ private val PagerView = FC<PagerViewProps> { props ->
             IconButton {
                 disabled = props.currentIndex <= 0
                 id = "prev_day_button"
-                ariaLabel = strings[MR.strings.previous]
+                ariaLabel = strings[Res.string.previous]
                 onClick = {
                     val prevLog = props.list.getOrNull(props.currentIndex - 1)
                     if(prevLog != null) {
@@ -246,7 +246,7 @@ private val PagerView = FC<PagerViewProps> { props ->
             IconButton {
                 disabled = props.currentIndex >= props.list.size -1
                 id = "next_day_button"
-                ariaLabel = strings[MR.strings.next]
+                ariaLabel = strings[Res.string.next]
                 onClick = {
                     val nextLog = props.list.getOrNull(props.currentIndex + 1)
                     if(nextLog != null) {
@@ -278,9 +278,9 @@ data class StatusIconAndLabel(
 )
 
 private val STATUS_AND_ICONS = listOf(
-    StatusIconAndLabel(ClazzLogAttendanceRecord.STATUS_ATTENDED, Done, MR.strings.present),
-    StatusIconAndLabel(ClazzLogAttendanceRecord.STATUS_ABSENT, Close, MR.strings.absent),
-    StatusIconAndLabel(ClazzLogAttendanceRecord.STATUS_PARTIAL, AccessTime, MR.strings.partial)
+    StatusIconAndLabel(ClazzLogAttendanceRecord.STATUS_ATTENDED, Done, Res.string.present),
+    StatusIconAndLabel(ClazzLogAttendanceRecord.STATUS_ABSENT, Close, Res.string.absent),
+    StatusIconAndLabel(ClazzLogAttendanceRecord.STATUS_PARTIAL, AccessTime, Res.string.partial)
 )
 
 

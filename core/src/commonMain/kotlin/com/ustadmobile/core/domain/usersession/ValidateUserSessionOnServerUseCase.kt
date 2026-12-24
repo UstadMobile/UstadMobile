@@ -1,7 +1,7 @@
 package com.ustadmobile.core.domain.usersession
 
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.util.NodeIdAuthCache
+import com.ustadmobile.core.db.NodeIdAuthCache
 
 /**
  * Use case for a server to validate client credentials

@@ -5,14 +5,14 @@ import com.ustadmobile.core.impl.config.SystemUrlConfig
 import com.ustadmobile.core.domain.credentials.passkey.model.PublicKeyCredentialCreationOptionsJSON
 import com.ustadmobile.core.domain.credentials.passkey.model.PublicKeyCredentialRpEntity
 import com.ustadmobile.lib.util.randomString
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.credentials.passkey.EncodeUserHandleUseCase
 import com.ustadmobile.core.domain.credentials.passkey.model.AuthenticatorSelectionCriteria
 import com.ustadmobile.core.domain.credentials.passkey.model.PublicKeyCredentialParameters
 import com.ustadmobile.core.domain.credentials.passkey.model.PublicKeyCredentialUserEntityJSON
 import com.ustadmobile.core.domain.credentials.username.CreateCredentialUsernameUseCase
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
+import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.lib.db.entities.PersonPasskey
 import io.ktor.http.Url
 import io.ktor.util.encodeBase64
@@ -37,7 +37,7 @@ class CreatePublicKeyCredentialCreationOptionsJsonUseCase(
     private val encodeUserHandleUseCase : EncodeUserHandleUseCase,
 ) {
 
-    operator fun invoke(
+    operator suspend fun invoke(
         username: String,
     ): PublicKeyCredentialCreationOptionsJSON {
         val challenge = randomString(16) //TODO note: this should really take place on the server side
@@ -51,7 +51,7 @@ class CreatePublicKeyCredentialCreationOptionsJsonUseCase(
         return PublicKeyCredentialCreationOptionsJSON(
             rp = PublicKeyCredentialRpEntity(
                 id = Url(systemUrlConfig.systemBaseUrl).host,
-                name = systemImpl.getString(MR.strings.app_name),
+                name = systemImpl.getString(Res.string.app_name),
                 icon = null,
             ),
             user = PublicKeyCredentialUserEntityJSON(

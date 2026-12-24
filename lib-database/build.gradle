@@ -1,62 +1,29 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id 'org.jetbrains.kotlin.multiplatform'
-    id 'org.jetbrains.kotlin.plugin.serialization'
-    id 'com.android.library'
-    id "com.google.devtools.ksp" version "$version_kotlin-$version_ksp"
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.serialization)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
+    alias(libs.plugins.ksp)
 }
 
 
 group rootProject.group
 version rootProject.version
-
-sourceCompatibility = '17'
-targetCompatibility = '17'
-
-group rootProject.group
-version rootProject.version
-
-android {
-    compileSdk rootProject.ext.version_android_compile_sdk
-    sourceSets.main.manifest.srcFile('src/androidMain/AndroidManifest.xml')
-    defaultConfig {
-        minSdkVersion 21
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    sourceSets {
-        androidTest.assets.srcDirs += files("$projectDir/schemas".toString())
-        debug {
-            java.srcDirs += ["build/generated/ksp/android/androidDebug/kotlin"]
-        }
-        release {
-            java.srcDirs += ["build/generated/ksp/android/androidRelease/kotlin"]
-        }
-    }
-
-    compileOptions {
-        sourceCompatibility = '17'
-        targetCompatibility = '17'
-    }
-
-    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile) {
-        kotlinOptions {
-            jvmTarget = "17"
-        }
-    }
-
-    buildTypes {
-        release {
-            consumerProguardFiles 'proguard-rules.pro'
-        }
-    }
-    namespace 'com.ustadmobile.core.db'
-}
-
 
 kotlin {
-    androidTarget {
-        publishLibraryVariants("release", "debug")
+    android {
+        namespace = 'com.ustadmobile.core.db'
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInteger())
+        }
+        minSdk = libs.versions.android.minSdk.get().toInteger()
+        compilerOptions {
+            jvmTarget = JvmTarget.JVM_17
+        }
+        withDeviceTest {
+            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
     }
 
     jvm {
@@ -89,19 +56,23 @@ kotlin {
                 implementation kotlin('stdlib-common')
                 implementation libs.kotlinx.serialization
                 implementation libs.coroutines
+                implementation libs.androidx.room.common
+                implementation libs.paging.multiplatform.common
                 implementation project(":lib-util")
                 implementation libs.ktor.client.core
 
-                api libs.door.runtime
                 implementation libs.napier
                 implementation libs.kodein.di
-                compileOnly libs.door.room.annotations
- 
+
             }
         }
 
         commonJvmMain {
             dependsOn commonMain
+
+            dependencies {
+                api libs.androidx.room.runtime
+            }
         }
 
 
@@ -109,7 +80,6 @@ kotlin {
             dependsOn commonJvmMain
 
             dependencies {
-                api libs.androidx.room.runtime
                 api libs.androidx.room.paging
                 api libs.androidx.room.ktx
                 api libs.androidx.lifecycle.livedata.ktx
@@ -134,6 +104,7 @@ kotlin {
             dependencies {
                 implementation libs.ktor.server.core
                 implementation libs.kodein.di.framework.ktor.server.jvm
+                api libs.androidx.room.paging
             }
         }
 
@@ -152,18 +123,10 @@ configurations {
 }
 
 ksp {
-    arg("doordb_postgres_url", rootProject.ext.buildConfigProperties.getProperty("door.postgresUrl", ""))
-    arg("doordb_postgres_user", rootProject.ext.buildConfigProperties.getProperty("door.postgresUser", ""))
-    arg("doordb_postgres_password", rootProject.ext.buildConfigProperties.getProperty("door.postgresPass", ""))
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 dependencies {
-    kspJvm libs.door.compiler
-    kspJvm libs.door.shallowcopy
-    kspJs libs.door.compiler
-    kspJs libs.door.shallowcopy
-    kspAndroid libs.door.compiler
+    kspJvm libs.androidx.room.compiler
     kspAndroid libs.androidx.room.compiler
-    kspAndroid libs.door.shallowcopy
 }

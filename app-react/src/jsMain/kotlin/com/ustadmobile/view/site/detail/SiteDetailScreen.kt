@@ -1,6 +1,6 @@
 package com.ustadmobile.view.site.detail
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.appstate.AppUiState
@@ -39,24 +39,24 @@ val SiteDetailComponent2 = FC<SiteDetailProps> { props ->
         List {
             UstadDetailField2 {
                 leadingContent = DriveFileRenameOutlineIcon.create()
-                labelContent = ReactNode(strings[MR.strings.name_key])
+                labelContent = ReactNode(strings[Res.string.name_key])
                 valueContent = ReactNode(props.uiState.site?.siteName.toString())
             }
 
             UstadDetailField2 {
                 leadingContent = LuggageIcon.create()
-                labelContent = ReactNode(strings[MR.strings.guest_login_enabled])
+                labelContent = ReactNode(strings[Res.string.guest_login_enabled])
                 valueContent = ReactNode(strings.yesOrNoString(props.uiState.site?.guestLogin))
             }
 
             UstadDetailField2 {
                 leadingContent = HowToRegRoundedIcon.create()
-                labelContent = ReactNode(strings[MR.strings.registration_allowed])
+                labelContent = ReactNode(strings[Res.string.registration_allowed])
                 valueContent = ReactNode(strings.yesOrNoString(props.uiState.site?.registrationAllowed))
             }
 
             UstadDetailHeader {
-                header = ReactNode(strings[MR.strings.terms_and_policies])
+                header = ReactNode(strings[Res.string.terms_and_policies])
             }
 
             props.uiState.siteTerms.forEach { item ->

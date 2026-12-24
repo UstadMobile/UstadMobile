@@ -2,15 +2,10 @@ package com.ustadmobile.core.db.dao
 
 import androidx.room.Insert
 import androidx.room.Query
-import com.ustadmobile.door.annotation.DoorDao
-import com.ustadmobile.door.annotation.HttpAccessible
-import com.ustadmobile.door.annotation.Repository
 import com.ustadmobile.lib.db.entities.ContentEntryVersion
 import kotlinx.coroutines.flow.Flow
 
-@DoorDao
-@Repository
-expect abstract class ContentEntryVersionDao {
+abstract class ContentEntryVersionDao {
 
     @Query("""
         SELECT ContentEntryVersion.*
@@ -22,9 +17,6 @@ expect abstract class ContentEntryVersionDao {
     @Insert
     abstract suspend fun insertAsync(contentEntryVersion: ContentEntryVersion): Long
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-    )
     @Query("""
         SELECT ContentEntryVersion.*
           FROM ContentEntryVersion
@@ -36,9 +28,6 @@ expect abstract class ContentEntryVersionDao {
         contentEntryUid: Long
     ): ContentEntryVersion?
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-    )
     @Query("""
         SELECT ContentEntryVersion.*
           FROM ContentEntryVersion

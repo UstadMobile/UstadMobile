@@ -1,8 +1,5 @@
 package com.ustadmobile.core.domain.extractmediametadata
 
-import com.ustadmobile.door.DoorUri
-
-
 interface ExtractMediaMetadataUseCase {
 
     /**
@@ -21,7 +18,7 @@ interface ExtractMediaMetadataUseCase {
     )
 
     suspend operator fun invoke(
-        uri: DoorUri
+        uri: String
     ): MediaMetaData
 
 }

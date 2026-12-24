@@ -3,13 +3,10 @@ package com.ustadmobile.core.db.dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.CourseBlock
 import com.ustadmobile.lib.db.entities.PeerReviewerAllocation
 
-@DoorDao
-@Repository
-expect abstract class PeerReviewerAllocationDao : BaseDao<PeerReviewerAllocation> {
+abstract class PeerReviewerAllocationDao : BaseDao<PeerReviewerAllocation> {
 
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
@@ -23,9 +20,6 @@ expect abstract class PeerReviewerAllocationDao : BaseDao<PeerReviewerAllocation
     """)
     abstract suspend fun getAllPeerReviewerAllocations(assignmentUid: List<Long>): List<PeerReviewerAllocation>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT PeerReviewerAllocation.*
           FROM PeerReviewerAllocation

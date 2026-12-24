@@ -2,7 +2,6 @@ package com.ustadmobile.lib.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import kotlinx.serialization.Serializable
 
 @Entity
@@ -16,17 +15,12 @@ open class SchoolPicture() {
     // the uid of the school itself.
     var schoolPictureSchoolUid : Long = 0
 
-    @MasterChangeSeqNum
     var schoolPictureMasterChangeSeqNum: Long = 0
 
-    @LocalChangeSeqNum
     var schoolPictureLocalChangeSeqNum: Long = 0
 
-    @LastChangedBy
     var schoolPictureLastChangedBy: Int = 0
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var schoolPictureLct: Long = 0
 
     var schoolPictureFileSize : Long = 0

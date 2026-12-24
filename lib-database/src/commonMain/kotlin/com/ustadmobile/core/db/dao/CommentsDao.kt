@@ -1,19 +1,15 @@
 package com.ustadmobile.core.db.dao
 
 import androidx.room.Insert
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Query
 import com.ustadmobile.core.db.dao.ClazzAssignmentDaoCommon.SELECT_SUBMITTER_UID_FOR_PERSONUID_AND_ASSIGNMENTUID_SQL
 import app.cash.paging.PagingSource
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.composites.CommentsAndName
 import com.ustadmobile.lib.db.composites.PersonAndPicture
 import com.ustadmobile.lib.db.entities.Comments
 import com.ustadmobile.lib.db.entities.Person
 
-@Repository
-@DoorDao
-expect abstract class CommentsDao  {
+abstract class CommentsDao  {
 
     @Insert
     abstract suspend fun insertAsync(comments: Comments): Long
@@ -33,30 +29,6 @@ expect abstract class CommentsDao  {
 
     //Requires the Comment, Person for comment, ClazzEnrolment and CourseGroupMember (to determine
     // the submitter id for the given accountPersonUid).
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findPrivateCommentsForUserByAssignmentUid",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            ),
-            HttpServerFunctionCall(functionName = "findPrivateCommentsForUserByAssignmentUidPersons"),
-            HttpServerFunctionCall(
-                functionDao = ClazzAssignmentDao::class,
-                functionName = "findEnrolmentsByPersonUidAndAssignmentUid"
-            ),
-            HttpServerFunctionCall(
-                functionDao = ClazzAssignmentDao::class,
-                functionName = "findCourseGroupMembersByPersonUidAndAssignmentUid"
-            )
-        )
-    )
     @Query("""
         SELECT Comments.*,
                Person.firstNames AS firstNames, 
@@ -97,23 +69,6 @@ expect abstract class CommentsDao  {
         assignmentUid: Long
     ): List<PersonAndPicture>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findPrivateCommentsForSubmitterByAssignmentUid",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            ),
-            HttpServerFunctionCall("findPrivateCommentsForSubmitterByAssignmentUidPersons"),
-            //Needs
-        )
-    )
     @Query("""
         SELECT Comments.*,
                Person.firstNames AS firstNames, 
@@ -153,22 +108,6 @@ expect abstract class CommentsDao  {
         assignmentUid: Long
     ): List<PersonAndPicture>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findCourseCommentsByAssignmentUid",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            ),
-            HttpServerFunctionCall(functionName = "findCourseCommentsByAssignmentUidPersons")
-        )
-    )
     @Query("""
         SELECT Comments.*,
                Person.firstNames AS firstNames, 

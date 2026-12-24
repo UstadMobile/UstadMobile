@@ -14,7 +14,7 @@ import com.ustadmobile.core.test.viewmodeltest.assertItemReceived
 import com.ustadmobile.core.test.viewmodeltest.testViewModel
 import com.ustadmobile.core.util.stringvalues.emptyStringValues
 import com.ustadmobile.core.viewmodel.UstadViewModel.Companion.ARG_ENTITY_UID
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
+import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.lib.db.entities.ContentEntryVersion
 import kotlinx.coroutines.delay
 import kotlinx.serialization.encodeToString

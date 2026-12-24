@@ -36,7 +36,7 @@ interface GetStoragePathForUrlUseCase {
     )
 
     /**
-     * @return file uri (e.g. as per DoorUri)
+     * @return file uri (e.g. as per String)
      */
     suspend operator fun invoke(
         url: String,

@@ -1,13 +1,13 @@
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-    id("java-library")
+    alias(libs.plugins.java.library)
     alias(libs.plugins.jetbrains.kotlin.jvm)
 }
 
 
 kotlin {
-    jvmToolchain(17)
+    jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
 }
 
 tasks.withType<KotlinCompile> {
@@ -20,6 +20,6 @@ java {
 }
 
 dependencies {
-    api(project(":lib-ihttp-core"))
+    api(libs.openeel.thriftyhttp.ihttp.core)
     implementation(libs.ktor.server.core)
 }

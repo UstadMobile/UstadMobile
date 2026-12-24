@@ -3,7 +3,7 @@ package com.ustadmobile.lib.rest.clitools.passwordreset
 import com.ustadmobile.core.account.AuthManager
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.lib.rest.CONF_DBMODE_SINGLETON
 import com.ustadmobile.lib.rest.dimodules.makeJvmBackendDiModule
 import com.ustadmobile.lib.rest.ext.dbModeProperty
@@ -74,7 +74,7 @@ fun main(args: Array<String>) {
     }
 
 
-    val db: UmAppDatabase = di.direct.on(learningSpace).instance(tag = DoorTag.TAG_DB)
+    val db: UmAppDatabase = di.direct.on(learningSpace).instance(tag = DatabaseTag.TAG_DB)
     val person = db.personDao().findByUsername(ns.getString("username"))
 
     if(person != null) {

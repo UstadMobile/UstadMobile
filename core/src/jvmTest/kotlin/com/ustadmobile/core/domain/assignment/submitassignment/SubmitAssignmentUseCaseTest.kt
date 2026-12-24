@@ -6,10 +6,10 @@ import com.ustadmobile.core.domain.clazzenrolment.pendingenrolment.EnrolIntoCour
 import com.ustadmobile.core.domain.person.AddNewPersonUseCase
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.randomUuid
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.NodeIdAndAuth
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.core.util.uuid.randomUuidAsString
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Clazz
 import com.ustadmobile.lib.db.entities.ClazzAssignment
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
@@ -41,7 +41,7 @@ class SubmitAssignmentUseCaseTest {
         courseBlock: CourseBlock = CourseBlock(),
         block: suspend SubmitUseCaseContext.() -> Unit,
     ) {
-        val nodeIdAndAuth = NodeIdAndAuth(Random.nextLong(0, Long.MAX_VALUE), randomUuid().toString())
+        val nodeIdAndAuth = NodeIdAndAuth(Random.nextLong(0, Long.MAX_VALUE), randomUuidAsString())
         val db = DatabaseBuilder.databaseBuilder(UmAppDatabase::class,
             "jdbc:sqlite::memory:", nodeId = nodeIdAndAuth.nodeId)
             .build()
@@ -201,8 +201,8 @@ class SubmitAssignmentUseCaseTest {
     fun givenValidAssignment_whenDeadlineAndGracePeriodPassed_thenWillThrowDeadlinePassedException() {
         testSubmitAssignment(
             courseBlock = CourseBlock().apply {
-                cbDeadlineDate = systemTimeInMillis() - 10000
-                cbGracePeriodDate = systemTimeInMillis() - 1000
+                cbDeadlineDate = getSystemTimeInMillis() - 10000
+                cbGracePeriodDate = getSystemTimeInMillis() - 1000
             }
         ) {
             val submitUseCase = SubmitAssignmentUseCase(systemImpl = systemImpl)

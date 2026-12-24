@@ -9,7 +9,7 @@ import com.ustadmobile.core.domain.blob.upload.UpdateFailedTransferJobUseCase
 import com.ustadmobile.core.util.ext.di
 import com.ustadmobile.core.util.ext.isNotCancelled
 import com.ustadmobile.core.util.ext.scheduleRetryOrThrow
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -28,7 +28,7 @@ class ContentManifestDownloadJob: Job {
         val jobUid = jobDataMap.getInt(DATA_JOB_UID)
         val contentEntryVersionUid = jobDataMap.getLong(DATA_CONTENTENTRYVERSION_UID)
 
-        val db: UmAppDatabase = di.on(learningSpace).direct.instance(tag = DoorTag.TAG_DB)
+        val db: UmAppDatabase = di.on(learningSpace).direct.instance(tag = DatabaseTag.TAG_DB)
         val contentManifestDownloadUseCase: ContentManifestDownloadUseCase = di.on(learningSpace).
                 direct.instance()
         val updateFailedTransferJobUseCase: UpdateFailedTransferJobUseCase by di.on(learningSpace)

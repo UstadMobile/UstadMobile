@@ -25,10 +25,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.StringResource
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -125,7 +125,7 @@ actual fun UstadContactPickButton(
         onClick = { dialogVisible = true },
         modifier = Modifier.fillMaxWidth().defaultItemPadding().testTag("open_content_button"),
     ) {
-        Text(stringResource(MR.strings.add_from_contacts))
+        Text(stringResource(Res.string.add_from_contacts))
     }
 
     if (dialogVisible) {
@@ -147,7 +147,7 @@ actual fun UstadContactPickButton(
                         pickContactLauncher.launch(intent)
                     },
                     headlineContent = {
-                        Text(stringResource(MR.strings.use_phone_number))
+                        Text(stringResource(Res.string.use_phone_number))
                     }
                 )
 
@@ -161,7 +161,7 @@ actual fun UstadContactPickButton(
                         pickContactEmailLauncher.launch(intent)
                     },
                     headlineContent = {
-                        Text(stringResource(MR.strings.use_email))
+                        Text(stringResource(Res.string.use_email))
                     }
                 )
 

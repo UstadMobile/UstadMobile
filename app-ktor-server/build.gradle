@@ -1,9 +1,9 @@
 
 plugins {
-    id 'application'
-    id 'kotlin'
-    id "io.ktor.plugin" version "$version_ktor"
-    id 'kotlinx-serialization'
+    alias(libs.plugins.application)
+    alias(libs.plugins.jetbrains.kotlin.jvm)
+    alias(libs.plugins.ktor)
+    alias(libs.plugins.serialization)
     alias(libs.plugins.license)
 }
 
@@ -114,10 +114,8 @@ dependencies {
     implementation project(":core")
     implementation project(":sharedse")
     implementation project(":lib-database")
-    implementation libs.door.room.annotations
-    implementation libs.door.runtime
     implementation project(":lib-util")
-    implementation project(":lib-xxhashkmp-commonjvmimpl")
+    implementation libs.openeel.thriftyhttp.xxhash
 
     implementation libs.kotlin.stdlib.jdk8
 
@@ -130,9 +128,7 @@ dependencies {
     implementation libs.javaffmpeg
     implementation libs.webauthn4j
 
-    api libs.moko.resources
-
-    implementation project(":lib-cache")
+    implementation libs.openeel.thriftyhttp.cache
 
     implementation(libs.libphonenumber.google)
 
@@ -170,10 +166,6 @@ dependencies {
 
 }
 
-mainClassName = 'com.ustadmobile.lib.rest.ServerAppMain'
-
-sourceCompatibility = "17"
-targetCompatibility = "17"
 
 if(findProperty("ktorbundleproductionjs") == "true") {
     //Required to ensure that JS resources are ready before any other task copies them etc.

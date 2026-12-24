@@ -2,8 +2,8 @@ package com.ustadmobile.core.domain.peerreviewallocation
 
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.PeerReviewerAllocation
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 
@@ -47,7 +47,7 @@ class UpdatePeerReviewAllocationUseCase(
         val submitterUids = db.clazzAssignmentDao().getSubmitterUidsByClazzOrGroupSetUid(
             clazzUid = clazzUid,
             groupSetUid = groupUid,
-            time = systemTimeInMillis(),
+            time = getSystemTimeInMillis(),
         )
 
         val allocationsForEachSubmitter: Map<Long, List<PeerReviewerAllocation>> = submitterUids.map { submitterToMarkUid ->

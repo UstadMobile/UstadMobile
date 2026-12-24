@@ -1,17 +1,17 @@
 package com.ustadmobile.core.util.ext
 
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import kotlinx.datetime.DayOfWeek
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 
 val DayOfWeek.dayStringResource: StringResource
     get() = when(this) {
-        DayOfWeek.MONDAY -> MR.strings.monday
-        DayOfWeek.TUESDAY -> MR.strings.tuesday
-        DayOfWeek.WEDNESDAY -> MR.strings.wednesday
-        DayOfWeek.THURSDAY -> MR.strings.thursday
-        DayOfWeek.FRIDAY -> MR.strings.friday
-        DayOfWeek.SATURDAY -> MR.strings.saturday
-        DayOfWeek.SUNDAY -> MR.strings.sunday
-        else -> MR.strings.blank
+        DayOfWeek.MONDAY -> Res.string.monday
+        DayOfWeek.TUESDAY -> Res.string.tuesday
+        DayOfWeek.WEDNESDAY -> Res.string.wednesday
+        DayOfWeek.THURSDAY -> Res.string.thursday
+        DayOfWeek.FRIDAY -> Res.string.friday
+        DayOfWeek.SATURDAY -> Res.string.saturday
+        DayOfWeek.SUNDAY -> Res.string.sunday
+        else -> Res.string.blank
     }

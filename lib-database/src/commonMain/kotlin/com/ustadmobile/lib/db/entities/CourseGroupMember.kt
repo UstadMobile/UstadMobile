@@ -2,24 +2,9 @@ package com.ustadmobile.lib.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import kotlinx.serialization.Serializable
 
 @Entity
-@ReplicateEntity(
-    tableId = CourseGroupMember.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
-@Triggers(arrayOf(
-    Trigger(
-        name = "coursegroupmember_remote_insert",
-        order = Trigger.Order.INSTEAD_OF,
-        on = Trigger.On.RECEIVEVIEW,
-        events = [Trigger.Event.INSERT],
-        conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-        sqlStatements = [TRIGGER_UPSERT],
-    )
-))
 @Serializable
 data class CourseGroupMember(
     @PrimaryKey(autoGenerate = true)
@@ -32,8 +17,6 @@ data class CourseGroupMember(
 
     var cgmPersonUid: Long = 0,
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var cgmLct: Long = 0,
 ) {
 

@@ -19,10 +19,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.ErrorReportUiState
 import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ErrorReportScreen(
@@ -47,7 +47,7 @@ fun ErrorReportScreen(
         Text(
             modifier = Modifier
                 .padding(horizontal = 16.dp),
-            text = stringResource(MR.strings.sorry_something_went_wrong)
+            text = stringResource(Res.string.sorry_something_went_wrong)
         )
 
         Button(
@@ -57,7 +57,7 @@ fun ErrorReportScreen(
                 .fillMaxWidth()
                 .padding(16.dp),
         ) {
-            Text(stringResource(MR.strings.take_me_home))
+            Text(stringResource(Res.string.take_me_home))
         }
 
         Divider(thickness = 1.dp)
@@ -74,7 +74,7 @@ fun ErrorReportScreen(
                     style = MaterialTheme.typography.bodyLarge
                 )
                 Text(
-                    text = stringResource(MR.strings.incident_id),
+                    text = stringResource(Res.string.incident_id),
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
@@ -87,7 +87,7 @@ fun ErrorReportScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.FileCopy,
-                        contentDescription = stringResource(MR.strings.copy_code),
+                        contentDescription = stringResource(Res.string.copy_code),
                     )
                 }
                 IconButton(
@@ -97,7 +97,7 @@ fun ErrorReportScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Share,
-                        contentDescription = stringResource(MR.strings.share),
+                        contentDescription = stringResource(Res.string.share),
                     )
                 }
             }
@@ -106,7 +106,7 @@ fun ErrorReportScreen(
         Divider(thickness = 1.dp)
 
         Text(
-            text = stringResource(MR.strings.error_code, uiState.errorReport?.errorCode ?: ""),
+            text = stringResource(Res.string.error_code, uiState.errorReport?.errorCode ?: ""),
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier
                 .fillMaxWidth()

@@ -22,16 +22,15 @@ import com.ustadmobile.core.domain.compress.video.CompressVideoUseCase
 import com.ustadmobile.core.domain.contententry.ContentConstants
 import com.ustadmobile.core.domain.extractvideothumbnail.ExtractVideoThumbnailUseCase
 import com.ustadmobile.core.domain.validatevideofile.ValidateVideoFileUseCase
-import com.ustadmobile.core.io.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
+import com.ustadmobile.core.io.ext.parseKmpUriStringToFile
 import com.ustadmobile.core.uri.UriHelper
 import com.ustadmobile.core.util.UMURLEncoder
 import com.ustadmobile.core.util.ext.fileExtensionOrNull
 import com.ustadmobile.core.util.ext.paramSubtitles
-import com.ustadmobile.core.util.ext.requireSourceAsDoorUri
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.ext.toFile
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.util.ext.requireSourceUri
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.ContentEntry
 import com.ustadmobile.lib.db.entities.ContentEntryImportJob
 import com.ustadmobile.lib.db.entities.ContentEntryPicture2
@@ -91,13 +90,13 @@ class VideoContentImporterCommonJvm(
         jobItem: ContentEntryImportJob,
         progressListener: ContentImportProgressListener,
     ): ContentEntryVersion = withContext(Dispatchers.IO) {
-        val jobUri = jobItem.requireSourceAsDoorUri()
+        val jobUri = jobItem.requireSourceUri()
         val fromUri = getStoragePathForUrlUseCase.getLocalUriIfRemote(jobUri)
 
         //Get the mime type from the uri to import if possible
         // If not, try looking at the original filename (might be needed where using temp import
         // files etc.
-        val fromMimeType = uriHelper.getMimeType(jobUri)
+        val fromMimeType = uriHelper.getMimeType(jobUri.toString())
             ?: jobItem.cjiOriginalFilename?.fileExtensionOrNull()?.let {
                 mimeTypeHelper.guessByExtension(it)
             } ?: throw IllegalStateException("Cannot get mime type")
@@ -105,7 +104,7 @@ class VideoContentImporterCommonJvm(
 
         val compressUseCaseVal = compressUseCase
         val compressionLevel = CompressionLevel.forValue(jobItem.cjiCompressionLevel)
-        val originalSize = uriHelper.getSize(fromUri)
+        val originalSize = uriHelper.getSize(fromUri.toString())
         val compressionResult = compressUseCaseVal?.takeIf {
             compressionLevel != CompressionLevel.NONE
         }?.invoke(
@@ -125,7 +124,7 @@ class VideoContentImporterCommonJvm(
         )
 
         val (uri, mimeType) = if(compressionResult != null) {
-            Pair(DoorUri.parse(compressionResult.uri), compressionResult.mimeType)
+            Pair(compressionResult.uri, compressionResult.mimeType)
         }else {
             Pair(fromUri, fromMimeType)
         }
@@ -137,7 +136,7 @@ class VideoContentImporterCommonJvm(
         val manifestUrl = "$urlPrefix${ContentConstants.MANIFEST_NAME}"
         val videoEntryUri = "video"
         val mediaInfoEntryUri = "media.json"
-        val workDir = Path(tmpPath, "video-import-${systemTimeInMillis()}")
+        val workDir = Path(tmpPath, "video-import-${getSystemTimeInMillis()}")
         fileSystem.createDirectories(workDir)
 
         val mediaContentInfo = MediaContentInfo(
@@ -179,7 +178,7 @@ class VideoContentImporterCommonJvm(
                     ),
                     SaveLocalUriAsBlobAndManifestUseCase.SaveLocalUriAsBlobAndManifestItem(
                         blobItem = SaveLocalUrisAsBlobsUseCase.SaveLocalUriAsBlobItem(
-                            localUri = mediaInfoTmpFile.toDoorUri().toString(),
+                            localUri = mediaInfoTmpFile.toUriString(),
                             entityUid = contentEntryVersionUid,
                             tableId = ContentEntryVersion.TABLE_ID,
                             mimeType = "application/json",
@@ -203,7 +202,7 @@ class VideoContentImporterCommonJvm(
 
             //Now that the video has been saved as a local URI, delete the temporary copy
             compressionResult?.uri?.takeIf { it.startsWith("file:") }
-                ?.let { DoorUri.parse(it) }?.toFile()?.delete()
+                ?.parseKmpUriStringToFile()?.delete()
 
             val manifest = ContentManifest(
                 version = 1,
@@ -234,7 +233,7 @@ class VideoContentImporterCommonJvm(
     }
 
     override suspend fun extractMetadata(
-        uri: DoorUri,
+        uri: String,
         originalFilename: String?
     ): MetadataResult? = withContext(Dispatchers.IO) {
         val hasVideoExtension = originalFilename?.substringAfterLast(".")?.lowercase()?.let {
@@ -248,10 +247,10 @@ class VideoContentImporterCommonJvm(
 
         try {
             val localUri = getStoragePathForUrlUseCase.getLocalUriIfRemote(uri)
-            val hasVideo = validateVideoFileUseCase(localUri)
+            val hasVideo = validateVideoFileUseCase(localUri.toString())
 
             if(hasVideo) {
-                val thumbDestPath = Path(tmpPath, "video-import-thumbnail-${systemTimeInMillis()}.png")
+                val thumbDestPath = Path(tmpPath, "video-import-thumbnail-${getSystemTimeInMillis()}.png")
                 val videoThumbnailUri = if(
                     extractVideoThumbnailUseCase != null && saveLocalUrisAsBlobsUseCase != null
                 ) {
@@ -282,7 +281,7 @@ class VideoContentImporterCommonJvm(
                         title = originalFilename ?: uri.toString().substringAfterLast("/")
                             .substringBefore("?")
                         leaf = true
-                        sourceUrl = uri.toString()
+                        sourceUrl = uri
                         contentTypeFlag = ContentEntry.TYPE_VIDEO
                     },
                     importerId = importerId,

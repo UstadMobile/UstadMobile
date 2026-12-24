@@ -6,7 +6,7 @@ import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.db.UmAppDataLayer
 import com.ustadmobile.core.domain.person.AddNewPersonUseCase
 import com.ustadmobile.core.util.ext.ifNullOrBlank
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.Person.Companion.TYPE_NORMAL_PERSON
 import com.ustadmobile.lib.db.entities.Site

@@ -1,22 +1,22 @@
 package com.ustadmobile.lib.rest
 
-import com.ustadmobile.door.DoorDatabaseCallbackSync
-import com.ustadmobile.door.DoorDbType
-import com.ustadmobile.door.DoorSqlDatabase
-import com.ustadmobile.door.ext.dbType
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.DummyDoorDatabaseCallbackSync
+import com.ustadmobile.core.db.DummyDoorDbType
+import com.ustadmobile.core.db.DummyDoorSqlDatabase
+import com.ustadmobile.core.db.dbType
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.util.randomString
 
-class InsertDefaultSiteCallback: DoorDatabaseCallbackSync {
-    override fun onCreate(db: DoorSqlDatabase) {
-        val falseStr = if(db.dbType() == DoorDbType.SQLITE) "0" else "false"
+class InsertDefaultSiteCallback: DummyDoorDatabaseCallbackSync {
+    override fun onCreate(db: DummyDoorSqlDatabase) {
+        val falseStr = if(db.dbType() == DummyDoorDbType.SQLITE) "0" else "false"
         val createSiteSql = """INSERT INTO Site(siteUid, sitePcsn, siteLcsn, siteLcb, siteLct, siteName, guestLogin, registrationAllowed, authSalt) 
-                      VALUES(1, 0, 0, 0, ${systemTimeInMillis()}, 'My site', $falseStr, $falseStr, '${randomString(20)}')
+                      VALUES(1, 0, 0, 0, ${getSystemTimeInMillis()}, 'My site', $falseStr, $falseStr, '${randomString(20)}')
             """.trimMargin()
         db.execSQL(createSiteSql)
     }
 
-    override fun onOpen(db: DoorSqlDatabase) {
+    override fun onOpen(db: DummyDoorSqlDatabase) {
         //Do nothing
     }
 }

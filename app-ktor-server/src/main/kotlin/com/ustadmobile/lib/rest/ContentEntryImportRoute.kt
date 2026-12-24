@@ -7,8 +7,7 @@ import com.ustadmobile.core.contentjob.MetadataResult
 import com.ustadmobile.core.domain.contententry.importcontent.EnqueueContentEntryImportUseCase
 import com.ustadmobile.core.domain.contententry.importcontent.ImportRequest
 import com.ustadmobile.core.util.DiTag
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.lib.rest.ext.respondContentEntryMetaDataResult
 import io.ktor.http.ContentType
 import io.ktor.server.application.call
@@ -44,7 +43,7 @@ fun Route.ContentEntryImportRoute() {
         val metadata: MetadataResult?
         try{
             metadata = withTimeout(IMPORT_LINK_TIMEOUT_DEFAULT) {
-                importersManager.extractMetadata(DoorUri.parse(url))
+                importersManager.extractMetadata(url)
             }
 
             call.respondContentEntryMetaDataResult(metadata, importersManager)
@@ -77,7 +76,7 @@ fun Route.ContentEntryImportRoute() {
                 val uploadTmpPath = importSourceUri.substringAfter(MetadataResult.UPLOAD_TMP_LOCATOR_PREFIX)
                 it.copy(
                     contentJobItem = it.contentJobItem.copy(
-                        sourceUri = File(uploadTmpDir, uploadTmpPath).toDoorUri().toString()
+                        sourceUri = File(uploadTmpDir, uploadTmpPath).toUriString()
                     )
                 )
             }else {

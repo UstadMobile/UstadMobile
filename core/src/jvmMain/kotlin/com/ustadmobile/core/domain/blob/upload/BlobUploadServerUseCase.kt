@@ -6,7 +6,7 @@ import com.ustadmobile.core.domain.blob.upload.BlobUploadClientUseCase.Companion
 import com.ustadmobile.core.domain.upload.ChunkedUploadResponse
 import com.ustadmobile.core.domain.upload.ChunkedUploadServerUseCase
 import com.ustadmobile.core.domain.upload.ChunkedUploadServerUseCaseJvm
-import com.ustadmobile.core.io.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.ihttp.headers.IHttpHeaders
 import com.ustadmobile.ihttp.headers.iHeadersBuilder
 import com.ustadmobile.libcache.CacheEntryToStore
@@ -98,7 +98,7 @@ class BlobUploadServerUseCase(
             val savedBlob = saveLocalUrisAsBlobsUseCase(
                 listOf(
                     SaveLocalUrisAsBlobsUseCase.SaveLocalUriAsBlobItem(
-                        localUri = completedChunkedUpload.path.toDoorUri().toString(),
+                        localUri = completedChunkedUpload.path.toUriString(),
                         entityUid = 0,
                         deleteLocalUriAfterSave = true,
                         mimeType = givenMimeType,

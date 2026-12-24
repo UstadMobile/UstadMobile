@@ -1,7 +1,7 @@
 package com.ustadmobile.core.viewmodel.clazzassignment.edit
 
 import app.cash.turbine.test
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.SnackBarDispatcher
 import com.ustadmobile.core.test.viewmodeltest.assertItemReceived
 import com.ustadmobile.core.test.viewmodeltest.testViewModel
@@ -10,13 +10,12 @@ import com.ustadmobile.core.util.test.AbstractMainDispatcherTest
 import com.ustadmobile.core.view.UstadEditView.Companion.ARG_ENTITY_JSON
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.clazz.edit.ClazzEditViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
 import com.ustadmobile.lib.db.composites.CourseBlockAndEditEntities
 import com.ustadmobile.lib.db.entities.ClazzAssignment
 import com.ustadmobile.lib.db.entities.CourseAssignmentSubmission
 import com.ustadmobile.lib.db.entities.CourseBlock
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
-import kotlinx.serialization.encodeToString
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import org.kodein.di.direct
 import org.kodein.di.instance
 import org.mockito.kotlin.*
@@ -107,7 +106,7 @@ class ClazzAssignmentEditViewModelTest  : AbstractMainDispatcherTest() {
             }
 
             viewModel.uiState.assertItemReceived(timeout = 5.seconds) {
-                it.courseBlockEditUiState.caMaxPointsError == systemImpl.getString(MR.strings.field_required_prompt)
+                it.courseBlockEditUiState.caMaxPointsError == systemImpl.getString(Res.string.field_required_prompt)
             }
             verify(navResultReturner, times(0)).sendResult(any())
         }
@@ -124,8 +123,8 @@ class ClazzAssignmentEditViewModelTest  : AbstractMainDispatcherTest() {
                 val readyState = awaitItemWhere { it.fieldsEnabled }
                 viewModel.onCourseBlockChanged(
                     readyState.entity?.courseBlock?.copy(
-                        cbHideUntilDate = systemTimeInMillis(),
-                        cbDeadlineDate = systemTimeInMillis() - 100000
+                        cbHideUntilDate = getSystemTimeInMillis(),
+                        cbDeadlineDate = getSystemTimeInMillis() - 100000
                     )
                 )
                 viewModel.onClickSave()
@@ -134,7 +133,7 @@ class ClazzAssignmentEditViewModelTest  : AbstractMainDispatcherTest() {
             }
 
             viewModel.uiState.assertItemReceived {
-                it.courseBlockEditUiState.caDeadlineError == systemImpl.getString(MR.strings.end_is_before_start_error)
+                it.courseBlockEditUiState.caDeadlineError == systemImpl.getString(Res.string.end_is_before_start_error)
             }
         }
     }
@@ -151,8 +150,8 @@ class ClazzAssignmentEditViewModelTest  : AbstractMainDispatcherTest() {
 
                 viewModel.onCourseBlockChanged(
                     readyState.entity?.courseBlock?.copy(
-                        cbDeadlineDate = systemTimeInMillis() + 100000,
-                        cbGracePeriodDate = systemTimeInMillis()
+                        cbDeadlineDate = getSystemTimeInMillis() + 100000,
+                        cbGracePeriodDate = getSystemTimeInMillis()
                     )
                 )
 
@@ -161,7 +160,7 @@ class ClazzAssignmentEditViewModelTest  : AbstractMainDispatcherTest() {
             }
 
             viewModel.uiState.assertItemReceived {
-                it.courseBlockEditUiState.caGracePeriodError == systemImpl.getString(MR.strings.after_deadline_date_error)
+                it.courseBlockEditUiState.caGracePeriodError == systemImpl.getString(Res.string.after_deadline_date_error)
             }
         }
     }
@@ -207,7 +206,7 @@ class ClazzAssignmentEditViewModelTest  : AbstractMainDispatcherTest() {
 
             val mockSnackBarDispatcher = di.direct.instance<SnackBarDispatcher>()
             verify(mockSnackBarDispatcher, timeout(5000)).showSnackBar(argWhere {
-                it.message.startsWith(systemImpl.getString(MR.strings.error))
+                it.message.startsWith(systemImpl.getString(Res.string.error))
             })
         }
     }
@@ -252,7 +251,7 @@ class ClazzAssignmentEditViewModelTest  : AbstractMainDispatcherTest() {
 
             val mockSnackBarDispatcher = di.direct.instance<SnackBarDispatcher>()
             verify(mockSnackBarDispatcher, timeout(5000)).showSnackBar(argWhere {
-                it.message.startsWith(systemImpl.getString(MR.strings.error))
+                it.message.startsWith(systemImpl.getString(Res.string.error))
             })
         }
     }

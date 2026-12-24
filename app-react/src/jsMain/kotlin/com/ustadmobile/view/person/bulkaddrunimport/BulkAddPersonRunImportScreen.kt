@@ -12,7 +12,7 @@ import mui.system.responsive
 import mui.system.sx
 import react.FC
 import react.Props
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.viewmodel.person.bulkaddrunimport.BulkAddPersonRunImportViewModel
 import com.ustadmobile.hooks.useUstadViewModel
@@ -65,7 +65,7 @@ val BulkAddPersonRunImportComponent = FC<BulkAddPersonRunImportProps> { props ->
 
                     Grid {
                         item = true
-                        + strings[MR.strings.importing]
+                        + strings[Res.string.importing]
                     }
                 }
             }
@@ -92,7 +92,7 @@ val BulkAddPersonRunImportComponent = FC<BulkAddPersonRunImportProps> { props ->
 
                             ListItemText {
                                 primary = ReactNode(
-                                    "${strings[MR.strings.error]} ${strings[MR.strings.line_number]} " +
+                                    "${strings[Res.string.error]} ${strings[Res.string.line_number]} " +
                                             "${error.lineNum} ${error.colName} - ${error.invalidValue}"
                                 )
                             }
@@ -118,7 +118,7 @@ val BulkAddPersonRunImportComponent = FC<BulkAddPersonRunImportProps> { props ->
 
                     Grid {
                         item = true
-                        + "${strings[MR.strings.imported]}: ${props.uiState.numImported}"
+                        + "${strings[Res.string.imported]}: ${props.uiState.numImported}"
                     }
                 }
             }

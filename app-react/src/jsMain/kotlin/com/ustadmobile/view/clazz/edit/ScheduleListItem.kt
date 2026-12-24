@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazz.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.locale.entityconstants.ScheduleConstants
 import com.ustadmobile.core.impl.locale.mapLookup
@@ -48,7 +48,7 @@ val ScheduleListItem = FC<ScheduleListItemProps> { props ->
     ListItem{
         secondaryAction = IconButton.create {
             onClick = { props.onClickDeleteSchedule(props.schedule) }
-            ariaLabel = strings[MR.strings.delete]
+            ariaLabel = strings[Res.string.delete]
             Delete { }
         }
 

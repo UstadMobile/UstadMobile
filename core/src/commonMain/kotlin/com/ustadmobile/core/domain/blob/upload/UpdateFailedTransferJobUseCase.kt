@@ -1,7 +1,7 @@
 package com.ustadmobile.core.domain.blob.upload
 
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus
 
 /**

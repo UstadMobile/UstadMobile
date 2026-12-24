@@ -1,13 +1,13 @@
 package com.ustadmobile.core.viewmodel.clazzlog.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.schedule.generateUid
 import com.ustadmobile.core.util.ext.isDateSet
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
 import com.ustadmobile.core.viewmodel.clazzlog.editattendance.ClazzLogEditAttendanceViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.ClazzLog
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import kotlinx.coroutines.flow.Flow
@@ -47,7 +47,7 @@ class ClazzLogEditViewModel(
     init {
         _appUiState.update { prev ->
             prev.copy(
-                title = systemImpl.getString(MR.strings.add_a_new_occurrence),
+                title = systemImpl.getString(Res.string.add_a_new_occurrence),
             )
         }
 
@@ -60,7 +60,7 @@ class ClazzLogEditViewModel(
                 makeDefault = {
                     ClazzLog().apply {
                         clazzLogClazzUid = argClazzUid
-                        logDate = systemTimeInMillis()
+                        logDate = getSystemTimeInMillis()
                     }
                 },
                 uiUpdate = {
@@ -74,7 +74,7 @@ class ClazzLogEditViewModel(
                 prev.copy(
                     actionBarButtonState = ActionBarButtonUiState(
                         visible = true,
-                        text = systemImpl.getString(MR.strings.next),
+                        text = systemImpl.getString(Res.string.next),
                         onClick = this@ClazzLogEditViewModel::onClickSave
                     )
                 )
@@ -107,8 +107,8 @@ class ClazzLogEditViewModel(
         val clazzLog = _uiState.value.clazzLog ?: return
 
         val errorMsg = when {
-            !clazzLog.logDate.isDateSet() ->  MR.strings.field_required_prompt
-            clazzLog.logDate > systemTimeInMillis() -> MR.strings.cannot_record_attendance_for_future_date_time
+            !clazzLog.logDate.isDateSet() ->  Res.string.field_required_prompt
+            clazzLog.logDate > getSystemTimeInMillis() -> Res.string.cannot_record_attendance_for_future_date_time
             else -> null
         }
 

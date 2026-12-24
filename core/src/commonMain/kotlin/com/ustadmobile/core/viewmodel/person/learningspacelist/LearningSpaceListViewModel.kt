@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.person.learningspacelist
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.learningspace.GoToLearningSpaceUseCase
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
@@ -43,7 +43,7 @@ class LearningSpaceListViewModel(
     init {
         _appUiState.update { prev ->
             prev.copy(
-                title = impl.getString(MR.strings.learning_space),
+                title = impl.getString(Res.string.learning_space),
                 userAccountIconVisible = false,
                 navigationVisible = false,
             )

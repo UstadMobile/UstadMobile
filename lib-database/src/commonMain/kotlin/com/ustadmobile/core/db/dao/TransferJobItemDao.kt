@@ -2,14 +2,12 @@ package com.ustadmobile.core.db.dao
 
 import androidx.room.Insert
 import androidx.room.Query
-import com.ustadmobile.door.annotation.DoorDao
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus.Companion.STATUS_COMPLETE_INT
 import com.ustadmobile.lib.db.entities.TransferJobItem
 import kotlinx.coroutines.flow.Flow
 
-@DoorDao
-expect abstract class TransferJobItemDao {
+abstract class TransferJobItemDao {
 
     @Insert
     abstract suspend fun insertList(items: List<TransferJobItem>)

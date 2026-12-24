@@ -3,8 +3,8 @@ package com.ustadmobile.libuicompose.components
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.ustadmobile.lib.db.composites.OfflineItemAndState
-import com.ustadmobile.core.MR
-import dev.icerock.moko.resources.compose.stringResource
+import com.ustadmobile.core.generated.resources.*
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun UstadOfflineItemStatusQuickActionButton(
@@ -13,9 +13,9 @@ fun UstadOfflineItemStatusQuickActionButton(
     modifier: Modifier = Modifier,
 ) {
     val label = when {
-        state?.readyForOffline == true -> MR.strings.remove
-        state?.activeDownload != null -> MR.strings.cancel
-        else -> MR.strings.download
+        state?.readyForOffline == true -> Res.string.remove
+        state?.activeDownload != null -> Res.string.cancel
+        else -> Res.string.download
     }
 
     UstadQuickActionButton(

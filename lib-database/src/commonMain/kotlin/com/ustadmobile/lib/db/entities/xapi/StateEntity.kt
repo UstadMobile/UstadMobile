@@ -1,11 +1,6 @@
 package com.ustadmobile.lib.db.entities.xapi
 
 import androidx.room.Entity
-import com.ustadmobile.door.annotation.ReplicateEntity
-import com.ustadmobile.door.annotation.ReplicateEtag
-import com.ustadmobile.door.annotation.ReplicateLastModified
-import com.ustadmobile.door.annotation.Trigger
-import com.ustadmobile.door.annotation.Triggers
 import com.ustadmobile.lib.db.entities.TRIGGER_CONDITION_WHERE_NEWER
 import com.ustadmobile.lib.db.entities.TRIGGER_UPSERT
 import kotlinx.serialization.Serializable
@@ -14,22 +9,6 @@ import kotlinx.serialization.Serializable
     primaryKeys = arrayOf("seActorUid", "seHash")
 )
 @Serializable
-@ReplicateEntity(
-    tableId = StateEntity.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
-@Triggers(
-    arrayOf(
-        Trigger(
-            name = "stateentity_remote_insert",
-            order = Trigger.Order.INSTEAD_OF,
-            on = Trigger.On.RECEIVEVIEW,
-            events = [Trigger.Event.INSERT],
-            conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-            sqlStatements = [ TRIGGER_UPSERT ]
-        )
-    )
-)
 
 /**
  * Used to store the xAPI State for State Resource as per
@@ -65,8 +44,6 @@ data class StateEntity(
 
     var seStateId: String = "",
 
-    @ReplicateEtag
-    @ReplicateLastModified
     var seLastMod: Long = 0,
 
     //Reserved for future use

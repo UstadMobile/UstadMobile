@@ -11,9 +11,9 @@ import org.junit.Test
 import com.ustadmobile.core.impl.di.CommonJvmDiModule
 import com.ustadmobile.core.util.ext.*
 import com.ustadmobile.core.viewmodel.parentalconsentmanagement.ParentalConsentManagementViewModel
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import org.kodein.di.*
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import org.mockito.kotlin.*
 import com.ustadmobile.lib.db.entities.*
 import io.github.aakira.napier.DebugAntilog
@@ -64,7 +64,7 @@ class PersonAuthRegisterRouteTest {
 
             bind<AddNewPersonUseCase>() with scoped(learningSpaceScope).singleton {
                 AddNewPersonUseCase(
-                    db = instance(tag = DoorTag.TAG_DB),
+                    db = instance(tag = DatabaseTag.TAG_DB),
                     repo = null,
                 )
             }
@@ -121,7 +121,7 @@ class PersonAuthRegisterRouteTest {
             firstNames = "Bob"
             lastName = "Jones"
             username = "bobjones"
-            dateOfBirth = systemTimeInMillis() - 1000
+            dateOfBirth = getSystemTimeInMillis() - 1000
         }
         val registerParent = PersonParentJoin().apply {
             this.ppjEmail = "parent@email.com"
@@ -154,7 +154,7 @@ class PersonAuthRegisterRouteTest {
             firstNames = "Bob"
             lastName = "Jones"
             username = "bobjones"
-            dateOfBirth = systemTimeInMillis() - (20 * 365 * 24 * 60 * 60 * 1000L) //approx 20 years
+            dateOfBirth = getSystemTimeInMillis() - (20 * 365 * 24 * 60 * 60 * 1000L) //approx 20 years
         }
 
         val httpResponse = runBlocking {
@@ -175,7 +175,7 @@ class PersonAuthRegisterRouteTest {
         val pbkdf2Params: Pbkdf2Params = serverDi.direct.instance()
 
         runBlocking {
-            val db: UmAppDatabase = serverDi.direct.on(LearningSpace("localhost")).instance(tag = DoorTag.TAG_DB)
+            val db: UmAppDatabase = serverDi.direct.on(LearningSpace("localhost")).instance(tag = DatabaseTag.TAG_DB)
             val personAuth2 = db.personAuth2Dao().findByPersonUid(createdAccount.personUid)
             val salt = db.siteDao().getSite()?.authSalt ?: throw IllegalStateException("No auth salt!")
             Assert.assertEquals("PersonAuth2 created with valid hashed password",
@@ -189,14 +189,14 @@ class PersonAuthRegisterRouteTest {
     fun givenValidCredentials_whenLoginCalled_thenShouldReturnAccount(
 
     )  = testPersonAuthRegisterApplication { client ->
-        val db: UmAppDatabase by serverDi.on(LearningSpace("localhost")).instance(tag= DoorTag.TAG_DB)
+        val db: UmAppDatabase by serverDi.on(LearningSpace("localhost")).instance(tag= DatabaseTag.TAG_DB)
         val pbkdf2Params: Pbkdf2Params by serverDi.instance()
         val httpClient: HttpClient by serverDi.instance()
 
         val person = runBlocking {
             db.insertPersonAndGroup(Person().apply {
                 username = "mary"
-                dateOfBirth = systemTimeInMillis() - (20 * 365 * 24 * 60 * 60 * 1000L)
+                dateOfBirth = getSystemTimeInMillis() - (20 * 365 * 24 * 60 * 60 * 1000L)
             })
         }
 
@@ -232,14 +232,14 @@ class PersonAuthRegisterRouteTest {
     fun givenInvalidCredentials_whenLoginCalled_thenShouldRespondForbidden(
 
     )  = testPersonAuthRegisterApplication { client ->
-        val db: UmAppDatabase by serverDi.on(LearningSpace("localhost")).instance(tag= DoorTag.TAG_DB)
+        val db: UmAppDatabase by serverDi.on(LearningSpace("localhost")).instance(tag= DatabaseTag.TAG_DB)
         val pbkdf2Params: Pbkdf2Params by serverDi.instance()
         val httpClient: HttpClient by serverDi.instance()
 
         val person = runBlocking {
             db.insertPersonAndGroup(Person().apply {
                 username = "mary"
-                dateOfBirth = systemTimeInMillis() - (20 * 365 * 24 * 60 * 60 * 1000L)
+                dateOfBirth = getSystemTimeInMillis() - (20 * 365 * 24 * 60 * 60 * 1000L)
             })
         }
 
@@ -271,14 +271,14 @@ class PersonAuthRegisterRouteTest {
     fun givenParentalConsentIsRequiredButNotGranted_whenLoginCalled_thenShouldRespondFailedDepdency(
 
     ) = testPersonAuthRegisterApplication {
-        val db: UmAppDatabase by serverDi.on(LearningSpace("localhost")).instance(tag= DoorTag.TAG_DB)
+        val db: UmAppDatabase by serverDi.on(LearningSpace("localhost")).instance(tag= DatabaseTag.TAG_DB)
         val pbkdf2Params: Pbkdf2Params by serverDi.instance()
         val httpClient: HttpClient by serverDi.instance()
 
         val person = runBlocking {
             db.insertPersonAndGroup(Person().apply {
                 username = "mary"
-                dateOfBirth = systemTimeInMillis() - (5 * 365 * 24 * 60 * 60 * 1000L)
+                dateOfBirth = getSystemTimeInMillis() - (5 * 365 * 24 * 60 * 60 * 1000L)
             })
         }
 

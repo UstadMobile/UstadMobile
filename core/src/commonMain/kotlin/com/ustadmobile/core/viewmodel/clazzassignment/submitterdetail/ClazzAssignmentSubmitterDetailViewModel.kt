@@ -3,7 +3,7 @@ package com.ustadmobile.core.viewmodel.clazzassignment.submitterdetail
 import com.ustadmobile.core.db.dao.CourseAssignmentMarkDaoCommon
 import com.ustadmobile.core.db.dao.CourseAssignmentMarkDaoCommon.ARG_FILTER_RECENT_SCORES
 import com.ustadmobile.core.domain.assignment.submitmark.SubmitMarkUseCase
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.LoadingUiState
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.util.ListFilterIdOption
@@ -25,14 +25,14 @@ import com.ustadmobile.core.viewmodel.clazzassignment.combineWithSubmissionFiles
 import com.ustadmobile.core.viewmodel.clazzassignment.hasUpdatedMarks
 import com.ustadmobile.core.viewmodel.clazzassignment.latestUniqueMarksByMarker
 import com.ustadmobile.core.viewmodel.clazzassignment.submissionStatusFor
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.CommentsAndName
 import com.ustadmobile.lib.db.composites.CourseAssignmentMarkAndMarkerName
 import com.ustadmobile.lib.db.composites.CourseAssignmentSubmissionFileAndTransferJob
 import com.ustadmobile.lib.db.composites.CourseBlockAndAssignment
 import com.ustadmobile.lib.db.composites.SubmissionAndFiles
 import com.ustadmobile.lib.db.entities.*
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
@@ -43,7 +43,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -91,8 +91,8 @@ data class ClazzAssignmentSubmitterDetailUiState(
     val markListSelectedChipId: Int = ARG_FILTER_RECENT_SCORES,
 
     val markListFilterOptions: List<MessageIdOption2> = listOf(
-        MessageIdOption2(MR.strings.most_recent, ARG_FILTER_RECENT_SCORES),
-        MessageIdOption2(MR.strings.all, CourseAssignmentMarkDaoCommon.ARG_FILTER_ALL_SCORES)
+        MessageIdOption2(Res.string.most_recent, ARG_FILTER_RECENT_SCORES),
+        MessageIdOption2(Res.string.all, CourseAssignmentMarkDaoCommon.ARG_FILTER_ALL_SCORES)
     ),
 
     val privateCommentsList: ListPagingSourceFactory<CommentsAndName> = { EmptyPagingSource() },
@@ -154,16 +154,16 @@ data class ClazzAssignmentSubmitterDetailUiState(
 
     val submitGradeButtonMessageId: StringResource
         get() = if(marks.any { it.courseAssignmentMark?.camMarkerSubmitterUid == activeUserSubmitterId }) {
-            MR.strings.update_grade
+            Res.string.update_grade
         }else {
-            MR.strings.submit_grade
+            Res.string.submit_grade
         }
 
     val submitGradeButtonAndGoNextMessageId: StringResource
         get() = if(marks.any { it.courseAssignmentMark?.camMarkerSubmitterUid == activeUserSubmitterId }) {
-            MR.strings.update_grade_and_mark_next
+            Res.string.update_grade_and_mark_next
         }else {
-            MR.strings.submit_grade_and_mark_next
+            Res.string.submit_grade_and_mark_next
         }
 
     val visibleMarks: List<CourseAssignmentMarkAndMarkerName>
@@ -357,7 +357,7 @@ class ClazzAssignmentSubmitterDetailViewModel(
                     commentsFromPersonUid = activeUserPersonUid
                     commentsEntityUid = assignmentUid
                     commentsText = _newPrivateCommentText.value
-                    commentsDateTimeAdded = systemTimeInMillis()
+                    commentsDateTimeAdded = getSystemTimeInMillis()
                 })
                 _newPrivateCommentText.value = ""
             }finally {
@@ -380,6 +380,13 @@ class ClazzAssignmentSubmitterDetailViewModel(
     }
 
     fun onClickSubmitMark() {
+
+        viewModelScope.launch { onClickSubmitMarkSuspending() }
+
+    }
+
+
+    private suspend fun onClickSubmitMarkSuspending() {
         if(!_uiState.value.markFieldsEnabled)
             return
 
@@ -392,21 +399,21 @@ class ClazzAssignmentSubmitterDetailViewModel(
         if(draftMark.camMark == (-1).toFloat()) {
             _uiState.update { prev ->
                 prev.copy(
-                    submitMarkError = systemImpl.getString(MR.strings.field_required_prompt),
+                    submitMarkError = systemImpl.getString(Res.string.field_required_prompt),
                 )
             }
             return
         }else if(draftMark.camMark < 0) {
             _uiState.update { prev ->
                 prev.copy(
-                    submitMarkError = systemImpl.getString(MR.strings.score_greater_than_zero),
+                    submitMarkError = systemImpl.getString(Res.string.score_greater_than_zero),
                 )
             }
             return
         }else if(draftMark.camMark > (courseBlock.cbMaxPoints ?: 0f)){
             _uiState.update { prev ->
                 prev.copy(
-                    submitMarkError = systemImpl.getString(MR.strings.too_high),
+                    submitMarkError = systemImpl.getString(Res.string.too_high),
                 )
             }
             return
@@ -504,9 +511,9 @@ class ClazzAssignmentSubmitterDetailViewModel(
             activeRepoWithFallback.commentsDao().updateDeletedByCommentUid(
                 uid = comments.commentsUid,
                 deleted = true,
-                changeTime = systemTimeInMillis()
+                changeTime = getSystemTimeInMillis()
             )
-            snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.deleted)))
+            snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.deleted)))
         }
     }
 

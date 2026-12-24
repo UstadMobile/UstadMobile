@@ -11,7 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.viewmodel.person.learningspacelist.LearningSpaceListUiState
 import com.ustadmobile.core.viewmodel.person.learningspacelist.LearningSpaceListViewModel
@@ -20,7 +20,7 @@ import com.ustadmobile.libuicompose.components.ustadPagedItems
 import com.ustadmobile.libuicompose.paging.rememberDoorRepositoryPager
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
 import com.ustadmobile.libuicompose.util.rememberEmptyFlow
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -64,7 +64,7 @@ fun LearningSpaceListScreen(
 
         item {
             Text(
-                stringResource(MR.strings.enter_link_manually),
+                stringResource(Res.string.enter_link_manually),
                 modifier = Modifier.defaultItemPadding()
                     .clickable { onClickNext() }
 

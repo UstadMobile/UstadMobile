@@ -1,17 +1,19 @@
 package com.ustadmobile.core.domain.cachelock
 
-import com.ustadmobile.door.DoorDbType
-import com.ustadmobile.door.ext.dbType
-import com.ustadmobile.door.migration.DoorMigrationStatementList
+import com.ustadmobile.core.db.DummyDoorDbType
+import com.ustadmobile.core.db.DummyDoorMigrationStatementList
+import com.ustadmobile.core.db.DummyDoorSqlDatabase
+import com.ustadmobile.core.db.dbType
 
 /**
  * Add triggers for retention of PersonPicture and CoursePicture data on server side
  */
-val Migrate131to132AddRetainActiveUriTriggers = DoorMigrationStatementList(131, 132) { db ->
+val Migrate131to132AddRetainActiveUriTriggers =
+    DummyDoorMigrationStatementList(131, 132) { db: DummyDoorSqlDatabase ->
     //This is hardcoded to preserve the integrity of the migration
     buildList {
         when (db.dbType()) {
-            DoorDbType.SQLITE -> {
+            DummyDoorDbType.SQLITE -> {
                 add("""
                         CREATE TRIGGER IF NOT EXISTS Retain_PersonPicture_Ins_personPictureUri
                         AFTER INSERT ON PersonPicture

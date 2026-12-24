@@ -3,7 +3,6 @@ package com.ustadmobile.core.contentformats
 import com.ustadmobile.core.contentjob.FatalContentJobException
 import com.ustadmobile.core.contentjob.InvalidContentException
 import com.ustadmobile.core.contentjob.MetadataResult
-import com.ustadmobile.door.DoorUri
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.CancellationException
 
@@ -32,7 +31,7 @@ class ContentImportersManager(
     fun supportedFormatNames(): List<String> = importersList.map { it.formatName }
 
     suspend fun extractMetadata(
-        uri: DoorUri,
+        uri: String,
         originalFilename: String? = null,
     ): MetadataResult? {
         importersList.forEach {

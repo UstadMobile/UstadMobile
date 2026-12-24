@@ -1,6 +1,6 @@
 package com.ustadmobile.mui.components
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import js.objects.jso
 import mui.icons.material.AccountCircle
@@ -61,7 +61,7 @@ val UstadAddCommentListItem = FC<UstadAddCommentListItemProps> { props ->
                         position = InputAdornmentPosition.end
 
                         IconButton {
-                            ariaLabel =  strings[MR.strings.submit]
+                            ariaLabel =  strings[Res.string.submit]
                             id = "${props.id}_submit"
                             onClick = {
                                 props.onClickSubmit()

@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.clazz.detail
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.TabItem
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.util.ext.capitalizeFirstLetter
@@ -40,7 +40,7 @@ class ClazzDetailViewModel(
             TabItem(
                 viewName = ClazzDetailOverviewViewModel.DEST_NAME,
                 args = mapOf(UstadView.ARG_ENTITY_UID to entityUidArg.toString()),
-                label = systemImpl.getString(MR.strings.course),
+                label = systemImpl.getString(Res.string.course),
             ),
         )
         if(showMembers) {
@@ -48,7 +48,7 @@ class ClazzDetailViewModel(
                 TabItem(
                     viewName = ClazzMemberListViewModel.DEST_NAME,
                     args = mapOf(UstadView.ARG_CLAZZUID to entityUidArg.toString()),
-                    label = systemImpl.getString(MR.strings.members_key).capitalizeFirstLetter(),
+                    label = systemImpl.getString(Res.string.members_key).capitalizeFirstLetter(),
                 )
             )
         }
@@ -57,7 +57,7 @@ class ClazzDetailViewModel(
                 TabItem(
                     viewName = ClazzGradebookViewModel.DEST_NAME,
                     args = mapOf(UstadView.ARG_CLAZZUID to entityUidArg.toString()),
-                    label = systemImpl.getString(MR.strings.gradebook),
+                    label = systemImpl.getString(Res.string.gradebook),
                 )
             )
         }
@@ -67,7 +67,7 @@ class ClazzDetailViewModel(
                 TabItem(
                     viewName = ClazzLogListAttendanceViewModel.DEST_NAME,
                     args = mapOf(UstadView.ARG_CLAZZUID to entityUidArg.toString()),
-                    label = systemImpl.getString(MR.strings.attendance),
+                    label = systemImpl.getString(Res.string.attendance),
                 )
             )
         }
@@ -75,7 +75,7 @@ class ClazzDetailViewModel(
             TabItem(
                 viewName = CourseGroupSetListViewModel.DEST_NAME,
                 args = mapOf(UstadView.ARG_CLAZZUID to entityUidArg.toString()),
-                label = systemImpl.getString(MR.strings.groups),
+                label = systemImpl.getString(Res.string.groups),
             )
         )
 

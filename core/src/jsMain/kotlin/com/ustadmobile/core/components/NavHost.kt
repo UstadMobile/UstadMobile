@@ -5,7 +5,7 @@ import com.ustadmobile.core.impl.nav.NavCommand
 import com.ustadmobile.core.impl.nav.NavigateNavCommand
 import com.ustadmobile.core.impl.nav.PopNavCommand
 import com.ustadmobile.core.view.UstadView
-import com.ustadmobile.door.ext.toUrlQueryString
+import com.ustadmobile.core.util.ext.toQueryString
 import remix.run.router.Location
 import io.github.aakira.napier.Napier
 import js.objects.jso
@@ -139,16 +139,16 @@ class NavHostFunction(
                      * popUpToView is the current view, and popUpToInclusive = false (edge case)
                      * AND clearStack is false, or there is no history remaining (therefor location.key == firstLocationKey)
                      */
-                    Napier.d("NavHostFunction: go to /${cmd.viewName}?${cmd.args.toUrlQueryString()}")
+                    Napier.d("NavHostFunction: go to /${cmd.viewName}?${cmd.args.toQueryString()}")
                     val replaceNav = popUpToView == location.ustadViewName && cmd.goOptions.popUpToInclusive
                         || cmd.goOptions.clearStack
 
-                    navigateFn.invoke("/${cmd.viewName}?${cmd.args.toUrlQueryString()}", jso {
+                    navigateFn.invoke("/${cmd.viewName}?${cmd.args.toQueryString()}", jso {
                         replace = replaceNav
                         setIsNewFirstLocation(fromLocation = location)
                     })
                 }else {
-                    Napier.d("NavHostFunction: pop, then go /${cmd.viewName}?${cmd.args.toUrlQueryString()}")
+                    Napier.d("NavHostFunction: pop, then go /${cmd.viewName}?${cmd.args.toQueryString()}")
                     sessionStorage.clearNavHostCommands()
                     sessionStorage.removeItem(KEY_NAV_CONTROLLER_STACK_CLEARED)
                     sessionStorage.removeItem(KEY_NAVCONTROLLER_HIT_POPUP_TO_TARGET)
@@ -159,7 +159,7 @@ class NavHostFunction(
 
                     sessionStorage[KEY_NAV_CONTROLLER_CLEAR_STACK] = cmd.goOptions.clearStack.toString()
                     sessionStorage[KEY_NAV_CONTROLLER_POPUPTO_INCLUSIVE] = cmd.goOptions.popUpToInclusive.toString()
-                    sessionStorage[KEY_NAV_CONTROLLER_NAVTO_AFTER_POP] = "/${cmd.viewName}?${cmd.args.toUrlQueryString()}"
+                    sessionStorage[KEY_NAV_CONTROLLER_NAVTO_AFTER_POP] = "/${cmd.viewName}?${cmd.args.toQueryString()}"
                     onHideChildren()
                     navigateFn.invoke(-1)
                 }

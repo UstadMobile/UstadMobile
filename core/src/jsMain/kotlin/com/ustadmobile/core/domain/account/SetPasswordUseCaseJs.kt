@@ -3,8 +3,7 @@ package com.ustadmobile.core.domain.account
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.account.UnauthorizedException
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.DoorDatabaseRepository
-import com.ustadmobile.door.ext.doorNodeIdHeader
+import com.ustadmobile.core.db.doorNodeIdHeader
 import io.github.aakira.napier.Napier
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.expectSuccess
@@ -26,7 +25,6 @@ class SetPasswordUseCaseJs(
         newPassword: String,
         currentPassword: String?
     ) {
-        val repo = repo as? DoorDatabaseRepository ?: throw IllegalArgumentException()
         try {
             val result = httpClient.post("${learningSpace.url}api/account/setpassword") {
                 doorNodeIdHeader(repo)

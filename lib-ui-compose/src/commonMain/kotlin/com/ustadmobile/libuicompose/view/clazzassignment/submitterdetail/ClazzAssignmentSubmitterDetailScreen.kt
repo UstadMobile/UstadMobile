@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.util.MessageIdOption2
 import com.ustadmobile.core.viewmodel.clazzassignment.averageMark
 import com.ustadmobile.core.viewmodel.clazzassignment.submissionStatusFor
@@ -36,7 +36,7 @@ import com.ustadmobile.libuicompose.view.clazzassignment.CourseAssignmentSubmiss
 import com.ustadmobile.libuicompose.view.clazzassignment.CourseAssignmentSubmissionFileListItem
 import com.ustadmobile.libuicompose.view.clazzassignment.UstadAssignmentSubmissionStatusHeaderItems
 import com.ustadmobile.libuicompose.view.clazzassignment.UstadCourseAssignmentMarkListItem
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
@@ -114,7 +114,7 @@ fun ClazzAssignmentSubmitterDetailScreen(
 
         item(key = "submissionheader") {
             UstadDetailHeader {
-                Text(stringResource(MR.strings.submissions))
+                Text(stringResource(Res.string.submissions))
             }
         }
 
@@ -147,7 +147,7 @@ fun ClazzAssignmentSubmitterDetailScreen(
 
         item(key = "gradesheader") {
             UstadDetailHeader {
-                Text(stringResource(MR.strings.grades_scoring))
+                Text(stringResource(Res.string.grades_scoring))
             }
         }
 
@@ -191,7 +191,7 @@ fun ClazzAssignmentSubmitterDetailScreen(
         if(uiState.newPrivateCommentTextVisible) {
             item(key = "private_comment_header") {
                 UstadDetailHeader {
-                    Text(stringResource(MR.strings.private_comments))
+                    Text(stringResource(Res.string.private_comments))
                 }
             }
 
@@ -199,7 +199,7 @@ fun ClazzAssignmentSubmitterDetailScreen(
                 UstadAddCommentListItem(
                     modifier = Modifier.testTag("add_private_comment"),
                     commentText = newPrivateCommentText,
-                    commentLabel = stringResource(MR.strings.add_private_comment),
+                    commentLabel = stringResource(Res.string.add_private_comment),
                     enabled = uiState.fieldsEnabled,
                     currentUserPersonUid = uiState.activeUserPersonUid,
                     onSubmitComment =  onClickSubmitPrivateComment,

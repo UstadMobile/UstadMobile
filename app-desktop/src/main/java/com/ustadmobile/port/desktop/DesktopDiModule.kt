@@ -65,8 +65,8 @@ import com.ustadmobile.core.util.ext.isWindowsOs
 import com.ustadmobile.core.util.ext.toNullIfBlank
 import com.ustadmobile.door.DatabaseBuilder
 import com.ustadmobile.door.RepositoryConfig
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.NodeIdAndAuth
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.door.ext.asRepository
 import com.ustadmobile.lib.util.SysPathUtil
 import com.ustadmobile.lib.util.ext.bindDataSourceIfNotExisting
@@ -400,7 +400,7 @@ val DesktopDiModule = DI.Module("Desktop-Main") {
         Pbkdf2Params(numIterations, keyLength)
     }
 
-    bind<UmAppDatabase>(tag = DoorTag.TAG_DB) with scoped(LearningSpaceScope.Default).singleton {
+    bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(LearningSpaceScope.Default).singleton {
         instance<DbAndObservers>().db
     }
 
@@ -411,13 +411,6 @@ val DesktopDiModule = DI.Module("Desktop-Main") {
         Napier.i("db url for UmAppDatabase"+dbUrl)
         val db = DatabaseBuilder.databaseBuilder(UmAppDatabase::class, dbUrl, nodeIdAndAuth.nodeId)
             .addSyncCallback(nodeIdAndAuth)
-            .addMigrations(*migrationList().toTypedArray())
-            .addMigrations(MIGRATION_144_145_CLIENT)
-            .addMigrations(MIGRATION_148_149_CLIENT_WITH_OFFLINE_ITEMS)
-            .addMigrations(MIGRATION_155_156_CLIENT)
-            .addMigrations(MIGRATION_161_162_CLIENT)
-            .addMigrations(MIGRATION_169_170_CLIENT)
-            .addMigrations(MIGRATE_USERNAME_CLIENT)
             .addCallback(AddOfflineItemInactiveTriggersCallback())
             .build()
 
@@ -493,7 +486,7 @@ val DesktopDiModule = DI.Module("Desktop-Main") {
     }
 
     bind<UmAppDataLayer>() with scoped(LearningSpaceScope.Default).singleton {
-        val db = instance<UmAppDatabase>(tag = DoorTag.TAG_DB)
+        val db = instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB)
         val repo = if(!context.isLocal) {
             val nodeIdAndAuth: NodeIdAndAuth = instance()
             db.asRepository(
@@ -518,7 +511,7 @@ val DesktopDiModule = DI.Module("Desktop-Main") {
 
     bind<EnqueueContentEntryImportUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         EnqueueImportContentEntryUseCaseJvm(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             scheduler = instance(),
             learningSpace = context,
             enqueueRemoteImport = EnqueueImportContentEntryUseCaseRemote(

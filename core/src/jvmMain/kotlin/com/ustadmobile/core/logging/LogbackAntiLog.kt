@@ -1,6 +1,6 @@
 package com.ustadmobile.core.logging
 
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import io.github.aakira.napier.Antilog
 import io.github.aakira.napier.LogLevel
 import org.slf4j.LoggerFactory
@@ -27,7 +27,7 @@ class LogbackAntiLog: Antilog() {
 
     override fun isEnable(priority: LogLevel, tag: String?): Boolean {
         return when {
-            tag == DoorTag.LOG_TAG && priority == LogLevel.VERBOSE -> false
+            tag == DatabaseTag.LOG_TAG && priority == LogLevel.VERBOSE -> false
             else -> true
         }
     }

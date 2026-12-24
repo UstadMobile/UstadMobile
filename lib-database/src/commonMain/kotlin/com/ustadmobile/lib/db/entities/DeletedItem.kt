@@ -4,11 +4,6 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.ReplicateEntity
-import com.ustadmobile.door.annotation.ReplicateEtag
-import com.ustadmobile.door.annotation.ReplicateLastModified
-import com.ustadmobile.door.annotation.Trigger
-import com.ustadmobile.door.annotation.Triggers
 import kotlinx.serialization.Serializable
 
 /**
@@ -21,20 +16,6 @@ import kotlinx.serialization.Serializable
  * restore items.
  *
  */
-@ReplicateEntity(
-    tableId = DeletedItem.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW
-)
-@Triggers(arrayOf(
-    Trigger(
-        name = "deleteditem_remote_insert",
-        order = Trigger.Order.INSTEAD_OF,
-        on = Trigger.On.RECEIVEVIEW,
-        events = [Trigger.Event.INSERT],
-        conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-        sqlStatements = [TRIGGER_UPSERT],
-    )
-))
 @Entity(
     indices = arrayOf(
         Index(
@@ -51,8 +32,6 @@ data class DeletedItem(
 
     var delItemIconUri: String? = null,
 
-    @ReplicateEtag
-    @ReplicateLastModified
     var delItemLastModTime: Long = 0,
 
     var delItemTimeDeleted: Long = 0,

@@ -4,6 +4,9 @@ import com.google.gson.Gson
 import com.google.i18n.phonenumbers.PhoneNumberUtil
 import com.ustadmobile.core.account.*
 import com.ustadmobile.core.contentformats.ContentImportersDiModuleJvm
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.db.DummyNodeIdAuthCache
+import com.ustadmobile.core.db.NodeIdAuthCache
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.db.UmAppDatabase_KtorRoute
 import com.ustadmobile.core.domain.account.SetPasswordServerUseCase
@@ -94,7 +97,6 @@ import org.quartz.Scheduler
 import org.quartz.impl.StdSchedulerFactory
 import java.io.File
 import javax.naming.InitialContext
-import com.ustadmobile.door.util.NodeIdAuthCache
 import com.ustadmobile.core.impl.locale.StringProvider
 import com.ustadmobile.core.impl.locale.StringProviderJvm
 import com.ustadmobile.core.schedule.initQuartzDb
@@ -389,7 +391,7 @@ fun Application.umRestApplication(
         }
 
         bind<NodeIdAuthCache>() with scoped(LearningSpaceScope.Default).singleton {
-            instance<UmAppDatabase>(tag = DoorTag.TAG_DB).nodeIdAuthCache
+            DummyNodeIdAuthCache()
         }
 
         bind<Gson>() with singleton { Gson() }
@@ -466,7 +468,7 @@ fun Application.umRestApplication(
 
         bind<ImportContentEntryUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             ImportContentEntryUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 importersManager = instance(),
                 json = instance(),
             )
@@ -494,7 +496,7 @@ fun Application.umRestApplication(
 
         bind<ContentEntryVersionServerUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             ContentEntryVersionServerUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = null,
                 okHttpClient = instance(),
                 json = instance(),
@@ -503,7 +505,7 @@ fun Application.umRestApplication(
         }
         bind<VerifySignInWithPasskeyUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             VerifySignInWithPasskeyUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = null,
                 json = json,
             )
@@ -533,14 +535,14 @@ fun Application.umRestApplication(
 
         bind<ValidateUserSessionOnServerUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             ValidateUserSessionOnServerUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 nodeIdAuthCache = instance(),
             )
         }
 
         bind<SetPasswordServerUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             SetPasswordServerUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 setPasswordUseCase = instance(),
                 validateUserSessionOnServerUseCase = instance()
             )
@@ -556,7 +558,7 @@ fun Application.umRestApplication(
 
         bind<EnqueueContentEntryImportUseCase>() with scoped(LearningSpaceScope.Default).provider {
             EnqueueImportContentEntryUseCaseJvm(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 scheduler = instance(),
                 learningSpace = context,
                 enqueueRemoteImport = null
@@ -617,13 +619,13 @@ fun Application.umRestApplication(
 
         bind<AddNewPersonUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             AddNewPersonUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = null,
             )
         }
 
         bind<CreateNewClazzUseCase>() with scoped(LearningSpaceScope.Default).singleton {
-            CreateNewClazzUseCase(repoOrDb = instance(tag = DoorTag.TAG_DB))
+            CreateNewClazzUseCase(repoOrDb = instance(tag = DatabaseTag.TAG_DB))
         }
 
         bind<BulkAddPersonsUseCase>() with scoped(LearningSpaceScope.Default).provider {
@@ -634,14 +636,14 @@ fun Application.umRestApplication(
                 createNewClazzUseCase = instance(),
                 authManager = instance(),
                 enrolUseCase = instance(),
-                activeDb = instance(tag = DoorTag.TAG_DB),
+                activeDb = instance(tag = DatabaseTag.TAG_DB),
                 activeRepo = null,
             )
         }
         bind<UsernameSuggestionUseCase>() with scoped(LearningSpaceScope.Default).provider {
             UsernameSuggestionUseCase(
                 filterUsernameUseCase = instance(),
-                db = instance(tag = DoorTag.TAG_DB)
+                db = instance(tag = DatabaseTag.TAG_DB)
             )
         }
         bind<ValidateEmailUseCase>() with provider {
@@ -650,7 +652,7 @@ fun Application.umRestApplication(
 
 
         bind<SendMessageUseCase>() with provider {
-            SendMessageUseCase(activeDb = instance(tag = DoorTag.TAG_DB))
+            SendMessageUseCase(activeDb = instance(tag = DatabaseTag.TAG_DB))
         }
 
         bind<ParseInviteUseCase>() with provider {
@@ -674,7 +676,7 @@ fun Application.umRestApplication(
 
         bind<EnrolIntoCourseUseCase>() with scoped(LearningSpaceScope.Default).provider {
             EnrolIntoCourseUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = null,
             )
         }
@@ -682,7 +684,7 @@ fun Application.umRestApplication(
         bind<VerifyClientUserSessionUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             VerifyClientUserSessionUseCase(
                 nodeIdAndAuthCache = instance(),
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
             )
         }
 
@@ -690,7 +692,7 @@ fun Application.umRestApplication(
             EnqueueBulkAddPersonServerUseCase(
                 verifyClientSessionUseCase = instance(),
                 enqueueBulkAddPersonUseCase = instance(),
-                activeDb = instance(tag = DoorTag.TAG_DB),
+                activeDb = instance(tag = DatabaseTag.TAG_DB),
             )
         }
 
@@ -717,7 +719,7 @@ fun Application.umRestApplication(
             CancelImportContentEntryServerUseCase(
                 cancelImportContentEntryUseCase = instance(),
                 validateUserSessionOnServerUseCase = instance(),
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 learningSpace = context,
             )
         }
@@ -749,14 +751,14 @@ fun Application.umRestApplication(
 
         bind<StoreActivitiesUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             StoreActivitiesUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = null,
             )
         }
 
         bind<XapiStatementResource>() with scoped(LearningSpaceScope.Default).singleton {
             XapiStatementResource(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = null,
                 xxHasher = instance(),
                 learningSpace = context,
@@ -768,7 +770,7 @@ fun Application.umRestApplication(
 
         bind<ResumeOrStartXapiSessionUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             ResumeOrStartXapiSessionUseCaseLocal(
-                activeDb = instance(tag = DoorTag.TAG_DB),
+                activeDb = instance(tag = DatabaseTag.TAG_DB),
                 activeRepo = null,
                 xxStringHasher = instance(),
             )
@@ -782,7 +784,7 @@ fun Application.umRestApplication(
                 listXapiStateIdsUseCase = instance(),
                 deleteXapiStateRequest = instance(),
                 h5PUserDataEndpointUseCase = instance(),
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 xapiJson = instance(),
                 learningSpace = context,
                 xxStringHasher = instance(),
@@ -791,7 +793,7 @@ fun Application.umRestApplication(
 
         bind<H5PUserDataEndpointUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             H5PUserDataEndpointUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = null,
                 xapiJson = instance(),
                 xxStringHasher = instance(),
@@ -801,7 +803,7 @@ fun Application.umRestApplication(
 
         bind<StoreXapiStateUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             StoreXapiStateUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = null,
                 xapiJson = instance(),
                 xxHasher64Factory = instance(),
@@ -812,7 +814,7 @@ fun Application.umRestApplication(
 
         bind<RetrieveXapiStateUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             RetrieveXapiStateUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = null,
                 xapiJson = instance(),
                 xxStringHasher = instance(),
@@ -822,7 +824,7 @@ fun Application.umRestApplication(
 
         bind<ListXapiStateIdsUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             ListXapiStateIdsUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = null,
                 xxStringHasher = instance(),
             )
@@ -830,7 +832,7 @@ fun Application.umRestApplication(
 
         bind<DeleteXapiStateUseCase>() with scoped(LearningSpaceScope.Default).singleton {
             DeleteXapiStateUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = null,
                 xxStringHasher = instance(),
                 xxHasher64Factory = instance(),
@@ -942,7 +944,7 @@ fun Application.umRestApplication(
                 sendSmsUseCase = instance(),
                 sendMessageUseCase = instance(),
                 parseInviteUseCase = instance(),
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 learningSpace = context,
             )
         }
@@ -1031,7 +1033,7 @@ fun Application.umRestApplication(
             personAuthRegisterRoute()
             route("UmAppDatabase") {
                 UmAppDatabase_KtorRoute(DoorHttpServerConfig(json = json, logger = NapierDoorLogger())) { call ->
-                    di.on(call).direct.instance(tag = DoorTag.TAG_DB)
+                    di.on(call).direct.instance(tag = DatabaseTag.TAG_DB)
                 }
             }
 
@@ -1144,7 +1146,7 @@ fun Application.umRestApplication(
                 route("contententryimportjob"){
                     ContentEntryImportJobRoute(
                         json = di.direct.instance(),
-                        dbFn = { call -> di.on(call).direct.instance(tag = DoorTag.TAG_DB) },
+                        dbFn = { call -> di.on(call).direct.instance(tag = DatabaseTag.TAG_DB) },
                         cancelImportContentEntryServerUseCase = { call -> di.on(call).direct.instance() }
                     )
                 }
@@ -1156,7 +1158,7 @@ fun Application.umRestApplication(
                             bulkAddPersonStatusMap = { call -> di.on(call).direct.instance() },
                             bulkAddPersonUseCase = { call -> di.on(call).direct.instance() },
                             authManager = { call -> di.on(call).direct.instance() },
-                            db = { call -> di.on(call).direct.instance(tag = DoorTag.TAG_DB) },
+                            db = { call -> di.on(call).direct.instance(tag = DatabaseTag.TAG_DB) },
                             json = json,
                         )
                     }
@@ -1241,4 +1243,3 @@ fun Application.umRestApplication(
     println()
     println("Use [Ctrl+C] to stop.")
 }
-

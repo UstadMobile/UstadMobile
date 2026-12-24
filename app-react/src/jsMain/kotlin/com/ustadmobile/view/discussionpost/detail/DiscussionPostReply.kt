@@ -1,6 +1,6 @@
 package com.ustadmobile.view.discussionpost.detail
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.wrappers.quill.ReactQuill
@@ -34,7 +34,7 @@ val DiscussionPostReply = FC<DiscussionPostReplyProps> { props ->
         id = "discussion_reply"
         onChange = props.onReplyChanged
         value = replyVal
-        placeholder = strings[MR.strings.add_a_reply]
+        placeholder = strings[Res.string.add_a_reply]
         readOnly = props.disabled
     }
 
@@ -51,6 +51,6 @@ val DiscussionPostReply = FC<DiscussionPostReplyProps> { props ->
         variant = ButtonVariant.outlined
         disabled = (replyVal.isEmpty() || props.disabled)
 
-        +strings[MR.strings.post]
+        +strings[Res.string.post]
     }
 }

@@ -16,12 +16,12 @@ import com.ustadmobile.core.domain.xapi.model.toEntities
 import com.ustadmobile.xxhashkmp.XXHasher64Factory
 import com.ustadmobile.xxhashkmp.XXStringHasher
 import com.ustadmobile.core.util.uuid.randomUuidAsString
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.xapi.XapiEntityObjectTypeFlags
 import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.serialization.json.JsonObject
 
 /**
@@ -107,7 +107,7 @@ class XapiStatementResource(
                 repoOrDb.xapiSessionEntityDao().updateLatestAsComplete(
                     completed = true,
                     xseUid = xapiSession.xseUid,
-                    time = systemTimeInMillis(),
+                    time = getSystemTimeInMillis(),
                 )
             }
 

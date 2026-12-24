@@ -2,7 +2,6 @@ package com.ustadmobile.core.contentformats
 
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.contentjob.MetadataResult
-import com.ustadmobile.door.DoorUri
 import com.ustadmobile.lib.db.entities.*
 
 /**
@@ -53,7 +52,7 @@ abstract class ContentImporter(
      *        it.
      */
     abstract suspend fun extractMetadata(
-        uri: DoorUri,
+        uri: String,
         originalFilename: String?
     ): MetadataResult?
 

@@ -1,56 +1,61 @@
-import com.android.build.gradle.internal.ide.kmp.KotlinAndroidSourceSetMarker.Companion.android
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    kotlin("multiplatform")
-    id("com.android.library")
-    id("kotlin-parcelize")
-    alias(libs.plugins.jetbrains.compose)
-    alias(libs.plugins.moko.resources.plugin)
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
+    alias(libs.plugins.kotlin.parcelize)
+    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.composeCompiler)
 }
 
 //Roughly as per compose multiplatform template
 // see https://github.com/JetBrains/compose-multiplatform-template/blob/main/shared/build.gradle.kts
 
 kotlin {
-    androidTarget {
+    android {
+        namespace = "com.ustadmobile.libuicompose"
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt())
+        }
+        minSdk = libs.versions.android.minSdk.get().toInt()
+        androidResources {
+            enable = true
+        }
 
+        compilerOptions {
+            jvmTarget = JvmTarget.JVM_17
+        }
     }
+
+    jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
 
     jvm("desktop")
 
     sourceSets {
-        val commonMain by getting {
-            dependencies {
+         commonMain.dependencies {
                 api(project(":core"))
                 api(project(":lib-database"))
+                api(project(":lib-util"))
                 api(compose.runtime)
                 api(compose.foundation)
                 api(compose.animation)
                 api(compose.material)
                 api(compose.material3)
                 api(compose.materialIconsExtended)
-                @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
                 api(compose.components.resources)
                 api(libs.kodein.di)
                 api(libs.kodein.di.compose)
-                api(libs.moko.resources)
-                api(libs.moko.resources.compose)
                 api(libs.paging.multiplatform.common)
                 api(libs.paging.multiplatform.compose)
                 implementation(libs.chiptextfield)
                 implementation(libs.kotlinx.datetime)
                 implementation(libs.reorderable.compose)
-                api(libs.door.runtime)
                 api(libs.precompose)
                 api(libs.precompose.viewmodel)
                 implementation(libs.napier)
             }
-        }
 
-        val androidMain by getting {
-            dependsOn(commonMain)
-
-            dependencies {
+        androidMain.dependencies {
                 api(libs.activity.compose)
                 api(libs.androidx.appcompat)
                 api(libs.androidx.core.ktx)
@@ -64,7 +69,7 @@ kotlin {
                 implementation(libs.volley)
                 implementation(libs.aztec)
 
-                implementation(libs.credentials.androidx)
+            implementation(libs.credentials.androidx)
                 implementation(libs.credentialsplay)
                 implementation(libs.android.material)
                 implementation(libs.libphonenumber.android)
@@ -82,14 +87,10 @@ kotlin {
                 implementation(libs.androidx.media3.decoder.av1)
                 implementation(libs.accompanist.drawablepainter)
                 implementation(libs.zoomable)
-            }
         }
 
-        val desktopMain by getting {
-            dependsOn(commonMain)
-
-            dependencies {
-                api(compose.desktop.common)
+        getByName("desktopMain").dependencies {
+            api(compose.desktop.common)
                 implementation(compose.desktop.currentOs)
 
                 implementation(libs.richeditor.multiplatform.compose)
@@ -100,37 +101,9 @@ kotlin {
                 implementation(project(":lib-ui-compose-videoplayer"))
                 implementation(libs.pdfbox)
                 implementation(libs.vlcj)
-                implementation(project(":lib-cache"))
+                implementation(libs.openeel.thriftyhttp.cache)
             }
         }
-    }
 
 }
 
-android {
-    compileSdk = 35
-    namespace = "com.ustadmobile.libuicompose"
-
-    sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
-    sourceSets["main"].res.srcDirs("src/androidMain/res")
-    sourceSets["main"].resources.srcDirs("src/commonMain/resources")
-
-    defaultConfig {
-        minSdk = 21
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-    kotlin {
-        jvmToolchain(17)
-    }
-}
-
-
-multiplatformResources {
-    multiplatformResourcesPackage = "com.ustadmobile.libuicompose"
-
-    iosBaseLocalizationRegion = "en"
-}

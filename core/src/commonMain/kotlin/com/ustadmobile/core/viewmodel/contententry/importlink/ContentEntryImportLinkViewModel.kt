@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.kodein.di.DI
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.contentjob.MetadataResult
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
 import com.ustadmobile.core.impl.appstate.Snack
@@ -62,10 +62,10 @@ class ContentEntryImportLinkViewModel(
 
     init {
         _appUiState.value = AppUiState(
-            title = systemImpl.getString(MR.strings.activity_import_link),
+            title = systemImpl.getString(Res.string.activity_import_link),
             actionBarButtonState = ActionBarButtonUiState(
                 visible = true,
-                text = systemImpl.getString(MR.strings.next),
+                text = systemImpl.getString(Res.string.next),
                 onClick = this::onClickNext
             )
         )
@@ -99,7 +99,7 @@ class ContentEntryImportLinkViewModel(
             Napier.d("link is blank")
             _uiState.update { prev ->
                 prev.copy(
-                    linkError = systemImpl.getString(MR.strings.field_required_prompt)
+                    linkError = systemImpl.getString(Res.string.field_required_prompt)
                 )
             }
             return
@@ -123,7 +123,7 @@ class ContentEntryImportLinkViewModel(
                 if(response.status != HttpStatusCode.OK) {
                     _uiState.update { prev ->
                         prev.copy(
-                            linkError = systemImpl.getString(MR.strings.invalid_link),
+                            linkError = systemImpl.getString(Res.string.invalid_link),
                             fieldsEnabled = true,
                         )
                     }
@@ -158,7 +158,7 @@ class ContentEntryImportLinkViewModel(
                     }
                 }
             }catch(e: Exception) {
-                snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.error) + ": $e"))
+                snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.error) + ": $e"))
             }finally {
                 _uiState.update { prev ->
                     prev.copy(fieldsEnabled = true)

@@ -13,9 +13,9 @@ import com.ustadmobile.core.domain.contententry.importcontent.ImportContentEntry
 import com.ustadmobile.core.domain.upload.HEADER_UPLOAD_START_BYTE
 import com.ustadmobile.core.domain.upload.HEADER_UPLOAD_UUID
 import com.ustadmobile.core.test.viewmodeltest.assertItemReceived
-import com.ustadmobile.door.ext.DoorTag
-import com.ustadmobile.door.ext.concurrentSafeMapOf
-import com.ustadmobile.door.ext.toDoorUri
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.libcache.util.concurrentSafeMapOf
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.door.flow.doorFlow
 import com.ustadmobile.lib.db.entities.ContentEntryImportJob
 import com.ustadmobile.lib.db.entities.ContentEntryVersion
@@ -74,7 +74,7 @@ class SaveLocalUriAndManifestUploadIntegrationTest{
                 .direct.instance()
 
             runBlocking {
-                val clientDb: UmAppDatabase = clientNode.di.direct.on(learningSpace).instance(tag = DoorTag.TAG_DB)
+                val clientDb: UmAppDatabase = clientNode.di.direct.on(learningSpace).instance(tag = DatabaseTag.TAG_DB)
                 val jobUid = clientDb.contentEntryImportJobDao().insertJobItem(contentEntryImportJob)
 
                 val entryVersion = importContentUseCase(jobUid)
@@ -94,7 +94,7 @@ class SaveLocalUriAndManifestUploadIntegrationTest{
                  * not be possible to open
                  */
                 val serverDb: UmAppDatabase = serverNode.di.direct.on(learningSpace)
-                    .instance(tag = DoorTag.TAG_DB)
+                    .instance(tag = DatabaseTag.TAG_DB)
                 serverDb.doorFlow(arrayOf("ContentEntryVersion")) {
                     serverDb.contentEntryVersionDao().findByUidAsync(entryVersion.cevUid)
                 }.assertItemReceived(
@@ -145,7 +145,7 @@ class SaveLocalUriAndManifestUploadIntegrationTest{
         initNapierLog()
         importAndVerifyManifest(
             ContentEntryImportJob(
-                sourceUri = pdfFile.toDoorUri().toString(),
+                sourceUri = pdfFile.toUriString(),
                 cjiOriginalFilename = "validPDFMetadata.pdf",
                 cjiPluginId = AbstractPdfContentImportCommonJvm.PLUGINID
             )
@@ -158,7 +158,7 @@ class SaveLocalUriAndManifestUploadIntegrationTest{
             "/com/ustadmobile/core/contenttype/ustad-tincan.zip")
         importAndVerifyManifest(
             ContentEntryImportJob(
-                sourceUri = xapiFile.toDoorUri().toString(),
+                sourceUri = xapiFile.toUriString(),
                 cjiOriginalFilename = "ustad-tincan.zip",
                 cjiPluginId = XapiZipContentImporter.PLUGIN_ID,
             )
@@ -172,7 +172,7 @@ class SaveLocalUriAndManifestUploadIntegrationTest{
             "/com/ustadmobile/core/contenttype/dialog-cards-620.h5p")
         importAndVerifyManifest(
             ContentEntryImportJob(
-                sourceUri = h5pFile.toDoorUri().toString(),
+                sourceUri = h5pFile.toUriString(),
                 cjiOriginalFilename = "dialog-cards-620.h5p",
                 cjiPluginId = H5PContentImporter.PLUGIN_ID,
             )
@@ -225,7 +225,7 @@ class SaveLocalUriAndManifestUploadIntegrationTest{
 
         importAndVerifyManifest(
             contentEntryImportJob = ContentEntryImportJob(
-                sourceUri = xapiFile.toDoorUri().toString(),
+                sourceUri = xapiFile.toUriString(),
                 cjiOriginalFilename = "ustad-tincan.zip",
                 cjiPluginId = XapiZipContentImporter.PLUGIN_ID,
             ),

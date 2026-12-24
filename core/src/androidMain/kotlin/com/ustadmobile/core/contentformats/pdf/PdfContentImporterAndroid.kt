@@ -1,6 +1,7 @@
 package com.ustadmobile.core.contentformats.pdf
 
 import android.content.Context
+import android.net.Uri
 import android.graphics.Bitmap
 import android.graphics.pdf.PdfRenderer
 import android.os.Build
@@ -16,9 +17,7 @@ import com.ustadmobile.core.uri.UriHelper
 import com.ustadmobile.core.util.ext.fileExtensionOrNull
 import com.ustadmobile.core.util.ext.removeFileExtension
 import com.ustadmobile.core.util.uuid.randomUuidAsString
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toDoorUri
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.ContentEntry
 import com.ustadmobile.lib.db.entities.ContentEntryPicture2
 import com.ustadmobile.lib.db.entities.ContentEntryWithLanguage
@@ -53,7 +52,7 @@ class PdfContentImporterAndroid(
 ) {
 
     override suspend fun extractMetadata(
-        uri: DoorUri,
+        uri: String,
         originalFilename: String?
     ): MetadataResult? = withContext(Dispatchers.IO) {
         val uriMimeType = uriHelper.getMimeType(uri)
@@ -64,10 +63,11 @@ class PdfContentImporterAndroid(
         }
 
 
-        val tmpFile = File(tmpDir, "${systemTimeInMillis()}-tmp.pdf")
+        val tmpFile = File(tmpDir, "${getSystemTimeInMillis()}-tmp.pdf")
         tmpDir.takeIf { !it.exists() }?.mkdirs()
 
-        val localUri = if(uri.uri.scheme == "file") {
+        val parsedUri = Uri.parse(uri)
+        val localUri = if(parsedUri.scheme == "file") {
             uri
         }else {
             uriHelper.openSource(uri).asInputStream().use { inStream ->
@@ -75,14 +75,14 @@ class PdfContentImporterAndroid(
                     inStream.copyTo(fileOut)
                     fileOut.flush()
 
-                    tmpFile.toDoorUri()
+                    tmpFile.toUri().toString()
                 }
             }
         }
 
 
         val fileDescriptor: ParcelFileDescriptor? =
-            appContext.contentResolver.openFileDescriptor(localUri.uri,"r")
+            appContext.contentResolver.openFileDescriptor(Uri.parse(localUri),"r")
 
         try {
             if(fileDescriptor != null) {

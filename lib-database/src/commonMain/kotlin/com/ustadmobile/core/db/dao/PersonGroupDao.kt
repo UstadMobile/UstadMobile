@@ -1,15 +1,11 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Query
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.*
 
-@Repository
-@DoorDao
-expect abstract class PersonGroupDao : BaseDao<PersonGroup> {
+abstract class PersonGroupDao : BaseDao<PersonGroup> {
 
     @Query("SELECT * FROM PersonGroup WHERE groupUid = :uid")
     abstract fun findByUid(uid: Long): PersonGroup?

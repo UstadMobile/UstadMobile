@@ -1,14 +1,24 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    kotlin("multiplatform")
-    id("com.android.library")
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.serialization)
 }
 
 kotlin {
-    androidTarget {
+    android {
+        namespace = "com.ustadmobile.centralappconfigdb.core"
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt())
+        }
+        minSdk = libs.versions.android.minSdk.get().toInt()
 
+        compilerOptions {
+            jvmTarget = JvmTarget.JVM_17
+        }
     }
+    jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
 
     jvm {
 
@@ -62,25 +72,5 @@ kotlin {
             }
         }
 
-    }
-}
-
-android {
-    compileSdk = 35
-    namespace = "com.ustadmobile.centralappconfigdb.core"
-
-    sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
-
-    defaultConfig {
-        minSdk = 21
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlin {
-        jvmToolchain(17)
     }
 }

@@ -2,10 +2,11 @@ package com.ustadmobile.libuicompose.util.compose
 
 import androidx.compose.runtime.Composable
 import com.ustadmobile.core.util.MessageIdOption2
-import dev.icerock.moko.resources.StringResource
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 
+import com.ustadmobile.core.generated.resources.error
 @Composable
 fun stringIdMapResource(map: Map<Int, StringResource>, key: Int) : String{
     return stringResource(map[key] ?: throw IllegalArgumentException("Not found: $key"))
@@ -17,5 +18,5 @@ fun stringIdOptionListResource(
     key: Int
 ): String {
     return stringResource(options.firstOrNull { it.value == key }?.stringResource
-        ?: MR.strings.error)
+        ?: Res.string.error)
 }

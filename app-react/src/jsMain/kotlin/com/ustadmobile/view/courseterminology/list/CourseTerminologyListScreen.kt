@@ -23,7 +23,7 @@ import mui.icons.material.Add
 import react.ReactNode
 import react.create
 import com.ustadmobile.view.components.UstadFab
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import web.cssom.Contain
 import web.cssom.Overflow
 
@@ -70,7 +70,7 @@ val CourseTerminologyListComponent = FC<CourseTerminologyListProps> { props ->
                             }
 
                             ListItemText {
-                                primary = ReactNode(strings[MR.strings.add_new_terminology])
+                                primary = ReactNode(strings[Res.string.add_new_terminology])
                             }
                         }
                     }

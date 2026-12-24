@@ -33,12 +33,11 @@ package com.ustadmobile.core.impl
 
 import com.russhwolf.settings.Settings
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
-import java.util.*
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.concurrentSafeMapOf
-import dev.icerock.moko.resources.PluralsResource
-import dev.icerock.moko.resources.StringResource
-import dev.icerock.moko.resources.format
+import kotlinx.coroutines.runBlocking
+import org.jetbrains.compose.resources.PluralStringResource
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.getPluralString as composeGetPluralString
+import org.jetbrains.compose.resources.getString as composeGetString
 
 
 /**
@@ -54,8 +53,6 @@ actual open class UstadMobileSystemImpl(
 ) : UstadMobileSystemCommon(settings, langConfig){
 
 
-    private val localeCache = concurrentSafeMapOf<String, Locale>()
-
     /**
      * The main method used to go to a new view. This is implemented at the platform level. On
      * Android this involves starting a new activity with the arguments being turned into an
@@ -70,32 +67,20 @@ actual open class UstadMobileSystemImpl(
         ustadGoOptions: UstadGoOptions){
         lastDestination = LastGoToDest(viewName, args)
     }
+    // TODO: Remove runBlocking by making these methods suspend functions to avoid blocking the calling thread when retrieving Compose Resources.
 
-    override fun getString(stringResource: StringResource): String {
-        val displayLang = langConfig.displayedLocale
-        return stringResource.localized(locale = localeCache.getOrPut(displayLang) {
-            Locale(displayLang)
-        })
+    actual override fun getString(stringResource: StringResource): String {
+        return runBlocking { composeGetString(stringResource) }
     }
 
-    override fun formatString(stringResource: StringResource, vararg args: Any): String {
-        val displayLang = langConfig.displayedLocale
-        return stringResource.localized(
-            locale = localeCache.getOrPut(displayLang) {
-                Locale(displayLang)
-            },
-            args = args,
-        )
+    actual override fun formatString(stringResource: StringResource, vararg args: Any): String {
+        return runBlocking { composeGetString(stringResource, *args) }
     }
 
-    override fun formatPlural(pluralsResource: PluralsResource, number: Int): String {
-        return pluralsResource.format(number, number).localized()
-    }
 
-    fun getString(stringResource: StringResource, localeCode: String ) : String{
-        return stringResource.localized(Locale(localeCode))
+    actual override fun formatPlural(pluralsResource: PluralStringResource, number: Int): String {
+        return runBlocking { composeGetPluralString(pluralsResource, number, number) }
     }
-
 
     /**
      * Gives a string with the version number
@@ -128,9 +113,9 @@ actual open class UstadMobileSystemImpl(
     }
 
 
-    override fun openFileInDefaultViewer(
+    actual override fun openFileInDefaultViewer(
         context: Any,
-        doorUri: DoorUri,
+        uri: String,
         mimeType: String?,
         fileName: String?
     ) {

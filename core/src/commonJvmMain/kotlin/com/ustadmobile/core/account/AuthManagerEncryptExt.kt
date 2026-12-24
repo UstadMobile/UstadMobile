@@ -4,11 +4,11 @@ import org.kodein.di.direct
 import org.kodein.di.instance
 import org.kodein.di.on
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import io.ktor.util.encodeBase64
 
 internal actual suspend fun AuthManager.doublePbkdf2Hash(password: String): ByteArray {
-    val db: UmAppDatabase = di.on(learningSpace).direct.instance(tag = DoorTag.TAG_DB)
+    val db: UmAppDatabase = di.on(learningSpace).direct.instance(tag = DatabaseTag.TAG_DB)
     val salt = db.siteDao().getSiteAuthSaltAsync()
         ?: throw IllegalStateException("No auth salt!")
     val pbkdf2Params: Pbkdf2Params = di.on(learningSpace).direct.instance()
@@ -21,7 +21,7 @@ internal actual suspend fun AuthManager.doublePbkdf2HashAsBase64(password: Strin
 }
 
 internal actual suspend fun AuthManager.encryptPbkdf2(password: String): ByteArray {
-    val db: UmAppDatabase = di.on(learningSpace).direct.instance(tag = DoorTag.TAG_DB)
+    val db: UmAppDatabase = di.on(learningSpace).direct.instance(tag = DatabaseTag.TAG_DB)
     val salt = db.siteDao().getSiteAuthSaltAsync()
         ?: throw IllegalStateException("No auth salt!")
     val pbkdf2Params: Pbkdf2Params = di.on(learningSpace).direct.instance()

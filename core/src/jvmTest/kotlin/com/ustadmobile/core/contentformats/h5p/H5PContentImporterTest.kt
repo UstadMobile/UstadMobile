@@ -7,7 +7,7 @@ import com.ustadmobile.core.domain.contententry.ContentConstants.MANIFEST_NAME
 import com.ustadmobile.core.io.ext.readString
 import com.ustadmobile.core.test.assertZipIsManifested
 import com.ustadmobile.core.tincan.TinCanXML
-import com.ustadmobile.door.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.lib.db.entities.ContentEntry
 import com.ustadmobile.lib.db.entities.ContentEntryImportJob
 import com.ustadmobile.ihttp.request.iRequestBuilder
@@ -44,7 +44,7 @@ class H5PContentImporterTest : AbstractContentImporterTest() {
         )
 
         val metadata = runBlocking {
-            h5pPlugin.extractMetadata(h5pFile.toDoorUri(), "fill-in-the-blank-withmetadata.h5p")
+            h5pPlugin.extractMetadata(h5pFile.toUriString(), "fill-in-the-blank-withmetadata.h5p")
         }
 
         assertEquals("I want to eat", metadata?.entry?.title)
@@ -71,7 +71,7 @@ class H5PContentImporterTest : AbstractContentImporterTest() {
 
         runBlocking {
             try {
-                h5pPlugin.extractMetadata(invalidH5pFile.toDoorUri(), "invalid.h5p")
+                h5pPlugin.extractMetadata(invalidH5pFile.toUriString(), "invalid.h5p")
                 throw IllegalStateException("Should not get here")
             }catch(e: InvalidContentException) {
                 assertNotNull(e)
@@ -96,7 +96,7 @@ class H5PContentImporterTest : AbstractContentImporterTest() {
         )
 
         runBlocking {
-            assertNull(h5pPlugin.extractMetadata(notH5p.toDoorUri(), "file.pdf"))
+            assertNull(h5pPlugin.extractMetadata(notH5p.toUriString(), "file.pdf"))
         }
     }
 
@@ -120,7 +120,7 @@ class H5PContentImporterTest : AbstractContentImporterTest() {
         val result = runBlocking {
             h5pPlugin.importContent(
                 jobItem = ContentEntryImportJob(
-                    sourceUri = h5pFile.toDoorUri().toString(),
+                    sourceUri = h5pFile.toUriString(),
                 ),
                 progressListener =  { }
             )

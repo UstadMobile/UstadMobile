@@ -28,7 +28,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.validateusername.ValidateUsernameUseCase
 import com.ustadmobile.core.viewmodel.login.LoginUiState
 import com.ustadmobile.core.viewmodel.login.LoginViewModel
@@ -36,7 +36,7 @@ import com.ustadmobile.libuicompose.components.UstadPasswordField
 import com.ustadmobile.libuicompose.components.UstadPickFileOpts
 import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
@@ -88,7 +88,7 @@ fun LoginScreen(
             value = uiState.username,
             singleLine = true,
             label = {
-                Text(stringResource(MR.strings.username))
+                Text(stringResource(Res.string.username))
             },
             onValueChange = onUsernameValueChange,
             enabled = uiState.fieldsEnabled,
@@ -109,7 +109,7 @@ fun LoginScreen(
             onValueChange = onPasswordValueChange,
             isError = uiState.passwordError != null,
             label = {
-                Text(stringResource(MR.strings.password))
+                Text(stringResource(Res.string.password))
             },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(
@@ -128,7 +128,7 @@ fun LoginScreen(
             enabled = uiState.fieldsEnabled,
             modifier = Modifier.testTag("login_button").fillMaxWidth().defaultItemPadding(),
         ) {
-            Text(stringResource(MR.strings.login))
+            Text(stringResource(Res.string.login))
         }
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -141,7 +141,7 @@ fun LoginScreen(
                     .fillMaxWidth(),
                 enabled = uiState.fieldsEnabled,
             ) {
-                Text(stringResource(MR.strings.connect_as_guest))
+                Text(stringResource(Res.string.connect_as_guest))
             }
             Spacer(modifier = Modifier.height(8.dp))
         }
@@ -159,7 +159,7 @@ fun LoginScreen(
                     .clickable {
                         uriHandler.openUri("https://www.ustadmobile.com/")
                     },
-                text = stringResource(MR.strings.powered_by),
+                text = stringResource(Res.string.powered_by),
                 style = MaterialTheme.typography.labelSmall,
                 color = Color.Blue,
                 textDecoration = TextDecoration.Underline,

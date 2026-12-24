@@ -1,8 +1,8 @@
 package com.ustadmobile.core.domain.blob.download
 
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.NodeIdAndAuth
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.lib.db.entities.OfflineItem
 
 /**

@@ -1,6 +1,6 @@
 package com.ustadmobile.view.signup
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.validateusername.ValidateUsernameUseCase
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
@@ -67,7 +67,7 @@ val SignUpScreenComponent2 = FC<SignUpScreenProps> { props ->
             }
             TextField {
                 sx { width = 100.pct; marginTop = 16.px }
-                label = ReactNode("${strings[MR.strings.full_name]}*")
+                label = ReactNode("${strings[Res.string.full_name]}*")
                 value = props.uiState.fullName ?: ""
                 onTextChange = {
                     props.onFullNameValueChange(it)
@@ -82,7 +82,7 @@ val SignUpScreenComponent2 = FC<SignUpScreenProps> { props ->
                     props.onFullNameFocusedChanged(false)
                 }
                 error = props.uiState.fullNameError != null
-                helperText =ReactNode(props.uiState.fullNameError ?: strings[MR.strings.required])
+                helperText =ReactNode(props.uiState.fullNameError ?: strings[Res.string.required])
             }
 
 
@@ -96,7 +96,7 @@ val SignUpScreenComponent2 = FC<SignUpScreenProps> { props ->
                     sx {
                         backgroundColor = Color(theme.palette.background.default)
                     }
-                    + ReactNode(strings[MR.strings.gender_literal] + "*")
+                    + ReactNode(strings[Res.string.gender_literal] + "*")
                 }
 
                 Select {
@@ -114,7 +114,7 @@ val SignUpScreenComponent2 = FC<SignUpScreenProps> { props ->
                     }
 
                     props.uiState.genderOptions.filter {
-                        it.stringResource != MR.strings.blank || props.uiState.person?.gender == 0
+                        it.stringResource != Res.string.blank || props.uiState.person?.gender == 0
                     }.forEach { option ->
                         MenuItem {
                             value = option.value.toString()
@@ -124,7 +124,7 @@ val SignUpScreenComponent2 = FC<SignUpScreenProps> { props ->
                 }
 
                 FormHelperText {
-                    +ReactNode(props.uiState.genderError?: strings[MR.strings.required])
+                    +ReactNode(props.uiState.genderError?: strings[Res.string.required])
                 }
 
             }
@@ -132,7 +132,7 @@ val SignUpScreenComponent2 = FC<SignUpScreenProps> { props ->
                 sx { marginTop = 16.px }
                 id = "username"
                 value = props.uiState.person?.username?:""
-                label = ReactNode(strings[MR.strings.username])
+                label = ReactNode(strings[Res.string.username])
                 onTextChange = {
                     props.onUsernameValueChange(it)
                 }
@@ -143,7 +143,7 @@ val SignUpScreenComponent2 = FC<SignUpScreenProps> { props ->
                     }
                 }
                 error = props.uiState.usernameError != null
-                helperText = ReactNode(props.uiState.usernameError ?: strings[MR.strings.required])
+                helperText = ReactNode(props.uiState.usernameError ?: strings[Res.string.required])
             }
 
 
@@ -158,7 +158,7 @@ val SignUpScreenComponent2 = FC<SignUpScreenProps> { props ->
                                 props.onTeacherCheckChanged(checked)
                             }
                         }
-                        label = ReactNode(strings[MR.strings.i_am_teacher])
+                        label = ReactNode(strings[Res.string.i_am_teacher])
                     }
 
                     FormControlLabel {
@@ -168,7 +168,7 @@ val SignUpScreenComponent2 = FC<SignUpScreenProps> { props ->
                                 props.onParentCheckChanged(checked)
                             }
                         }
-                        label = ReactNode(strings[MR.strings.i_am_parent])
+                        label = ReactNode(strings[Res.string.i_am_parent])
                     }
                 }
             }
@@ -182,7 +182,7 @@ val SignUpScreenComponent2 = FC<SignUpScreenProps> { props ->
                 variant = ButtonVariant.contained
                 id = "next_button"
                 onClick = { props.onClickSignUpWithPasskey() }
-                + strings[MR.strings.next]
+                + strings[Res.string.next]
             }
         }
     }

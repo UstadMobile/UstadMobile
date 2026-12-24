@@ -8,7 +8,6 @@ import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.UstadViewModel
 import com.ustadmobile.core.viewmodel.contententry.edit.ContentEntryEditViewModel
-import com.ustadmobile.door.DoorUri
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,7 +16,7 @@ import kotlinx.coroutines.launch
 import org.kodein.di.DI
 import org.kodein.di.direct
 import org.kodein.di.instance
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.contentjob.InvalidContentException
 import com.ustadmobile.core.domain.contententry.getmetadatafromuri.UnsupportedContentException
 import com.ustadmobile.core.util.ext.onActiveLearningSpace
@@ -45,7 +44,7 @@ class ContentEntryGetMetadataViewModel(
         viewModelScope.launch {
             try {
                 val metadataResult = contentEntryGetMetaDataFromUriUseCase(
-                    contentUri = DoorUri.parse(uriArg),
+                    contentUri = uriArg,
                     learningSpace = accountManager.activeLearningSpace,
                     fileName = fileName,
                     onProgress = {
@@ -78,12 +77,12 @@ class ContentEntryGetMetadataViewModel(
             }catch(e: Throwable) {
                 val errorMessage = when {
                     e is InvalidContentException -> {
-                        "${systemImpl.getString(MR.strings.invalid_file)} : ${e.message}"
+                        "${systemImpl.getString(Res.string.invalid_file)} : ${e.message}"
                     }
                     e is UnsupportedContentException -> {
-                        systemImpl.formatString(MR.strings.unsupported_file_type, e.message ?:"")
+                        systemImpl.formatString(Res.string.unsupported_file_type, e.message ?:"")
                     }
-                    else -> "${systemImpl.getString(MR.strings.error)} : other: ${e.message}"
+                    else -> "${systemImpl.getString(Res.string.error)} : other: ${e.message}"
                 }
                 _uiState.update { prev ->
                     prev.copy(

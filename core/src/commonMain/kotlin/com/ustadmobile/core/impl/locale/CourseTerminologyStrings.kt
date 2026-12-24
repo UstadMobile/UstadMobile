@@ -1,10 +1,10 @@
 package com.ustadmobile.core.impl.locale
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.core.util.ext.toTerminologyEntries
 import com.ustadmobile.lib.db.entities.CourseTerminology
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import kotlinx.serialization.json.Json
 
 /**
@@ -19,7 +19,7 @@ import kotlinx.serialization.json.Json
  * val terminologyStrings = CourseTerminologyStrings(courseTerminology, systemImpl, json)
  *
  * Get the string to use for students (if overriden):
- *  uiState.terminologyStrings[MR.strings.students] ?: stringResource(R.string.students)
+ *  uiState.terminologyStrings[Res.string.students] ?: stringResource(R.string.students)
  *
  * This is valid for the Message ID listed in TerminologyKeys
  *

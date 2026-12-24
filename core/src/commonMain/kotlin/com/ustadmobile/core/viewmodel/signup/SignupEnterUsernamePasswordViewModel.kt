@@ -1,8 +1,7 @@
 package com.ustadmobile.core.viewmodel.signup
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.LearningSpace
-import com.ustadmobile.core.domain.ValidateUsername.ValidateUsernameUseCase
 import com.ustadmobile.core.domain.blob.savepicture.EnqueueSavePictureUseCase
 import com.ustadmobile.core.domain.invite.EnrollToCourseFromInviteCodeUseCase
 import com.ustadmobile.core.domain.person.AddNewPersonUseCase
@@ -26,8 +25,8 @@ import com.ustadmobile.core.viewmodel.person.edit.PersonEditViewModel
 import com.ustadmobile.core.viewmodel.signup.OtherSignUpOptionSelectionViewModel.Companion.IS_PARENT
 import com.ustadmobile.core.viewmodel.signup.SignUpViewModel.Companion.ARG_IS_PERSONAL_ACCOUNT
 import com.ustadmobile.core.viewmodel.signup.SignUpViewModel.Companion.REGISTRATION_ARGS_TO_PASS
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.PersonPicture
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
@@ -83,8 +82,6 @@ class SignupEnterUsernamePasswordViewModel(
         SignupEnterUsernamePasswordUiState()
     )
 
-    private val validateUsernameUseCase: ValidateUsernameUseCase = ValidateUsernameUseCase()
-
     private var nextDestination: String =
         savedStateHandle[UstadView.ARG_NEXT] ?: ClazzListViewModel.DEST_NAME_HOME
 
@@ -111,7 +108,7 @@ class SignupEnterUsernamePasswordViewModel(
 
     init {
         loadingState = LoadingUiState.INDETERMINATE
-        val title = systemImpl.getString(MR.strings.create_account)
+        val title = systemImpl.getString(Res.string.create_account)
         viewModelScope.launch {
             val person = savedStateHandle.getJson(
                 OtherSignUpOptionSelectionViewModel.ARG_PERSON, Person.serializer(),
@@ -215,7 +212,7 @@ class SignupEnterUsernamePasswordViewModel(
             prev.copy(
 
                 passwordError = if (prev.password.isNullOrEmpty()) {
-                    systemImpl.getString(MR.strings.field_required_prompt)
+                    systemImpl.getString(Res.string.field_required_prompt)
                 } else {
                     null
                 }
@@ -244,7 +241,7 @@ class SignupEnterUsernamePasswordViewModel(
                 val personPictureVal = _uiState.value.personPicture
                 if (personPictureVal != null) {
                     personPictureVal.personPictureUid = savePerson.personUid
-                    personPictureVal.personPictureLct = systemTimeInMillis()
+                    personPictureVal.personPictureLct = getSystemTimeInMillis()
                     val personPictureUriVal = personPictureVal.personPictureUri
 
                     enqueueSavePictureUseCase(
@@ -281,11 +278,11 @@ class SignupEnterUsernamePasswordViewModel(
             } catch (e: Exception) {
                 if (e is IllegalStateException) {
                     _uiState.update { prev ->
-                        prev.copy(passwordError = systemImpl.getString(MR.strings.person_exists))
+                        prev.copy(passwordError = systemImpl.getString(Res.string.person_exists))
                     }
                 } else {
                     snackDispatcher.showSnackBar(
-                        Snack(systemImpl.getString(MR.strings.login_network_error))
+                        Snack(systemImpl.getString(Res.string.login_network_error))
                     )
                 }
                 return@launch

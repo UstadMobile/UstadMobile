@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.courseterminology.list
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.viewmodel.UstadListViewModel
 import com.ustadmobile.core.viewmodel.person.list.EmptyPagingSource
@@ -32,7 +32,7 @@ class CourseTerminologyListViewModel(
     init {
         _appUiState.update { prev ->
             prev.copy(
-                title = listTitle(MR.strings.terminology, MR.strings.select_terminology)
+                title = listTitle(Res.string.terminology, Res.string.select_terminology)
             )
 
         }
@@ -47,7 +47,7 @@ class CourseTerminologyListViewModel(
                 hasPermissionFlow = {
                     flowOf(true)
                 },
-                fabStringResource = MR.strings.terminology,
+                fabStringResource = Res.string.terminology,
                 onSetAddListItemVisibility = {
                     _uiState.update { prev -> prev.copy(showAddItemInList = it) }
                 }

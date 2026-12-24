@@ -10,7 +10,7 @@ import kotlinx.serialization.json.Json
 import org.kodein.di.DI
 import org.kodein.di.direct
 import org.kodein.di.instance
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import io.github.aakira.napier.Napier
 
 fun UmAppDatabase.insertCourseTerminology(di: DI){
@@ -34,7 +34,7 @@ fun UmAppDatabase.insertCourseTerminology(di: DI){
 
                 terminologyList.add(CourseTerminology().apply {
                     ctUid = (pair.langCode[0].code shl(8)) + (pair.langDisplay[1].code).toLong()
-                    ctTitle = impl.getString(MR.strings.standard, pair.langCode) + " - " + pair.langDisplay
+                    ctTitle = impl.getString(Res.string.standard, pair.langCode) + " - " + pair.langDisplay
 
                     ctTerminology = json.encodeToString(
                         MapSerializer(String.serializer(), String.serializer()),

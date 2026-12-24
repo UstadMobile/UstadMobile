@@ -1,7 +1,7 @@
 package com.ustadmobile.core.viewmodel.contententry.detailattemptlisttab
 
 import app.cash.paging.PagingSource
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.xapi.formatresponse.FormatStatementResponseUseCase
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.paging.RefreshCommand
@@ -31,10 +31,10 @@ import org.kodein.di.instance
 data class ContentEntryDetailAttemptsStatementListUiState(
     val attemptsStatementList: () -> PagingSource<Int, StatementEntityAndVerb> = { EmptyPagingSource() },
     val sortOptions: List<SortOrderOption> = listOf(
-        SortOrderOption(MR.strings.by_timestamp, StatementConst.SORT_BY_TIMESTAMP_DESC, true),
-        SortOrderOption(MR.strings.by_timestamp, StatementConst.SORT_BY_TIMESTAMP_ASC, false),
-        SortOrderOption(MR.strings.by_score, StatementConst.SORT_BY_SCORE_DESC, false),
-        SortOrderOption(MR.strings.by_score, StatementConst.SORT_BY_SCORE_ASC, true)
+        SortOrderOption(Res.string.by_timestamp, StatementConst.SORT_BY_TIMESTAMP_DESC, true),
+        SortOrderOption(Res.string.by_timestamp, StatementConst.SORT_BY_TIMESTAMP_ASC, false),
+        SortOrderOption(Res.string.by_score, StatementConst.SORT_BY_SCORE_DESC, false),
+        SortOrderOption(Res.string.by_score, StatementConst.SORT_BY_SCORE_ASC, true)
     ),
     val sortOption: SortOrderOption = sortOptions.first(),
     val showSortOptions: Boolean = true,

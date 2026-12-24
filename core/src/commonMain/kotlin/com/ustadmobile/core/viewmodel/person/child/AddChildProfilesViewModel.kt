@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.person.child
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.impl.UstadMobileSystemCommon
@@ -13,7 +13,7 @@ import com.ustadmobile.core.view.UstadEditView.Companion.ARG_ENTITY_JSON
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
 import com.ustadmobile.core.viewmodel.clazz.list.ClazzListViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.PersonParentJoin
 import kotlinx.coroutines.Dispatchers
@@ -63,11 +63,11 @@ class AddChildProfilesViewModel(
         }
         _appUiState.update { prev ->
             prev.copy(
-                title = systemImpl.getString(MR.strings.add_child_profiles),
+                title = systemImpl.getString(Res.string.add_child_profiles),
                 hideBottomNavigation = true,
                 actionBarButtonState = ActionBarButtonUiState(
                     visible = true,
-                    text = systemImpl.getString(MR.strings.finish),
+                    text = systemImpl.getString(Res.string.finish),
                     onClick = this@AddChildProfilesViewModel::onClickFinish,
 
                     ),
@@ -205,7 +205,7 @@ class AddChildProfilesViewModel(
                         ppjMinorPersonUid = it.personUid,
                         ppjParentPersonUid = accountManager.currentAccount.personUid,
                         ppjStatus = PersonParentJoin.STATUS_APPROVED,
-                        ppjApprovalTiemstamp = systemTimeInMillis()
+                        ppjApprovalTiemstamp = getSystemTimeInMillis()
                     )
                 }
                 _uiState.value.childProfiles.forEach {

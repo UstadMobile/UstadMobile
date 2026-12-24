@@ -1,7 +1,7 @@
 package com.ustadmobile.core.viewmodel.message.conversationlist
 
 import app.cash.paging.PagingSource
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.FabUiState
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.paging.RefreshCommand
@@ -17,12 +17,12 @@ import com.ustadmobile.core.viewmodel.person.list.EmptyPagingSource
 import com.ustadmobile.core.viewmodel.person.list.PersonListViewModel
 import com.ustadmobile.lib.db.composites.MessageAndOtherPerson
 import kotlinx.coroutines.flow.update
-import kotlinx.datetime.Clock
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.kodein.di.DI
+import kotlin.time.Clock
 
 data class ConversationListUiState(
     val conversations: () -> PagingSource<Int, MessageAndOtherPerson> = { EmptyPagingSource() },
@@ -61,10 +61,10 @@ class ConversationListViewModel(
             prev.copy(
                 navigationVisible = true,
                 searchState = createSearchEnabledState(),
-                title = listTitle(MR.strings.messages, MR.strings.select_person),
+                title = listTitle(Res.string.messages, Res.string.select_person),
                 fabState = FabUiState(
                     visible = true,
-                    text = systemImpl.getString(MR.strings.message),
+                    text = systemImpl.getString(Res.string.message),
                     icon = FabUiState.FabIcon.ADD,
                     onClick = this@ConversationListViewModel::onClickAdd
                 )

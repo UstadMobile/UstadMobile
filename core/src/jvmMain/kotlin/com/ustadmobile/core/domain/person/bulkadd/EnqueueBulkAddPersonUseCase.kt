@@ -1,7 +1,7 @@
 package com.ustadmobile.core.domain.person.bulkadd
 
 import com.ustadmobile.core.account.LearningSpace
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.quartz.JobBuilder
@@ -24,7 +24,7 @@ class EnqueueBulkAddPersonUseCase(
     suspend operator fun invoke(
         csvData: String,
     ): Long {
-        val timestamp = systemTimeInMillis()
+        val timestamp = getSystemTimeInMillis()
         val file = File(tmpDir, "$TMP_FILE_PREFIX$timestamp.csv")
         withContext(Dispatchers.IO) {
             file.parentFile?.takeIf { !it.exists() }?.mkdirs()

@@ -3,7 +3,7 @@ package com.ustadmobile.core.domain.contententry.delete
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.viewmodel.contententry.list.ContentEntryListSelectedItem
 import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.lib.db.entities.ContentEntry
 import com.ustadmobile.lib.db.entities.ContentEntryParentChildJoin
 import com.ustadmobile.lib.db.entities.DeletedItem

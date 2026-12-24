@@ -4,7 +4,6 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.ContentEntryParentChildJoin.Companion.TABLE_ID
 import kotlinx.serialization.Serializable
 
@@ -14,20 +13,6 @@ import kotlinx.serialization.Serializable
  */
 //short code = cepcj
 @Entity(indices = [Index(name = "parent_child", value = ["cepcjChildContentEntryUid", "cepcjParentContentEntryUid"])])
-@ReplicateEntity(
-    tableId = TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW
-)
-@Triggers(arrayOf(
- Trigger(
-     name = "contententryparentchildjoin_remote_insert",
-     order = Trigger.Order.INSTEAD_OF,
-     on = Trigger.On.RECEIVEVIEW,
-     events = [Trigger.Event.INSERT],
-     conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-     sqlStatements = [TRIGGER_UPSERT],
- )
-))
 @Serializable
 class ContentEntryParentChildJoin(
     @ColumnInfo(index = true)
@@ -42,17 +27,12 @@ class ContentEntryParentChildJoin(
     @PrimaryKey(autoGenerate = true)
     var cepcjUid: Long = 0
 
-    @LocalChangeSeqNum
     var cepcjLocalChangeSeqNum: Long = 0
 
-    @MasterChangeSeqNum
     var cepcjMasterChangeSeqNum: Long = 0
 
-    @LastChangedBy
     var cepcjLastChangedBy: Int = 0
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var cepcjLct: Long = 0
 
 

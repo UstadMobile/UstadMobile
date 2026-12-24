@@ -21,7 +21,7 @@ interface SaveLocalUrisAsBlobsUseCase {
     /**
      * Item to be saved in the cache as a blob
      *
-     * @param localUri the local uri on the system (as per DoorUri)
+     * @param localUri the local uri on the system (as per String)
      * @param entityUid (optional) primary key for the related entity - will be passed on to become
      *        the TransferJobItem.tjiEntityUid . See its doc for details.
      * @param tableId (optional) table id for the related entitiy - will be passed on to become

@@ -40,7 +40,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.UstadAccountManager
 import com.ustadmobile.core.impl.appstate.AppBarColors
 import com.ustadmobile.core.impl.appstate.AppUiState
@@ -53,7 +53,7 @@ import com.ustadmobile.libuicompose.components.UstadPersonAvatar
 import com.ustadmobile.libuicompose.components.UstadTooltipBox
 import com.ustadmobile.libuicompose.theme.appBarSelectionModeBackgroundColor
 import com.ustadmobile.libuicompose.theme.appBarSelectionModeContentColor
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import moe.tlaster.precompose.navigation.BackStackEntry
 import moe.tlaster.precompose.navigation.Navigator
 import org.kodein.di.compose.localDI
@@ -72,7 +72,7 @@ fun UstadAppBar(
     navigator: Navigator,
     currentLocation: BackStackEntry?,
 ) {
-    val title = appUiState.title ?: stringResource(MR.strings.app_name)
+    val title = appUiState.title ?: stringResource(Res.string.app_name)
     val canGoBack by navigator.canGoBack.collectAsState(false)
 
     val di = localDI()
@@ -143,7 +143,7 @@ fun UstadAppBar(
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                                contentDescription = stringResource(MR.strings.back)
+                                contentDescription = stringResource(Res.string.back)
                             )
                         }
                     }
@@ -159,7 +159,7 @@ fun UstadAppBar(
                     !appUiState.hideSettingsIcon && ROOT_LOCATIONS.any { it.startsWith(pathWithoutQuery) }
                 }?.also {
                     UstadTooltipBox(
-                        tooltipText = stringResource(MR.strings.settings)
+                        tooltipText = stringResource(Res.string.settings)
                     ) {
                         IconButton(
                             modifier = Modifier.testTag("settings_button"),
@@ -167,7 +167,7 @@ fun UstadAppBar(
                                 navigator.navigate("/${SettingsViewModel.DEST_NAME}")
                             }
                         ) {
-                            Icon(Icons.Default.Settings, contentDescription = stringResource(MR.strings.settings))
+                            Icon(Icons.Default.Settings, contentDescription = stringResource(Res.string.settings))
                         }
                     }
                 }
@@ -206,7 +206,7 @@ fun UstadAppBar(
                             },
                             value = appUiState.searchState.searchText,
                             placeholder = {
-                                Text(text = stringResource(MR.strings.search))
+                                Text(text = stringResource(Res.string.search))
                             },
                             onValueChange = appUiState.searchState.onSearchTextChanged,
                         )
@@ -217,7 +217,7 @@ fun UstadAppBar(
                                 searchActive = true
                             }
                         ) {
-                            Icon(Icons.Default.Search, contentDescription = stringResource(MR.strings.search))
+                            Icon(Icons.Default.Search, contentDescription = stringResource(Res.string.search))
                         }
                     }
                 }
@@ -245,7 +245,7 @@ fun UstadAppBar(
                                 popupMenuExpanded = true
                             }
                         ) {
-                            Icon(Icons.Default.MoreVert, contentDescription = stringResource(MR.strings.more_options))
+                            Icon(Icons.Default.MoreVert, contentDescription = stringResource(Res.string.more_options))
                         }
 
                         DropdownMenu(

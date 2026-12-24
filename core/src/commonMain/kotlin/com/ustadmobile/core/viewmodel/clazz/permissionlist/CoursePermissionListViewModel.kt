@@ -1,7 +1,7 @@
 package com.ustadmobile.core.viewmodel.clazz.permissionlist
 
 import app.cash.paging.PagingSource
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.impl.appstate.FabUiState
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
@@ -17,11 +17,11 @@ import com.ustadmobile.core.viewmodel.clazz.permissionedit.CoursePermissionEditV
 import com.ustadmobile.core.viewmodel.person.PersonViewModelConstants
 import com.ustadmobile.core.viewmodel.person.list.EmptyPagingSource
 import com.ustadmobile.core.viewmodel.person.list.PersonListViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.CoursePermissionAndListDetail
 import com.ustadmobile.lib.db.entities.CoursePermission
 import com.ustadmobile.lib.db.entities.CourseTerminology
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -53,9 +53,9 @@ class CoursePermissionListViewModel(
     init {
         _appUiState.update { prev ->
             prev.copy(
-                title = systemImpl.getString(MR.strings.permissions),
+                title = systemImpl.getString(Res.string.permissions),
                 fabState = FabUiState(
-                    text = systemImpl.getString(MR.strings.permissions),
+                    text = systemImpl.getString(Res.string.permissions),
                     visible = false,
                     icon = FabUiState.FabIcon.ADD,
                     onClick = this@CoursePermissionListViewModel::onClickAdd
@@ -131,7 +131,7 @@ class CoursePermissionListViewModel(
     fun onClickDeleteEntry(coursePermission: CoursePermission) {
         viewModelScope.launch {
             activeRepoWithFallback.coursePermissionDao().setDeleted(
-                coursePermission.cpUid, true, systemTimeInMillis(),
+                coursePermission.cpUid, true, getSystemTimeInMillis(),
             )
         }
     }

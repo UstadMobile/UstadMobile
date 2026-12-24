@@ -6,7 +6,7 @@ import com.ustadmobile.core.io.ext.bodyAsDecodedByteStream
 import com.ustadmobile.core.io.ext.uncompress
 import com.ustadmobile.core.util.ext.displayFilename
 import com.ustadmobile.core.util.retryAsync
-import com.ustadmobile.door.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.libcache.UstadCache
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.CancellationException
@@ -107,7 +107,7 @@ class GetStoragePathForUrlUseCaseCommonJvm (
 
             Napier.v { "DownloadUrl: $url is now accessible on $responseFile" }
 
-            val fileUriStr = file.toDoorUri().toString()
+            val fileUriStr = file.toUriString()
             onStateChange(
                 GetStoragePathForUrlUseCase.GetStoragePathForUrlState(
                     fileUri = fileUriStr,

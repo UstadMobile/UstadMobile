@@ -15,9 +15,9 @@ import com.ustadmobile.core.util.test.AbstractMainDispatcherTest
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.UstadViewModel.Companion.ARG_CLAZZUID
 import com.ustadmobile.core.viewmodel.clazzlog.editattendance.ClazzLogEditAttendanceViewModel
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.door.flow.doorFlow
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Clazz
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.entities.ClazzLog
@@ -94,7 +94,7 @@ class ClazzLogEditAttendanceViewModelTest : AbstractMainDispatcherTest()  {
         testClazzLogEditAttendanceView {testContext ->
             val newClazzLog = ClazzLog().apply {
                 clazzLogClazzUid = testContext.clazz.clazzUid
-                logDate = systemTimeInMillis()
+                logDate = getSystemTimeInMillis()
                 clazzLogUid = generateUid()
             }
 
@@ -129,7 +129,7 @@ class ClazzLogEditAttendanceViewModelTest : AbstractMainDispatcherTest()  {
         testClazzLogEditAttendanceView { testContext ->
             activeDb.withDoorTransactionAsync {
                 val clazzLog = ClazzLog().apply {
-                    logDate = systemTimeInMillis() - 1000
+                    logDate = getSystemTimeInMillis() - 1000
                     clazzLogClazzUid = testContext.clazz.clazzUid
                     clazzLogNumPresent = testContext.enroledPersons.size
                     clazzLogUid = generateUid()
@@ -150,7 +150,7 @@ class ClazzLogEditAttendanceViewModelTest : AbstractMainDispatcherTest()  {
 
             val newClazzLog = ClazzLog().apply {
                 clazzLogClazzUid = testContext.clazz.clazzUid
-                logDate = systemTimeInMillis()
+                logDate = getSystemTimeInMillis()
                 clazzLogUid = generateUid()
             }
 
@@ -199,7 +199,7 @@ class ClazzLogEditAttendanceViewModelTest : AbstractMainDispatcherTest()  {
         testClazzLogEditAttendanceView { testContext ->
             val existingClazzLog = activeDb.withDoorTransactionAsync {
                 val clazzLog = ClazzLog().apply {
-                    logDate = systemTimeInMillis() - 1000
+                    logDate = getSystemTimeInMillis() - 1000
                     clazzLogClazzUid = testContext.clazz.clazzUid
                     clazzLogNumPresent = testContext.enroledPersons.size
                     clazzLogUid = generateUid()
@@ -237,7 +237,7 @@ class ClazzLogEditAttendanceViewModelTest : AbstractMainDispatcherTest()  {
         testClazzLogEditAttendanceView { testContext ->
             val existingClazzLog = activeDb.withDoorTransactionAsync {
                 val clazzLog = ClazzLog().apply {
-                    logDate = systemTimeInMillis() - 1000
+                    logDate = getSystemTimeInMillis() - 1000
                     clazzLogClazzUid = testContext.clazz.clazzUid
                     clazzLogNumPresent = testContext.enroledPersons.size
                     clazzLogUid = generateUid()

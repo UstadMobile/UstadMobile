@@ -3,16 +3,10 @@ package com.ustadmobile.core.db.dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import com.ustadmobile.door.annotation.DoorDao
-import com.ustadmobile.door.annotation.HttpAccessible
-import com.ustadmobile.door.annotation.HttpServerFunctionCall
-import com.ustadmobile.door.annotation.Repository
 import com.ustadmobile.lib.db.composites.StudentResultAndCourseBlockSourcedId
 import com.ustadmobile.lib.db.entities.StudentResult
 
-@DoorDao
-@Repository
-expect abstract class StudentResultDao {
+abstract class StudentResultDao {
 
     @Insert
     abstract suspend fun insertListAsync(list: List<StudentResult>)
@@ -21,16 +15,6 @@ expect abstract class StudentResultDao {
     abstract suspend fun upsertAsync(studentResult: StudentResult)
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("findByClazzAndStudent"),
-            HttpServerFunctionCall(
-                functionName = "findByClazzUid",
-                functionDao = CourseBlockDao::class,
-            )
-        )
-    )
     @Query("""
         SELECT StudentResult.*,
                CourseBlock.cbSourcedId AS cbSourcedId

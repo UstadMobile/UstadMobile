@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazz.invitevialink
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.clazz.invitevialink.ClazzInviteViaLinkUiState
@@ -54,7 +54,7 @@ private val ClazzInviteViaLinkComponent2 = FC<ClazzInviteViaLinkProps> { props -
 
         Stack {
             Typography {
-                + strings[MR.strings.invite_link_desc]
+                + strings[Res.string.invite_link_desc]
             }
 
             Box{
@@ -89,7 +89,7 @@ private val ClazzInviteViaLinkComponent2 = FC<ClazzInviteViaLinkProps> { props -
 
                 startIcon = ContentCopyIcon.create()
 
-                + strings[MR.strings.copy_link].uppercase()
+                + strings[Res.string.copy_link].uppercase()
             }
 
             Box{

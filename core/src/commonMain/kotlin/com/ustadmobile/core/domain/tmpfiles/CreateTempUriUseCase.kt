@@ -1,6 +1,5 @@
 package com.ustadmobile.core.domain.tmpfiles
 
-import com.ustadmobile.door.DoorUri
 
 /**
  * Interface to create a writable temporary uri (implemented by a file) on supported platforms.
@@ -12,6 +11,6 @@ interface CreateTempUriUseCase {
     suspend operator fun invoke(
         prefix: String,
         postfix: String,
-    ): DoorUri
+    ): String
 
 }

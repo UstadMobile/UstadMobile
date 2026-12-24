@@ -2,7 +2,7 @@ package com.ustadmobile.core.viewmodel.settings
 
 import com.russhwolf.settings.Settings
 import com.russhwolf.settings.set
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.domain.backup.FileToZip
 import com.ustadmobile.core.domain.backup.ZipFileUseCase
@@ -31,7 +31,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import org.kodein.di.DI
 import org.kodein.di.instance
 import org.kodein.di.instanceOrNull
@@ -130,7 +130,7 @@ class SettingsViewModel(
 
         _appUiState.update { prev ->
             prev.copy(
-                title = systemImpl.getString(MR.strings.settings),
+                title = systemImpl.getString(Res.string.settings),
                 hideBottomNavigation = true,
             )
         }

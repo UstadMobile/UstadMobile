@@ -2,7 +2,7 @@ package com.ustadmobile.core.viewmodel.clazzenrolment.clazzmemberlist
 
 import com.ustadmobile.core.db.dao.ClazzEnrolmentDaoCommon
 import com.ustadmobile.core.domain.clazzenrolment.pendingenrolment.IApproveOrDeclinePendingEnrolmentRequestUseCase
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
 import com.ustadmobile.core.impl.locale.CourseTerminologyStrings
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
@@ -30,7 +30,7 @@ import com.ustadmobile.core.util.ext.dayStringResource
 import com.ustadmobile.core.util.ext.localFirstThenRepoIfNull
 import com.ustadmobile.core.util.ext.onActiveLearningSpace
 import com.ustadmobile.core.viewmodel.clazz.parseAndUpdateTerminologyStringsIfNeeded
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.EnrolmentRequestAndPersonDetails
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.composites.PersonAndClazzMemberListDetails
@@ -39,7 +39,7 @@ import com.ustadmobile.lib.db.entities.EnrolmentRequest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -66,14 +66,14 @@ data class ClazzMemberListUiState(
     val pendingInviteListVisible: Boolean = false,
 
     val sortOptions: List<SortOrderOption> = listOf(
-        SortOrderOption(MR.strings.first_name, ClazzEnrolmentDaoCommon.SORT_FIRST_NAME_ASC, true),
-        SortOrderOption(MR.strings.first_name, ClazzEnrolmentDaoCommon.SORT_FIRST_NAME_DESC, false),
-        SortOrderOption(MR.strings.last_name, ClazzEnrolmentDaoCommon.SORT_LAST_NAME_ASC, true),
-        SortOrderOption(MR.strings.last_name, ClazzEnrolmentDaoCommon.SORT_LAST_NAME_DESC, false),
-        SortOrderOption(MR.strings.date_enroll, ClazzEnrolmentDaoCommon.SORT_DATE_REGISTERED_ASC, true),
-        SortOrderOption(MR.strings.date_enroll, ClazzEnrolmentDaoCommon.SORT_DATE_REGISTERED_DESC, false),
-        SortOrderOption(MR.strings.date_left, ClazzEnrolmentDaoCommon.SORT_DATE_LEFT_ASC, true),
-        SortOrderOption(MR.strings.date_left, ClazzEnrolmentDaoCommon.SORT_DATE_LEFT_DESC, false)
+        SortOrderOption(Res.string.first_name, ClazzEnrolmentDaoCommon.SORT_FIRST_NAME_ASC, true),
+        SortOrderOption(Res.string.first_name, ClazzEnrolmentDaoCommon.SORT_FIRST_NAME_DESC, false),
+        SortOrderOption(Res.string.last_name, ClazzEnrolmentDaoCommon.SORT_LAST_NAME_ASC, true),
+        SortOrderOption(Res.string.last_name, ClazzEnrolmentDaoCommon.SORT_LAST_NAME_DESC, false),
+        SortOrderOption(Res.string.date_enroll, ClazzEnrolmentDaoCommon.SORT_DATE_REGISTERED_ASC, true),
+        SortOrderOption(Res.string.date_enroll, ClazzEnrolmentDaoCommon.SORT_DATE_REGISTERED_DESC, false),
+        SortOrderOption(Res.string.date_left, ClazzEnrolmentDaoCommon.SORT_DATE_LEFT_ASC, true),
+        SortOrderOption(Res.string.date_left, ClazzEnrolmentDaoCommon.SORT_DATE_LEFT_DESC, false)
     ),
 
     val activeSortOrderOption: SortOrderOption = sortOptions.first(),
@@ -83,8 +83,8 @@ data class ClazzMemberListUiState(
     val selectedChipId: Int = ClazzEnrolmentDaoCommon.FILTER_ACTIVE_ONLY,
 
     val filterOptions: List<MessageIdOption2> = listOf(
-        MessageIdOption2(MR.strings.active, ClazzEnrolmentDaoCommon.FILTER_ACTIVE_ONLY),
-        MessageIdOption2(MR.strings.all, 0)
+        MessageIdOption2(Res.string.active, ClazzEnrolmentDaoCommon.FILTER_ACTIVE_ONLY),
+        MessageIdOption2(Res.string.all, 0)
     ),
 
     val terminologyStrings: CourseTerminologyStrings? = null,
@@ -122,7 +122,7 @@ class ClazzMemberListViewModel(
             filter = _uiState.value.selectedChipId,
             searchText = _appUiState.value.searchState.searchText.toQueryLikeParam(),
             accountPersonUid = activeUserPersonUid,
-            currentTime = systemTimeInMillis(),
+            currentTime = getSystemTimeInMillis(),
             permission = PermissionFlags.PERSON_VIEW,
         )
     }
@@ -138,7 +138,7 @@ class ClazzMemberListViewModel(
         activeRepoWithFallback.clazzInviteDao().findPendingInviteByPersonUid(
             ciPersonUid = accountManager.currentUserSession.userSession.usPersonUid,
             clazzUid = clazzUid,
-            currentTime = systemTimeInMillis()
+            currentTime = getSystemTimeInMillis()
 
         )
     }
@@ -245,14 +245,14 @@ class ClazzMemberListViewModel(
                 snackDispatcher.showSnackBar(
                     Snack(
                         systemImpl.formatString(
-                            if(approved) MR.strings.enroled_into_name else MR.strings.declined_request_from_name,
+                            if(approved) Res.string.enroled_into_name else Res.string.declined_request_from_name,
                             (enrolmentDetails.erPersonFullname ?: "")
                         )
                     )
                 )
             }catch (e: Throwable) {
                 snackDispatcher.showSnackBar(
-                    Snack(systemImpl.getString(MR.strings.error) + (e.message ?: ""))
+                    Snack(systemImpl.getString(Res.string.error) + (e.message ?: ""))
                 )
             }
         }
@@ -260,16 +260,18 @@ class ClazzMemberListViewModel(
 
     fun onClickAddNewMember(role: Int) {
         viewModelScope.launch {
-            val clazzCode = activeRepo
-                .takeIf { role == ClazzEnrolment.ROLE_STUDENT }
-                ?.localFirstThenRepoIfNull {
+            val clazzCode = activeDataLayer.repository
+                ?.takeIf { role == ClazzEnrolment.ROLE_STUDENT }
+                ?.let {
+                    activeDataLayer.localFirstThenRepoIfNull {
                     it.clazzDao().findByUidAsync(clazzUid)?.clazzCode
+                }
                 }
 
             val titleStringResource = if(role == ClazzEnrolment.ROLE_STUDENT) {
-                MR.strings.add_a_student
+                Res.string.add_a_student
             }else {
-                MR.strings.add_a_teacher
+                Res.string.add_a_teacher
             }
             val title = _uiState.value.terminologyStrings?.get(titleStringResource)
                 ?: systemImpl.getString(titleStringResource)
@@ -339,7 +341,7 @@ class ClazzMemberListViewModel(
                     accountManager.currentUserSession.person.personUid
                 )
             )
-            snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.invitation_sent)))
+            snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.invitation_sent)))
 
         }
     }

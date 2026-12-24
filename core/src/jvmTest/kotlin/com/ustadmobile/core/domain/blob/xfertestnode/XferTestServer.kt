@@ -6,7 +6,7 @@ import com.ustadmobile.core.domain.blob.upload.BlobUploadServerUseCase
 import com.ustadmobile.core.domain.cachelock.CreateCacheLocksForActiveContentEntryVersionUseCase
 import com.ustadmobile.core.util.DiTag
 import com.ustadmobile.core.util.network.findFreePort
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.door.http.DoorHttpServerConfig
 import com.ustadmobile.door.log.NapierDoorLogger
 import com.ustadmobile.ihttp.ext.clientProtocolAndHost
@@ -77,7 +77,7 @@ class XferTestServer(
 
             bind<CreateCacheLocksForActiveContentEntryVersionUseCase>() with scoped(node.learningSpaceScope).singleton {
                 CreateCacheLocksForActiveContentEntryVersionUseCase(
-                    db = instance(tag = DoorTag.TAG_DB),
+                    db = instance(tag = DatabaseTag.TAG_DB),
                     json = instance(),
                     httpClient = instance(),
                     learningSpace = context,
@@ -133,7 +133,7 @@ class XferTestServer(
                     UmAppDatabase_KtorRoute(
                         DoorHttpServerConfig(json = di.direct.instance(), logger = NapierDoorLogger())
                     ) { call ->
-                        di.on(call).direct.instance(tag = DoorTag.TAG_DB)
+                        di.on(call).direct.instance(tag = DatabaseTag.TAG_DB)
                     }
                 }
             }

@@ -1,6 +1,6 @@
 package com.ustadmobile.view.deleteditem.list
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.deleteditem.delItemContentTypeStringResource
 import com.ustadmobile.hooks.useFormattedDateAndTime
@@ -50,19 +50,19 @@ val DeletedItemListItem = FC<DeletedItemListItemProps> { props ->
             primary = ReactNode(props.item?.delItemName ?: "")
             secondary = ReactNode(buildString {
                 props.item?.delItemContentTypeStringResource?.also {
-                    append("${strings[MR.strings.type]}: ${strings[it]} ")
+                    append("${strings[Res.string.type]}: ${strings[it]} ")
                 }
 
-                append("${strings[MR.strings.deleted]}: $deletedDateFormatted")
+                append("${strings[Res.string.deleted]}: $deletedDateFormatted")
             })
         }
 
         ListItemSecondaryAction {
             Tooltip {
-                title = ReactNode(strings[MR.strings.restore])
+                title = ReactNode(strings[Res.string.restore])
 
                 IconButton {
-                    ariaLabel = strings[MR.strings.restore]
+                    ariaLabel = strings[Res.string.restore]
 
                     onClick = {
                         props.item?.also(props.onClickRestore)
@@ -73,10 +73,10 @@ val DeletedItemListItem = FC<DeletedItemListItemProps> { props ->
             }
 
             Tooltip {
-                title = ReactNode(strings[MR.strings.delete_permanently])
+                title = ReactNode(strings[Res.string.delete_permanently])
 
                 IconButton {
-                    ariaLabel = strings[MR.strings.delete_permanently]
+                    ariaLabel = strings[Res.string.delete_permanently]
                     onClick = {
                         props.item?.also(props.onClickDeletePermanently)
                     }

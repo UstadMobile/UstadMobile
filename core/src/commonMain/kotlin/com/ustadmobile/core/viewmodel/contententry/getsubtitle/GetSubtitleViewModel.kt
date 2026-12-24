@@ -7,7 +7,6 @@ import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.util.ext.require
 import com.ustadmobile.core.viewmodel.UstadViewModel
 import com.ustadmobile.core.viewmodel.contententry.subtitleedit.SubtitleEditViewModel
-import com.ustadmobile.door.DoorUri
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,7 +15,7 @@ import kotlinx.coroutines.launch
 import org.kodein.di.DI
 import org.kodein.di.instance
 import org.kodein.di.on
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 
 data class GetSubtitleUiState(
     val error: String? = null,
@@ -41,13 +40,13 @@ class GetSubtitleViewModel(
 
     init {
         _appUiState.update {
-            it.copy(title = systemImpl.getString(MR.strings.importing))
+            it.copy(title = systemImpl.getString(Res.string.importing))
         }
 
         viewModelScope.launch {
             try {
                 val subtitleTrack = getSubtitleTrackUseCase(
-                    subtitleTrackUri = DoorUri.parse(savedStateHandle.require(SubtitleEditViewModel.ARG_URI)),
+                    subtitleTrackUri = savedStateHandle.require(SubtitleEditViewModel.ARG_URI),
                     filename = savedStateHandle.require(SubtitleEditViewModel.ARG_FILENAME),
                 )
 
@@ -70,7 +69,7 @@ class GetSubtitleViewModel(
             }catch(e: Throwable) {
                 _uiState.update {
                     it.copy(
-                        error = "${systemImpl.getString(MR.strings.error)}: ${e.message}",
+                        error = "${systemImpl.getString(Res.string.error)}: ${e.message}",
                     )
                 }
             }

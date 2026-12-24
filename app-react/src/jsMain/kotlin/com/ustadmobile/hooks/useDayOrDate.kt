@@ -9,7 +9,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import react.useMemo
 import kotlin.js.Date
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 
 /**
  * Returns a short "when" for the given timestamp as follows:
@@ -43,12 +43,12 @@ fun useDayOrDate(
             val epochDaysPassed = localDateTimeNow.date.toEpochDays() - timestampLocalDateTime.date.toEpochDays()
 
             when {
-                epochDaysPassed == 0 -> if(showTimeIfToday) {
+                epochDaysPassed == 0L -> if(showTimeIfToday) {
                     timeFormatter.format(Date(timestamp))
                 }else {
-                    stringProvider[MR.strings.today]
+                    stringProvider[Res.string.today]
                 }
-                epochDaysPassed == 1 -> stringProvider[MR.strings.yesterday]
+                epochDaysPassed == 1L -> stringProvider[Res.string.yesterday]
                 epochDaysPassed <= 7 -> dayOfWeekStringMap[timestampLocalDateTime.dayOfWeek]
                 else -> dateFormatter.format(Date(timestamp))
             }

@@ -2,21 +2,14 @@ package com.ustadmobile.core.db.dao
 
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Query
 import androidx.room.Update
 import app.cash.paging.PagingSource
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.CourseTerminology
 
-@Repository
-@DoorDao
-expect abstract class CourseTerminologyDao : BaseDao<CourseTerminology> {
+abstract class CourseTerminologyDao : BaseDao<CourseTerminology> {
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT *
          FROM CourseTerminology
@@ -32,9 +25,6 @@ expect abstract class CourseTerminologyDao : BaseDao<CourseTerminology> {
     abstract fun findAllCourseTerminologyList(): List<CourseTerminology>
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT *
           FROM CourseTerminology
@@ -57,9 +47,6 @@ expect abstract class CourseTerminologyDao : BaseDao<CourseTerminology> {
     """)
     abstract suspend fun getTerminologyForAssignment(assignmentUid: Long): CourseTerminology?
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT * 
          FROM CourseTerminology 

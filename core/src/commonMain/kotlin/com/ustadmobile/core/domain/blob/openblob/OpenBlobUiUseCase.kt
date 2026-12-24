@@ -1,6 +1,6 @@
 package com.ustadmobile.core.domain.blob.openblob
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import io.github.aakira.napier.Napier
 import io.ktor.utils.io.CancellationException
@@ -50,7 +50,7 @@ class OpenBlobUiUseCase(
                         item = openItem,
                         bytesReady = 0,
                         totalBytes = 0,
-                        error = e.message ?: systemImpl.getString(MR.strings.error)
+                        error = e.message ?: systemImpl.getString(Res.string.error)
                     )
                 )
             }

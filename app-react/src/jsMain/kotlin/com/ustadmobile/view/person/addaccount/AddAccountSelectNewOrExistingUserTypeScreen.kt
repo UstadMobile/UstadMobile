@@ -1,6 +1,6 @@
 package com.ustadmobile.view.person.addaccount
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.viewmodel.account.addaccountselectusertype.AddAccountSelectNewOrExistingUserTypeUiState
 import com.ustadmobile.core.hooks.useStringProvider
@@ -44,9 +44,9 @@ val AddAccountSelectNewOrExistingUserTypeComponent2 =
                         }
 
                         ListItemText {
-                            primary = ReactNode(strings[MR.strings.personal_account])
+                            primary = ReactNode(strings[Res.string.personal_account])
                             secondary =
-                                ReactNode(strings[MR.strings.access_educational_content_download_offline])
+                                ReactNode(strings[Res.string.access_educational_content_download_offline])
 
                         }
                     }
@@ -72,8 +72,8 @@ val AddAccountSelectNewOrExistingUserTypeComponent2 =
                     }
 
                     ListItemText {
-                        primary = ReactNode(strings[MR.strings.join_learning_space])
-                        secondary = ReactNode(strings[MR.strings.eg_for_your_school_organization])
+                        primary = ReactNode(strings[Res.string.join_learning_space])
+                        secondary = ReactNode(strings[Res.string.eg_for_your_school_organization])
 
                     }
                 }
@@ -98,7 +98,7 @@ val AddAccountSelectNewOrExistingUserTypeComponent2 =
                     }
 
                     ListItemText {
-                        primary = ReactNode(strings[MR.strings.new_learning_space])
+                        primary = ReactNode(strings[Res.string.new_learning_space])
 
                     }
                 }

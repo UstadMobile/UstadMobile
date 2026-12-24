@@ -1,6 +1,6 @@
 package com.ustadmobile.view
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.HolidayCalendarListUiState
 import com.ustadmobile.lib.db.entities.HolidayCalendarWithNumEntries
@@ -40,7 +40,7 @@ val HolidayCalendarListComponent2 = FC<HolidayCalendarListProps> { props ->
 
                             ListItemText{
                                 primary = ReactNode(holidayCalendar.umCalendarName ?: "")
-                                secondary = ReactNode(strings[MR.strings.num_holidays].replace("%1\$s",
+                                secondary = ReactNode(strings[Res.string.num_holidays].replace("%1\$s",
                                     holidayCalendar.numEntries.toString()))
                             }
                         }

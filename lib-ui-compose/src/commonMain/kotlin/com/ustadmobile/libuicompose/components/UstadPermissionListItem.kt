@@ -13,9 +13,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.ustadmobile.core.util.ext.filterByFlags
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.PersonPicture
-import dev.icerock.moko.resources.StringResource
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 
 @Composable
 fun UstadPermissionListItem(
@@ -60,12 +60,12 @@ fun UstadPermissionListItem(
         trailingContent = onClickDelete?.let { onClickDeleteFn ->
             {
                 UstadTooltipBox(
-                    tooltipText = stringResource(MR.strings.delete)
+                    tooltipText = stringResource(Res.string.delete)
                 ) {
                     IconButton(
                         onClick = onClickDeleteFn
                     ) {
-                        Icon(Icons.Default.Delete, contentDescription = stringResource(MR.strings.delete))
+                        Icon(Icons.Default.Delete, contentDescription = stringResource(Res.string.delete))
                     }
                 }
             }

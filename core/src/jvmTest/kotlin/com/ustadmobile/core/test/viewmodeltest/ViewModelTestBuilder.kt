@@ -31,10 +31,10 @@ import com.ustadmobile.core.util.ext.insertPersonAndGroup
 import com.ustadmobile.core.util.ext.isLazyInitialized
 import com.ustadmobile.door.DatabaseBuilder
 import com.ustadmobile.door.RepositoryConfig.Companion.repositoryConfig
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.NodeIdAndAuth
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.door.ext.asRepository
-import com.ustadmobile.door.util.randomUuid
+import com.ustadmobile.core.util.uuid.randomUuidAsString
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.util.test.nav.TestUstadSavedStateHandle
 import kotlinx.coroutines.cancel
@@ -47,7 +47,7 @@ import java.io.File
 import java.nio.file.Files
 import kotlin.random.Random
 import com.ustadmobile.door.ext.clearAllTablesAndResetNodeId
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.lib.db.entities.Site
 import com.ustadmobile.lib.util.randomString
 import com.ustadmobile.util.test.nav.TestUstadNavController
@@ -189,7 +189,7 @@ class ViewModelTestBuilder<T: ViewModel> internal constructor(
         }
 
         bind<NodeIdAndAuth>() with scoped(learningSpaceScope).singleton {
-            NodeIdAndAuth(Random.nextLong(0, Long.MAX_VALUE), randomUuid().toString())
+            NodeIdAndAuth(Random.nextLong(0, Long.MAX_VALUE), randomUuidAsString())
         }
 
         bind<Pbkdf2Params>() with singleton {
@@ -200,7 +200,7 @@ class ViewModelTestBuilder<T: ViewModel> internal constructor(
             AuthManager(context, di)
         }
 
-        bind<UmAppDatabase>(tag = DoorTag.TAG_DB) with scoped(learningSpaceScope).singleton {
+        bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(learningSpaceScope).singleton {
             val dbUrl = "jdbc:sqlite::memory:"
             val nodeIdAndAuth: NodeIdAndAuth = instance()
             spy(
@@ -224,7 +224,7 @@ class ViewModelTestBuilder<T: ViewModel> internal constructor(
         }
 
         bind<UmAppDataLayer>() with scoped(learningSpaceScope).singleton {
-            val db = instance<UmAppDatabase>(tag = DoorTag.TAG_DB)
+            val db = instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB)
 
             val repo = if(repoConfig.useDbAsRepo) {
                 db
@@ -268,7 +268,7 @@ class ViewModelTestBuilder<T: ViewModel> internal constructor(
 
         bind<AddNewPersonUseCase>() with scoped(learningSpaceScope).singleton {
             AddNewPersonUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = instance<UmAppDataLayer>().repository,
             )
         }
@@ -314,7 +314,7 @@ class ViewModelTestBuilder<T: ViewModel> internal constructor(
             username = "testuser"
         }
     ): Person {
-        val db: UmAppDatabase = di.on(learningSpace).direct.instance(tag = DoorTag.TAG_DB)
+        val db: UmAppDatabase = di.on(learningSpace).direct.instance(tag = DatabaseTag.TAG_DB)
 
         val accountManager = di.direct.instance<UstadAccountManager>()
 

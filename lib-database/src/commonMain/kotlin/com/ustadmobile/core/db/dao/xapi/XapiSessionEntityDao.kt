@@ -2,15 +2,9 @@ package com.ustadmobile.core.db.dao.xapi
 
 import androidx.room.Insert
 import androidx.room.Query
-import com.ustadmobile.door.annotation.DoorDao
-import com.ustadmobile.door.annotation.HttpAccessible
-import com.ustadmobile.door.annotation.HttpServerFunctionCall
-import com.ustadmobile.door.annotation.Repository
 import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity
 
-@DoorDao
-@Repository
-expect abstract class XapiSessionEntityDao {
+abstract class XapiSessionEntityDao {
 
     @Insert
     abstract suspend fun insertAsync(xapiSessionEntity: XapiSessionEntity)
@@ -39,18 +33,6 @@ expect abstract class XapiSessionEntityDao {
         xseUid: Long,
     )
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findMostRecentSessionByActorAndActivity"
-            ),
-            HttpServerFunctionCall(
-                functionName = "findByUidAndPersonUidAsync",
-                functionDao = ActorDao::class,
-            ),
-        )
-    )
     @Query(
         """
         SELECT XapiSessionEntity.*

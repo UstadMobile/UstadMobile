@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazz.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.lib.db.entities.CourseBlock
 import mui.material.*
@@ -43,8 +43,8 @@ val AddCourseBlockDialog = FC<AddCourseDialogProps> { props ->
                     }
 
                     ListItemText {
-                        primary = ReactNode(strings[MR.strings.module])
-                        secondary = ReactNode(strings[MR.strings.course_module])
+                        primary = ReactNode(strings[Res.string.module])
+                        secondary = ReactNode(strings[Res.string.course_module])
                     }
                 }
             }
@@ -60,8 +60,8 @@ val AddCourseBlockDialog = FC<AddCourseDialogProps> { props ->
                     }
 
                     ListItemText {
-                        primary = ReactNode(strings[MR.strings.text])
-                        secondary = ReactNode(strings[MR.strings.formatted_text_to_show_to_course_participants])
+                        primary = ReactNode(strings[Res.string.text])
+                        secondary = ReactNode(strings[Res.string.formatted_text_to_show_to_course_participants])
                     }
                 }
             }
@@ -77,8 +77,8 @@ val AddCourseBlockDialog = FC<AddCourseDialogProps> { props ->
                     }
 
                     ListItemText {
-                        primary = ReactNode(strings[MR.strings.content])
-                        secondary = ReactNode(strings[MR.strings.add_course_block_content_desc])
+                        primary = ReactNode(strings[Res.string.content])
+                        secondary = ReactNode(strings[Res.string.add_course_block_content_desc])
                     }
                 }
             }
@@ -94,8 +94,8 @@ val AddCourseBlockDialog = FC<AddCourseDialogProps> { props ->
                     }
 
                     ListItemText {
-                        primary = ReactNode(strings[MR.strings.assignment])
-                        secondary = ReactNode(strings[MR.strings.add_assignment_block_content_desc])
+                        primary = ReactNode(strings[Res.string.assignment])
+                        secondary = ReactNode(strings[Res.string.add_assignment_block_content_desc])
                     }
                 }
             }
@@ -111,8 +111,8 @@ val AddCourseBlockDialog = FC<AddCourseDialogProps> { props ->
                     }
 
                     ListItemText {
-                        primary = ReactNode(strings[MR.strings.discussion_board])
-                        secondary = ReactNode(strings[MR.strings.add_discussion_board_desc])
+                        primary = ReactNode(strings[Res.string.discussion_board])
+                        secondary = ReactNode(strings[Res.string.add_discussion_board_desc])
                     }
                 }
             }

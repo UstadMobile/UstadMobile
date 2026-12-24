@@ -1,17 +1,13 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.composites.PersonAndClazzLogAttendanceRecord
 import com.ustadmobile.lib.db.entities.*
 
-@DoorDao
-@Repository
-expect abstract class ClazzLogAttendanceRecordDao : BaseDao<ClazzLogAttendanceRecord> {
+abstract class ClazzLogAttendanceRecordDao : BaseDao<ClazzLogAttendanceRecord> {
 
     @Insert
     abstract suspend fun insertListAsync(entities: List<ClazzLogAttendanceRecord>)
@@ -41,25 +37,6 @@ expect abstract class ClazzLogAttendanceRecordDao : BaseDao<ClazzLogAttendanceRe
         changedTime: Long
     )
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findByClazzAndTime"
-            ),
-            HttpServerFunctionCall(
-                functionDao = ClazzEnrolmentDao::class,
-                functionName = "findAllEnrolmentsByClazzUidAndRole",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "roleId",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "${ClazzEnrolment.ROLE_STUDENT}",
-                    )
-                )
-            )
-        )
-    )
     @Query("""
         ${ClazzEnrolmentDaoCommon.WITH_CURRENTLY_ENROLED_STUDENTS_SQL}
                   

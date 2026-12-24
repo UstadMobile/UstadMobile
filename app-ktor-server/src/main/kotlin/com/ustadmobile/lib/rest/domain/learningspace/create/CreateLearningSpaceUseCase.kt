@@ -5,7 +5,7 @@ import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.domain.person.AddNewPersonUseCase
 import com.ustadmobile.xxhashkmp.XXStringHasher
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.rest.domain.learningspace.LearningSpaceServerRepo
 import com.ustadmobile.lib.util.sanitizeDbNameFromUrl
@@ -13,7 +13,7 @@ import com.ustadmobile.centralappconfigdb.model.LearningSpaceConfig
 import com.ustadmobile.centralappconfigdb.model.LearningSpaceConfigAndInfo
 import com.ustadmobile.centralappconfigdb.model.LearningSpaceInfo
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import kotlinx.serialization.Serializable
 import org.kodein.di.DI
 import org.kodein.di.direct
@@ -56,7 +56,7 @@ class CreateLearningSpaceUseCase(
                     url = request.url,
                     name = request.title,
                     description = request.title,
-                    lastModified = systemTimeInMillis()
+                    lastModified = getSystemTimeInMillis()
                 )
             )
         )
@@ -64,7 +64,7 @@ class CreateLearningSpaceUseCase(
         val learningSpace = LearningSpace(request.url)
 
         val adminUsername = request.adminUsername
-        val umAppDatabase: UmAppDatabase = di.on(learningSpace).direct.instance(tag = DoorTag.TAG_DB)
+        val umAppDatabase: UmAppDatabase = di.on(learningSpace).direct.instance(tag = DatabaseTag.TAG_DB)
         val existingAdminUser = umAppDatabase.personDao().findByUsername(adminUsername)
 
         if(existingAdminUser == null) {

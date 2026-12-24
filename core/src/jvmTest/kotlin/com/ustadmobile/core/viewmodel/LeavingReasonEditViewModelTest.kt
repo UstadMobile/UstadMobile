@@ -6,7 +6,7 @@ import com.ustadmobile.core.test.viewmodeltest.assertItemReceived
 import com.ustadmobile.core.test.viewmodeltest.testViewModel
 import com.ustadmobile.core.util.ext.awaitItemWhere
 import com.ustadmobile.core.util.test.AbstractMainDispatcherTest
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.door.flow.doorFlow
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import org.junit.Test
@@ -35,7 +35,7 @@ class LeavingReasonEditViewModelTest: AbstractMainDispatcherTest() {
                 cancelAndIgnoreRemainingEvents()
             }
 
-            val db = di.direct.on(activeLearningSpace).instance<UmAppDatabase>(tag = DoorTag.TAG_DB)
+            val db = di.direct.on(activeLearningSpace).instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB)
             db.doorFlow(arrayOf("LeavingReason")) {
                 db.leavingReasonDao().findAllReasonsAsync()
             }.assertItemReceived { list ->

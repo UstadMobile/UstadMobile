@@ -22,7 +22,7 @@ import kotlinx.coroutines.withContext
 import nl.adaptivity.xmlutil.serialization.XML
 import org.kodein.di.DI
 import org.kodein.di.instance
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.contentformats.epub.opf.Item
 import com.ustadmobile.core.contentformats.manifest.ContentManifest
 import com.ustadmobile.core.contentformats.manifest.ContentManifestEntry
@@ -227,7 +227,7 @@ class EpubContentViewModel(
                             title = opfPackage.metadata.titles.firstOrNull()?.content ?: "",
                             overflowItems = listOf(
                                 OverflowItem(
-                                    label = argTocString ?: systemImpl.getString(MR.strings.table_of_contents),
+                                    label = argTocString ?: systemImpl.getString(Res.string.table_of_contents),
                                     onClick = {
                                         _uiState.update { prev ->
                                             prev.copy(

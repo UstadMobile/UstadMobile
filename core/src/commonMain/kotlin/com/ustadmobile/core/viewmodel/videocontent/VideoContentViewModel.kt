@@ -9,7 +9,7 @@ import com.ustadmobile.core.util.ext.bodyAsDecodedText
 import com.ustadmobile.core.util.requireBodyUrlForUri
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.noninteractivecontent.AbstractNonInteractiveContentViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.ContentEntry
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
@@ -52,7 +52,7 @@ class VideoContentViewModel(
      * @param totalDuration the total duration of the video (in milliseconds).
      */
     data class MediaPlayState(
-        val timestamp: Long = systemTimeInMillis(),
+        val timestamp: Long = getSystemTimeInMillis(),
         val timeInMillis: Long = 0,
         val totalDuration: Long = 0,
         val resumed: Boolean = false,

@@ -5,7 +5,6 @@ import com.ustadmobile.core.uri.UriHelper
 import com.ustadmobile.core.util.ext.toMap
 import com.ustadmobile.core.util.stringvalues.IStringValues
 import com.ustadmobile.core.util.stringvalues.asIStringValues
-import com.ustadmobile.door.DoorUri
 import io.github.aakira.napier.Napier
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.expectSuccess
@@ -33,13 +32,13 @@ class ChunkedUploadClientUseCaseKtorImpl(
 
 
     class LocalUriChunkGetter(
-        private val localUri: DoorUri,
+        private val localUri: String,
         private val uriHelper: UriHelper,
         private val finalHeaders: IStringValues? = null
     ): ChunkedUploadClientChunkGetterUseCase.UploadChunkGetter {
         @OptIn(ExperimentalStdlibApi::class)
         override suspend fun invoke(chunk: ChunkInfo.Chunk, buffer: ByteArray): ChunkResponseInfo? {
-            uriHelper.openSource(localUri).use {
+            uriHelper.openSource(localUri.toString()).use {
                 it.skip(chunk.start)
                 it.readTo(buffer, 0, chunk.size)
             }
@@ -66,7 +65,7 @@ class ChunkedUploadClientUseCaseKtorImpl(
      */
     override suspend operator fun invoke(
         uploadUuid: String,
-        localUri: DoorUri,
+        localUri: String,
         remoteUrl: String,
         fromByte: Long,
         chunkSize: Int,
@@ -74,7 +73,7 @@ class ChunkedUploadClientUseCaseKtorImpl(
         onStatusChange: (TransferJobItemStatus) -> Unit,
         lastChunkHeaders: IStringValues?,
     ): ChunkedUploadClientLocalUriUseCase.LastChunkResponse {
-        val totalSize = uriHelper.getSize(localUri)
+        val totalSize = uriHelper.getSize(localUri.toString())
         return invoke(
             uploadUuid = uploadUuid,
             totalSize = totalSize,

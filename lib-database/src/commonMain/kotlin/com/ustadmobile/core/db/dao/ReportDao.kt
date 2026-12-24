@@ -5,17 +5,14 @@ import androidx.room.*
 import com.ustadmobile.core.db.dao.ReportDaoCommon.SORT_TITLE_ASC
 import com.ustadmobile.core.db.dao.ReportDaoCommon.SORT_TITLE_DESC
 import kotlinx.coroutines.flow.Flow
-import com.ustadmobile.door.DoorQuery
-import com.ustadmobile.door.annotation.*
+import com.ustadmobile.core.db.SqlQuery
 import com.ustadmobile.lib.db.entities.Report
 import kotlin.js.JsName
 
-@DoorDao
-@Repository
-expect abstract class ReportDao : BaseDao<Report> {
+abstract class ReportDao : BaseDao<Report> {
 
     @RawQuery
-    abstract fun getResults(query: DoorQuery): List<Report>
+    abstract fun getResults(query: SqlQuery): List<Report>
 
     @Query("""SELECT * FROM REPORT WHERE NOT reportInactive 
         AND reportOwnerUid = :personUid

@@ -13,12 +13,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.contententry.importlink.ContentEntryImportLinkUiState
 import com.ustadmobile.core.viewmodel.contententry.importlink.ContentEntryImportLinkViewModel
 import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
@@ -53,7 +53,7 @@ fun ContentEntryImportLinkScreen(
             value = uiState.url,
             singleLine = true,
             label = {
-                Text(stringResource(MR.strings.enter_url) + "*")
+                Text(stringResource(Res.string.enter_url) + "*")
             },
             isError = uiState.linkError != null,
             enabled = uiState.fieldsEnabled,
@@ -61,7 +61,7 @@ fun ContentEntryImportLinkScreen(
                 onUrlChange(it)
             },
             supportingText = {
-                Text(uiState.linkError ?: stringResource(MR.strings.required))
+                Text(uiState.linkError ?: stringResource(Res.string.required))
             },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(
@@ -70,7 +70,7 @@ fun ContentEntryImportLinkScreen(
         )
 
         Text(
-            text = stringResource(MR.strings.supported_link),
+            text = stringResource(Res.string.supported_link),
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.defaultItemPadding(),
         )

@@ -12,13 +12,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import com.ustadmobile.core.generated.resources.Res
+import com.ustadmobile.core.generated.resources.description
 import com.ustadmobile.core.viewmodel.LeavingReasonEditUiState
 import com.ustadmobile.core.viewmodel.LeavingReasonEditViewModel
 import com.ustadmobile.lib.db.entities.LeavingReason
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import com.ustadmobile.libuicompose.components.UstadInputFieldLayout
 import com.ustadmobile.port.android.util.ext.defaultItemPadding
-import com.ustadmobile.core.R as CR
+import org.jetbrains.compose.resources.stringResource
 
 
 @Composable
@@ -36,7 +38,7 @@ fun LeavingReasonEditScreen(
             errorText = uiState.reasonTitleError,
         ) {
             OutlinedTextField(
-                label = { Text(stringResource(CR.string.description)) },
+                label = { Text(stringResource(Res.string.description)) },
                 value = uiState.leavingReason?.leavingReasonTitle ?: "",
                 onValueChange = {
                     onLeavingReasonChanged(uiState.leavingReason?.shallowCopy{

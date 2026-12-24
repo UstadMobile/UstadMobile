@@ -1,12 +1,14 @@
 package com.ustadmobile.core.db.ext
 
 import com.ustadmobile.core.domain.filterusername.FilterUsernameUseCase
-import com.ustadmobile.door.migration.DoorMigrationStatementList
+import com.ustadmobile.core.db.DummyDoorMigrationStatementList
+import com.ustadmobile.core.db.DummyDoorSqlDatabaseJvm
 
-val MIGRATE_USERNAME_SERVER = DoorMigrationStatementList(202, 203) { db ->
+val MIGRATE_USERNAME_SERVER = DummyDoorMigrationStatementList(202, 203) { db ->
     val filterUsernameUseCase = FilterUsernameUseCase()
     val statements = mutableListOf<String>()
-    db.connection.createStatement().use { stmt ->
+    val connection = (db as DummyDoorSqlDatabaseJvm).connection
+    connection.createStatement().use { stmt ->
         // Process usernames in batches
         var offset = 0
         val batchSize = 1000

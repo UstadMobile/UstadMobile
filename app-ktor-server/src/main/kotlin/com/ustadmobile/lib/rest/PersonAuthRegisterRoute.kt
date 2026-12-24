@@ -10,7 +10,7 @@ import com.ustadmobile.core.impl.UstadMobileSystemCommon.Companion.LINK_ENDPOINT
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.core.util.UMFileUtil
 import com.ustadmobile.core.util.ext.*
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.lib.db.entities.*
 import io.ktor.http.HttpStatusCode
 import org.kodein.di.instance
@@ -26,7 +26,7 @@ import org.kodein.di.DI
 import org.kodein.di.direct
 import org.kodein.di.ktor.closestDI
 import kotlin.IllegalStateException
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.doubleEncryptWithPbkdf2V2
 import com.ustadmobile.core.domain.person.AddNewPersonUseCase
 import com.ustadmobile.core.viewmodel.parentalconsentmanagement.ParentalConsentManagementViewModel
@@ -66,7 +66,7 @@ fun Route.personAuthRegisterRoute() {
 
         post("register"){
             val di: DI by closestDI()
-            val db: UmAppDatabase by di.on(call).instance(tag = DoorTag.TAG_DB)
+            val db: UmAppDatabase by di.on(call).instance(tag = DatabaseTag.TAG_DB)
             val addNewPersonUseCase: AddNewPersonUseCase by di.on(call).instance()
 
             val registerRequest: RegisterRequest = call.receive()
@@ -116,20 +116,20 @@ fun Route.personAuthRegisterRoute() {
                 mParentJoinVal.ppjUid = db.personParentJoinDao().upsertAsync(mParentJoinVal)
 
                 val systemImpl: UstadMobileSystemImpl by closestDI().instance()
-                val appName = systemImpl.getString(MR.strings.app_name, mLangCode)
+                val appName = systemImpl.getString(Res.string.app_name, mLangCode)
                 val linkArgs : Map<String, String> = mapOf(UstadView.ARG_ENTITY_UID to
                         mParentJoinVal.ppjUid.toString())
                 val linkUrl = (UMFileUtil.joinPaths(registerRequest.learningSpaceUrl,
                     LINK_ENDPOINT_VIEWNAME_DIVIDER) + ParentalConsentManagementViewModel.DEST_NAME)
                     .appendQueryArgs(linkArgs.toQueryString())
 
-                val emailText = systemImpl.getString(MR.strings.parent_child_register_message,
+                val emailText = systemImpl.getString(Res.string.parent_child_register_message,
                         mLangCode)
                     .replace("%1\$s", mPerson.fullName())
                     .replace("%2\$s", appName)
                     .replace("%3\$s", linkUrl)
                 val subjectText = systemImpl.getString(
-                    MR.strings.parent_child_register_message_subject, mLangCode)
+                    Res.string.parent_child_register_message_subject, mLangCode)
                     .replace("%1\$s", appName)
 
                 val notificationSender: NotificationSender by closestDI().instance()
@@ -144,7 +144,7 @@ fun Route.personAuthRegisterRoute() {
 
         get("person") {
             val di: DI by closestDI()
-            val db: UmAppDatabase by di.on(call).instance(tag = DoorTag.TAG_DB)
+            val db: UmAppDatabase by di.on(call).instance(tag = DatabaseTag.TAG_DB)
             val personUid = call.request.queryParameters["personUid"]?.toLong() ?: 0
 
             val person = db.personDao().findByUid(personUid)
@@ -163,7 +163,7 @@ fun Route.personAuthRegisterRoute() {
             val pbkdf2Params: Pbkdf2Params by di.instance()
             val httpClient: HttpClient by di.instance()
 
-            val db: UmAppDatabase by di.on(call).instance(tag = DoorTag.TAG_DB)
+            val db: UmAppDatabase by di.on(call).instance(tag = DatabaseTag.TAG_DB)
             val password = call.request.queryParameters["password"]
                 ?: throw IllegalArgumentException("No password to hash")
 

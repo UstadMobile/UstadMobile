@@ -1,8 +1,8 @@
 package com.ustadmobile.core.account
 
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.SyncEntitiesReceivedEvent
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.SyncEntitiesReceivedEvent
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.PersonParentJoin
 import com.ustadmobile.lib.db.entities.UserSession
 import kotlinx.coroutines.GlobalScope
@@ -29,7 +29,7 @@ class EndSessionParentChildJoinSyncListener(
             consentRevokedChildPersonUidList.forEach { childPersonUid ->
                 repo.userSessionDao().endOtherSessions(childPersonUid, 0,
                     UserSession.STATUS_LOGGED_OUT, UserSession.REASON_CONSENT_REVOKED,
-                    systemTimeInMillis())
+                    getSystemTimeInMillis())
             }
         }
 

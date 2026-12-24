@@ -1,24 +1,24 @@
 package com.ustadmobile.core.viewmodel.discussionpost.detail
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.LoadingUiState
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.viewmodel.DetailViewModel
 import com.ustadmobile.core.viewmodel.HtmlEditViewModel
 import com.ustadmobile.core.viewmodel.ListPagingSourceFactory
 import com.ustadmobile.core.viewmodel.person.list.EmptyPagingSource
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.impl.appstate.Snack
 import com.ustadmobile.core.util.ext.whenSubscribed
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.DiscussionPostAndPosterNames
 import com.ustadmobile.lib.db.entities.*
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -136,8 +136,8 @@ class DiscussionPostDetailViewModel(
             currentValue = _replyText.value,
             resultKey = RESULT_KEY_REPLY_TEXT,
             extraArgs = mapOf(
-                HtmlEditViewModel.ARG_DONE_STR to systemImpl.getString(MR.strings.post),
-                HtmlEditViewModel.ARG_TITLE to systemImpl.getString(MR.strings.add_a_reply),
+                HtmlEditViewModel.ARG_DONE_STR to systemImpl.getString(Res.string.post),
+                HtmlEditViewModel.ARG_TITLE to systemImpl.getString(Res.string.add_a_reply),
             )
         )
     }
@@ -170,13 +170,13 @@ class DiscussionPostDetailViewModel(
             if(clazzAndBlockUids == null || clazzAndBlockUids.courseBlockUid == 0L ||
                 clazzAndBlockUids.clazzUid == 0L
             ) {
-                snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.error)))
+                snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.error)))
                 return
             }
 
             activeRepoWithFallback.withDoorTransactionAsync {
                 activeRepoWithFallback.discussionPostDao().insertAsync(DiscussionPost().apply {
-                    discussionPostStartDate = systemTimeInMillis()
+                    discussionPostStartDate = getSystemTimeInMillis()
                     discussionPostReplyToPostUid = entityUidArg
                     discussionPostMessage = replyText
                     discussionPostStartedPersonUid = activeUserPersonUid
@@ -198,9 +198,9 @@ class DiscussionPostDetailViewModel(
     fun onDeletePost(post: DiscussionPost) {
         viewModelScope.launch {
             activeRepoWithFallback.discussionPostDao().setDeletedAsync(
-                uid = post.discussionPostUid, deleted = true, updateTime = systemTimeInMillis()
+                uid = post.discussionPostUid, deleted = true, updateTime = getSystemTimeInMillis()
             )
-            snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.deleted)))
+            snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.deleted)))
         }
     }
 

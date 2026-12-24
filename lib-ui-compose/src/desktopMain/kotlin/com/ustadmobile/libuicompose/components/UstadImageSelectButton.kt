@@ -26,8 +26,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.darkrockstudios.libraries.mpfilepicker.FilePicker
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import io.kamel.core.Resource
 import io.kamel.image.KamelImage
 import io.kamel.image.asyncPainterResource
@@ -87,7 +87,7 @@ actual fun UstadImageSelectButton(
                         showFilePicker = true
                     },
                     headlineContent = {
-                        Text(stringResource(MR.strings.select_picture_from_files))
+                        Text(stringResource(Res.string.select_picture_from_files))
                     }
                 )
                 ListItem(
@@ -96,7 +96,7 @@ actual fun UstadImageSelectButton(
                         onImageUriChanged(null)
                     },
                     headlineContent = {
-                        Text(stringResource(MR.strings.remove_picture))
+                        Text(stringResource(Res.string.remove_picture))
                     }
                 )
             }
@@ -126,7 +126,7 @@ actual fun UstadImageSelectButton(
 
         val content: @Composable () -> Unit = {
             Icon(
-                Icons.Default.AddAPhoto, contentDescription = stringResource(MR.strings.add)
+                Icons.Default.AddAPhoto, contentDescription = stringResource(Res.string.add)
             )
         }
 

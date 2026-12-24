@@ -5,7 +5,7 @@ import com.ustadmobile.core.paging.ListPagingSource
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.viewmodel.discussionpost.detail.DiscussionPostDetailUiState2
 import com.ustadmobile.core.viewmodel.discussionpost.detail.DiscussionPostDetailViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.hooks.useDateFormatter
 import com.ustadmobile.hooks.useDoorRemoteMediator
 import com.ustadmobile.hooks.useEmptyFlow
@@ -117,7 +117,7 @@ val DiscussionPostDetailPreview = FC<Props> {
                             discussionPostReplyToPostUid = 0
                             discussionPostUid = 1
                             discussionPostMessage = "How can I get the best grade?"
-                            discussionPostStartDate = systemTimeInMillis()
+                            discussionPostStartDate = getSystemTimeInMillis()
                         },
                         firstNames = "M",
                         lastName = "Nasruddin",
@@ -129,7 +129,7 @@ val DiscussionPostDetailPreview = FC<Props> {
                             discussionPostStartedPersonUid = 1
                             discussionPostUid = 2
                             discussionPostMessage = "Use ChatGPT"
-                            discussionPostStartDate = systemTimeInMillis()
+                            discussionPostStartDate = getSystemTimeInMillis()
                         },
                         firstNames = "Cheaty",
                         lastName = "McCheatface",
@@ -141,7 +141,7 @@ val DiscussionPostDetailPreview = FC<Props> {
 
                             discussionPostUid = 3
                             discussionPostMessage = "Use BARD"
-                            discussionPostStartDate = systemTimeInMillis()
+                            discussionPostStartDate = getSystemTimeInMillis()
                         },
                         firstNames = "Chester",
                         lastName = "Cheetah",
@@ -152,7 +152,7 @@ val DiscussionPostDetailPreview = FC<Props> {
                             discussionPostReplyToPostUid = 42
                             discussionPostUid = 4
                             discussionPostMessage = "Ask Jeeves"
-                            discussionPostStartDate = systemTimeInMillis()
+                            discussionPostStartDate = getSystemTimeInMillis()
                         },
                         firstNames = "Uncle",
                         lastName = "Brandon",

@@ -6,7 +6,7 @@ import com.ustadmobile.core.util.ext.whenSubscribed
 import com.ustadmobile.core.viewmodel.ListPagingSourceFactory
 import com.ustadmobile.core.viewmodel.UstadListViewModel
 import com.ustadmobile.core.viewmodel.person.list.EmptyPagingSource
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.CourseBlockAndGradebookDisplayDetails
 import com.ustadmobile.lib.db.composites.StudentAndBlockStatuses
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
@@ -64,7 +64,7 @@ class ClazzGradebookViewModel(
                 searchText = "%",
                 filter = 0,
                 accountPersonUid = activeUserPersonUid,
-                currentTime = systemTimeInMillis(),
+                currentTime = getSystemTimeInMillis(),
             ),
             db = activeDb,
             clazzUid = clazzUid,

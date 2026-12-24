@@ -1,6 +1,6 @@
 package com.ustadmobile.view.discussionpost.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.discussionpost.edit.DiscussionPostEditUiState
@@ -42,7 +42,7 @@ val DiscussionPostEditComponent2 = FC<DiscussionPostEditProps> { props ->
             UstadTextField {
                 value = props.uiState.discussionPost?.discussionPostTitle ?: ""
                 id = "discussion_post_title"
-                label = ReactNode(strings[MR.strings.title])
+                label = ReactNode(strings[Res.string.title])
                 error = props.uiState.discussionPostTitleError != null
                 helperText = props.uiState.discussionPostTitleError?.let { ReactNode(it) }
                 disabled = !props.uiState.fieldsEnabled

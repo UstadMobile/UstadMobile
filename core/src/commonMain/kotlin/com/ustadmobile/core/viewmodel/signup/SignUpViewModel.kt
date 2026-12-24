@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.signup
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.domain.blob.savepicture.EnqueueSavePictureUseCase
 import com.ustadmobile.core.domain.credentials.CreatePasskeyUseCase
@@ -31,8 +31,8 @@ import com.ustadmobile.core.viewmodel.person.child.AddChildProfilesViewModel
 import com.ustadmobile.core.viewmodel.person.edit.PersonEditViewModel
 import com.ustadmobile.core.viewmodel.person.edit.PersonEditViewModel.Companion.ARG_REGISTRATION_MODE
 import com.ustadmobile.core.viewmodel.signup.OtherSignUpOptionSelectionViewModel.Companion.IS_PARENT
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.Person.Companion.GENDER_UNSET
 import com.ustadmobile.lib.db.entities.PersonPicture
@@ -131,7 +131,7 @@ class SignUpViewModel(
 
     init {
         loadingState = LoadingUiState.INDETERMINATE
-        val title = systemImpl.getString(MR.strings.create_account)
+        val title = systemImpl.getString(Res.string.create_account)
         _appUiState.update {
             AppUiState(
                 title = title,
@@ -356,7 +356,7 @@ class SignUpViewModel(
 
         val savePerson = _uiState.value.person ?: return
 
-        val requiredFieldMessage = systemImpl.getString(MR.strings.field_required_prompt)
+        val requiredFieldMessage = systemImpl.getString(Res.string.field_required_prompt)
 
         _uiState.update { prev ->
             prev.copy(
@@ -407,7 +407,7 @@ class SignUpViewModel(
                                 val personPictureVal = _uiState.value.personPicture
                                 if (personPictureVal != null) {
                                     personPictureVal.personPictureUid = savePerson.personUid
-                                    personPictureVal.personPictureLct = systemTimeInMillis()
+                                    personPictureVal.personPictureLct = getSystemTimeInMillis()
                                     val personPictureUriVal = personPictureVal.personPictureUri
 
                                     enqueueSavePictureUseCase(
@@ -464,7 +464,7 @@ class SignUpViewModel(
             } catch (e: Exception) {
                 Napier.d { "exception ${e.message}" }
                 snackDispatcher.showSnackBar(
-                    Snack(systemImpl.getString(MR.strings.error) + ":" + e.message)
+                    Snack(systemImpl.getString(Res.string.error) + ":" + e.message)
                 )
                 return@launch
             } finally {
@@ -514,7 +514,7 @@ class SignUpViewModel(
 
         val savePerson = _uiState.value.person ?: return
 
-        val requiredFieldMessage = systemImpl.getString(MR.strings.field_required_prompt)
+        val requiredFieldMessage = systemImpl.getString(Res.string.field_required_prompt)
 
         _uiState.update { prev ->
             prev.copy(

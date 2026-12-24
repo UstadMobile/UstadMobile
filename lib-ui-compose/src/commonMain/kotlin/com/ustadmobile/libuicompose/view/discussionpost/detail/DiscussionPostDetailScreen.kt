@@ -12,7 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.discussionpost.detail.DiscussionPostDetailUiState2
 import com.ustadmobile.core.viewmodel.discussionpost.detail.DiscussionPostDetailViewModel
 import com.ustadmobile.lib.db.entities.DiscussionPost
@@ -28,7 +28,7 @@ import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
 import com.ustadmobile.libuicompose.util.rememberDateFormat
 import com.ustadmobile.libuicompose.util.rememberEmptyFlow
 import com.ustadmobile.libuicompose.util.rememberTimeFormatter
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.datetime.TimeZone
@@ -96,7 +96,7 @@ fun DiscussionPostDetailScreen(
                     ListItem(
                         headlineContent = {
                             UstadClickableTextField(
-                                value = stringResource(MR.strings.add_a_reply) + "…",
+                                value = stringResource(Res.string.add_a_reply) + "…",
                                 onValueChange = { },
                                 onClick = onClickAddReply,
                                 clickableTestTag = "add_a_reply",
@@ -117,7 +117,7 @@ fun DiscussionPostDetailScreen(
                         onHtmlChange = onChangeReplyText,
                         onClickToEditInNewScreen =  { },
                         editInNewScreen = false,
-                        placeholderText = stringResource(MR.strings.add_a_reply),
+                        placeholderText = stringResource(Res.string.add_a_reply),
                         modifier = Modifier.defaultItemPadding()
                             .fillMaxWidth()
                             .testTag("reply_text")
@@ -129,7 +129,7 @@ fun DiscussionPostDetailScreen(
                             .defaultItemPadding()
                             .testTag("post_reply_button"),
                     ) {
-                        Text(stringResource(MR.strings.post))
+                        Text(stringResource(Res.string.post))
                     }
 
                 }

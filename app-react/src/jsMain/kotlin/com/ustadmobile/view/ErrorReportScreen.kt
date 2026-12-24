@@ -1,6 +1,6 @@
 package com.ustadmobile.view
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.locale.StringProvider
 import com.ustadmobile.core.viewmodel.ErrorReportUiState
@@ -44,7 +44,7 @@ val ErrorReportComponent2 = FC<ErrorReportProps> { props ->
             }
 
             Typography {
-                + strings[MR.strings.sorry_something_went_wrong]
+                + strings[Res.string.sorry_something_went_wrong]
                 variant = TypographyVariant.body2
             }
 
@@ -52,7 +52,7 @@ val ErrorReportComponent2 = FC<ErrorReportProps> { props ->
                 onClick = { props.onTakeMeHomeClick }
                 variant = ButtonVariant.contained
 
-                + strings[MR.strings.take_me_home]
+                + strings[Res.string.take_me_home]
             }
 
             Divider { orientation = Orientation.horizontal }
@@ -74,7 +74,7 @@ val ErrorReportComponent2 = FC<ErrorReportProps> { props ->
                     }
 
                     Typography {
-                        + strings[MR.strings.incident_id]
+                        + strings[Res.string.incident_id]
                         variant = TypographyVariant.body2
                     }
                 }
@@ -83,7 +83,7 @@ val ErrorReportComponent2 = FC<ErrorReportProps> { props ->
                     direction = responsive(StackDirection.row)
 
                     IconButton{
-                        ariaLabel = strings[MR.strings.copy_code]
+                        ariaLabel = strings[Res.string.copy_code]
                         onClick = {
                             props.onCopyIconClick()
                         }
@@ -92,7 +92,7 @@ val ErrorReportComponent2 = FC<ErrorReportProps> { props ->
                     }
 
                     IconButton{
-                        ariaLabel = strings[MR.strings.share]
+                        ariaLabel = strings[Res.string.share]
                         onClick = {
                             props.onShareIconClick()
                         }
@@ -110,7 +110,7 @@ val ErrorReportComponent2 = FC<ErrorReportProps> { props ->
 
 
                 Typography {
-                    + strings[MR.strings.error_code].replace("%1\$s",
+                    + strings[Res.string.error_code].replace("%1\$s",
                         props.uiState.errorReport?.errorCode.toString())
                     variant = TypographyVariant.body1
                 }

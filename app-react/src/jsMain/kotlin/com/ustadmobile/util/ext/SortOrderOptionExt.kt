@@ -1,6 +1,6 @@
 package com.ustadmobile.util.ext
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.locale.StringProviderJs
 import com.ustadmobile.core.util.SortOrderOption
 
@@ -11,9 +11,9 @@ fun SortOrderOption.description(
         append(strings[fieldMessageId])
         order?.also { orderVal ->
             val orderLabel = if(orderVal) {
-                strings[MR.strings.ascending]
+                strings[Res.string.ascending]
             }else {
-                strings[MR.strings.descending]
+                strings[Res.string.descending]
             }
             append(" ($orderLabel)")
         }

@@ -1,6 +1,6 @@
 package com.ustadmobile.view.contententry.subtitleedit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.contentformats.media.SubtitleTrack
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
@@ -33,9 +33,9 @@ val SubtitleEditComponent = FC<SubtitleEditProps> { props ->
 
             TextField {
                 id = "subtitle_title"
-                label = ReactNode(strings[MR.strings.title])
+                label = ReactNode(strings[Res.string.title])
                 value = props.uiState.entity?.title ?: ""
-                helperText = ReactNode(props.uiState.titleError ?: strings[MR.strings.required])
+                helperText = ReactNode(props.uiState.titleError ?: strings[Res.string.required])
                 disabled = !props.uiState.fieldsEnabled
                 error = props.uiState.titleError != null
                 onTextChange = {
@@ -47,7 +47,7 @@ val SubtitleEditComponent = FC<SubtitleEditProps> { props ->
 
             TextField {
                 id = "langcode"
-                label = ReactNode(strings[MR.strings.language])
+                label = ReactNode(strings[Res.string.language])
                 value = props.uiState.entity?.langCode ?: ""
                 disabled = !props.uiState.fieldsEnabled
                 onTextChange = {

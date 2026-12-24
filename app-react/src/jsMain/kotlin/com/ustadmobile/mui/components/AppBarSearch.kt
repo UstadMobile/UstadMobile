@@ -13,7 +13,7 @@ import react.dom.html.ReactHTML.div
 import web.html.HTMLInputElement
 import react.*
 import web.cssom.rgb
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 
 external interface AppBarSearchProps: Props {
     var searchText: String
@@ -66,7 +66,7 @@ val AppBarSearch = FC<AppBarSearchProps> {props ->
 
 
         InputBase {
-            placeholder = strings[MR.strings.search] + "…"
+            placeholder = strings[Res.string.search] + "…"
             value = props.searchText
             onFocus = {
                 searchWidth = 34

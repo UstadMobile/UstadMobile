@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazzassignment.submitterdetail
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.lib.db.entities.CourseAssignmentMark
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
@@ -8,7 +8,7 @@ import com.ustadmobile.mui.components.ThemeContext
 import com.ustadmobile.mui.components.UstadNumberTextField
 import com.ustadmobile.mui.components.UstadTextField
 import com.ustadmobile.util.ext.onTextChange
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import web.cssom.Display
 import web.cssom.JustifyContent
 import web.cssom.pct
@@ -62,7 +62,7 @@ val CourseAssignmentMarkEdit = FC<CourseAssignmentMarkEditProps> { props ->
 
         UstadTextField {
             id = "marker_comment"
-            label = ReactNode(strings[MR.strings.mark_comment])
+            label = ReactNode(strings[Res.string.mark_comment])
             value = props.draftMark.camMarkerComment ?: ""
             disabled = !props.markFieldsEnabled
             onTextChange = {
@@ -87,7 +87,7 @@ val CourseAssignmentMarkEdit = FC<CourseAssignmentMarkEditProps> { props ->
                 }
                 numValue = props.draftMark.camMark
                 numValueIfBlank = (-1).toFloat()
-                label = ReactNode(strings[MR.strings.mark])
+                label = ReactNode(strings[Res.string.mark])
                 onChange = {
                     props.onChangeDraftMark(props.draftMark.shallowCopy {
                         camMark = it
@@ -100,7 +100,7 @@ val CourseAssignmentMarkEdit = FC<CourseAssignmentMarkEditProps> { props ->
                 asDynamic().InputProps = jso<InputBaseProps> {
                     endAdornment = InputAdornment.create {
                         position = InputAdornmentPosition.end
-                        + "/${props.maxPoints} ${strings[MR.strings.points]}"
+                        + "/${props.maxPoints} ${strings[Res.string.points]}"
                     }
                 }
                 fullWidth = true

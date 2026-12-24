@@ -1,12 +1,12 @@
 package com.ustadmobile.core.domain.compress.audio
 
+import com.ustadmobile.core.io.ext.parseKmpUriStringToFile
+
 import android.content.Context
 import android.media.MediaCodecList
 import androidx.core.net.toUri
 import androidx.test.core.app.ApplicationProvider
 import com.ustadmobile.core.uri.UriHelperAndroid
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toFile
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert
 import org.junit.Assert.assertTrue
@@ -51,7 +51,7 @@ class CompressAudioUseCaseAndroidTest {
 
         Assert.assertNotNull(result)
 
-        val resultFile = DoorUri.parse(result!!.uri).toFile()
+        val resultFile = result!!.uri.parseKmpUriStringToFile()
         assertTrue(resultFile.exists())
         assertTrue(resultFile.length() > 0)
         println("result for is ${resultFile.length()}")

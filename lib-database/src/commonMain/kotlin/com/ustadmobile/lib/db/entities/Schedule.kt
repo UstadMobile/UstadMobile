@@ -2,25 +2,10 @@ package com.ustadmobile.lib.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import kotlinx.serialization.Serializable
 
 @Entity
 @Serializable
-@ReplicateEntity(
-    tableId = Schedule.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW
-)
-@Triggers(arrayOf(
- Trigger(
-     name = "schedule_remote_insert",
-     order = Trigger.Order.INSTEAD_OF,
-     on = Trigger.On.RECEIVEVIEW,
-     events = [Trigger.Event.INSERT],
-     conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-     sqlStatements = [TRIGGER_UPSERT],
- )
-))
 class Schedule {
 
     @PrimaryKey(autoGenerate = true)
@@ -63,17 +48,12 @@ class Schedule {
     //What clazz is this Schedule for
     var scheduleClazzUid: Long = 0
 
-    @MasterChangeSeqNum
     var scheduleMasterChangeSeqNum: Long = 0
 
-    @LocalChangeSeqNum
     var scheduleLocalChangeSeqNum: Long = 0
 
-    @LastChangedBy
     var scheduleLastChangedBy: Int = 0
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var scheduleLastChangedTime: Long = 0
 
     //active or removed

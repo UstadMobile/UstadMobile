@@ -14,12 +14,12 @@ import com.ustadmobile.core.util.ext.capitalizeFirstLetter
 import com.ustadmobile.core.viewmodel.clazzassignment.detail.submissionstab.ClazzAssignmentDetailSubmissionsTabUiState
 import com.ustadmobile.core.viewmodel.clazzassignment.detail.submissionstab.ClazzAssignmentDetailSubmissionsTabViewModel
 import com.ustadmobile.lib.db.entities.AssignmentSubmitterSummary
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.libuicompose.components.UstadListSortHeader
 import com.ustadmobile.libuicompose.components.UstadListSpacerItem
 import com.ustadmobile.libuicompose.util.compose.courseTerminologyEntryResource
 import com.ustadmobile.libuicompose.util.compose.rememberCourseTerminologyEntries
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import com.ustadmobile.libuicompose.components.ustadPagedItems
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.util.SortOrderOption
@@ -62,11 +62,11 @@ fun ClazzAssignmentDetailSubmissionsTabScreen(
         courseTerminology = uiState.courseTerminology
     )
     val submittersLabel: String = if(uiState.progressSummary?.isGroupAssignment == true) {
-        stringResource(MR.strings.groups)
+        stringResource(Res.string.groups)
     }else {
         courseTerminologyEntryResource(
             terminologyEntries = courseTerminologyEntries,
-            stringResource = MR.strings.students
+            stringResource = Res.string.students
         )
     }
 
@@ -87,13 +87,13 @@ fun ClazzAssignmentDetailSubmissionsTabScreen(
 
                 ClazzAssignmentSummaryColumn(
                     number = uiState.progressSummary?.submittedStudents ?: 0,
-                    label = stringResource(MR.strings.submitted_key).capitalizeFirstLetter(),
+                    label = stringResource(Res.string.submitted_key).capitalizeFirstLetter(),
                     addDividerToEnd = true,
                 )
 
                 ClazzAssignmentSummaryColumn(
                     number = uiState.progressSummary?.markedStudents ?: 0,
-                    label = stringResource(MR.strings.marked_key).capitalizeFirstLetter(),
+                    label = stringResource(Res.string.marked_key).capitalizeFirstLetter(),
                 )
             }
         }

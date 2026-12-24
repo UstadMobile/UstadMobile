@@ -22,8 +22,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.viewmodel.settings.SettingsUiState
 import com.ustadmobile.libuicompose.components.UstadDetailField2
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.util.UMFileUtil
 import com.ustadmobile.core.viewmodel.settings.SettingsViewModel
 import com.ustadmobile.libuicompose.components.UstadDetailHeader
@@ -93,7 +93,7 @@ fun SettingsScreen(
                     supportingContent = {
                         Text(
                             stringResource(
-                                MR.strings.space_available,
+                                Res.string.space_available,
                                 UMFileUtil.formatFileSize(option.availableSpace)
                             )
                         )
@@ -130,7 +130,7 @@ fun SettingsScreen(
             modifier = Modifier.clickable { onClickAppLanguage() },
             icon= Icons.Default.Language,
             valueText = uiState.currentLanguage,
-            labelText = stringResource(MR.strings.app_language),
+            labelText = stringResource(Res.string.app_language),
         )
 
         if(uiState.storageOptionsVisible) {
@@ -138,7 +138,7 @@ fun SettingsScreen(
                 modifier = Modifier.clickable {
                     onClickOfflineStorageOptionsDialog()
                 },
-                labelText = stringResource(MR.strings.offline_items_storage),
+                labelText = stringResource(Res.string.offline_items_storage),
                 valueText = uiState.selectedOfflineStorageOption?.label?.let {
                     stringResource(it)
                 } ?: "",
@@ -147,16 +147,16 @@ fun SettingsScreen(
         }
 
         UstadDetailField2(
-            valueText = stringResource(MR.strings.deleted_items),
-            labelText = stringResource(MR.strings.delete_or_restore_items),
+            valueText = stringResource(Res.string.deleted_items),
+            labelText = stringResource(Res.string.delete_or_restore_items),
             icon = Icons.Default.Delete,
             modifier = Modifier.clickable { onClickDeletedItems() }
         )
 
         if (uiState.holidayCalendarVisible){
             UstadDetailField2(
-                valueText = stringResource(MR.strings.holiday_calendars),
-                labelText = stringResource(MR.strings.holiday_calendars_desc),
+                valueText = stringResource(Res.string.holiday_calendars),
+                labelText = stringResource(Res.string.holiday_calendars_desc),
                 modifier = Modifier.clickable { onClickGoToHolidayCalendarList() },
             )
         }
@@ -166,8 +166,8 @@ fun SettingsScreen(
         if (uiState.workspaceSettingsVisible){
             UstadDetailField2(
                 icon = Icons.Default.Workspaces,
-                valueText = stringResource(MR.strings.site),
-                labelText = stringResource(MR.strings.manage_site_settings),
+                valueText = stringResource(Res.string.site),
+                labelText = stringResource(Res.string.manage_site_settings),
                 modifier = Modifier.clickable { onClickWorkspace() },
             )
         }
@@ -176,14 +176,14 @@ fun SettingsScreen(
         if (uiState.reasonLeavingVisible){
             UstadDetailField2(
                 icon = Icons.AutoMirrored.Filled.Logout,
-                valueText = stringResource(MR.strings.leaving_reason),
-                labelText = stringResource(MR.strings.leaving_reason_manage),
+                valueText = stringResource(Res.string.leaving_reason),
+                labelText = stringResource(Res.string.leaving_reason_manage),
                 modifier = Modifier.clickable { onClickLeavingReason() },
             )
         }
 
         if(uiState.advancedSectionVisible) {
-            UstadDetailHeader { Text(stringResource(MR.strings.advanced)) }
+            UstadDetailHeader { Text(stringResource(Res.string.advanced)) }
 
             if(uiState.htmlContentDisplayEngineVisible) {
                 UstadDetailField2(
@@ -191,7 +191,7 @@ fun SettingsScreen(
                     icon = Icons.Default.DisplaySettings,
                     valueText = uiState.currentHtmlContentDisplayOption?.stringResource
                         ?.let { stringResource(it) } ?: "",
-                    labelText = stringResource(MR.strings.html5_content_display_engine),
+                    labelText = stringResource(Res.string.html5_content_display_engine),
                 )
             }
         }
@@ -211,7 +211,7 @@ fun SettingsScreen(
         ListItem(
             modifier = Modifier.testTag("settings_version").clickable { onClickVersion() },
             headlineContent = { Text(uiState.version) },
-            supportingContent = { Text(stringResource(MR.strings.version)) }
+            supportingContent = { Text(stringResource(Res.string.version)) }
         )
     }
 }

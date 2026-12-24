@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazz.inviteviacontact
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.clazz.inviteviacontact.InviteViaContactChip
@@ -49,7 +49,7 @@ private val ClazzInviteViaContactComponent2 = FC<ClazzInviteViaContactProps> { p
         maxWidth = "lg"
 
         Typography {
-            +strings[MR.strings.add_username_email_phone]
+            +strings[Res.string.add_username_email_phone]
         }
 
         Autocomplete {

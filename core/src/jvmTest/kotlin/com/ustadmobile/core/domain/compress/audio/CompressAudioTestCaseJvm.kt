@@ -1,10 +1,10 @@
 package com.ustadmobile.core.domain.compress.audio
 
+import com.ustadmobile.core.io.ext.parseKmpUriStringToFile
+
 import com.ustadmobile.core.domain.extractmediametadata.mediainfo.ExecuteMediaInfoUseCase
 import com.ustadmobile.core.test.assertSameMediaDuration
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toDoorUri
-import com.ustadmobile.door.ext.toFile
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.lib.util.SysPathUtil
 import com.ustadmobile.util.test.ext.newFileFromResource
 import com.ustadmobile.util.test.initNapierLog
@@ -62,10 +62,10 @@ class CompressAudioTestCaseJvm {
 
         runBlocking {
             val result = compressor.invoke(
-                fromUri = audioFile.toDoorUri().toString()
+                fromUri = audioFile.toUriString()
             )
             assertNotNull(result)
-            val resultFile = DoorUri.parse(result.uri).toFile()
+            val resultFile = result.uri.parseKmpUriStringToFile()
             assertSameMediaDuration(executeMediaInfoUseCase, audioFile, resultFile)
             assertTrue(resultFile.length() < audioFile.length())
         }
@@ -89,10 +89,10 @@ class CompressAudioTestCaseJvm {
 
         runBlocking {
             val result = compressor.invoke(
-                fromUri = mp3File.toDoorUri().toString()
+                fromUri = mp3File.toUriString()
             )
             assertNotNull(result)
-            val resultFile = DoorUri.parse(result.uri).toFile()
+            val resultFile = result.uri.parseKmpUriStringToFile()
             assertSameMediaDuration(executeMediaInfoUseCase, mp3File, resultFile)
             assertTrue(resultFile.length() < mp3File.length())
         }
@@ -115,10 +115,10 @@ class CompressAudioTestCaseJvm {
 
         runBlocking {
             val result = compressor.invoke(
-                fromUri = wavFile.toDoorUri().toString()
+                fromUri = wavFile.toUriString()
             )
             assertNotNull(result)
-            val resultFile = DoorUri.parse(result.uri).toFile()
+            val resultFile = result.uri.parseKmpUriStringToFile()
             assertSameMediaDuration(executeMediaInfoUseCase, wavFile, resultFile)
             assertTrue(resultFile.length() < wavFile.length())
         }

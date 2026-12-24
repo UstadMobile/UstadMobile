@@ -6,7 +6,7 @@ import com.ustadmobile.core.viewmodel.person.child.AddChildProfilesUiState
 import com.ustadmobile.core.viewmodel.person.child.AddChildProfilesViewModel
 import mui.material.*
 import react.*
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.hooks.useMuiAppState
 import com.ustadmobile.lib.db.entities.Person
@@ -49,7 +49,7 @@ val AddChildProfilesScreen = FC<Props> {
             sx {
                 margin = 16.px
             }
-            +useStringProvider()[MR.strings.which_profile_do_you_want_to_start]
+            +useStringProvider()[Res.string.which_profile_do_you_want_to_start]
         }
         List {
             uiState.personAndChildrenList.forEach { profile ->
@@ -103,7 +103,7 @@ val AddChildProfilesComponent2 = FC<AddChildProfilesProps> { props ->
                     }
 
                     ListItemText {
-                        primary = ReactNode(strings[MR.strings.child_profile])
+                        primary = ReactNode(strings[Res.string.child_profile])
 
                     }
                 }

@@ -1,6 +1,6 @@
 package com.ustadmobile.view.coursegroupset.detail
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.appstate.AppUiState
@@ -61,7 +61,7 @@ val CourseGroupSetDetailComponent = FC<CourseGroupSetDetailProps> { props ->
                                 paddingLeft = 16.px
                             }
 
-                            + "${strings[MR.strings.group]} $groupNum"
+                            + "${strings[Res.string.group]} $groupNum"
                             variant = TypographyVariant.body1
                         }
                     }

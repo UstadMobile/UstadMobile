@@ -4,15 +4,13 @@ import androidx.room.Insert
 import androidx.room.Query
 import com.ustadmobile.core.db.dao.TransferJobDaoCommon.SELECT_CONTENT_ENTRY_VERSION_UIDS_FOR_CONTENT_ENTRY_UID_SQL
 import com.ustadmobile.core.db.dao.TransferJobDaoCommon.SELECT_TRANSFER_JOB_TOTALS_SQL
-import com.ustadmobile.door.annotation.DoorDao
 import com.ustadmobile.lib.db.composites.TransferJobAndTotals
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus
 import com.ustadmobile.lib.db.entities.ContentEntryVersion
 import com.ustadmobile.lib.db.entities.TransferJob
 import kotlinx.coroutines.flow.Flow
 
-@DoorDao
-expect abstract class TransferJobDao {
+abstract class TransferJobDao {
 
     @Insert
     abstract suspend fun insert(job: TransferJob): Long

@@ -1,6 +1,6 @@
 package com.ustadmobile.lib.rest.domain.learningspace.update
 
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.rest.domain.learningspace.LearningSpaceServerRepo
 import com.ustadmobile.centralappconfigdb.model.LearningSpaceConfig
 import com.ustadmobile.centralappconfigdb.model.LearningSpaceConfigAndInfo
@@ -36,7 +36,7 @@ class UpdateLearningSpaceUseCase(
                     url = request.url,
                     name = request.title,
                     description = request.title,
-                    lastModified = systemTimeInMillis(),
+                    lastModified = getSystemTimeInMillis(),
                 )
             )
         )

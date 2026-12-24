@@ -37,14 +37,14 @@ import com.ustadmobile.core.viewmodel.clazzlog.editattendance.ClazzLogEditAttend
 import com.ustadmobile.lib.db.composites.PersonAndClazzLogAttendanceRecord
 import com.ustadmobile.lib.db.entities.ClazzLog
 import com.ustadmobile.lib.db.entities.ClazzLogAttendanceRecord
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import com.ustadmobile.libuicompose.components.ClazzLogEditAttendanceToggleGroup
 import com.ustadmobile.libuicompose.components.UstadLazyColumn
 import com.ustadmobile.libuicompose.components.UstadPersonAvatar
 import com.ustadmobile.libuicompose.util.rememberFormattedDateTime
 import com.ustadmobile.libuicompose.view.clazzlog.ATTENDANCE_STATUS_MAP
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.launch
 
 @Composable
@@ -87,7 +87,7 @@ fun ClazzLogEditAttendanceScreen(
                     modifier = Modifier.clickable {
                         onClickMarkAll(ClazzLogAttendanceRecord.STATUS_ATTENDED)
                     },
-                    headlineContent = { Text(stringResource(MR.strings.mark_all_present)) },
+                    headlineContent = { Text(stringResource(Res.string.mark_all_present)) },
                     leadingContent = {
                         Icon(
                             modifier = Modifier.size(40.dp).padding(8.dp),
@@ -103,7 +103,7 @@ fun ClazzLogEditAttendanceScreen(
                     modifier = Modifier.clickable {
                         onClickMarkAll(ClazzLogAttendanceRecord.STATUS_ABSENT)
                     },
-                    headlineContent = { Text(stringResource(MR.strings.mark_all_absent)) },
+                    headlineContent = { Text(stringResource(Res.string.mark_all_absent)) },
                     leadingContent = {
                         Icon(
                             modifier = Modifier.size(40.dp).padding(8.dp),
@@ -175,7 +175,7 @@ private fun PagerView(
         ) {
             Icon(
                 Icons.Default.ArrowBack,
-                contentDescription = stringResource(MR.strings.previous),
+                contentDescription = stringResource(Res.string.previous),
             )
         }
 
@@ -206,7 +206,7 @@ private fun PagerView(
         ) {
             Icon(
                 Icons.Default.ArrowForward,
-                contentDescription = stringResource(MR.strings.next),
+                contentDescription = stringResource(Res.string.next),
             )
         }
     }

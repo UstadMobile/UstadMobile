@@ -1,12 +1,6 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 
 buildscript {
-    ext.version_kotlin = '1.9.23'
-    ext.version_shadow = "8.1.1"
-    ext.atomicfu_version = '0.23.2'
-    ext.version_ktor = "2.3.9"
-    ext.version_moko_resources = "0.23.0"
-
     repositories {
         google()
         mavenCentral()
@@ -21,21 +15,20 @@ buildscript {
 }
 
 plugins {
-    id 'com.android.application' version '8.11.0' apply false
-    id 'com.android.library' version '8.11.0' apply false
-    id 'org.jetbrains.kotlin.android' version "$version_kotlin" apply false
-    id 'org.jetbrains.kotlin.plugin.serialization' version "$version_kotlin" apply false
-    id 'org.jetbrains.kotlin.plugin.atomicfu' version "$version_kotlin" apply false
-    id 'dev.icerock.mobile.multiplatform-resources' version "$version_moko_resources" apply false
-    id "com.github.ben-manes.versions" version "0.49.0"
-    id 'org.jetbrains.kotlin.jvm' version "$version_kotlin" apply false
-    alias(libs.plugins.jetbrains.compose) apply false
-    id 'com.github.gmazzo.buildconfig' version '5.3.5' apply false
-    id 'com.android.test' version '8.11.0' apply false
-    // Version of Android.baselineprofile as per
-    // https://mvnrepository.com/artifact/androidx.baselineprofile/androidx.baselineprofile.gradle.plugin
-    id 'androidx.baselineprofile' version '1.3.3' apply false
-    id 'base'
+    alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.android.library) apply false
+    alias(libs.plugins.android.test) apply false
+    alias(libs.plugins.kotlin.android) apply false
+    alias(libs.plugins.serialization) apply false
+    alias(libs.plugins.atomicfu) apply false
+    alias(libs.plugins.jetbrains.kotlin.jvm) apply false
+    alias(libs.plugins.gradle.versions)
+    alias(libs.plugins.composeMultiplatform) apply false
+    alias(libs.plugins.composeCompiler) apply false
+    alias(libs.plugins.buildconfig) apply false
+    alias(libs.plugins.baselineprofile) apply false
+    alias(libs.plugins.base)
+    alias(libs.plugins.android.kotlin.multiplatform.library) apply false
 }
 
 
@@ -47,7 +40,7 @@ allprojects {
         mavenLocal()
 
         //Primary Maven repository for artifacts built on UstadMobile Jenkins
-        // Includes Door and Jetpack Media3 AV1 decoder
+        // Includes Jetpack Media3 AV1 decoder
         maven {
             url "https://devserver3.ustadmobile.com/maven2"
         }
@@ -100,20 +93,15 @@ ext {
     ustadVersionCode = 363
 
 
-    version_gradle_buildconfig_plugin = "1.1.7"
-    version_ksp = "1.0.19"
     version_kotlin_jvmTarget = "17"
     //We need to use an exclude on this dependency, so cannot use only the TOML
     version_jcabi_manifests = "2.1.0"
 
 
     version_android_buildtools = "30.0.2"
-    version_android_compile_sdk = 35
-    version_android_target_sdk = 35
-    version_android_min_sdk = 21
+
 
     /*Kotlin react web app*/
-    kotlinWrappersVersion = "1.0.0-pre.721"
 
     version_npm_mement_io = "^2.14.0"
 
@@ -122,7 +110,6 @@ ext {
 
     version_npm_timezones = "^1.6.1"
 
-    version_npm_emotion = "11.10.5"
     version_npm_date_fns = "2.29.1"
     version_npm_mime_matcher = "^1.0.5"
     version_npm_react_quill = "2.0.0"
@@ -134,12 +121,9 @@ ext {
     version_npm_libphonenumber_js = "^1.10.47"
     version_npm_linkify = "^4.1.3"
     version_npm_dompurify = "^3.0.11"
-    version_pdfview_android = "1.1.0"
-    version_pdfview_android = "1.1.0"
 
     version_npm_uuid = "^9.0.1"
     version_compressorjs = "^1.2.1"
-    version_npm_xxhash = "^0.2.2"
     version_npm_cuint = "^0.2.2"
 }
 
@@ -194,18 +178,6 @@ if(System.getenv("ACRA_BASIC_PASS") != null) {
     ext.buildConfigProperties["android.acra.auth"] = System.getenv("ACRA_BASIC_PASS")
 }
 
-if(System.getenv("DOORDB_POSTGRES_URL") != null) {
-    ext.buildConfigProperties["doordb_postgres_url"] = System.getenv("DOORDB_POSTGRES_URL")
-}
-
-if(System.getenv("DOORDB_POSTGRES_USER") != null) {
-    ext.buildConfigProperties["doordb_postgres_user"] = System.getenv("DOORDB_POSTGRES_USER")
-}
-
-if(System.getenv("DOORDB_POSTGRES_PASSWORD") != null) {
-    ext.buildConfigProperties["doordb_postgres_password"] = System.getenv("DOORDB_POSTGRES_PASSWORD")
-}
-
 //Find stable updates only as per https://github.com/ben-manes/gradle-versions-plugin
 def isNonStable = { String version ->
     def hasPreReleaseKeywords = ["BETA", "ALPHA", "RC"].any { it -> version.toUpperCase().contains(it)}
@@ -226,4 +198,3 @@ clean {
             "test-end-to-end/webapp-cypress/results",
             "test-end-to-end/webapp-cypress/logs")
 }
-

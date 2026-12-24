@@ -1,8 +1,8 @@
 package com.ustadmobile.core.domain.compress.pdf
 
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toDoorUri
-import com.ustadmobile.door.ext.toFile
+import com.ustadmobile.core.io.ext.parseKmpUriStringToFile
+
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.lib.util.SysPathUtil
 import com.ustadmobile.util.test.ext.newFileFromResource
 import com.ustadmobile.util.test.initNapierLog
@@ -45,11 +45,11 @@ class CompressPdfUseCaseJvmTest {
         val useCase = CompressPdfUseCaseJvm(gsPath = gsPath!!, workDir = tempDir)
         runBlocking {
             val result = useCase(
-                pdfFile.toDoorUri().toString(),
+                pdfFile.toUriString(),
             )
 
             assertNotNull(result)
-            val compressedFile = DoorUri.parse(result.uri).toFile()
+            val compressedFile = result.uri.parseKmpUriStringToFile()
             assertTrue(compressedFile.exists())
 
             val originalPdfDoc: PDDocument = Loader.loadPDF(pdfFile)

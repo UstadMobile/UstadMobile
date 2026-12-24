@@ -10,14 +10,15 @@ import java.util.Properties
 //running within the IDE
 
 plugins {
-    kotlin("jvm")
-    alias(libs.plugins.jetbrains.compose)
+    alias(libs.plugins.jetbrains.kotlin.jvm)
+    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.composeCompiler)
     alias(libs.plugins.conveyor)
     alias(libs.plugins.license)
 }
 
 kotlin {
-    jvmToolchain(17)
+    jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
 }
 
 java.sourceCompatibility = JavaVersion.VERSION_17
@@ -95,7 +96,7 @@ dependencies {
     implementation(project(":core"))
     implementation(project(":lib-ui-compose"))
     implementation(project(":lib-util"))
-    implementation(project(":lib-cache"))
+    implementation(libs.openeel.thriftyhttp.cache)
     implementation(project(":lib-centralappconfigdb-sqldelight"))
     implementation(project(":lib-centralappconfigdb-common"))
     implementation(compose.material3)
@@ -106,8 +107,6 @@ dependencies {
     implementation(libs.napier)
     implementation(libs.javaffmpeg)
 
-    implementation(libs.moko.resources)
-    implementation(libs.moko.resources.compose)
     implementation(libs.precompose)
     implementation(libs.precompose.viewmodel)
     implementation(libs.libphonenumber.google)
@@ -141,9 +140,11 @@ dependencies {
 }
 
 //As per https://conveyor.hydraulic.dev/13.0/tutorial/tortoise/2-gradle/#adapting-a-compose-desktop-app
-configurations.all {
-    attributes {
-        attribute(Attribute.of("ui", String::class.java), "awt")
+configurations.configureEach {
+    if (isCanBeResolved || isCanBeConsumed) {
+        attributes {
+            attribute(Attribute.of("ui", String::class.java), "awt")
+        }
     }
 }
 
@@ -208,4 +209,3 @@ compose.desktop {
 licenseReport {
     generateHtmlReport = true
 }
-

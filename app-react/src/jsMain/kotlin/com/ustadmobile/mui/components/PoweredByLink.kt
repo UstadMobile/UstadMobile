@@ -1,6 +1,6 @@
 package com.ustadmobile.mui.components
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import mui.material.Link
 import mui.material.styles.TypographyVariant
@@ -21,6 +21,6 @@ val UstadPoweredByLink = FC<Props> {
         variant = TypographyVariant.caption
         target = WindowTarget._blank
 
-        + strings[MR.strings.powered_by]
+        + strings[Res.string.powered_by]
     }
 }

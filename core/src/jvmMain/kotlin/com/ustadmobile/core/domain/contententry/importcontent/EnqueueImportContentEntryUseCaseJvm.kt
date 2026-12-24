@@ -3,7 +3,6 @@ package com.ustadmobile.core.domain.contententry.importcontent
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.io.ext.isRemote
-import com.ustadmobile.door.DoorUri
 import com.ustadmobile.lib.db.entities.ContentEntryImportJob
 import io.github.aakira.napier.Napier
 import org.quartz.JobBuilder
@@ -27,7 +26,7 @@ class EnqueueImportContentEntryUseCaseJvm(
     override suspend fun invoke(
         contentJobItem: ContentEntryImportJob
     ) {
-        val jobUri = DoorUri.parse(contentJobItem.sourceUri!!)
+        val jobUri = contentJobItem.sourceUri!!
         val enqueueRemoteImportVal = enqueueRemoteImport
         if(enqueueRemoteImportVal != null && jobUri.isRemote()) {
             enqueueRemoteImportVal(contentJobItem)

@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.clazz.detailoverview
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.FabUiState
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.util.ext.isDateSet
@@ -23,7 +23,7 @@ import com.ustadmobile.core.viewmodel.clazz.permissionlist.CoursePermissionListV
 import com.ustadmobile.core.viewmodel.clazzassignment.detail.ClazzAssignmentDetailViewModel
 import com.ustadmobile.core.viewmodel.contententry.detail.ContentEntryDetailViewModel
 import com.ustadmobile.core.viewmodel.courseblock.textblockdetail.TextBlockDetailViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.BlockStatus
 import com.ustadmobile.lib.db.composites.ClazzAndDisplayDetails
 import com.ustadmobile.lib.db.composites.CourseBlockAndDisplayDetails
@@ -87,8 +87,8 @@ data class ClazzDetailOverviewUiState(
         get() = courseBlockList.any { it.courseBlock?.cbType == CourseBlock.BLOCK_MODULE_TYPE }
 
     val membersString: String
-        get() = "${terminologyStrings?.get(MR.strings.teachers_literal) ?: ""}: $numTeachers, " +
-                "${terminologyStrings?.get(MR.strings.students) ?: ""}: $numStudents"
+        get() = "${terminologyStrings?.get(Res.string.teachers_literal) ?: ""}: $numTeachers, " +
+                "${terminologyStrings?.get(Res.string.students) ?: ""}: $numStudents"
 
     val quickActionBarVisible: Boolean
         get() = managePermissionVisible
@@ -126,7 +126,7 @@ class ClazzDetailOverviewViewModel(
             prev.copy(
                 fabState = FabUiState(
                     visible = false,
-                    text = systemImpl.getString(MR.strings.edit),
+                    text = systemImpl.getString(Res.string.edit),
                     icon = FabUiState.FabIcon.EDIT,
                     onClick = this::onClickEdit
                 )
@@ -168,7 +168,7 @@ class ClazzDetailOverviewViewModel(
                                     clazzUid = entityUidArg,
                                     includeInactive = false,
                                     includeHidden = false,
-                                    hideUntilFilterTime = systemTimeInMillis(),
+                                    hideUntilFilterTime = getSystemTimeInMillis(),
                                     accountPersonUid = activeUserPersonUid,
                                 ).collect { courseBlockList ->
                                     _uiState.update { prev ->
@@ -207,7 +207,7 @@ class ClazzDetailOverviewViewModel(
                 launch {
                     activeRepoWithFallback.clazzDao().getClazzWithDisplayDetails(
                         clazzUid = entityUidArg,
-                        currentTime = systemTimeInMillis(),
+                        currentTime = getSystemTimeInMillis(),
                         accountPersonUid = activeUserPersonUid,
                     ).combine(permissionFlow) { clazzWithDisplayDetails, permissions ->
                         clazzWithDisplayDetails.takeIf { permissions.firstPermission }
@@ -266,7 +266,7 @@ class ClazzDetailOverviewViewModel(
 
     fun onClickClazzCode(code: String) {
         setClipboardStringUseCase(code)
-        snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.copied_to_clipboard)))
+        snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.copied_to_clipboard)))
     }
 
     fun onClickCourseBlock(courseBlock: CourseBlock) {
@@ -327,7 +327,7 @@ class ClazzDetailOverviewViewModel(
             val copyResult = copyCourseUseCase(
                 originalClazz,
                 originalSchedule).also {
-                it.clazz.clazzName = "${systemImpl.getString(MR.strings.copy_of)} ${it.clazz.clazzName}"
+                it.clazz.clazzName = "${systemImpl.getString(Res.string.copy_of)} ${it.clazz.clazzName}"
             }
 
             navController.navigate(

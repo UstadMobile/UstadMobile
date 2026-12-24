@@ -1,7 +1,7 @@
 package com.ustadmobile.view.clazz.list
 
 import app.cash.paging.PagingSourceLoadResultPage
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.hooks.ustadViewName
@@ -144,7 +144,7 @@ private val ClazzListScreenComponent2 = FC<ClazzListScreenProps> { props ->
             if(hasPendingEnrolments) {
                 item(key = "pending_enrolment_header") {
                     UstadDetailHeader.create {
-                        header = ReactNode(strings[MR.strings.pending_requests])
+                        header = ReactNode(strings[Res.string.pending_requests])
                     }
                 }
 
@@ -276,7 +276,7 @@ val ClazzListScreen = FC<Props> { props ->
                         }
 
                         ListItemText {
-                            primary = ReactNode(strings[MR.strings.add_a_new_course])
+                            primary = ReactNode(strings[Res.string.add_a_new_course])
                         }
 
 
@@ -296,7 +296,7 @@ val ClazzListScreen = FC<Props> { props ->
                     }
 
                     ListItemText {
-                        primary = ReactNode(strings[MR.strings.join_existing_class])
+                        primary = ReactNode(strings[Res.string.join_existing_class])
                     }
 
 

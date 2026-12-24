@@ -1,6 +1,5 @@
 package com.ustadmobile.core.util
 
-import com.ustadmobile.door.ext.mutableLinkedListOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.BufferOverflow
@@ -20,7 +19,7 @@ class EventCollator2<T>(
 ) {
 
     private fun Channel<T>.tryReceiveAll(): List<T> {
-        val resultList = mutableLinkedListOf<T>()
+        val resultList = mutableListOf<T>()
         while(true) {
             val result = tryReceive()
             if(result.isSuccess)

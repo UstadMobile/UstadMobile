@@ -16,7 +16,7 @@ import com.ustadmobile.core.util.ext.formattedString
 import com.ustadmobile.core.viewmodel.timezone.TimeZoneListViewModel
 import com.ustadmobile.core.viewmodel.timezone.TimezoneListUiState
 import com.ustadmobile.libuicompose.components.UstadLazyColumn
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.TimeZone as TimeZoneKt
 
 @Composable

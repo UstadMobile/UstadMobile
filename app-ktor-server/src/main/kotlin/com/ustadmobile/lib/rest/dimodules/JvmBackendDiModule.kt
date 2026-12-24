@@ -36,8 +36,8 @@ import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
 import com.ustadmobile.core.util.DiTag
 import com.ustadmobile.core.util.ext.getOrGenerateNodeIdAndAuth
 import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.NodeIdAndAuth
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.lib.rest.InsertDefaultSiteCallback
 import com.ustadmobile.lib.rest.domain.learningspace.LearningSpaceServerRepo
 import com.ustadmobile.lib.rest.domain.systemconfig.sysconfiginit.GenerateSystemConfigAuthUseCase
@@ -226,13 +226,13 @@ fun makeJvmBackendDiModule(
         )
     }
 
-    bind<UmAppDatabase>(tag = DoorTag.TAG_DB) with scoped(contextScope).singleton {
+    bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(contextScope).singleton {
         Napier.d("creating database for context: ${context.url}")
         instance<DbAndObservers>().db
     }
 
     bind<UmAppDataLayer>() with scoped(contextScope).singleton {
-        UmAppDataLayer(localDb = instance(tag = DoorTag.TAG_DB), repository = null)
+        UmAppDataLayer(localDb = instance(tag = DatabaseTag.TAG_DB), repository = null)
     }
 
     bind<NodeIdAndAuth>() with scoped(LearningSpaceScope.Default).singleton {

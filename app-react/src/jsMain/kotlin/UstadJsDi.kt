@@ -30,8 +30,8 @@ import com.ustadmobile.core.impl.di.DomainDiModuleJs
 import com.ustadmobile.core.impl.di.commonDomainDiModule
 import com.ustadmobile.core.util.DiTag
 import com.ustadmobile.door.RepositoryConfig
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.NodeIdAndAuth
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.door.ext.asRepository
 import com.ustadmobile.lib.db.entities.UmAccount
 import com.ustadmobile.xmlpullparserkmp.XmlPullParserFactory
@@ -49,7 +49,6 @@ import com.ustadmobile.centralappconfigdb.datasource.network.CentralAppConfigDbD
 import com.ustadmobile.core.domain.invite.EnrollToCourseFromInviteCodeUseCase
 import com.ustadmobile.core.impl.di.commonClientDomainDiModule
 import com.ustadmobile.util.resolveEndpoint
-import dev.icerock.moko.resources.provider.JsStringProvider
 import nl.adaptivity.xmlutil.ExperimentalXmlUtilApi
 import nl.adaptivity.xmlutil.serialization.XML
 import nl.adaptivity.xmlutil.serialization.XmlConfig
@@ -66,7 +65,6 @@ internal fun ustadJsDi(
     dbNodeIdAndAuth: NodeIdAndAuth,
     json: Json,
     httpClient: HttpClient,
-    stringsProvider: JsStringProvider,
 ) = DI {
     import(commonDomainDiModule(LearningSpaceScope.Default))
     import(commonClientDomainDiModule(LearningSpaceScope.Default))
@@ -125,14 +123,9 @@ internal fun ustadJsDi(
         }
     }
 
-    bind<JsStringProvider>() with singleton {
-        stringsProvider
-    }
-
     bind<StringProviderJs>() with singleton {
-        val jsStringProvider: JsStringProvider = instance()
         val localeConfig: SupportedLanguagesConfig = instance()
-        StringProviderJs(localeConfig.displayedLocale, jsStringProvider)
+        StringProviderJs(localeConfig.displayedLocale)
     }
 
     bind<SupportedLanguagesConfig>() with singleton {
@@ -152,11 +145,10 @@ internal fun ustadJsDi(
     }
 
     bind<UstadMobileSystemImpl>() with singleton {
-        val jsStringProvider: JsStringProvider = instance()
         UstadMobileSystemImpl(
             settings = instance(),
             langConfig = instance(),
-            jsStringProvider = jsStringProvider,
+            stringProvider = instance(),
         )
     }
 
@@ -175,13 +167,13 @@ internal fun ustadJsDi(
         )
     }
 
-    bind<UmAppDatabase>(tag = DoorTag.TAG_DB) with scoped(LearningSpaceScope.Default).singleton {
+    bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(LearningSpaceScope.Default).singleton {
         dbBuilt
     }
 
     bind<UmAppDataLayer>() with scoped(LearningSpaceScope.Default).singleton {
         val nodeIdAndAuth: NodeIdAndAuth = instance()
-        val db = instance<UmAppDatabase>(tag = DoorTag.TAG_DB)
+        val db = instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB)
         val repositoryConfig =  RepositoryConfig.repositoryConfig(
             this,context.url+"UmAppDatabase/",  nodeIdAndAuth.auth,
             nodeIdAndAuth.nodeId,
@@ -264,7 +256,7 @@ internal fun ustadJsDi(
     bind<ClazzInviteRedeemUseCase>() with scoped(LearningSpaceScope.Default).provider {
         ClazzInviteRedeemUseCase(
             enrolIntoCourseUseCase = instance(),
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repositoryOrLocalDb,
             systemImpl = instance(),
         )

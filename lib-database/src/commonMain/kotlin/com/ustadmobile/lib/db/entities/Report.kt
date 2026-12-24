@@ -2,26 +2,11 @@ package com.ustadmobile.lib.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.ReportSeries.Companion.NONE
 import kotlinx.serialization.Serializable
 
 @Entity
 @Serializable
-@ReplicateEntity(
-    tableId = Report.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW
-)
-@Triggers(arrayOf(
- Trigger(
-     name = "report_remote_insert",
-     order = Trigger.Order.INSTEAD_OF,
-     on = Trigger.On.RECEIVEVIEW,
-     events = [Trigger.Event.INSERT],
-     conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-     sqlStatements = [TRIGGER_UPSERT],
- )
-))
 open class Report {
 
     @PrimaryKey(autoGenerate = true)
@@ -65,17 +50,12 @@ open class Report {
 
     var reportDescId: Int = 0
 
-    @MasterChangeSeqNum
     var reportMasterChangeSeqNum: Long = 0
 
-    @LocalChangeSeqNum
     var reportLocalChangeSeqNum: Long = 0
 
-    @LastChangedBy
     var reportLastChangedBy: Int = 0
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var reportLct: Long = 0
 
     companion object {

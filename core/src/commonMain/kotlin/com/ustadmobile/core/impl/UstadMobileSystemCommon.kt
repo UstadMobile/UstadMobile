@@ -3,13 +3,12 @@ package com.ustadmobile.core.impl
 import com.russhwolf.settings.Settings
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
 import com.ustadmobile.core.util.ext.dayStringResource
-import com.ustadmobile.door.DoorUri
-import dev.icerock.moko.resources.StringResource
 import kotlinx.serialization.KSerializer
 import kotlin.js.JsName
 import com.ustadmobile.core.viewmodel.clazz.list.ClazzListViewModel
-import dev.icerock.moko.resources.PluralsResource
 import kotlinx.datetime.DayOfWeek
+import org.jetbrains.compose.resources.PluralStringResource
+import org.jetbrains.compose.resources.StringResource
 
 /**
  * Class has all the shared function across all supported platforms
@@ -112,7 +111,7 @@ abstract class UstadMobileSystemCommon(
         vararg args: Any
     ): String
 
-    abstract fun formatPlural(pluralsResource: PluralsResource, number: Int): String
+    abstract fun formatPlural(pluralsResource: PluralStringResource, number: Int): String
 
     fun getDayOfWeekStrings(): Map<DayOfWeek, String> = DayOfWeek.values().associateWith {
         getString(it.dayStringResource)
@@ -146,18 +145,18 @@ abstract class UstadMobileSystemCommon(
 
 
     /**
-     * Open the given DoorUri in the default viewer. On Android this means using a VIEW intent.
+     * Open the given URI in the default viewer. On Android this means using a VIEW intent.
      * On the web, this will result in a file download in the browser so the user can open the
      * file
      *
      * @param context
-     * @param doorUri DoorUri of item to open
+     * @param uri URI of item to open
      * @param mimeType MimeType to open (used to control which apps will open it on Android)
      * @param fileName Controls the name given to the file when opened on the browser
      */
     abstract fun openFileInDefaultViewer(
         context: Any,
-        doorUri: DoorUri,
+        uri: String,
         mimeType: String?,
         fileName: String? = null,
     )

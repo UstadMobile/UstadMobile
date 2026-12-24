@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazzlog.attendancelist
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.appstate.AppUiState
@@ -223,13 +223,13 @@ val ClazzLogListItem = FC<ClazzLogListItemProps> { props ->
                     Typography {
                         props.clazzLog?.also { clazzLog ->
                             + strings.format(
-                                MR.strings.three_num_items_with_name_with_comma,
+                                Res.string.three_num_items_with_name_with_comma,
                                 clazzLog.clazzLogNumPresent,
-                                strings[MR.strings.present],
+                                strings[Res.string.present],
                                 clazzLog.clazzLogNumPartial,
-                                strings[MR.strings.partial],
+                                strings[Res.string.partial],
                                 clazzLog.clazzLogNumAbsent,
-                                strings[MR.strings.absent]
+                                strings[Res.string.absent]
                             )
                         }
                     }

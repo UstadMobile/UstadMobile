@@ -22,7 +22,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.util.SortOrderOption
 import com.ustadmobile.core.util.ext.capitalizeFirstLetter
@@ -40,7 +40,7 @@ import com.ustadmobile.libuicompose.paging.rememberDoorRepositoryPager
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
 import com.ustadmobile.libuicompose.util.rememberEmptyFlow
 import com.ustadmobile.libuicompose.util.rememberFormattedDateTime
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.datetime.TimeZone
 
@@ -149,7 +149,7 @@ fun ContentEntryDetailAttemptsSessionListScreen(
                         attemptsSessionListItem?.maxProgress?.also {
                             UstadProgressBarWithLabel(
                                 labelContent = {
-                                    Text(stringResource(MR.strings.progress_key).capitalizeFirstLetter())
+                                    Text(stringResource(Res.string.progress_key).capitalizeFirstLetter())
                                 },
                                 progress = { it.toFloat() / 100f },
                                 modifier = Modifier.fillMaxWidth(),
@@ -159,7 +159,7 @@ fun ContentEntryDetailAttemptsSessionListScreen(
                         attemptsSessionListItem?.maxScore?.also {
                             UstadProgressBarWithLabel(
                                 labelContent = {
-                                    Text(stringResource(MR.strings.content_score).capitalizeFirstLetter())
+                                    Text(stringResource(Res.string.content_score).capitalizeFirstLetter())
                                 },
                                 progress = { it },
                                 modifier = Modifier.fillMaxWidth(),

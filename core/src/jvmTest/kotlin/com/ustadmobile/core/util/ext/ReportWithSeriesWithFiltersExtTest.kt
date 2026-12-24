@@ -21,7 +21,7 @@ import org.kodein.di.bind
 import org.kodein.di.singleton
 import com.ustadmobile.core.db.dao.xapi.getResults
 import com.ustadmobile.door.ext.withDoorTransaction
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.withDoorTransactionAsync
 
 class ReportWithSeriesWithFiltersExtTest {
 

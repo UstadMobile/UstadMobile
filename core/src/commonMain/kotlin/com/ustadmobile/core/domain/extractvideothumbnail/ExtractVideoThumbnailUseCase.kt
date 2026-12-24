@@ -1,16 +1,14 @@
 package com.ustadmobile.core.domain.extractvideothumbnail
 
-import com.ustadmobile.door.DoorUri
-
 interface ExtractVideoThumbnailUseCase {
 
     data class VideoThumbnailResult(
-        val uri: DoorUri,
+        val uri: String,
         val mimeType: String,
     )
 
     suspend operator fun invoke(
-        videoUri: DoorUri,
+        videoUri: String,
         position: Float,
         destinationFilePath: String,
     ): VideoThumbnailResult

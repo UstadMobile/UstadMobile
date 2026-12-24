@@ -23,8 +23,8 @@ import com.ustadmobile.core.viewmodel.person.list.PersonListUiState
 import com.ustadmobile.core.viewmodel.person.list.PersonListViewModel
 import com.ustadmobile.libuicompose.components.UstadAddListItem
 import com.ustadmobile.libuicompose.components.UstadListSortHeader
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.util.SortOrderOption
 import com.ustadmobile.lib.db.entities.Person
@@ -65,7 +65,7 @@ fun PersonListScreen(
                     viewModel.onClickAdd()
                 },
                 headlineContent = {
-                    Text(stringResource(MR.strings.add_person))
+                    Text(stringResource(Res.string.add_person))
                 },
                 leadingContent = {
                     Icon(Icons.Default.PersonAdd, contentDescription = null)
@@ -78,7 +78,7 @@ fun PersonListScreen(
                     viewModel.onClickBulkAdd()
                 },
                 headlineContent = {
-                    Text(stringResource(MR.strings.bulk_import))
+                    Text(stringResource(Res.string.bulk_import))
                 },
                 leadingContent = {
                     Icon(Icons.Default.GroupAdd, contentDescription = null)
@@ -127,7 +127,7 @@ fun PersonListScreen(
                 ListItem(
                     modifier = Modifier.testTag("copy_invite_code")
                         .clickable { onClickCopyInviteCode() },
-                    headlineContent = { Text(stringResource(MR.strings.copy_invite_code) +": $inviteCode") },
+                    headlineContent = { Text(stringResource(Res.string.copy_invite_code) +": $inviteCode") },
                     leadingContent = { Icon(Icons.Default.CopyAll, contentDescription = null)}
                 )
             }
@@ -139,7 +139,7 @@ fun PersonListScreen(
                     modifier = Modifier
                         .testTag("invite_with_link")
                         .clickable { onClickInviteWithLink() },
-                    headlineContent = { Text(stringResource(MR.strings.invite_with_link)) },
+                    headlineContent = { Text(stringResource(Res.string.invite_with_link)) },
                     leadingContent = { Icon(Icons.Default.Link, contentDescription = null) },
                 )
             }
@@ -151,7 +151,7 @@ fun PersonListScreen(
                     modifier = Modifier
                         .testTag("invite_via_contact")
                         .clickable { onClickInviteViaContact() },
-                    headlineContent = { Text(stringResource(MR.strings.invite_via_contact)) },
+                    headlineContent = { Text(stringResource(Res.string.invite_via_contact)) },
                     leadingContent = { Icon(Icons.Default.Contacts, contentDescription = null) },
                 )
             }
@@ -162,7 +162,7 @@ fun PersonListScreen(
             item("add_new_person") {
                 UstadAddListItem(
                     modifier = Modifier.testTag("add_new_person"),
-                    text = stringResource(MR.strings.add_a_new_person),
+                    text = stringResource(Res.string.add_a_new_person),
                     onClickAdd = onClickAddNew
                 )
             }

@@ -4,7 +4,7 @@ import com.ustadmobile.core.domain.cachestoragepath.GetStoragePathForUrlUseCase
 import com.ustadmobile.core.domain.compress.CompressionType
 import com.ustadmobile.core.domain.extractmediametadata.mediainfo.ExecuteMediaInfoUseCase
 import com.ustadmobile.core.domain.extractmediametadata.mediainfo.ExtractMediaMetadataUseCaseMediaInfo
-import com.ustadmobile.door.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.util.test.ext.newFileFromResource
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
@@ -63,7 +63,7 @@ class ValidateVideoFileUseCaseMediaInfoTest {
 
 
         runBlocking {
-            assertTrue(validatorUseCase(videoFile.toDoorUri()))
+            assertTrue(validatorUseCase(videoFile.toUriString()))
         }
     }
 
@@ -72,7 +72,7 @@ class ValidateVideoFileUseCaseMediaInfoTest {
         val otherFile = temporaryFolder.newFileFromResource(this::class.java,
             "/com/ustadmobile/core/container/testfile1.png")
         runBlocking {
-            assertFalse(validatorUseCase(otherFile.toDoorUri()))
+            assertFalse(validatorUseCase(otherFile.toUriString()))
         }
     }
 
@@ -80,7 +80,7 @@ class ValidateVideoFileUseCaseMediaInfoTest {
     fun givenFileDoesNotExist_whenInvoked_willReturnFalse() {
         val fileNotExisting = File("idontexist")
         runBlocking {
-            assertFalse(validatorUseCase(fileNotExisting.toDoorUri()))
+            assertFalse(validatorUseCase(fileNotExisting.toUriString()))
         }
     }
 

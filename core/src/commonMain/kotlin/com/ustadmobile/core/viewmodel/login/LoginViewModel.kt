@@ -3,7 +3,7 @@ package com.ustadmobile.core.viewmodel.login
 import com.ustadmobile.core.account.AdultAccountRequiredException
 import com.ustadmobile.core.account.ConsentNotGrantedException
 import com.ustadmobile.core.account.UnauthorizedException
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.domain.filterusername.FilterUsernameUseCase
 import com.ustadmobile.core.domain.getversion.GetVersionUseCase
@@ -118,7 +118,7 @@ class LoginViewModel(
 
         _uiState.update { prev ->
             prev.copy(
-                versionInfo = "${systemImpl.getString(MR.strings.version)}: " +
+                versionInfo = "${systemImpl.getString(Res.string.version)}: " +
                         getVersionUseCase?.invoke()?.versionString,
                 loginIntentMessage = savedStateHandle[UstadView.ARG_INTENT_MESSAGE],
                 currentLanguage = languagesConfig.getCurrentLanguage(systemImpl),
@@ -136,7 +136,7 @@ class LoginViewModel(
         val baseAppUiState = AppUiState(
             navigationVisible = false,
             userAccountIconVisible = false,
-            title = impl.getString(MR.strings.login),
+            title = impl.getString(Res.string.login),
         )
 
         serverUrl = serverUrl.requirePostfix("/")
@@ -163,7 +163,7 @@ class LoginViewModel(
                         Napier.w("Could not load site object for $serverUrl", e)
                         _uiState.update { prev ->
                             prev.copy(
-                                errorMessage = impl.getString(MR.strings.login_network_error)
+                                errorMessage = impl.getString(Res.string.login_network_error)
                             )
                         }
                         delay(10000)
@@ -270,13 +270,13 @@ class LoginViewModel(
 
                     goToNextDestAfterLoginOrGuestSelected(account.toPerson())
                 } catch (e: AdultAccountRequiredException) {
-                    errorMessage = impl.getString(MR.strings.adult_account_required)
+                    errorMessage = impl.getString(Res.string.adult_account_required)
                 } catch (e: UnauthorizedException) {
-                    errorMessage = impl.getString(MR.strings.wrong_user_pass_combo)
+                    errorMessage = impl.getString(Res.string.wrong_user_pass_combo)
                 } catch (e: ConsentNotGrantedException) {
-                    errorMessage = impl.getString(MR.strings.your_account_needs_approved)
+                    errorMessage = impl.getString(Res.string.your_account_needs_approved)
                 } catch (e: Exception) {
-                    errorMessage = impl.getString(MR.strings.login_network_error)
+                    errorMessage = impl.getString(Res.string.login_network_error)
                 } finally {
                     loadingState = LoadingUiState.NOT_LOADING
                     _uiState.update { prev ->
@@ -293,12 +293,12 @@ class LoginViewModel(
                 prev.copy(
                     fieldsEnabled = true,
                     usernameError = if (prev.username.isEmpty()) {
-                        impl.getString(MR.strings.field_required_prompt)
+                        impl.getString(Res.string.field_required_prompt)
                     } else {
                         null
                     },
                     passwordError = if (prev.password.isEmpty()) {
-                        impl.getString(MR.strings.field_required_prompt)
+                        impl.getString(Res.string.field_required_prompt)
                     } else {
                         null
                     }

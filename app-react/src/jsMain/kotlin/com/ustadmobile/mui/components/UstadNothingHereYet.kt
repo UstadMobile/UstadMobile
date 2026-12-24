@@ -11,7 +11,7 @@ import react.Props
 import web.cssom.TextAlign
 import web.cssom.pct
 import mui.icons.material.CropFree as CropFreeIcon
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import react.dom.aria.ariaLabel
 import web.cssom.Auto
 import web.cssom.Display
@@ -37,7 +37,7 @@ val UstadNothingHereYet = FC<Props> {
         }
 
         Typography {
-            + strings[MR.strings.nothing_here_yet]
+            + strings[Res.string.nothing_here_yet]
         }
     }
 

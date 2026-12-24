@@ -1,11 +1,11 @@
 package com.ustadmobile.core.domain.blob.upload
 
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.lib.db.entities.TransferJob
 import com.ustadmobile.lib.db.entities.TransferJobItem
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.blob.transferjobitem.UpdateTransferJobItemEtagUseCase
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.libcache.UstadCache
 import com.ustadmobile.ihttp.request.iRequestBuilder
 
@@ -27,7 +27,7 @@ abstract class AbstractEnqueueBlobUploadClientUseCase(
                 tjUuid = batchUuid,
                 tjType = TransferJob.TYPE_BLOB_UPLOAD,
                 tjName = "",
-                tjTimeCreated = systemTimeInMillis(),
+                tjTimeCreated = getSystemTimeInMillis(),
                 tjTableId = tableId,
                 tjEntityUid = entityUid,
             )

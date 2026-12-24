@@ -1,10 +1,10 @@
 package com.ustadmobile.mui.components
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.util.MS_PER_HOUR
 import com.ustadmobile.core.util.MS_PER_MIN
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.mui.common.*
 import com.ustadmobile.view.components.UstadSwitchField
 import js.objects.jso
@@ -141,7 +141,7 @@ val UstadTextEditField = FC<UstadEditFieldProps> { props ->
                 endAdornment = InputAdornment.create {
                     position = InputAdornmentPosition.end
                     IconButton {
-                        ariaLabel = strings[MR.strings.toggle_visibility]
+                        ariaLabel = strings[Res.string.toggle_visibility]
                         onClick = {
                             passwordVisible = !passwordVisible
                         }
@@ -281,7 +281,7 @@ val UstadEditFieldPreviews = FC<Props> {
     Stack {
         spacing = responsive(5)
 
-        var date1 : Long by useState { systemTimeInMillis() }
+        var date1 : Long by useState { getSystemTimeInMillis() }
         UstadDateField {
             timeInMillis = date1
             id = "date_edit_field"

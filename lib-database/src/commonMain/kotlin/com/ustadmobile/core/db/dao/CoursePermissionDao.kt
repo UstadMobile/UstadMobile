@@ -9,12 +9,6 @@ import com.ustadmobile.core.db.dao.CoursePermissionDaoCommon.SELECT_CLAZZ_UID_FO
 import com.ustadmobile.core.db.dao.ClazzEnrolmentDaoCommon.PERMISSION_REQUIRED_BY_CLAZZENROLMENT_UID
 import com.ustadmobile.core.db.dao.CoursePermissionDaoCommon.PERSON_HAS_PERMISSION_WITH_CLAZZ_SQL
 import com.ustadmobile.core.db.dao.CoursePermissionDaoCommon.SELECT_COURSEPERMISSION_ENTITES_FOR_ACCOUNT_PERSON_UID_SQL
-import com.ustadmobile.door.annotation.DoorDao
-import com.ustadmobile.door.annotation.HttpAccessible
-import com.ustadmobile.door.annotation.HttpServerFunctionCall
-import com.ustadmobile.door.annotation.HttpServerFunctionParam
-import com.ustadmobile.door.annotation.QueryLiveTables
-import com.ustadmobile.door.annotation.Repository
 import com.ustadmobile.lib.db.composites.AssignmentPermissionAndActiveUserSubmitterUid
 import com.ustadmobile.lib.db.composites.CoursePermissionAndEnrolment
 import com.ustadmobile.lib.db.composites.CoursePermissionAndListDetail
@@ -24,26 +18,9 @@ import com.ustadmobile.lib.db.entities.ClazzAssignment
 import com.ustadmobile.lib.db.entities.CoursePermission
 import kotlinx.coroutines.flow.Flow
 
-@DoorDao
-@Repository
-expect abstract class CoursePermissionDao {
+abstract class CoursePermissionDao {
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findByClazzUidAsPagingSource",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            )
-        )
-    )
     @Query("""
         SELECT CoursePermission.*, Person.*, PersonPicture.*
           FROM CoursePermission
@@ -63,9 +40,6 @@ expect abstract class CoursePermissionDao {
     /**
      * ClazzUid parameter is added because ViewModel will check permission on the same clazzuid
      */
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-    )
     @Query("""
         SELECT CoursePermission.*
           FROM CoursePermission
@@ -74,9 +48,6 @@ expect abstract class CoursePermissionDao {
     """)
     abstract suspend fun findByUidAndClazzUid(uid: Long, clazzUid: Long): CoursePermission?
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-    )
     @Query("""
         SELECT CoursePermission.*
           FROM CoursePermission
@@ -113,25 +84,6 @@ expect abstract class CoursePermissionDao {
         clazzEnrolmentUid: Long,
     ): List<CoursePermissionAndEnrolment>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "personHasPermissionWithClazzByEnrolmentUidEntities2"
-            ),
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUid",
-                functionDao = SystemPermissionDao::class,
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            ),
-        )
-    )
     /**
      * Check if the current user has permission to edit/create an enrolment for a given course.
      *
@@ -188,27 +140,7 @@ expect abstract class CoursePermissionDao {
      * to be one CoursePermission entity per clazz and role combination. The join therefor does not
      * need to filter based on the permission.
      */
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "personHasPermissionWithClazzEntities2"
-            ),
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUid",
-                functionDao = SystemPermissionDao::class,
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            )
-        )
-    )
     @Query(PERSON_HAS_PERMISSION_WITH_CLAZZ_SQL)
-    @QueryLiveTables(arrayOf("Clazz", "CoursePermission", "ClazzEnrolment"))
     abstract fun personHasPermissionWithClazzAsFlow2(
         accountPersonUid: Long,
         clazzUid: Long,
@@ -216,25 +148,6 @@ expect abstract class CoursePermissionDao {
     ): Flow<Boolean>
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "personHasPermissionWithClazzEntities2"
-            ),
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUid",
-                functionDao = SystemPermissionDao::class,
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            )
-        )
-    )
     @Query("""
         SELECT (    (:clazzUid != 0 AND :accountPersonUid != 0)
                 AND (${CoursePermissionDaoCommon.PERSON_COURSE_PERMISSION_CLAUSE_FOR_ACCOUNT_PERSON_UID_AND_CLAZZUID_SQL_PT1} :firstPermission
@@ -247,7 +160,6 @@ expect abstract class CoursePermissionDao {
                      ${CoursePermissionDaoCommon.PERSON_COURSE_PERMISSION_CLAUSE_FOR_ACCOUNT_PERSON_UID_AND_CLAZZUID_SQL_PT3})
                ) AS secondPermission
     """)
-    @QueryLiveTables(arrayOf("Clazz", "CoursePermission", "ClazzEnrolment", "SystemPermission"))
     abstract fun personHasPermissionWithClazzPairAsFlow(
         accountPersonUid: Long,
         clazzUid: Long,
@@ -255,25 +167,6 @@ expect abstract class CoursePermissionDao {
         secondPermission: Long,
     ): Flow<PermissionPair>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "personHasPermissionWithClazzEntities2"
-            ),
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUid",
-                functionDao = SystemPermissionDao::class,
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            )
-        )
-    )
     @Query("""
         SELECT (    (:clazzUid != 0 AND :accountPersonUid != 0)
                 AND (${CoursePermissionDaoCommon.PERSON_COURSE_PERMISSION_CLAUSE_FOR_ACCOUNT_PERSON_UID_AND_CLAZZUID_SQL_PT1} :firstPermission
@@ -286,7 +179,6 @@ expect abstract class CoursePermissionDao {
                      ${CoursePermissionDaoCommon.PERSON_COURSE_PERMISSION_CLAUSE_FOR_ACCOUNT_PERSON_UID_AND_CLAZZUID_SQL_PT3})
                ) AS secondPermission
     """)
-    @QueryLiveTables(arrayOf("Clazz", "CoursePermission", "ClazzEnrolment", "SystemPermission"))
     abstract suspend fun personHasPermissionWithClazzPairAsync(
         accountPersonUid: Long,
         clazzUid: Long,
@@ -294,25 +186,6 @@ expect abstract class CoursePermissionDao {
         secondPermission: Long,
     ): PermissionPair
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "personHasPermissionWithClazzEntities2"
-            ),
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUid",
-                functionDao = SystemPermissionDao::class,
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            )
-        )
-    )
     @Query("""
         SELECT (    (:clazzUid != 0 AND :accountPersonUid != 0)
                 AND (${CoursePermissionDaoCommon.PERSON_COURSE_PERMISSION_CLAUSE_FOR_ACCOUNT_PERSON_UID_AND_CLAZZUID_SQL_PT1} :firstPermission
@@ -330,7 +203,6 @@ expect abstract class CoursePermissionDao {
                      ${CoursePermissionDaoCommon.PERSON_COURSE_PERMISSION_CLAUSE_FOR_ACCOUNT_PERSON_UID_AND_CLAZZUID_SQL_PT3})
                ) AS thirdPermission
     """)
-    @QueryLiveTables(arrayOf("Clazz", "CoursePermission", "ClazzEnrolment", "SystemPermission"))
     abstract fun personHasPermissionWithClazzTripleAsFlow(
         accountPersonUid: Long,
         clazzUid: Long,
@@ -341,27 +213,7 @@ expect abstract class CoursePermissionDao {
 
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "personHasPermissionWithClazzEntities2"
-            ),
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUid",
-                functionDao = SystemPermissionDao::class,
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            )
-        )
-    )
     @Query(PERSON_HAS_PERMISSION_WITH_CLAZZ_SQL)
-    @QueryLiveTables(arrayOf("Clazz", "CoursePermission", "ClazzEnrolment"))
     abstract suspend fun personHasPermissionWithClazzAsync2(
         accountPersonUid: Long,
         clazzUid: Long,
@@ -381,43 +233,6 @@ expect abstract class CoursePermissionDao {
     ): List<CoursePermission>
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            //Get the assignment entity itself
-            HttpServerFunctionCall(
-                functionName = "findByUidAndClazzUidAsync",
-                functionDao = ClazzAssignmentDao::class,
-            ),
-            //Get the clazzenrolment for accountPersonUid
-            HttpServerFunctionCall(
-                functionName = "findByAccountPersonUidAndClazzUid",
-                functionDao = ClazzEnrolmentDao::class,
-            ),
-            //Get the CoursePermission entities and any clazzenrolment related to those grants for
-            //accountPersonUid
-            HttpServerFunctionCall(
-                functionName = "personHasPermissionWithClazzEntities2"
-            ),
-            //Get the system permissions for the given accountpersonuid
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUidEntities",
-                functionDao = SystemPermissionDao::class,
-            ),
-            //Get CourseGroupMember for the current person uid (required if this is being used as part
-            // of a peer marked assignment to grant permission)
-            HttpServerFunctionCall(
-                functionName = "findCourseGroupMembersByPersonUidAndAssignmentUid",
-                functionDao = ClazzAssignmentDao::class
-            ),
-            //Get the peer reviewer allocations required for the current personuid
-            HttpServerFunctionCall(
-                functionName = "findPeerReviewerAllocationsByPersonUidAndAssignmentUid",
-                functionDao = ClazzAssignmentDao::class,
-            )
-
-        )
-    )
     /**
      * Determine what are the permissions available for accountPersonUid for the given assignment
      * and the given submitter.
@@ -473,12 +288,6 @@ expect abstract class CoursePermissionDao {
                        FROM AccountSubmitterUid) AS activeUserSubmitterUid
              
     """)
-    @QueryLiveTables(
-        arrayOf(
-            "ClazzAssignment", "ClazzEnrolment", "CourseGroupMember", "PeerReviewerAllocation",
-            "CoursePermission", "SystemPermission"
-        )
-    )
     abstract fun userPermissionsForAssignmentSubmitterUid(
         accountPersonUid: Long,
         assignmentUid: Long,

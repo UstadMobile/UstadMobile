@@ -24,9 +24,9 @@ import androidx.paging.compose.itemKey
 import com.ustadmobile.core.viewmodel.courseterminology.list.CourseTerminologyListUiState
 import com.ustadmobile.core.viewmodel.courseterminology.list.CourseTerminologyListViewModel
 import com.ustadmobile.lib.db.entities.CourseTerminology
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.libuicompose.components.UstadLazyColumn
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
@@ -55,7 +55,7 @@ fun CourseTerminologyListScreen(
                     modifier = Modifier.clickable {
                         onClickAddNewItem()
                     },
-                    headlineContent = { Text(stringResource(MR.strings.add_new_terminology)) },
+                    headlineContent = { Text(stringResource(Res.string.add_new_terminology)) },
                     leadingContent = {
                         Icon(imageVector = Icons.Filled.Add, contentDescription = null)
                     }

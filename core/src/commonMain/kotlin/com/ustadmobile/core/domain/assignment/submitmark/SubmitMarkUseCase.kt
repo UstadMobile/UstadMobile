@@ -22,7 +22,7 @@ import com.ustadmobile.core.util.ext.toXapiAgent
 import com.ustadmobile.core.viewmodel.UstadViewModel.Companion.ARG_CLAZZUID
 import com.ustadmobile.core.viewmodel.UstadViewModel.Companion.ARG_ENTITY_UID
 import com.ustadmobile.core.viewmodel.clazzassignment.detail.ClazzAssignmentDetailViewModel
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.lib.db.entities.ClazzAssignment
 import com.ustadmobile.lib.db.entities.CourseAssignmentMark
 import com.ustadmobile.lib.db.entities.CourseAssignmentSubmission

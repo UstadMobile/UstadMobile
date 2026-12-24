@@ -1,6 +1,6 @@
 package com.ustadmobile.view
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.LanguageEditUiState
 import com.ustadmobile.lib.db.entities.Language
@@ -30,7 +30,7 @@ val LanguageEditComponent2 = FC<LanguageEditProps> { props ->
 
             UstadTextEditField {
                 value = props.uiState.language?.name ?: ""
-                label = strings[MR.strings.name_key]
+                label = strings[Res.string.name_key]
                 error = props.uiState.languageNameError
                 enabled = props.uiState.fieldsEnabled
                 onChange = {
@@ -44,7 +44,7 @@ val LanguageEditComponent2 = FC<LanguageEditProps> { props ->
 
             UstadTextEditField {
                 value = props.uiState.language?.iso_639_1_standard ?: ""
-                label = strings[MR.strings.two_letter_code]
+                label = strings[Res.string.two_letter_code]
                 error = props.uiState.languageNameError
                 enabled = props.uiState.fieldsEnabled
                 onChange = {
@@ -58,7 +58,7 @@ val LanguageEditComponent2 = FC<LanguageEditProps> { props ->
 
             UstadTextEditField {
                 value = props.uiState.language?.iso_639_2_standard ?: ""
-                label = strings[MR.strings.three_letter_code]
+                label = strings[Res.string.three_letter_code]
                 error = props.uiState.languageNameError
                 enabled = props.uiState.fieldsEnabled
                 onChange = {

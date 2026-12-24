@@ -1,14 +1,15 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 import java.net.URL
 
 plugins {
-    id 'com.android.application'
-    id 'org.jetbrains.kotlin.plugin.serialization'
-    id 'org.jetbrains.kotlin.android'
-    id 'kotlin-parcelize'
-    alias(libs.plugins.jetbrains.compose)
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.serialization)
+    alias(libs.plugins.kotlin.parcelize)
+    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.composeCompiler)
     alias(libs.plugins.license)
-    id 'androidx.baselineprofile'
+    alias(libs.plugins.baselineprofile)
 }
 
 //As Per https://developer.android.com/studio/publish/app-signing.html#release-mode
@@ -25,7 +26,6 @@ if (keyStorePropertiesExists) {
 }
 
 configurations.all {
-    exclude group: "net.sf.kxml", module: "kxml2"
     exclude group: "org.json", module: "json"
 
     /*
@@ -39,6 +39,7 @@ configurations.all {
 android {
     buildFeatures {
         dataBinding false
+        buildConfig = true
     }
 
     /**
@@ -73,11 +74,16 @@ android {
         }
     }
 
-    kotlinOptions {
-        // Setup the Kotlin compiler options for the 'main' compilation:
-        jvmTarget = "$version_kotlin_jvmTarget"
-        freeCompilerArgs += "-Xopt-in=kotlinx.serialization.InternalSerializationApi"
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(
+                    JvmTarget.JVM_17
+            )
+            optIn.add("kotlinx.serialization.InternalSerializationApi")
+        }
     }
+
+
 
 
     testOptions {
@@ -115,7 +121,7 @@ android {
     }
 
 
-    compileSdk rootProject.ext.version_android_compile_sdk
+    compileSdk libs.versions.android.compileSdk.get().toInteger()
 
     defaultConfig {
         applicationId 'com.toughra.ustadmobile'
@@ -133,8 +139,8 @@ android {
 
         //When using variables the build analyzer reports that major tasks reran because of a
         // 'chnage' in the value of minSdkVersion, hence hardcoding them here.
-        minSdkVersion 21
-        targetSdkVersion rootProject.ext.version_android_target_sdk
+        minSdkVersion libs.versions.android.minSdk.get().toInteger()
+        targetSdkVersion libs.versions.android.targetSdk.get().toInteger()
         versionCode rootProject.ext.ustadVersionCode
         versionName rootProject.ext.ustadVersion
         resourceConfigurations += ['en', 'fa', 'ps', 'ar', 'tg', 'bn', 'ne', 'my', 'ru', 'tl', 'rw']
@@ -167,7 +173,7 @@ android {
     buildTypes {
         release {
             minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if(keyStorePropertiesExists) {
                 signingConfig signingConfigs.release
             }
@@ -197,10 +203,6 @@ android {
         targetCompatibility JavaVersion.VERSION_17
         coreLibraryDesugaringEnabled true
     }
-
-    kotlinOptions {
-        jvmTarget = '17'
-    }
 }
 
 configurations.all {
@@ -220,15 +222,11 @@ dependencies {
     implementation project(':core')
     implementation project(':sharedse')
     implementation project(':lib-ui-compose')
-    implementation project(":lib-cache")
+    implementation libs.openeel.thriftyhttp.cache
 
-    implementation libs.door.runtime
     implementation libs.sqldelight.sqlite.driver.android
     implementation project(':lib-database')
     implementation project(':lib-util')
-
-    api libs.moko.resources
-    api libs.moko.resources.compose
 
     implementation libs.napier
     implementation libs.androidx.activity
