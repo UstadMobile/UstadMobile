@@ -1,9 +1,9 @@
 package com.ustadmobile.core.domain.peerreviewallocation
 
+import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
-import com.ustadmobile.door.DatabaseBuilder
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.entities.PeerReviewerAllocation
 import com.ustadmobile.lib.db.entities.Person
@@ -51,7 +51,7 @@ class UpdatePeerReviewAllocationUseCaseTest {
 
     @Test
     fun givenNoSubmitters_whenInvoked_thenShouldReturnEmptyList() {
-        val db = DatabaseBuilder.databaseBuilder(
+        val db = DummyDatabaseBuilder.databaseBuilder(
             UmAppDatabase::class, dbUrl = "jdbc:sqlite::memory:",
             nodeId = 1L
         ).build()
@@ -83,7 +83,7 @@ class UpdatePeerReviewAllocationUseCaseTest {
 
     @Test
     fun givenClazzWithSubmittersWithNoExistingAllocations_whenInvoked_thenShouldAllocate() {
-        val db = DatabaseBuilder.databaseBuilder(
+        val db = DummyDatabaseBuilder.databaseBuilder(
             UmAppDatabase::class, dbUrl = "jdbc:sqlite::memory:",
             nodeId = 1L
         ).build()
@@ -104,7 +104,7 @@ class UpdatePeerReviewAllocationUseCaseTest {
 
     @Test
     fun givenClazzWithSubmittersWithExistingAllocations_whenNumReviewersReduced_thenShouldTruncateList() {
-        val db = DatabaseBuilder.databaseBuilder(
+        val db = DummyDatabaseBuilder.databaseBuilder(
             UmAppDatabase::class, dbUrl = "jdbc:sqlite::memory:",
             nodeId = 1L
         ).build()
@@ -138,7 +138,7 @@ class UpdatePeerReviewAllocationUseCaseTest {
 
     @Test
     fun givenClazzWithSubmittersWithExistingAllocations_whenNumReviewersIncreased_thenShouldAllocateRemainder() {
-        val db = DatabaseBuilder.databaseBuilder(
+        val db = DummyDatabaseBuilder.databaseBuilder(
             UmAppDatabase::class, dbUrl = "jdbc:sqlite::memory:",
             nodeId = 1L
         ).build()
@@ -168,7 +168,7 @@ class UpdatePeerReviewAllocationUseCaseTest {
 
     @Test
     fun givenClazzWithSubmitters_whenTooManyReviewsSet_thenShouldRunThroughWithSomeAllocationsEmpty() {
-        val db = DatabaseBuilder.databaseBuilder(
+        val db = DummyDatabaseBuilder.databaseBuilder(
             UmAppDatabase::class, dbUrl = "jdbc:sqlite::memory:", nodeId = 1L,
         ).build()
 

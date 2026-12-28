@@ -3,17 +3,16 @@ package com.ustadmobile.lib.rest.domain.invite
 import com.benasher44.uuid.uuid4
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.UmAppDatabase
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.core.domain.invite.ParseInviteUseCase
 import com.ustadmobile.core.domain.invite.SendClazzInvitesUseCase
 import com.ustadmobile.core.util.UstadUrlComponents
-import com.ustadmobile.lib.rest.domain.invite.sms.SendSmsUseCase
 import com.ustadmobile.core.viewmodel.clazz.inviteredeem.ClazzInviteRedeemViewModel
-import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.lib.db.entities.ClazzInvite
-import com.ustadmobile.lib.rest.domain.invite.message.SendMessageUseCase
 import com.ustadmobile.lib.rest.domain.invite.email.SendEmailUseCase
+import com.ustadmobile.lib.rest.domain.invite.message.SendMessageUseCase
+import com.ustadmobile.lib.rest.domain.invite.sms.SendSmsUseCase
 import io.github.aakira.napier.Napier
-import kotlinx.html.currentTimeMillis
 
 
 /**
@@ -56,7 +55,7 @@ class SendClazzInvitesUseCaseServerImpl(
                             inviteType = contact.inviteType,
                             inviteToken = uuid4().toString(),
                             inviteContact = contact.text,
-                            inviteExpire = currentTimeMillis() + (7 * 24 * 60 * 60 * 1000)
+                            inviteExpire = System.currentTimeMillis() + (7 * 24 * 60 * 60 * 1000)
                         )
                     )
                 }

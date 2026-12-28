@@ -21,7 +21,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.install
-import io.ktor.server.engine.ApplicationEngine
+import io.ktor.server.engine.EmbeddedServer
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.netty.Netty
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
@@ -52,7 +52,7 @@ abstract class AbstractSaveLocalUrisIntegrationTest {
 
     protected lateinit var serverCacheDir: File
 
-    protected lateinit var ktorServer: ApplicationEngine
+    protected lateinit var ktorServer: EmbeddedServer<*, *>
 
     protected val json = Json {
         encodeDefaults = true

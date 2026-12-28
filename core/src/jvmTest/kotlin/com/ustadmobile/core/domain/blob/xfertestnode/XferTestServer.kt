@@ -1,14 +1,14 @@
 package com.ustadmobile.core.domain.blob.xfertestnode
 
 import com.ustadmobile.core.account.LearningSpace
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.core.db.UmAppDatabase_KtorRoute
 import com.ustadmobile.core.domain.blob.upload.BlobUploadServerUseCase
 import com.ustadmobile.core.domain.cachelock.CreateCacheLocksForActiveContentEntryVersionUseCase
 import com.ustadmobile.core.util.DiTag
 import com.ustadmobile.core.util.network.findFreePort
-import com.ustadmobile.core.db.DatabaseTag
-import com.ustadmobile.door.http.DoorHttpServerConfig
-import com.ustadmobile.door.log.NapierDoorLogger
+import com.ustadmobile.door.http.DummyDoorHttpServerConfig
+import com.ustadmobile.door.log.DummyNapierDoorLogger
 import com.ustadmobile.ihttp.ext.clientProtocolAndHost
 import com.ustadmobile.ihttp.headers.asIHttpHeaders
 import com.ustadmobile.lib.rest.CacheRoute
@@ -17,10 +17,10 @@ import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.ApplicationCall
 import io.ktor.server.application.ApplicationCallPipeline
 import io.ktor.server.application.install
-import io.ktor.server.engine.ApplicationEngine
+import io.ktor.server.engine.EmbeddedServer
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.netty.Netty
-import io.ktor.server.plugins.callloging.CallLogging
+import io.ktor.server.plugins.calllogging.CallLogging
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.server.routing.route
 import io.ktor.server.routing.routing
@@ -40,7 +40,7 @@ import java.io.Closeable
 import java.io.File
 
 
-typealias XferTestServerInteceptor = suspend PipelineContext<Unit, ApplicationCall>.(Unit) -> Unit
+typealias XferTestServerInteceptor = suspend ApplicationCall.(Unit) -> Unit
 
 /**
  * Contains the dependencies required to act as a server for blob transfer testing, including a
@@ -55,7 +55,7 @@ class XferTestServer(
     val ktorInterceptor: XferTestServerInteceptor? = null,
 ) {
 
-    private val ktorServer: ApplicationEngine
+    private val ktorServer: EmbeddedServer<*, *>
 
     val di: DI
 
@@ -109,7 +109,9 @@ class XferTestServer(
 
             val interceptorVal = ktorInterceptor
             if(interceptorVal != null) {
-                intercept(ApplicationCallPipeline.Setup, interceptorVal)
+                intercept(ApplicationCallPipeline.Setup) {
+                    (context as ApplicationCall).interceptorVal(it)
+                }
             }
 
             routing {
@@ -131,7 +133,7 @@ class XferTestServer(
 
                 route("UmAppDatabase") {
                     UmAppDatabase_KtorRoute(
-                        DoorHttpServerConfig(json = di.direct.instance(), logger = NapierDoorLogger())
+                        DummyDoorHttpServerConfig(json = di.direct.instance(), logger = DummyNapierDoorLogger())
                     ) { call ->
                         di.on(call).direct.instance(tag = DatabaseTag.TAG_DB)
                     }

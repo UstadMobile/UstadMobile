@@ -30,7 +30,7 @@ import org.junit.Rule
 import org.junit.rules.TemporaryFolder
 import org.kodein.di.ktor.di
 import io.ktor.server.config.*
-import io.ktor.server.plugins.callloging.*
+import io.ktor.server.plugins.calllogging.CallLogging
 import org.slf4j.event.Level
 
 

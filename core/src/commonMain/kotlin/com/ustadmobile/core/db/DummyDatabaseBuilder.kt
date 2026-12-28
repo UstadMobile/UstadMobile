@@ -1,15 +1,27 @@
-package com.ustadmobile.port.android.db
+package com.ustadmobile.core.db
 
-import android.content.Context
-import com.ustadmobile.core.db.NodeIdAndAuth
 import kotlin.reflect.KClass
 
 object DummyDatabaseBuilder {
     fun <T : Any> databaseBuilder(
-        context: Context,
+        context: Any?,
         dbClass: KClass<T>,
         dbName: String,
-        nodeId: Long,
+        nodeId: Long = 0L,
+    ): Builder<T> = Builder()
+
+    fun <T : Any> databaseBuilder(
+        dbClass: KClass<T>,
+        dbName: String,
+        nodeId: Long = 0L,
+    ): Builder<T> = Builder()
+
+    fun <T : Any> databaseBuilder(
+        dbClass: KClass<T>,
+        dbUrl: String,
+        dbUsername: String? = null,
+        dbPassword: String? = null,
+        nodeId: Long = 0L,
     ): Builder<T> = Builder()
 
     class Builder<T : Any> {

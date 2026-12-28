@@ -7,7 +7,7 @@ import com.ustadmobile.lib.rest.ext.absoluteDataDir
 import com.ustadmobile.lib.rest.ext.ktorServerPropertiesFile
 import com.ustadmobile.lib.rest.mediahelpers.MissingMediaProgramsException
 import io.ktor.server.engine.addShutdownHook
-import io.ktor.server.engine.commandLineEnvironment
+import io.ktor.server.engine.CommandLineConfig
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.netty.Netty
 import io.netty.handler.codec.http.HttpServerCodec
@@ -45,14 +45,15 @@ class ServerAppMain {
 
         private fun runServerMain(args: Array<String>) {
             try {
-                embeddedServer(Netty, commandLineEnvironment(args)) {
-                    //Increase these timeouts to allow for ServerSentEvents which keep the client waiting
-                    requestReadTimeoutSeconds = 600
-                    responseWriteTimeoutSeconds = 600
-                    httpServerCodec = {
-                        HttpServerCodec(MAX_INITIAL_LINE_LENGTH, MAX_HEADER_SIZE, MAX_CHUNK_SIZE)
+                val cliConfig = CommandLineConfig(args)
+
+                embeddedServer(
+                    factory = Netty,
+                    environment = cliConfig.environment,
+                    configure = {
+                        takeFrom(cliConfig.engineConfig)
                     }
-                }.also {
+                    ).also {
                     it.addShutdownHook {
                         ktorServerPropertiesFile(
                             dataDir = it.environment.config.absoluteDataDir()

@@ -1,8 +1,8 @@
 package com.ustadmobile.core.domain.contententry.delete
 
+import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.viewmodel.contententry.list.ContentEntryListSelectedItem
-import com.ustadmobile.door.DatabaseBuilder
 import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.lib.db.entities.ContentEntry
 import com.ustadmobile.lib.db.entities.ContentEntryParentChildJoin
@@ -16,7 +16,7 @@ class DeleteContentEntryParentChildJoinUseCaseTest {
 
     @Test
     fun givenEntryToDelete_whenInvoked_willMarkContentParentChildJoinAsDeletedAndInsertDeletedItem() {
-        val db = DatabaseBuilder.databaseBuilder(
+        val db = DummyDatabaseBuilder.databaseBuilder(
             UmAppDatabase::class, "jdbc:sqlite::memory:", nodeId = 1L
         ).build()
 

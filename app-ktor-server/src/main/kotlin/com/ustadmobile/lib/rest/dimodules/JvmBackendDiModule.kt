@@ -14,13 +14,6 @@ import com.ustadmobile.core.contentformats.epub.XhtmlFixerJsoup
 import com.ustadmobile.core.db.UmAppDataLayer
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.db.ext.MIGRATE_USERNAME_SERVER
-import com.ustadmobile.core.db.ext.MIGRATION_144_145_SERVER
-import com.ustadmobile.core.db.ext.MIGRATION_148_149_NO_OFFLINE_ITEMS
-import com.ustadmobile.core.db.ext.MIGRATION_155_156_SERVER
-import com.ustadmobile.core.db.ext.MIGRATION_161_162_SERVER
-import com.ustadmobile.core.db.ext.MIGRATION_169_170_SERVER
-import com.ustadmobile.core.db.ext.addSyncCallback
-import com.ustadmobile.core.db.ext.migrationList
 import com.ustadmobile.core.domain.cachelock.AddRetainAllActiveUriTriggersCallback
 import com.ustadmobile.core.domain.cachelock.CreateCacheLocksForActiveContentEntryVersionUseCase
 import com.ustadmobile.core.domain.cachelock.Migrate131to132AddRetainActiveUriTriggers
@@ -35,7 +28,7 @@ import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
 import com.ustadmobile.core.util.DiTag
 import com.ustadmobile.core.util.ext.getOrGenerateNodeIdAndAuth
-import com.ustadmobile.door.DatabaseBuilder
+import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.lib.rest.InsertDefaultSiteCallback
@@ -184,7 +177,7 @@ fun makeJvmBackendDiModule(
         if(learningSpace.config.dbUrl.startsWith("jdbc:postgresql"))
             Class.forName("org.postgresql.Driver")
 
-        val db = DatabaseBuilder.databaseBuilder(UmAppDatabase::class,
+        val db = DummyDatabaseBuilder.databaseBuilder(UmAppDatabase::class,
             dbUrl = learningSpace.config.dbUrl,
             dbUsername = learningSpace.config.dbUsername,
             dbPassword = learningSpace.config.dbPassword,
@@ -194,13 +187,13 @@ fun makeJvmBackendDiModule(
             .addCallback(InsertDefaultSiteCallback())
             .addCallback(AddRetainAllActiveUriTriggersCallback())
             .addCallback(AddOutgoingReplicationForMessageTriggerCallback())
-            .addMigrations(*migrationList().toTypedArray())
+//            .addMigrations(*migrationList().toTypedArray())
             .addMigrations(Migrate131to132AddRetainActiveUriTriggers)
-            .addMigrations(MIGRATION_144_145_SERVER)
-            .addMigrations(MIGRATION_148_149_NO_OFFLINE_ITEMS)
-            .addMigrations(MIGRATION_155_156_SERVER)
-            .addMigrations(MIGRATION_161_162_SERVER)
-            .addMigrations(MIGRATION_169_170_SERVER)
+//            .addMigrations(MIGRATION_144_145_SERVER)
+//            .addMigrations(MIGRATION_148_149_NO_OFFLINE_ITEMS)
+//            .addMigrations(MIGRATION_155_156_SERVER)
+//            .addMigrations(MIGRATION_161_162_SERVER)
+//            .addMigrations(MIGRATION_169_170_SERVER)
             .addMigrations(MIGRATE_USERNAME_SERVER)
             .build().also {
                 it.ktorInitDb(di)

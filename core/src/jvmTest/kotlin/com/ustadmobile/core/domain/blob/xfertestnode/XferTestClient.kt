@@ -6,7 +6,11 @@ import com.russhwolf.settings.Settings
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.account.LearningSpaceScope
 import com.ustadmobile.core.contentformats.ContentImportersDiModuleJvm
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.db.DummyRepositoryConfig
+import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.core.db.UmAppDatabase
+import com.ustadmobile.core.db.asRepository
 import com.ustadmobile.core.domain.blob.saveandmanifest.SaveLocalUriAsBlobAndManifestUseCase
 import com.ustadmobile.core.domain.blob.saveandmanifest.SaveLocalUriAsBlobAndManifestUseCaseJvm
 import com.ustadmobile.core.domain.blob.upload.BlobUploadClientUseCase
@@ -19,15 +23,11 @@ import com.ustadmobile.core.domain.upload.ChunkedUploadClientUseCaseKtorImpl
 import com.ustadmobile.core.domain.upload.DEFAULT_CHUNK_SIZE
 import com.ustadmobile.core.util.ext.getOrGenerateNodeIdAndAuth
 import com.ustadmobile.core.util.ext.retryWait
-import com.ustadmobile.door.RepositoryConfig
-import com.ustadmobile.core.db.NodeIdAndAuth
-import com.ustadmobile.core.db.DatabaseTag
-import com.ustadmobile.door.ext.asRepository
-import com.ustadmobile.door.flow.doorFlow
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus
 import com.ustadmobile.lib.db.entities.ContentEntryVersion
 import com.ustadmobile.lib.util.sanitizeDbNameFromUrl
 import com.ustadmobile.libcache.headers.FileMimeTypeHelperImpl
+import com.ustadmobile.door.flow.doorFlow
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.filter
 import org.kodein.di.DI
@@ -100,11 +100,11 @@ class XferTestClient(
                 val nodeIdAndAuth: NodeIdAndAuth = instance()
                 val db = instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB)
                 db.asRepository(
-                    RepositoryConfig.repositoryConfig(
+                    DummyRepositoryConfig.repositoryConfig(
                         context = Any(),
                         endpoint = "${context.url}UmAppDatabase/",
                         nodeId = nodeIdAndAuth.nodeId,
-                        auth = nodeIdAndAuth.auth,
+                        auth = nodeIdAndAuth.nodeAuth,
                         httpClient = instance(),
                         okHttpClient = instance(),
                         json = instance()
@@ -192,7 +192,7 @@ class XferTestClient(
     override fun close() {
         di.direct.instance<Scheduler>().shutdown()
         reposToClose.forEach {
-            it.close()
+            (it as? AutoCloseable)?.close()
         }
         node.close()
     }

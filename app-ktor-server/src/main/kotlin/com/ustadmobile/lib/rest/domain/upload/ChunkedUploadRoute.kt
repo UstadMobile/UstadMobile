@@ -6,12 +6,11 @@ import com.ustadmobile.core.util.ext.firstCaseInsensitiveOrNull
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
-import io.ktor.server.application.call
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.post
-import io.ktor.util.toByteArray
 import io.ktor.util.toMap
+import io.ktor.utils.io.toByteArray
 
 /**
  * KTOR Route for ChunkedUploadServerUseCase

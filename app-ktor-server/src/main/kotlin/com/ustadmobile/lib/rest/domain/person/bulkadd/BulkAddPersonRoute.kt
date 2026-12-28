@@ -32,7 +32,7 @@ fun Route.BulkAddPersonRoute(
 ) {
 
     post("enqueue") {
-        val (fromNode, auth) = requireRemoteNodeIdAndAuth()
+        val (fromNode, auth) = call.requireRemoteNodeIdAndAuth()
         val accountPersonUid = call.request.queryParameters["accountPersonUid"]?.toLong() ?: 0
         val csvData = call.receiveText()
         val jobTimestamp = enqueueBulkAddPersonServerUseCase(call)

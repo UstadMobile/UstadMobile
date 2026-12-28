@@ -5,17 +5,32 @@ import com.ustadmobile.test.http.ServerRunner.Companion.DEFAULT_LEARNING_SPACE_U
 import com.ustadmobile.test.http.TestServerControllerMain.Companion.PARAM_NAME_LEARNINGSPACE_HOST
 import com.ustadmobile.test.http.TestServerControllerMain.Companion.PARAM_NAME_LEARNINGSPACE_PORTRANGE
 import com.ustadmobile.test.http.TestServerControllerMain.Companion.PARAM_NAME_URL
-import io.ktor.http.*
+import io.ktor.http.CacheControl
+import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpMethod
+import io.ktor.http.HttpStatusCode
+import io.ktor.http.Url
 import io.ktor.serialization.kotlinx.json.json
-import io.ktor.server.application.*
-import io.ktor.server.http.content.*
+import io.ktor.server.application.Application
+import io.ktor.server.application.ApplicationCallPipeline
+import io.ktor.server.application.call
+import io.ktor.server.application.install
+import io.ktor.server.application.log
+import io.ktor.server.http.content.staticFiles
 import io.ktor.server.plugins.autohead.AutoHeadResponse
-import io.ktor.server.plugins.callloging.*
-import io.ktor.server.plugins.contentnegotiation.*
-import io.ktor.server.plugins.cors.routing.*
+import io.ktor.server.plugins.calllogging.CallLogging
+import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.server.plugins.cors.routing.CORS
 import io.ktor.server.request.uri
-import io.ktor.server.response.*
-import io.ktor.server.routing.*
+import io.ktor.server.response.cacheControl
+import io.ktor.server.response.header
+import io.ktor.server.response.respond
+import io.ktor.server.response.respondText
+import io.ktor.server.routing.Routing
+import io.ktor.server.routing.get
+import io.ktor.server.routing.route
+import io.ktor.server.routing.routing
 import okhttp3.OkHttpClient
 import java.io.File
 import java.net.Inet4Address
@@ -166,7 +181,7 @@ fun Application.testServerController() {
         }
     }
 
-    install(Routing) {
+    routing {
         get("/") {
             /*
              * When running in SINGLE_PORT mode and a server is already running, then the interceptor

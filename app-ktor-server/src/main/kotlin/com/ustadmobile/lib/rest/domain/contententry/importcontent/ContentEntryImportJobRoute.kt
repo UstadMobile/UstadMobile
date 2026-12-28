@@ -42,7 +42,7 @@ fun Route.ContentEntryImportJobRoute(
         val jobUid = call.request.queryParameters["jobUid"]?.toLong() ?: 0
         val accountPersonUid = call.request.queryParameters["accountPersonUid"]?.toLong() ?: 0
         try {
-            val (fromNode, auth) = requireRemoteNodeIdAndAuth()
+            val (fromNode, auth) = call.requireRemoteNodeIdAndAuth()
 
             cancelImportContentEntryServerUseCase(call).invoke(
                 cjiUid = jobUid,
@@ -60,7 +60,7 @@ fun Route.ContentEntryImportJobRoute(
     get("dismissError") {
         val jobUid = call.request.queryParameters["jobUid"]?.toLong() ?: 0
 
-        requireRemoteNodeIdAndAuth()
+        call.requireRemoteNodeIdAndAuth()
         dbFn(call).contentEntryImportJobDao().updateErrorDismissed(jobUid, true)
         call.response.header("cache-control", "no-store")
         call.respond(HttpStatusCode.OK, "")

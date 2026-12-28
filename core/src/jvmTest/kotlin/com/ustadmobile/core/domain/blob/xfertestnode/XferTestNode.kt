@@ -5,6 +5,8 @@ import com.ustadmobile.core.account.LearningSpaceScope
 import com.ustadmobile.core.contentformats.epub.XhtmlFixer
 import com.ustadmobile.core.contentformats.epub.XhtmlFixerJsoup
 import com.ustadmobile.core.contentformats.manifest.ContentManifest
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.blob.savelocaluris.SaveLocalUrisAsBlobsUseCase
 import com.ustadmobile.core.domain.blob.savelocaluris.SaveLocalUrisAsBlobsUseCaseJvm
@@ -26,8 +28,7 @@ import com.ustadmobile.core.uri.UriHelperJvm
 import com.ustadmobile.core.util.DiTag
 import com.ustadmobile.core.util.ext.fileExtensionOrNull
 import com.ustadmobile.core.util.newTestHttpClient
-import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.ihttp.request.iRequestBuilder
 import com.ustadmobile.lib.util.SysPathUtil
 import com.ustadmobile.libcache.UstadCache
 import com.ustadmobile.libcache.UstadCacheBuilder
@@ -37,7 +38,6 @@ import com.ustadmobile.libcache.integrity.sha256Integrity
 import com.ustadmobile.libcache.io.useAndReadSha256
 import com.ustadmobile.libcache.logging.NapierLoggingAdapter
 import com.ustadmobile.libcache.okhttp.UstadCacheInterceptor
-import com.ustadmobile.ihttp.request.iRequestBuilder
 import com.ustadmobile.libcache.response.bodyAsUncompressedSourceIfContentEncoded
 import io.ktor.client.HttpClient
 import kotlinx.io.files.Path
@@ -163,7 +163,7 @@ class XferTestNode(
             }
 
             bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(learningSpaceScope).singleton {
-                DatabaseBuilder.databaseBuilder(UmAppDatabase::class, dbUrl(context), nodeId = 1L)
+                DummyDatabaseBuilder.databaseBuilder(UmAppDatabase::class, dbUrl(context), nodeId = 1L)
                     .build().also {
                         dbsToClose.add(it)
                     }
@@ -278,7 +278,7 @@ class XferTestNode(
         httpClient.close()
         httpCache.close()
         dbsToClose.forEach {
-            it.close()
+            (it as? AutoCloseable)?.close()
         }
     }
 }

@@ -1,6 +1,7 @@
 package com.ustadmobile.core.domain.bulkaddusers
 
 import com.ustadmobile.core.account.AuthManager
+import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.clazz.CreateNewClazzUseCase
 import com.ustadmobile.core.domain.clazzenrolment.pendingenrolment.EnrolIntoCourseUseCase
@@ -9,7 +10,6 @@ import com.ustadmobile.core.domain.person.bulkadd.BulkAddPersonsUseCaseImpl
 import com.ustadmobile.core.domain.phonenumber.PhoneNumValidatorUseCase
 import com.ustadmobile.core.domain.validateemail.ValidateEmailUseCase
 import com.ustadmobile.core.io.ext.readString
-import com.ustadmobile.door.DatabaseBuilder
 import com.ustadmobile.lib.db.entities.Clazz
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.entities.Person
@@ -78,7 +78,7 @@ class BulkAddUsersUseCaseJvmTest {
             }
         }
 
-        activeDb = DatabaseBuilder.databaseBuilder(UmAppDatabase::class,
+        activeDb = DummyDatabaseBuilder.databaseBuilder(UmAppDatabase::class,
             "jdbc:sqlite::memory:", 1L)
             .build()
     }

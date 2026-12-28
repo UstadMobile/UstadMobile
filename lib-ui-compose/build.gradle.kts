@@ -42,6 +42,7 @@ kotlin {
                 api(compose.material)
                 api(compose.material3)
                 api(compose.materialIconsExtended)
+                @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
                 api(compose.components.resources)
                 api(libs.kodein.di)
                 api(libs.kodein.di.compose)
@@ -69,7 +70,7 @@ kotlin {
                 implementation(libs.volley)
                 implementation(libs.aztec)
 
-            implementation(libs.credentials.androidx)
+                implementation(libs.credentials.androidx)
                 implementation(libs.credentialsplay)
                 implementation(libs.android.material)
                 implementation(libs.libphonenumber.android)
@@ -90,7 +91,7 @@ kotlin {
         }
 
         getByName("desktopMain").dependencies {
-            api(compose.desktop.common)
+                api(compose.desktop.common)
                 implementation(compose.desktop.currentOs)
 
                 implementation(libs.richeditor.multiplatform.compose)

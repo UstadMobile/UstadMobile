@@ -14,7 +14,7 @@ import com.ustadmobile.core.db.UmAppDataLayer
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
 import com.ustadmobile.core.util.DiTag
-import com.ustadmobile.door.DatabaseBuilder
+import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.door.ext.clearAllTablesAndResetNodeId
 import com.ustadmobile.lib.rest.ext.insertDefaultSite
 import java.util.Locale
@@ -32,7 +32,7 @@ fun commonTestKtorDiModule(
 
     bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(endpointScope).singleton {
         val nodeIdAndAuth : NodeIdAndAuth = instance()
-        DatabaseBuilder.databaseBuilder(UmAppDatabase::class,
+        DummyDatabaseBuilder.databaseBuilder(UmAppDatabase::class,
             "jdbc:sqlite:build/tmp/UmAppDatabase.sqlite", nodeId = nodeIdAndAuth.nodeId)
             .build().also { db ->
                 db.clearAllTablesAndResetNodeId(nodeIdAndAuth.nodeId)

@@ -44,15 +44,15 @@ kotlin {
         }
     }
 
-    js(IR) {
-        browser {
-            testTask {
-                useKarma {
-                    useChromeHeadless() //change to useChrome to run the actual browser
-                }
-            }
-        }
-    }
+//    js(IR) {
+//        browser {
+//            testTask {
+//                useKarma {
+//                    useChromeHeadless() //change to useChrome to run the actual browser
+//                }
+//            }
+//        }
+//    }
 
     sourceSets {
         commonMain {

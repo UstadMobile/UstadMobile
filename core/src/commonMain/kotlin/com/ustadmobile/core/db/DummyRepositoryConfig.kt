@@ -1,20 +1,16 @@
-package com.ustadmobile.port.android.db
+package com.ustadmobile.core.db
 
-import android.content.Context
-import com.ustadmobile.core.db.UmAppDatabase
-import io.ktor.client.HttpClient
 import kotlinx.serialization.json.Json
-import okhttp3.OkHttpClient
 
 class DummyRepositoryConfig private constructor() {
     companion object {
         fun repositoryConfig(
-            context: Context,
+            context: Any?,
             endpoint: String,
             nodeId: Long,
             auth: String,
-            httpClient: HttpClient,
-            okHttpClient: OkHttpClient,
+            httpClient: Any?,
+            okHttpClient: Any?,
             json: Json,
         ): DummyRepositoryConfig = DummyRepositoryConfig()
     }

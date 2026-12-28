@@ -7,7 +7,6 @@ import com.ustadmobile.core.contentformats.ContentImportersDiModuleJvm
 import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.core.db.DummyNodeIdAuthCache
 import com.ustadmobile.core.db.NodeIdAuthCache
-import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.db.UmAppDatabase_KtorRoute
 import com.ustadmobile.core.domain.account.SetPasswordServerUseCase
 import com.ustadmobile.core.domain.account.SetPasswordUseCase
@@ -80,7 +79,6 @@ import com.ustadmobile.xxhashkmp.commonjvmimpl.XXHasher64FactoryCommonJvm
 import com.ustadmobile.xxhashkmp.XXStringHasher
 import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
 import com.ustadmobile.core.util.DiTag
-import com.ustadmobile.door.ext.*
 import com.ustadmobile.lib.rest.ext.*
 import com.ustadmobile.lib.rest.messaging.MailProperties
 import com.ustadmobile.lib.util.ext.bindDataSourceIfNotExisting
@@ -102,7 +100,7 @@ import com.ustadmobile.core.impl.locale.StringProviderJvm
 import com.ustadmobile.core.schedule.initQuartzDb
 import com.ustadmobile.core.uri.UriHelper
 import com.ustadmobile.core.uri.UriHelperJvm
-import com.ustadmobile.door.http.DoorHttpServerConfig
+import com.ustadmobile.door.http.DummyDoorHttpServerConfig
 import com.ustadmobile.lib.rest.dimodules.makeJvmBackendDiModule
 import com.ustadmobile.lib.rest.api.blob.BlobUploadServerRoute
 import com.ustadmobile.lib.rest.api.content.ContentEntryVersionRoute
@@ -124,7 +122,7 @@ import java.util.*
 import com.ustadmobile.core.logging.LogbackAntiLog
 import com.ustadmobile.core.util.UMFileUtil
 import com.ustadmobile.core.util.ext.isWindowsOs
-import com.ustadmobile.door.log.NapierDoorLogger
+import com.ustadmobile.door.log.DummyNapierDoorLogger
 import com.ustadmobile.lib.rest.api.contentupload.GetSubtitleTrackServerRoute
 import com.ustadmobile.lib.rest.domain.contententry.getsubtitletrackfromuri.GetSubtitleTrackFromUriServerUseCase
 import com.ustadmobile.lib.rest.domain.contententry.importcontent.ContentEntryImportJobRoute
@@ -1024,15 +1022,14 @@ fun Application.umRestApplication(
      * Note: to facilitate Javascript development, make sure that any route prefixes used are listed
      * in UstadAppReactProxy
      */
-    install(Routing) {
+    routing {
         val di by closestDI()
-
 
         prefixRoute(sitePrefix) {
             //addHostCheckIntercept()
             personAuthRegisterRoute()
             route("UmAppDatabase") {
-                UmAppDatabase_KtorRoute(DoorHttpServerConfig(json = json, logger = NapierDoorLogger())) { call ->
+                UmAppDatabase_KtorRoute(DummyDoorHttpServerConfig(json = json, logger = DummyNapierDoorLogger())) { call ->
                     di.on(call).direct.instance(tag = DatabaseTag.TAG_DB)
                 }
             }

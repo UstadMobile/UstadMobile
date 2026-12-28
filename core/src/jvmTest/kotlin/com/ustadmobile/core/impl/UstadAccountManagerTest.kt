@@ -13,16 +13,15 @@ import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.db.DoorMessage
 import com.ustadmobile.core.db.DoorReplicationEntity
 import com.ustadmobile.core.db.DummyDoorConstants
-import com.ustadmobile.core.db.ext.addSyncCallback
 import com.ustadmobile.core.impl.config.SystemUrlConfig
 import com.ustadmobile.core.util.ext.insertPersonAndGroup
 import com.ustadmobile.core.util.ext.userAtServer
 import com.ustadmobile.core.util.test.AbstractMainDispatcherTest
-import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.RepositoryConfig
-import com.ustadmobile.door.ext.asRepository
 import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.db.DummyDatabaseBuilder
+import com.ustadmobile.core.db.DummyRepositoryConfig
+import com.ustadmobile.core.db.asRepository
 import com.ustadmobile.door.ext.clearAllTablesAndResetNodeId
 import com.ustadmobile.core.util.uuid.randomUuidAsString
 import com.ustadmobile.lib.util.getSystemTimeInMillis
@@ -187,24 +186,29 @@ class UstadAccountManagerTest : AbstractMainDispatcherTest(){
                 Pbkdf2Params(iterations = 10000, keyLength = 512)
             }
 
-            bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(learningSpaceScope).singleton {
-                val dbName = sanitizeDbNameFromUrl(context.url)
-                DatabaseBuilder.databaseBuilder(
-                    UmAppDatabase::class, "jdbc:sqlite:build/tmp/$dbName.sqlite",
-                        nodeId = nodeIdAndAuth.nodeId)
-                    .addSyncCallback(nodeIdAndAuth)
-                    .build()
-                    .clearAllTablesAndResetNodeId(nodeIdAndAuth.nodeId)
-            }
+//            bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(learningSpaceScope).singleton {
+//                val dbName = sanitizeDbNameFromUrl(context.url)
+//                DummyDatabaseBuilder.databaseBuilder(
+//                    UmAppDatabase::class, "jdbc:sqlite:build/tmp/$dbName.sqlite",
+//                        nodeId = nodeIdAndAuth.nodeId)
+//                    .addSyncCallback(nodeIdAndAuth)
+//                    .build()
+//                    .clearAllTablesAndResetNodeId(nodeIdAndAuth.nodeId)
+//            }
 
             bind<UmAppDataLayer>() with scoped(learningSpaceScope).singleton {
                 val db = instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB)
 
                 val repo = spy(
                     db.asRepository(
-                        RepositoryConfig.repositoryConfig(
-                            Any(), "${context.url}UmAppDatabase/", nodeIdAndAuth.nodeId, nodeIdAndAuth.auth,
-                            instance(), instance()
+                        DummyRepositoryConfig.repositoryConfig(
+                            Any(),
+                            "${context.url}UmAppDatabase/",
+                            nodeIdAndAuth.nodeId,
+                            nodeIdAndAuth.nodeAuth,
+                            instance(),
+                            instance(),
+                            json = json
                         )
                     )
                 )

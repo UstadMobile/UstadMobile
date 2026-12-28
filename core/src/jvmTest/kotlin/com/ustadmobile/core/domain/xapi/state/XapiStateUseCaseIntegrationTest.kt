@@ -2,6 +2,7 @@ package com.ustadmobile.core.domain.xapi.state
 
 import com.benasher44.uuid.uuid4
 import com.ustadmobile.core.account.LearningSpace
+import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.interop.HttpApiException
 import com.ustadmobile.core.domain.xapi.XapiJson
@@ -13,7 +14,6 @@ import com.ustadmobile.core.domain.xapi.model.toEntities
 import com.ustadmobile.xxhashkmp.commonjvmimpl.XXHasher64FactoryCommonJvm
 import com.ustadmobile.xxhashkmp.XXStringHasher
 import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
-import com.ustadmobile.door.DatabaseBuilder
 import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.ihttp.request.IHttpRequest
 import com.ustadmobile.ihttp.request.iRequestBuilder
@@ -60,7 +60,7 @@ class XapiStateUseCaseIntegrationTest {
     @BeforeTest
     fun setup() {
         xxStringHasher = XXStringHasherCommonJvm()
-        db = DatabaseBuilder.databaseBuilder(
+        db = DummyDatabaseBuilder.databaseBuilder(
             UmAppDatabase::class, "jdbc:sqlite::memory:", 1L
         ).addCallback(DeleteXapiStateUseCase.AddXapiStateAddTriggersCallback())
             .build()

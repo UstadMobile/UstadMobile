@@ -64,11 +64,13 @@ tasks.withType<Jar> {
  * Displaying Epubs on Desktop is done by serving the Web Version using the embeddedd server -
  * see LaunchEpubUseCaseJvm for details/rationale.
  */
+/*
 val bundleWebTask by tasks.register("bundleWeb", Copy::class) {
     dependsOn(":app-react:build")
     from(rootProject.file("app-react/build/dist-web/"))
     into(project.file("app-resources/common/"))
 }
+*/
 
 val cleanWebBundleTask by tasks.register("cleanWebBundle", Delete::class) {
     delete(project.file("app-resources/common/umapp"))
@@ -77,7 +79,7 @@ val cleanWebBundleTask by tasks.register("cleanWebBundle", Delete::class) {
 //Required to build proguard release jars for conveyor build.
 tasks.named("build").dependsOn("proguardReleaseJars")
 tasks.named("clean").dependsOn("cleanWebBundle")
-tasks.named("build").dependsOn("bundleWeb")
+//tasks.named("build").dependsOn("bundleWeb")
 
 val copyLicenseReport by tasks.register("copyLicenseReport", Copy::class) {
     from(project.file("build/reports/licenses/licenseReport.html"))

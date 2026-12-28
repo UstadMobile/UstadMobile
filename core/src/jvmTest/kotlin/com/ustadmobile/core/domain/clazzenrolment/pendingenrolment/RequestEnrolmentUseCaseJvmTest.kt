@@ -1,14 +1,14 @@
 package com.ustadmobile.core.domain.clazzenrolment.pendingenrolment
 
+import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.UNSET_DISTANT_FUTURE
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.util.ext.insertPersonAndGroup
-import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Clazz
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.entities.EnrolmentRequest
 import com.ustadmobile.lib.db.entities.Person
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import kotlinx.coroutines.runBlocking
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -24,7 +24,7 @@ class RequestEnrolmentUseCaseJvmTest {
 
     @BeforeTest
     fun setup() {
-        database = DatabaseBuilder.databaseBuilder(
+        database = DummyDatabaseBuilder.databaseBuilder(
             UmAppDatabase::class, "jdbc:sqlite::memory:", nodeId = 1L
         ).build()
 
@@ -39,7 +39,7 @@ class RequestEnrolmentUseCaseJvmTest {
 
     @AfterTest
     fun tearDown() {
-        database.close()
+//        database.close()
     }
 
     inline fun assertBlockThrows(

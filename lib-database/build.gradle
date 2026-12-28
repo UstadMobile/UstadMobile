@@ -38,20 +38,18 @@ kotlin {
         }
     }
 
-    js(IR) {
-        browser {
-            testTask {
-                useKarma {
-                    useChromeHeadless() //change to useChrome to run the actual browser
-                }
-            }
-        }
-    }
+//    js(IR) {
+//        browser {
+//            testTask {
+//                useKarma {
+//                    useChromeHeadless() //change to useChrome to run the actual browser
+//                }
+//            }
+//        }
+//    }
 
     sourceSets {
         commonMain {
-            kotlin.srcDir("build/generated/ksp/metadata/commonMain/kotlin")
-
             dependencies {
                 implementation kotlin('stdlib-common')
                 implementation libs.kotlinx.serialization
@@ -108,9 +106,9 @@ kotlin {
             }
         }
 
-        jsMain {
-            kotlin.srcDir("build/generated/ksp/js/jsMain/kotlin")
-        }
+//        jsMain {
+//            kotlin.srcDir("build/generated/ksp/js/jsMain/kotlin")
+//        }
 
     }
 

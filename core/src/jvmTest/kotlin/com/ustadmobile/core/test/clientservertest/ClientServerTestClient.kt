@@ -13,6 +13,7 @@ import com.ustadmobile.lib.db.entities.UmAccount
 import org.kodein.di.DI
 import org.kodein.di.direct
 import org.kodein.di.instance
+import org.kodein.di.instanceOrNull
 import org.kodein.di.on
 
 /**
@@ -54,9 +55,9 @@ class ClientServerTestClient(
 
     fun close() {
         diEndpointScope.activeEndpointUrls.forEach {
-            di.direct.instance<UstadAccountManager>().close()
-            di.on(LearningSpace(it)).direct.instance<UmAppDataLayer>().repository?.close()
-            di.on(LearningSpace(it)).direct.instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB).close()
+            (di.direct.instanceOrNull<UstadAccountManager>() as? AutoCloseable)?.close()
+            (di.on(LearningSpace(it)).direct.instanceOrNull<UmAppDataLayer>()?.repository as? AutoCloseable)?.close()
+            (di.on(LearningSpace(it)).direct.instanceOrNull<UmAppDatabase>(tag = DatabaseTag.TAG_DB) as? AutoCloseable)?.close()
         }
     }
 

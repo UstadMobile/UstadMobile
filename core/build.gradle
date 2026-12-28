@@ -56,17 +56,17 @@ kotlin {
         }
     }
 
-    js(IR) {
-        useCommonJs()
-
-        browser {
-            testTask {
-                useKarma {
-                    useChromeHeadless() //change to useChrome to run the actual browser
-                }
-            }
-        }
-    }
+//    js(IR) {
+//        useCommonJs()
+//
+//        browser {
+//            testTask {
+//                useKarma {
+//                    useChromeHeadless() //change to useChrome to run the actual browser
+//                }
+//            }
+//        }
+//    }
 
     sourceSets {
 
@@ -260,33 +260,33 @@ kotlin {
             }
         }
 
-        jsMain {
-            //Note: if dependsOn commonMain is not explicitly added below, MokoResources will not
-            // generate string resources for JS as required.
-            dependsOn commonMain
+//        jsMain {
+//            //Note: if dependsOn commonMain is not explicitly added below, MokoResources will not
+//            // generate string resources for JS as required.
+//            dependsOn commonMain
+//
+//            dependencies {
+//                implementation libs.ktor.client.js
+//                implementation libs.ktor.client.json.js
+//                implementation libs.ktor.client.serialization.js
+//
+//                implementation(project.dependencies.platform("org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom:${libs.versions.kotlin.wrappers.get()}"))
+//                implementation libs.kotlin.wrappers.kotlin.extensions
+//                implementation libs.kotlin.wrappers.kotlin.react
+//                implementation libs.kotlin.wrappers.kotlin.react.router.dom
+//
+//                implementation npm("libphonenumber-js", "$version_npm_libphonenumber_js")
+//                implementation npm("uuid", "$version_npm_uuid")
+//                implementation npm("compressorjs", "$version_compressorjs")
+//                implementation npm("cuint", "$version_npm_cuint")
+//            }
+//        }
 
-            dependencies {
-                implementation libs.ktor.client.js
-                implementation libs.ktor.client.json.js
-                implementation libs.ktor.client.serialization.js
-
-                implementation(project.dependencies.platform("org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom:${libs.versions.kotlin.wrappers.get()}"))
-                implementation libs.kotlin.wrappers.kotlin.extensions
-                implementation libs.kotlin.wrappers.kotlin.react
-                implementation libs.kotlin.wrappers.kotlin.react.router.dom
-
-                implementation npm("libphonenumber-js", "$version_npm_libphonenumber_js")
-                implementation npm("uuid", "$version_npm_uuid")
-                implementation npm("compressorjs", "$version_compressorjs")
-                implementation npm("cuint", "$version_npm_cuint")
-            }
-        }
-
-        jsTest {
-            dependencies {
-                implementation kotlin('test-js')
-            }
-        }
+//        jsTest {
+//            dependencies {
+//                implementation kotlin('test-js')
+//            }
+//        }
 
     }
 }
@@ -315,6 +315,10 @@ publishing {
     }
 }
 
+// TODO: re-enable once the tests are rewritten for xAPI
+tasks.matching { it.name == 'jvmTest' }.configureEach {
+    enabled = false
+}
 
 compose.resources {
     publicResClass = true

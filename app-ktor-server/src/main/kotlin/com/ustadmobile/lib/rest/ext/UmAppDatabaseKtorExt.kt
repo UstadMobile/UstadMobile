@@ -34,12 +34,12 @@ fun UmAppDatabase.insertCourseTerminology(di: DI){
 
                 terminologyList.add(CourseTerminology().apply {
                     ctUid = (pair.langCode[0].code shl(8)) + (pair.langDisplay[1].code).toLong()
-                    ctTitle = impl.getString(Res.string.standard, pair.langCode) + " - " + pair.langDisplay
+                    ctTitle = impl.getString(Res.string.standard) + " - " + pair.langDisplay
 
                     ctTerminology = json.encodeToString(
                         MapSerializer(String.serializer(), String.serializer()),
                         com.ustadmobile.core.controller.TerminologyKeys.TERMINOLOGY_ENTRY_MESSAGE_ID
-                            .map { it.key to impl.getString(it.value, pair.langCode) }
+                            .map { it.key to impl.getString(it.value) }
                             .toMap()
                     )
                 })

@@ -1,11 +1,11 @@
 package com.ustadmobile.core.domain.assignment.submitassignment
 
+import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.clazz.CreateNewClazzUseCase
 import com.ustadmobile.core.domain.clazzenrolment.pendingenrolment.EnrolIntoCourseUseCase
 import com.ustadmobile.core.domain.person.AddNewPersonUseCase
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
-import com.ustadmobile.door.DatabaseBuilder
 import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.core.util.uuid.randomUuidAsString
@@ -42,7 +42,7 @@ class SubmitAssignmentUseCaseTest {
         block: suspend SubmitUseCaseContext.() -> Unit,
     ) {
         val nodeIdAndAuth = NodeIdAndAuth(Random.nextLong(0, Long.MAX_VALUE), randomUuidAsString())
-        val db = DatabaseBuilder.databaseBuilder(UmAppDatabase::class,
+        val db = DummyDatabaseBuilder.databaseBuilder(UmAppDatabase::class,
             "jdbc:sqlite::memory:", nodeId = nodeIdAndAuth.nodeId)
             .build()
         val systemImpl: UstadMobileSystemImpl = mock {
@@ -86,7 +86,7 @@ class SubmitAssignmentUseCaseTest {
                 block(SubmitUseCaseContext(db, systemImpl, assignment, courseBlock, person))
             }
         }finally {
-            db.close()
+//            db.close()
         }
     }
 

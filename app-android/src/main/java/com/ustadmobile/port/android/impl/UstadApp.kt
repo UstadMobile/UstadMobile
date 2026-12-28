@@ -22,7 +22,6 @@ import com.ustadmobile.core.contentformats.xapi.XapiZipContentImporter
 import com.ustadmobile.core.db.*
 import com.ustadmobile.core.impl.*
 import com.ustadmobile.core.util.DiTag
-import com.ustadmobile.port.android.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.lib.util.sanitizeDbNameFromUrl
@@ -209,8 +208,9 @@ import com.ustadmobile.centralappconfigdb.datasource.network.CentralAppConfigDbD
 import com.ustadmobile.centralappconfigdb.sqlite.CentralAppConfigDb
 import com.ustadmobile.core.domain.invite.ClazzInviteRedeemUseCase
 import com.ustadmobile.core.domain.invite.EnrollToCourseFromInviteCodeUseCase
-import com.ustadmobile.port.android.db.DummyRepositoryConfig
-import com.ustadmobile.port.android.db.asRepository
+import com.ustadmobile.core.db.DummyDatabaseBuilder
+import com.ustadmobile.core.db.DummyRepositoryConfig
+import com.ustadmobile.core.db.asRepository
 
 
 class UstadApp : Application(), DIAware, ImageLoaderFactory{

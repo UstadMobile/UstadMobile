@@ -1,10 +1,8 @@
 package com.ustadmobile.lib.rest
 
-import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.core.db.ext.addSyncCallback
-import com.ustadmobile.core.db.ext.migrationList
-import com.ustadmobile.door.DatabaseBuilder
+import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.NodeIdAndAuth
+import com.ustadmobile.core.db.UmAppDatabase
 import org.junit.Assert
 import org.junit.Test
 
@@ -15,11 +13,10 @@ class InsertDefaultSiteCallbackTest {
     fun givenDatabaseCreated_thenWhenOpened_itShouldBloodyWellBeThereFfs() {
         val dbUrl = "jdbc:sqlite::memory:"
         val nodeIdAndAuth = NodeIdAndAuth(42, "secret")
-        val umAppDb = DatabaseBuilder.databaseBuilder(UmAppDatabase::class, dbUrl,
+        val umAppDb = DummyDatabaseBuilder.databaseBuilder(UmAppDatabase::class, dbUrl,
                 nodeId = nodeIdAndAuth.nodeId)
             .addSyncCallback(nodeIdAndAuth)
             .addCallback(InsertDefaultSiteCallback())
-            .addMigrations(*migrationList().toTypedArray())
             .build()
 
         val defaultSite = umAppDb.siteDao().getSite()

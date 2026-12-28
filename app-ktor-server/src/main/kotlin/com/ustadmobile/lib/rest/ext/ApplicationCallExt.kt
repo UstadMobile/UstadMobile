@@ -16,6 +16,7 @@ import io.ktor.server.application.*
 import io.ktor.http.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
+import io.ktor.server.routing.RoutingContext
 import io.ktor.util.pipeline.PipelineContext
 import io.ktor.utils.io.core.*
 import kotlinx.coroutines.Dispatchers
@@ -192,14 +193,20 @@ suspend fun ApplicationCall.respondContentEntryMetaDataResult(
 /**
  * Try running the given code block. If an exception occurs, then use RespondHttpApiException
  */
-suspend inline fun PipelineContext<Unit,ApplicationCall>.tryOrRespondHttpApiException(
-    block:  () -> Unit
+suspend inline fun ApplicationCall.tryOrRespondHttpApiException(
+    crossinline block: suspend () -> Unit
 ) {
     try {
         block()
-    }catch(throwable: Throwable) {
-        call.respondHttpApiException(throwable)
+    } catch(throwable: Throwable) {
+        respondHttpApiException(throwable)
     }
+}
+
+suspend inline fun RoutingContext.tryOrRespondHttpApiException(
+    crossinline block: suspend () -> Unit
+) {
+    call.tryOrRespondHttpApiException(block)
 }
 
 /**

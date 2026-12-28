@@ -15,15 +15,7 @@ import com.ustadmobile.core.contentformats.ContentImportersDiModuleJvm
 import com.ustadmobile.core.contentformats.epub.XhtmlFixer
 import com.ustadmobile.core.contentformats.epub.XhtmlFixerJsoup
 import com.ustadmobile.core.db.UmAppDataLayer
-import com.ustadmobile.core.db.MIGRATE_USERNAME_CLIENT
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.core.db.ext.MIGRATION_144_145_CLIENT
-import com.ustadmobile.core.db.ext.MIGRATION_148_149_CLIENT_WITH_OFFLINE_ITEMS
-import com.ustadmobile.core.db.ext.MIGRATION_155_156_CLIENT
-import com.ustadmobile.core.db.ext.MIGRATION_161_162_CLIENT
-import com.ustadmobile.core.db.ext.MIGRATION_169_170_CLIENT
-import com.ustadmobile.core.db.ext.addSyncCallback
-import com.ustadmobile.core.db.ext.migrationList
 import com.ustadmobile.core.domain.cachelock.AddOfflineItemInactiveTriggersCallback
 import com.ustadmobile.core.domain.cachelock.UpdateCacheLockJoinUseCase
 import com.ustadmobile.core.domain.compress.audio.CompressAudioUseCase
@@ -63,11 +55,11 @@ import com.ustadmobile.core.util.ext.getCommandFile
 import com.ustadmobile.core.util.ext.getOrGenerateNodeIdAndAuth
 import com.ustadmobile.core.util.ext.isWindowsOs
 import com.ustadmobile.core.util.ext.toNullIfBlank
-import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.RepositoryConfig
+import com.ustadmobile.core.db.DummyDatabaseBuilder
+import com.ustadmobile.core.db.DummyRepositoryConfig
 import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.core.db.DatabaseTag
-import com.ustadmobile.door.ext.asRepository
+import com.ustadmobile.core.db.asRepository
 import com.ustadmobile.lib.util.SysPathUtil
 import com.ustadmobile.lib.util.ext.bindDataSourceIfNotExisting
 import org.kodein.di.DI
@@ -409,7 +401,7 @@ val DesktopDiModule = DI.Module("Desktop-Main") {
         val dbUrl = "jdbc:sqlite:${contextDataDir.absolutePath}/UmAppDatabase.db"
         val nodeIdAndAuth: NodeIdAndAuth = instance()
         Napier.i("db url for UmAppDatabase"+dbUrl)
-        val db = DatabaseBuilder.databaseBuilder(UmAppDatabase::class, dbUrl, nodeIdAndAuth.nodeId)
+        val db = DummyDatabaseBuilder.databaseBuilder(UmAppDatabase::class, dbUrl, nodeIdAndAuth.nodeId)
             .addSyncCallback(nodeIdAndAuth)
             .addCallback(AddOfflineItemInactiveTriggersCallback())
             .build()
@@ -490,11 +482,11 @@ val DesktopDiModule = DI.Module("Desktop-Main") {
         val repo = if(!context.isLocal) {
             val nodeIdAndAuth: NodeIdAndAuth = instance()
             db.asRepository(
-                RepositoryConfig.repositoryConfig(
+                DummyRepositoryConfig.repositoryConfig(
                     context = Any(),
                     endpoint = "${context.url}UmAppDatabase/",
                     nodeId = nodeIdAndAuth.nodeId,
-                    auth = nodeIdAndAuth.auth,
+                    auth = nodeIdAndAuth.nodeAuth,
                     httpClient = instance(),
                     okHttpClient = instance(),
                     json = instance()

@@ -2,11 +2,11 @@ package com.ustadmobile.core.domain.xapi
 
 import com.benasher44.uuid.uuid4
 import com.ustadmobile.core.account.LearningSpace
+import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.xapi.model.XapiStatement
 import com.ustadmobile.xxhashkmp.commonjvmimpl.XXHasher64FactoryCommonJvm
 import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
-import com.ustadmobile.door.DatabaseBuilder
 import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity
 import kotlinx.coroutines.runBlocking
 import kotlin.test.BeforeTest
@@ -31,7 +31,7 @@ class XapiStatementResourceTest {
 
     @BeforeTest
     fun setup() {
-        db = DatabaseBuilder.databaseBuilder(UmAppDatabase::class, "jdbc:sqlite::memory:", nodeId = 1L)
+        db = DummyDatabaseBuilder.databaseBuilder(UmAppDatabase::class, "jdbc:sqlite::memory:", nodeId = 1L)
             .build()
         storeActivitiesUseCase = StoreActivitiesUseCase(db, null)
         xapiStatementResource = XapiStatementResource(

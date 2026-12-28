@@ -7,45 +7,43 @@ import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.account.LearningSpaceScope
 import com.ustadmobile.core.account.Pbkdf2Params
 import com.ustadmobile.core.account.UstadAccountManager
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.db.DummyDatabaseBuilder
+import com.ustadmobile.core.db.DummyRepositoryConfig
+import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.core.db.UmAppDataLayer
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.db.UmAppDatabase_KtorRoute
+import com.ustadmobile.core.db.asRepository
 import com.ustadmobile.core.domain.assignment.submitmark.SubmitMarkUseCase
 import com.ustadmobile.core.domain.assignment.submittername.GetAssignmentSubmitterNameUseCase
 import com.ustadmobile.core.domain.socialwarning.DismissSocialWarningUseCase
 import com.ustadmobile.core.domain.socialwarning.ShowSocialWarningUseCase
 import com.ustadmobile.core.domain.xapi.coursegroup.CreateXapiGroupForCourseGroupUseCase
-import com.ustadmobile.xxhashkmp.XXStringHasher
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.core.impl.appstate.SnackBarDispatcher
-import com.ustadmobile.core.impl.config.SystemUrlConfig
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
+import com.ustadmobile.core.impl.config.SystemUrlConfig
 import com.ustadmobile.core.impl.nav.NavResultReturner
 import com.ustadmobile.core.impl.nav.NavResultReturnerImpl
 import com.ustadmobile.core.util.DiTag
 import com.ustadmobile.core.util.ext.insertPersonAndGroup
 import com.ustadmobile.core.util.network.findFreePort
-import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.RepositoryConfig
-import com.ustadmobile.core.db.NodeIdAndAuth
-import com.ustadmobile.core.db.DatabaseTag
-import com.ustadmobile.door.ext.asRepository
-import com.ustadmobile.door.http.DoorHttpServerConfig
-import com.ustadmobile.door.log.NapierDoorLogger
 import com.ustadmobile.core.util.uuid.randomUuidAsString
+import com.ustadmobile.door.http.DummyDoorHttpServerConfig
+import com.ustadmobile.door.log.DummyNapierDoorLogger
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.UmAccount
 import com.ustadmobile.lib.rest.InsertDefaultSiteCallback
 import com.ustadmobile.lib.rest.personAuthRegisterRoute
+import com.ustadmobile.xxhashkmp.XXStringHasher
+import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
 import io.ktor.client.HttpClient
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.ApplicationCall
 import io.ktor.server.application.install
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.netty.Netty
-import io.ktor.server.plugins.contentnegotiation.ContentNegotiation as ContentNegotiationServer
-import io.ktor.client.plugins.contentnegotiation.ContentNegotiation as ContentNegotiationClient
 import io.ktor.server.routing.route
 import io.ktor.server.routing.routing
 import kotlinx.coroutines.runBlocking
@@ -67,6 +65,8 @@ import java.io.File
 import java.nio.file.Files
 import java.util.Properties
 import kotlin.random.Random
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation as ContentNegotiationClient
+import io.ktor.server.plugins.contentnegotiation.ContentNegotiation as ContentNegotiationServer
 
 private fun clientServerCommonDiModule(
     endpointScope: LearningSpaceScope,
@@ -157,11 +157,11 @@ fun clientServerIntegrationTest(
     block: suspend ClientServerIntegrationTestContext.() -> Unit
 ) {
     val json = Json { encodeDefaults = true }
-    val doorServerConfig = DoorHttpServerConfig(json, logger = NapierDoorLogger())
-    val serverDb: UmAppDatabase = DatabaseBuilder.databaseBuilder(
+    val doorServerConfig = DummyDoorHttpServerConfig(json, logger = DummyNapierDoorLogger())
+    val serverDb: UmAppDatabase = DummyDatabaseBuilder.databaseBuilder(
         UmAppDatabase::class,
         "jdbc:sqlite::memory:", nodeId = 1L)
-        .name("serverdb")
+//        .name("serverdb")
         .addCallback(InsertDefaultSiteCallback())
         .build()
 
@@ -231,15 +231,15 @@ fun clientServerIntegrationTest(
 
     val clients = (0..numClients).map {
         val clientEndpointScope = LearningSpaceScope()
-        val clientDb = DatabaseBuilder.databaseBuilder(
+        val clientDb = DummyDatabaseBuilder.databaseBuilder(
             UmAppDatabase::class,
             "jdbc:sqlite::memory:", nodeId = it.toLong())
-            .name("client$it")
-            .logger(NapierDoorLogger())
+//            .name("client$it")
+//            .logger(DummyNapierDoorLogger())
             .build()
 
         val clientRepo = clientDb.asRepository(
-            RepositoryConfig.repositoryConfig(
+            DummyRepositoryConfig.repositoryConfig(
                 context = Any(),
                 endpoint = "${serverUrl}UmAppDatabase/",
                 nodeId = it.toLong(),
@@ -326,7 +326,7 @@ fun clientServerIntegrationTest(
         }
 
         server.stop()
-        serverDb.close()
+//        serverDb.close()
         httpClient.close()
         tempDir.deleteRecursively()
     }

@@ -310,6 +310,17 @@
 -keep class com.sun.jna.** { *; }
 -keep class * implements com.sun.jna.** { *; }
 
+# Suppress warnings for optional/transitive dependencies on Desktop
+-dontwarn androidx.paging.**
+-dontwarn okhttp3.internal.**
+-dontwarn io.kamel.**
+-dontwarn com.mohamedrejeb.richeditor.**
+-dontwarn com.ustadmobile.door.**
+-dontwarn org.burnoutcrew.reorderable.**
+-dontwarn org.kodein.di.compose.**
+-dontwarn org.graalvm.nativeimage.**
+-dontwarn com.oracle.svm.**
+
 # PDFBox
 -dontwarn org.apiguardian.api.**
 

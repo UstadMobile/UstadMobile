@@ -13,7 +13,7 @@ import com.ustadmobile.core.generated.resources.*
 
 fun Route.GetAppRoute() {
     get("/getapp/") {
-        val config = this.context.application.environment.config
+        val config = call.application.environment.config
         val di : DI by closestDI()
         val systemImpl : UstadMobileSystemImpl = di.direct.instance()
 

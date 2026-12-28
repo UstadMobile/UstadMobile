@@ -1,6 +1,7 @@
 package com.ustadmobile.core.contentformats
 
 import com.ustadmobile.core.account.LearningSpace
+import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.blob.saveandmanifest.SaveLocalUriAsBlobAndManifestUseCase
 import com.ustadmobile.core.domain.blob.saveandmanifest.SaveLocalUriAsBlobAndManifestUseCaseJvm
@@ -16,7 +17,6 @@ import com.ustadmobile.core.util.newTestHttpClient
 import com.ustadmobile.core.util.newTestOkHttpClient
 import com.ustadmobile.core.util.newTestUstadCache
 import com.ustadmobile.core.util.test.AbstractMainDispatcherTest
-import com.ustadmobile.door.DatabaseBuilder
 import com.ustadmobile.libcache.UstadCache
 import com.ustadmobile.libcache.headers.FileMimeTypeHelperImpl
 import io.ktor.client.HttpClient
@@ -73,7 +73,7 @@ abstract class AbstractContentImporterTest: AbstractMainDispatcherTest() {
     @BeforeTest
     fun setup() {
         rootTmpFolder = temporaryFolder.newFolder("video-import-test")
-        db = DatabaseBuilder.databaseBuilder(
+        db = DummyDatabaseBuilder.databaseBuilder(
             UmAppDatabase::class, "jdbc:sqlite::memory:", nodeId = 1L
         ).build()
 
@@ -121,7 +121,7 @@ abstract class AbstractContentImporterTest: AbstractMainDispatcherTest() {
 
     @AfterTest
     fun tearDown() {
-        db.close()
+//        db.close()
         ustadCache.close()
         httpClient.close()
     }

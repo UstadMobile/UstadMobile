@@ -15,7 +15,7 @@ fun Route.SetPasswordRoute(
     useCase: (ApplicationCall) -> SetPasswordServerUseCase,
 ) {
     post("setpassword") {
-        val (fromNode, auth) = requireRemoteNodeIdAndAuth()
+        val (fromNode, auth) = call.requireRemoteNodeIdAndAuth()
         val activeUserUid = call.request.queryParameters["nodeActiveUserUid"]?.toLong() ?: 0
         val personUid = call.request.queryParameters["personUid"]?.toLong() ?: 0
         val username = call.request.queryParameters["username"] ?: ""

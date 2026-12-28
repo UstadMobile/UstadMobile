@@ -2,12 +2,12 @@ package com.ustadmobile.core.domain.blob.download
 
 import com.ustadmobile.core.contentformats.manifest.ContentManifest
 import com.ustadmobile.core.contentformats.manifest.ContentManifestEntry
+import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.util.ext.requireFileSeparatorSuffix
 import com.ustadmobile.core.util.newTestHttpClient
 import com.ustadmobile.core.util.newTestOkHttpClient
 import com.ustadmobile.core.util.stringvalues.asIStringValues
-import com.ustadmobile.door.DatabaseBuilder
 import com.ustadmobile.lib.db.entities.CacheLockJoin
 import com.ustadmobile.lib.db.entities.ContentEntryVersion
 import com.ustadmobile.lib.db.entities.TransferJob
@@ -50,7 +50,7 @@ class ContentManifestDownloadUseCaseTest {
     fun setup() {
         val okHttpClient = newTestOkHttpClient(temporaryFolder, json = json)
         httpClient = okHttpClient.newTestHttpClient(json)
-        db = DatabaseBuilder.databaseBuilder(
+        db = DummyDatabaseBuilder.databaseBuilder(
             dbClass = UmAppDatabase::class,
             dbUrl = "jdbc:sqlite::memory:",
             nodeId = 1L
@@ -65,7 +65,7 @@ class ContentManifestDownloadUseCaseTest {
     @AfterTest
     fun tearDown() {
         httpClient.close()
-        db.close()
+//        db.close()
         mockWebServer.shutdown()
     }
 

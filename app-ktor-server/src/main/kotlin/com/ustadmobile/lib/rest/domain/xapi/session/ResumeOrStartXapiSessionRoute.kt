@@ -26,7 +26,7 @@ fun Route.ResumeOrStartXapiSessionRoute(
     json: Json,
 ) {
     post("resumeOrStartSession") {
-        val (nodeId, nodeAuth)  = requireRemoteNodeIdAndAuth()
+        val (nodeId, nodeAuth)  = call.requireRemoteNodeIdAndAuth()
         val queryParams = call.request.queryParameters
         val accountPersonUid = queryParams.requireParamOrThrow("accountPersonUid").toLong()
 

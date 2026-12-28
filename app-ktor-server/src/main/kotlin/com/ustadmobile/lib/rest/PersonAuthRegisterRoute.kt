@@ -116,20 +116,19 @@ fun Route.personAuthRegisterRoute() {
                 mParentJoinVal.ppjUid = db.personParentJoinDao().upsertAsync(mParentJoinVal)
 
                 val systemImpl: UstadMobileSystemImpl by closestDI().instance()
-                val appName = systemImpl.getString(Res.string.app_name, mLangCode)
+                val appName = systemImpl.getString(Res.string.app_name)
                 val linkArgs : Map<String, String> = mapOf(UstadView.ARG_ENTITY_UID to
                         mParentJoinVal.ppjUid.toString())
                 val linkUrl = (UMFileUtil.joinPaths(registerRequest.learningSpaceUrl,
                     LINK_ENDPOINT_VIEWNAME_DIVIDER) + ParentalConsentManagementViewModel.DEST_NAME)
                     .appendQueryArgs(linkArgs.toQueryString())
 
-                val emailText = systemImpl.getString(Res.string.parent_child_register_message,
-                        mLangCode)
+                val emailText = systemImpl.getString(Res.string.parent_child_register_message)
                     .replace("%1\$s", mPerson.fullName())
                     .replace("%2\$s", appName)
                     .replace("%3\$s", linkUrl)
                 val subjectText = systemImpl.getString(
-                    Res.string.parent_child_register_message_subject, mLangCode)
+                    Res.string.parent_child_register_message_subject)
                     .replace("%1\$s", appName)
 
                 val notificationSender: NotificationSender by closestDI().instance()

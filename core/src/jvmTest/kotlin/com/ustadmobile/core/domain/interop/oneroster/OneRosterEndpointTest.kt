@@ -1,6 +1,7 @@
 package com.ustadmobile.core.domain.interop.oneroster
 
 import com.ustadmobile.core.account.LearningSpace
+import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.UNSET_DISTANT_FUTURE
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.clazz.CreateNewClazzUseCase
@@ -17,7 +18,6 @@ import com.ustadmobile.xxhashkmp.toLongOrHash
 import com.ustadmobile.core.util.isimplerequest.StringSimpleTextRequest
 import com.ustadmobile.core.util.stringvalues.asIStringValues
 import com.ustadmobile.core.util.uuid.randomUuidAsString
-import com.ustadmobile.door.DatabaseBuilder
 import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Clazz as ClazzEntity
@@ -55,7 +55,7 @@ class OneRosterEndpointTest {
 
     @BeforeTest
     fun setup() {
-        db = DatabaseBuilder.databaseBuilder(
+        db = DummyDatabaseBuilder.databaseBuilder(
             UmAppDatabase::class, "jdbc:sqlite::memory:", nodeId = 1L
         ).build()
         oneRosterEndpoint = OneRosterEndpoint(db, null, learningSpace, xxHasher, json)

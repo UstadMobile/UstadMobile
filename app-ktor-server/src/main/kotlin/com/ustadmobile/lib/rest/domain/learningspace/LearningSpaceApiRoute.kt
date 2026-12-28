@@ -12,7 +12,9 @@ import io.ktor.server.application.call
 import io.ktor.server.request.receive
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.Route
+import io.ktor.server.routing.intercept
 import io.ktor.server.routing.post
+import okhttp3.internal.http.CallServerInterceptor.intercept
 
 fun Route.LearningSpaceApiRoute(
     verifySystemConfigAuthUseCase: VerifySystemConfigAuthUseCase,
