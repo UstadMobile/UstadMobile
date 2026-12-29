@@ -118,7 +118,7 @@ kotlin {
                 implementation project(":lib-database")
                 implementation libs.openeel.thriftyhttp.cache
                 implementation libs.openeel.thriftyhttp.ihttp.okhttp
-                implementation libs.openeel.thriftyhttp.nanohttpd
+                implementation libs.openeel.thriftyhttp.ihttp.nanohttpd
                 implementation libs.coroutines
                 implementation libs.ktor.client.okhttp
                 implementation libs.kodein.di
