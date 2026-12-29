@@ -12,12 +12,12 @@ dependencyResolutionManagement {
         mavenCentral()
 
         //mavenLocal()
+        maven { url "https://maven.pkg.jetbrains.space/public/p/compose/dev" }
         maven { url "https://devserver3.ustadmobile.com/maven2/" }
     }
 }
 
 include ':app-android',
-        ':app-ktor-server',
         ':lib-test-common',
         ':core',
         ':sharedse',

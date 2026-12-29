@@ -11,8 +11,6 @@ import com.ustadmobile.door.http.DummyDoorHttpServerConfig
 import com.ustadmobile.door.log.DummyNapierDoorLogger
 import com.ustadmobile.ihttp.ext.clientProtocolAndHost
 import com.ustadmobile.ihttp.headers.asIHttpHeaders
-import com.ustadmobile.lib.rest.CacheRoute
-import com.ustadmobile.lib.rest.api.blob.BlobUploadServerRoute
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.ApplicationCall
 import io.ktor.server.application.ApplicationCallPipeline
@@ -24,7 +22,6 @@ import io.ktor.server.plugins.calllogging.CallLogging
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.server.routing.route
 import io.ktor.server.routing.routing
-import io.ktor.util.pipeline.PipelineContext
 import kotlinx.io.files.Path
 import org.kodein.di.DI
 import org.kodein.di.bind
@@ -118,17 +115,17 @@ class XferTestServer(
                 route("api") {
                     val di: DI by closestDI()
 
-                    route("blob") {
-                        BlobUploadServerRoute(
-                            useCase = { call ->
-                                di.on(call).direct.instance()
-                            }
-                        )
-
-                        CacheRoute(
-                            cache = node.httpCache
-                        )
-                    }
+//                    route("blob") {
+//                        BlobUploadServerRoute(
+//                            useCase = { call ->
+//                                di.on(call).direct.instance()
+//                            }
+//                        )
+//
+//                        CacheRoute(
+//                            cache = node.httpCache
+//                        )
+//                    }
                 }
 
                 route("UmAppDatabase") {

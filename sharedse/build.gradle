@@ -172,7 +172,6 @@ kotlin {
                 implementation libs.kodein.di.framework.ktor.server.jvm
 
                 api project(":sharedse")
-                api project(":app-ktor-server")
 
             }
 

@@ -34,8 +34,6 @@ import com.ustadmobile.door.http.DummyDoorHttpServerConfig
 import com.ustadmobile.door.log.DummyNapierDoorLogger
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.UmAccount
-import com.ustadmobile.lib.rest.InsertDefaultSiteCallback
-import com.ustadmobile.lib.rest.personAuthRegisterRoute
 import com.ustadmobile.xxhashkmp.XXStringHasher
 import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
 import io.ktor.client.HttpClient
@@ -162,7 +160,7 @@ fun clientServerIntegrationTest(
         UmAppDatabase::class,
         "jdbc:sqlite::memory:", nodeId = 1L)
 //        .name("serverdb")
-        .addCallback(InsertDefaultSiteCallback())
+//        .addCallback(InsertDefaultSiteCallback())
         .build()
 
     val okHttpClient = OkHttpClient.Builder().build()
@@ -219,7 +217,7 @@ fun clientServerIntegrationTest(
             extend(serverDi)
         }
         routing {
-            personAuthRegisterRoute()
+//            personAuthRegisterRoute()
 
             route("UmAppDatabase") {
                 UmAppDatabase_KtorRoute(doorServerConfig) { serverDb }

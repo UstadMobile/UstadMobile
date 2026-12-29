@@ -177,7 +177,6 @@ kotlin {
 
                 implementation project(":sharedse")
                 implementation project(":lib-test-common")
-                implementation project(":app-ktor-server")
 
                 implementation libs.simplejndi
                 implementation libs.apache.commons.pool2

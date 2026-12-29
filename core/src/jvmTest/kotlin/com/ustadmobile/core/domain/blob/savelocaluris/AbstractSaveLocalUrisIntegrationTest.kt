@@ -10,8 +10,6 @@ import com.ustadmobile.core.domain.tmpfiles.IsTempFileCheckerUseCaseJvm
 import com.ustadmobile.core.uri.UriHelper
 import com.ustadmobile.core.uri.UriHelperJvm
 import com.ustadmobile.core.util.network.findFreePort
-import com.ustadmobile.lib.rest.CacheRoute
-import com.ustadmobile.lib.rest.api.blob.BlobUploadServerRoute
 import com.ustadmobile.libcache.UstadCache
 import com.ustadmobile.libcache.UstadCacheBuilder
 import com.ustadmobile.libcache.headers.FileMimeTypeHelperImpl
@@ -25,8 +23,6 @@ import io.ktor.server.engine.EmbeddedServer
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.netty.Netty
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
-import io.ktor.server.routing.route
-import io.ktor.server.routing.routing
 import kotlinx.io.files.Path
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
@@ -145,19 +141,19 @@ abstract class AbstractSaveLocalUrisIntegrationTest {
                 json(json = json)
             }
 
-            routing {
-                route("api") {
-                    route("blob") {
-                        BlobUploadServerRoute(
-                            useCase = { blobUploadServerUseCase }
-                        )
-
-                        CacheRoute(
-                            cache = serverCache
-                        )
-                    }
-                }
-            }
+//            routing {
+//                route("api") {
+//                    route("blob") {
+//                        BlobUploadServerRoute(
+//                            useCase = { blobUploadServerUseCase }
+//                        )
+//
+//                        CacheRoute(
+//                            cache = serverCache
+//                        )
+//                    }
+//                }
+//            }
 
         }
         ktorServer.start()
