@@ -39,7 +39,7 @@ kotlin {
             dependencies {
                 implementation(kotlin("stdlib-common"))
                 implementation(project(":lib-centralappconfigdb-common"))
-                implementation(libs.openeel.thriftyhttp.xxhash)
+                api(libs.openeel.thriftyhttp.xxhash)
                 implementation(libs.coroutines)
                 implementation(libs.ktor.client.core)
                 implementation(libs.kotlinx.serialization)
