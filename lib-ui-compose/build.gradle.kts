@@ -68,7 +68,7 @@ kotlin {
                 api(libs.activity.compose)
 
                 implementation(libs.volley)
-                implementation(libs.aztec)
+                api(libs.aztec)
 
                 implementation(libs.credentials.androidx)
                 implementation(libs.credentialsplay)

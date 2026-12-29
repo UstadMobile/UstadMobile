@@ -167,6 +167,9 @@ dependencies {
     testImplementation libs.commons.dbcp2
     testImplementation libs.postgresql
 
+    implementation libs.openeel.xapi.core
+    implementation libs.openeel.dataloadstate.ktor.server
+
 }
 
 // TODO: re-enable once the tests are rewritten for xAPI

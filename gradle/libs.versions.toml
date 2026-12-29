@@ -140,6 +140,7 @@ buildconfig-plugin = "5.3.5"
 baselineprofile-plugin = "1.5.0"
 shadow-plugin = "8.1.1"
 openeel-thriftyhttp = "0.1.0"
+openeel-xapi = "0.1.3"
 
 [plugins]
 
@@ -397,3 +398,9 @@ openeel-thriftyhttp-ihttp-iostreams = { module = "org.openeel.thriftyhttp:lib-ih
 openeel-thriftyhttp-nanohttpd = { module = "org.openeel.thriftyhttp:lib-nanohttpd", version.ref = "openeel-thriftyhttp" }
 openeel-thriftyhttp-ihttp-okhttp = { module = "org.openeel.thriftyhttp:lib-ihttp-okhttp", version.ref = "openeel-thriftyhttp" }
 openeel-thriftyhttp-xxhash = { module = "org.openeel.thriftyhttp:lib-xxhash", version.ref = "openeel-thriftyhttp" }
+
+openeel-xapi-core = { module = "org.openeel.kotlinxapi:lib-xapi-core", version.ref = "openeel-xapi" }
+openeel-xapi-test = { module = "org.openeel.kotlinxapi:lib-xapi-test", version.ref = "openeel-xapi" }
+openeel-xapi-roomdb = { module = "org.openeel.kotlinxapi:lib-xapi-roomdb", version.ref = "openeel-xapi" }
+openeel-dataloadstate = { module = "org.openeel.kotlinxapi:lib-dataloadstate", version.ref = "openeel-xapi" }
+openeel-dataloadstate-ktor-server = { module = "org.openeel.kotlinxapi:lib-dataloadstate-ktor-server", version.ref = "openeel-xapi" }

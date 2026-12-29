@@ -101,6 +101,10 @@ kotlin {
                 implementation libs.urlencoder
                 implementation libs.kotlin.csv
                 implementation libs.kmp.uuid
+
+                api libs.openeel.xapi.core
+                api libs.openeel.dataloadstate
+                implementation libs.openeel.xapi.roomdb
             }
         }
 
@@ -192,6 +196,8 @@ kotlin {
                 implementation libs.turbine
 
                 implementation libs.ktor.server.call.logging
+
+                implementation libs.openeel.xapi.test
             }
         }
 
