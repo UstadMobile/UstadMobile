@@ -6,10 +6,7 @@ buildscript {
         mavenCentral()
         gradlePluginPortal()
 
-        //Compose multiplatform as per https://github.com/JetBrains/compose-multiplatform-desktop-template/#readme
-        maven {
-            url "https://maven.pkg.jetbrains.space/public/p/compose/dev"
-        }
+
         maven { url "https://devserver3.ustadmobile.com/maven2/" }
     }
 
@@ -67,10 +64,7 @@ allprojects {
             url "https://repository.jboss.org/nexus/content/repositories/thirdparty-releases/"
         }
 
-        //Compose multiplatform
-        maven {
-            url "https://maven.pkg.jetbrains.space/public/p/compose/dev"
-        }
+
 
         //JUnique (required to prevent multiple instqances of desktop app)
         //As per https://github.com/terjedahl/junique
