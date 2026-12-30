@@ -108,6 +108,7 @@ import java.io.FileWriter
 import java.net.InetAddress
 import java.util.Properties
 import javax.naming.InitialContext
+import com.ustadmobile.libcache.connectivitymonitor.ConnectivityMonitorJvm as CacheConnectivityMonitorJvm
 
 
 const val TAG_DATA_DIR = "DataDir"
@@ -225,11 +226,10 @@ val DesktopHttpModule = DI.Module("Desktop-HTTP") {
          * as is required on Android (where the OS provides a dedicated cache dir for each app).
          */
         UstadCacheBuilder(
-            dbUrl = dbUrl,
+            dbFile = File(dataDir, "ustadcache.db"),
             storagePath = cacheStoragePath,
             pathsProvider = instance(),
             logger = cacheLogger,
-
         ).build()
     }
 
@@ -249,6 +249,7 @@ val DesktopHttpModule = DI.Module("Desktop-HTTP") {
                     tmpDirProvider = { interceptorTmpDir },
                     logger = cacheLogger,
                     json = instance(),
+                    connectivityMonitor = CacheConnectivityMonitorJvm(),
                 )
             )
             .build()

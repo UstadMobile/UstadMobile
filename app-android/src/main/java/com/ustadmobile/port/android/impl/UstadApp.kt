@@ -211,6 +211,8 @@ import com.ustadmobile.core.domain.invite.EnrollToCourseFromInviteCodeUseCase
 import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.DummyRepositoryConfig
 import com.ustadmobile.core.db.asRepository
+import com.ustadmobile.libcache.connectivitymonitor.ConnectivityMonitor
+import com.ustadmobile.libcache.connectivitymonitor.ConnectivityMonitorAndroid
 
 
 class UstadApp : Application(), DIAware, ImageLoaderFactory{
@@ -243,6 +245,7 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
                         tmpDirProvider = { File(cachePathProvider().tmpWorkPath.toString()) },
                         logger = NapierLoggingAdapter(),
                         json = instance(),
+                        connectivityMonitor = instance()
                     )
                 )
                 .build()
@@ -286,7 +289,9 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
         bind<UstadBuildConfig>() with singleton {
             BundleBuildConfig(appMetaData)
         }
-
+        bind<ConnectivityMonitor>() with singleton {
+            ConnectivityMonitorAndroid(applicationContext)
+        }
         bind<Settings>() with singleton {
             SharedPreferencesSettings(
                 getSharedPreferences(UstadMobileSystemImpl.APP_PREFERENCES_NAME, Context.MODE_PRIVATE)
