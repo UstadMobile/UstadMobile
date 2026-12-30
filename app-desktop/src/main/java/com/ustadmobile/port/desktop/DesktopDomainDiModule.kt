@@ -126,10 +126,8 @@ import com.ustadmobile.core.domain.xapi.state.ListXapiStateIdsUseCase
 import com.ustadmobile.core.domain.xapi.state.RetrieveXapiStateUseCase
 import com.ustadmobile.core.domain.xapi.state.StoreXapiStateUseCase
 import com.ustadmobile.core.domain.xapi.state.h5puserdata.H5PUserDataEndpointUseCase
-import com.ustadmobile.xxhashkmp.XXHasher64Factory
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXHasher64FactoryCommonJvm
-import com.ustadmobile.xxhashkmp.XXStringHasher
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
+import org.openeel.libxxhash.XXStringHasher
+import org.openeel.libxxhash.jvmimpl.XXStringHasherCommonJvm
 import com.ustadmobile.core.impl.config.UstadBuildConfig
 import com.ustadmobile.core.impl.config.UstadBuildConfig.Companion.KEY_CONFIG_SHOW_POWERED_BY
 import com.ustadmobile.core.launchopenlicenses.LaunchOpenLicensesUseCaseJvm
@@ -145,6 +143,8 @@ import org.kodein.di.instanceOrNull
 import org.kodein.di.on
 import org.kodein.di.scoped
 import org.kodein.di.singleton
+import org.openeel.libxxhash.XXHasher64Factory
+import org.openeel.libxxhash.jvmimpl.XXHasher64FactoryCommonJvm
 import java.io.File
 
 val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
@@ -633,7 +633,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
             xxHasher = instance(),
             learningSpace = context,
             xapiJson = instance(),
-            hasherFactory = instance(),
+            hasherFactory = XXHasher64FactoryCommonJvm(),
             storeActivitiesUseCase = instance(),
         )
     }
@@ -676,7 +676,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
             repo = instance<UmAppDataLayer>().repository,
             xapiJson = instance(),
             xxStringHasher = instance(),
-            xxHasher64Factory = instance(),
+            xxHasher64Factory = XXHasher64FactoryCommonJvm(),
         )
     }
 
@@ -685,7 +685,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
             db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
             xapiJson = instance(),
-            xxHasher64Factory = instance(),
+            xxHasher64Factory = XXHasher64FactoryCommonJvm(),
             xxStringHasher = instance(),
             learningSpace = context,
         )
@@ -697,7 +697,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
             repo = instance<UmAppDataLayer>().repository,
             xapiJson = instance(),
             xxStringHasher = instance(),
-            xxHasher64Factory = instance(),
+            xxHasher64Factory = XXHasher64FactoryCommonJvm(),
         )
     }
 
@@ -714,7 +714,7 @@ val DesktopDomainDiModule = DI.Module("Desktop-Domain") {
             db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
             xxStringHasher = instance(),
-            xxHasher64Factory = instance(),
+            xxHasher64Factory = XXHasher64FactoryCommonJvm(),
             learningSpace = context,
         )
     }

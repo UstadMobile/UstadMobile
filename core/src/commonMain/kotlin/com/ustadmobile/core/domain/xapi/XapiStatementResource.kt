@@ -13,8 +13,7 @@ import com.ustadmobile.core.domain.xapi.model.XapiAgent
 import com.ustadmobile.core.domain.xapi.model.XapiStatement
 import com.ustadmobile.core.domain.xapi.model.identifierHash
 import com.ustadmobile.core.domain.xapi.model.toEntities
-import com.ustadmobile.xxhashkmp.XXHasher64Factory
-import com.ustadmobile.xxhashkmp.XXStringHasher
+import org.openeel.libxxhash.XXStringHasher
 import com.ustadmobile.core.util.uuid.randomUuidAsString
 import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.core.db.withDoorTransactionAsync
@@ -23,6 +22,7 @@ import com.ustadmobile.lib.db.entities.xapi.XapiEntityObjectTypeFlags
 import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity
 import kotlin.time.Clock
 import kotlinx.serialization.json.JsonObject
+import org.openeel.libxxhash.XXHasher64Factory
 
 /**
  *

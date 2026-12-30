@@ -5,8 +5,8 @@ import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.xapi.model.XapiStatement
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXHasher64FactoryCommonJvm
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
+import org.openeel.libxxhash.jvmimpl.XXHasher64FactoryCommonJvm
+import org.openeel.libxxhash.jvmimpl.XXStringHasherCommonJvm
 import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity
 import kotlinx.coroutines.runBlocking
 import kotlin.test.BeforeTest

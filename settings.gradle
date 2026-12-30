@@ -10,22 +10,10 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        mavenLocal()
+//        mavenLocal()
 
         //Primary Maven repositories for artifacts built on UstadMobile Jenkins
         maven { url "https://devserver3.ustadmobile.com/maven2/" }
-        maven { url "https://devserver3.ustadmobile.com/maven" }
-        maven { url "https://devserver3.ustadmobile.com/repo-mvn" }
-        maven { url "https://jitpack.io" }
-
-        //WordPress Utils Android - https://github.com/wordpress-mobile/WordPress-Utils-Android
-        // Used by Aztec
-        maven { url "https://a8c-libs.s3.amazonaws.com/android" }
-        maven { url "https://repository.jboss.org/nexus/content/repositories/thirdparty-releases/" }
-
-        //JUnique (required to prevent multiple instances of desktop app)
-        //As per https://github.com/terjedahl/junique
-        maven { url "https://raw.githubusercontent.com/terjedahl/junique/master/maven2" }
     }
 }
 

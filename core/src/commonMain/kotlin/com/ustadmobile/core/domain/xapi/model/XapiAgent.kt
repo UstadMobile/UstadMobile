@@ -1,6 +1,6 @@
 package com.ustadmobile.core.domain.xapi.model
 
-import com.ustadmobile.xxhashkmp.XXStringHasher
+import org.openeel.libxxhash.XXStringHasher
 import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.xapi.ActorEntity
 import com.ustadmobile.lib.db.entities.xapi.XapiEntityObjectTypeFlags

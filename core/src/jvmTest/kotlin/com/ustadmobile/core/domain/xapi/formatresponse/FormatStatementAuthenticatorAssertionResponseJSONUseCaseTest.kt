@@ -14,8 +14,8 @@ import kotlin.test.assertEquals
 import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.DummyDatabaseBuilder
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXHasher64FactoryCommonJvm
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
+import org.openeel.libxxhash.jvmimpl.XXHasher64FactoryCommonJvm
+import org.openeel.libxxhash.jvmimpl.XXStringHasherCommonJvm
 
 class FormatStatementAuthenticatorAssertionResponseJSONUseCaseTest {
 

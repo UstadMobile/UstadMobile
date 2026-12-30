@@ -6,8 +6,8 @@ import com.ustadmobile.core.domain.interop.HttpApiException
 import com.ustadmobile.core.domain.xapi.XapiJson
 import com.ustadmobile.core.domain.xapi.model.XapiAgent
 import com.ustadmobile.core.domain.xapi.model.identifierHash
-import com.ustadmobile.xxhashkmp.XXHasher64Factory
-import com.ustadmobile.xxhashkmp.XXStringHasher
+import org.openeel.libxxhash.XXHasher64Factory
+import org.openeel.libxxhash.XXStringHasher
 import com.ustadmobile.core.util.ext.encodeBase64
 import com.ustadmobile.core.util.ext.requireBodyAsBytes
 import com.ustadmobile.core.util.ext.requireBodyAsText

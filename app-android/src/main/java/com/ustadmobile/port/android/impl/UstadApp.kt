@@ -142,10 +142,10 @@ import com.ustadmobile.core.domain.xapi.state.ListXapiStateIdsUseCase
 import com.ustadmobile.core.domain.xapi.state.RetrieveXapiStateUseCase
 import com.ustadmobile.core.domain.xapi.state.StoreXapiStateUseCase
 import com.ustadmobile.core.domain.xapi.state.h5puserdata.H5PUserDataEndpointUseCase
-import com.ustadmobile.xxhashkmp.XXHasher64Factory
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXHasher64FactoryCommonJvm
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
-import com.ustadmobile.xxhashkmp.XXStringHasher
+import org.openeel.libxxhash.XXHasher64Factory
+import org.openeel.libxxhash.jvmimpl.XXHasher64FactoryCommonJvm
+import org.openeel.libxxhash.jvmimpl.XXStringHasherCommonJvm
+import org.openeel.libxxhash.XXStringHasher
 import com.ustadmobile.core.embeddedhttp.EmbeddedHttpServer
 import io.github.aakira.napier.DebugAntilog
 import io.github.aakira.napier.Napier

@@ -11,9 +11,9 @@ import com.ustadmobile.core.domain.xapi.model.XapiAccount
 import com.ustadmobile.core.domain.xapi.model.XapiAgent
 import com.ustadmobile.core.domain.xapi.model.identifierHash
 import com.ustadmobile.core.domain.xapi.model.toEntities
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXHasher64FactoryCommonJvm
-import com.ustadmobile.xxhashkmp.XXStringHasher
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
+import org.openeel.libxxhash.jvmimpl.XXHasher64FactoryCommonJvm
+import org.openeel.libxxhash.XXStringHasher
+import org.openeel.libxxhash.jvmimpl.XXStringHasherCommonJvm
 import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.ihttp.request.IHttpRequest
 import com.ustadmobile.ihttp.request.iRequestBuilder

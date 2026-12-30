@@ -38,8 +38,8 @@ import com.ustadmobile.lib.db.entities.Site
 import com.ustadmobile.lib.util.randomString
 import com.ustadmobile.util.test.nav.TestUstadNavController
 import com.ustadmobile.util.test.nav.TestUstadSavedStateHandle
-import com.ustadmobile.xxhashkmp.XXStringHasher
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
+import org.openeel.libxxhash.XXStringHasher
+import org.openeel.libxxhash.jvmimpl.XXStringHasherCommonJvm
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.*
 import kotlinx.serialization.json.Json

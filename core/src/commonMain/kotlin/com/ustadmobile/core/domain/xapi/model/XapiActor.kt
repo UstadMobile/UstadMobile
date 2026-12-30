@@ -1,8 +1,7 @@
 package com.ustadmobile.core.domain.xapi.model
 
 import com.ustadmobile.core.domain.xapi.XapiException
-import com.ustadmobile.xxhashkmp.XXHasher64Factory
-import com.ustadmobile.xxhashkmp.XXStringHasher
+import org.openeel.libxxhash.XXStringHasher
 import com.ustadmobile.core.db.DummyDoorPrimaryKeyManager
 import com.ustadmobile.lib.db.entities.xapi.ActorEntity
 import com.ustadmobile.lib.db.entities.xapi.GroupMemberActorJoin
@@ -12,6 +11,7 @@ import kotlinx.serialization.json.JsonContentPolymorphicSerializer
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import org.openeel.libxxhash.XXHasher64Factory
 
 /**
  * An XapiActor can be an Agent or Group as per the spec

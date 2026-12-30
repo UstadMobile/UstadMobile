@@ -1,7 +1,7 @@
 package com.ustadmobile.core.domain.xapi.model
 
-import com.ustadmobile.xxhashkmp.XXHasher64Factory
-import com.ustadmobile.xxhashkmp.XXStringHasher
+import org.openeel.libxxhash.XXHasher64Factory
+import org.openeel.libxxhash.XXStringHasher
 import com.ustadmobile.core.util.ext.toByteArray
 import com.ustadmobile.core.db.DummyDoorPrimaryKeyManager
 import com.ustadmobile.lib.util.getSystemTimeInMillis

@@ -5,7 +5,7 @@ import app.cash.sqldelight.coroutines.mapToList
 import com.ustadmobile.centralappconfigdb.adapters.asInfoOnlyEntity
 import com.ustadmobile.centralappconfigdb.adapters.asLearningSpaceConfigAndInfo
 import com.ustadmobile.centralappconfigdb.model.LearningSpaceInfo
-import com.ustadmobile.xxhashkmp.XXStringHasher
+import org.openeel.libxxhash.XXStringHasher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map

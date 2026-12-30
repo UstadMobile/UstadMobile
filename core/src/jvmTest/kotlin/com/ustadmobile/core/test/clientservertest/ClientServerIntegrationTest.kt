@@ -34,8 +34,7 @@ import com.ustadmobile.door.http.DummyDoorHttpServerConfig
 import com.ustadmobile.door.log.DummyNapierDoorLogger
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.UmAccount
-import com.ustadmobile.xxhashkmp.XXStringHasher
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
+import org.openeel.libxxhash.XXStringHasher
 import io.ktor.client.HttpClient
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.ApplicationCall
@@ -58,6 +57,7 @@ import org.kodein.di.scoped
 import org.kodein.di.singleton
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.spy
+import org.openeel.libxxhash.jvmimpl.XXStringHasherCommonJvm
 import org.xmlpull.v1.XmlPullParserFactory
 import java.io.File
 import java.nio.file.Files
