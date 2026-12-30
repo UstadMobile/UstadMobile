@@ -11,7 +11,7 @@ import com.ustadmobile.core.domain.compress.video.CompressVideoUseCase
 import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.core.util.ext.fileExtensionOrNull
 import com.ustadmobile.libcache.headers.MimeTypeHelper
-import com.ustadmobile.libcache.uuid.randomUuid
+import com.ustadmobile.core.util.uuid.randomUuidAsString
 import kotlinx.io.files.FileSystem
 import kotlinx.io.files.Path
 import kotlinx.io.files.SystemFileSystem
@@ -94,7 +94,7 @@ class CompressListUseCase(
             }
 
             val compressResult = if(compressor != null) {
-                val toPath = Path(workDir, randomUuid())
+                val toPath = Path(workDir, randomUuidAsString())
                 compressor(
                     fromUri = item.path.toUriString(),
                     toUri = toPath.toUriString(),

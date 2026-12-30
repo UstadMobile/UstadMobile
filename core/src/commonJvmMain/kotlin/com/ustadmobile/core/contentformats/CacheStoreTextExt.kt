@@ -9,7 +9,7 @@ import com.ustadmobile.libcache.response.StringResponse
 /**
  * Simple shortcut extension function that is commonly used by importers to store the ContentManifest
  */
-fun UstadCache.storeText(
+suspend fun UstadCache.storeText(
     url: String,
     text: String,
     mimeType: String,

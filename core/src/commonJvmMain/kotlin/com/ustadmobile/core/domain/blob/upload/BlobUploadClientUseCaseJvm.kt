@@ -1,5 +1,6 @@
 package com.ustadmobile.core.domain.blob.upload
 
+import kotlinx.coroutines.launch
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.domain.blob.upload.BlobUploadClientUseCase.Companion.BLOB_RESPONSE_HEADER_PREFIX
 import com.ustadmobile.core.domain.upload.ChunkInfo
@@ -288,9 +289,11 @@ class BlobUploadClientUseCaseJvm(
                             it.transferItem.lockIdToRelease != 0L
                         ) {
                             Napier.d { "$logPrefix: release cache lock #(${it.transferItem.lockIdToRelease}) for ${it.transferItem.blobUrl}" }
-                            httpCache.removeRetentionLocks(
+                            launch {
+                                httpCache.removeRetentionLocks(
                                 listOf(RemoveLockRequest(it.transferItem.blobUrl, it.transferItem.lockIdToRelease))
                             )
+                            }
                         }
                     },
                 )

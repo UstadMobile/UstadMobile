@@ -29,7 +29,7 @@ import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.*
 import com.ustadmobile.libcache.UstadCache
 import com.ustadmobile.libcache.io.unzipTo
-import com.ustadmobile.libcache.uuid.randomUuid
+import com.ustadmobile.core.util.uuid.randomUuidAsString
 import io.github.aakira.napier.Napier
 import java.util.zip.ZipInputStream
 import kotlinx.coroutines.*
@@ -166,7 +166,7 @@ class EpubContentImporterCommonJvm(
                 val coverImg = opfPackageVal.coverItem()
                 val coverImgBlob = if(coverImg != null) {
                     val opfBasePath = opfPath.substringUntilLastIndexOfInclusive("/", "")
-                    val coverTmpPath = Path(tmpPath, randomUuid())
+                    val coverTmpPath = Path(tmpPath, randomUuidAsString())
                     fileSystem.takeIf { !it.exists(tmpPath) }?.createDirectories(tmpPath)
 
                     val unzippedCoverPath = ZipInputStream(uriHelper.openSource(localUri.toString()).asInputStream()).use { zipIn ->

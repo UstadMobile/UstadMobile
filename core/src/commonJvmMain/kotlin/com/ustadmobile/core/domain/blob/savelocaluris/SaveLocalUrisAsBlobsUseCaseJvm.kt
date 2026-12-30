@@ -10,6 +10,7 @@ import com.ustadmobile.core.util.digest.Digester
 import com.ustadmobile.core.util.digest.urlKey
 import com.ustadmobile.libcache.CacheEntryToStore
 import com.ustadmobile.libcache.UstadCache
+import com.ustadmobile.libcache.CompressionType
 import com.ustadmobile.libcache.io.transferToAndGetSha256
 import kotlinx.io.files.Path
 import java.util.UUID
@@ -76,7 +77,7 @@ class SaveLocalUrisAsBlobsUseCaseJvm(
             val blobUri = saveItem.localUri
 
             val transferResult = uriHelper.openSource(blobUri)
-                .transferToAndGetSha256(tmpBlobPath)
+                .transferToAndGetSha256(tmpBlobPath, CompressionType.NONE, CompressionType.NONE)
 
             val sha256Base64 = transferResult.sha256.encodeBase64()
 

@@ -222,7 +222,7 @@ class BlobUploadServerUseCase(
      *        Content-Type header the final chunk upload request should include the header
      *        X-Blob-Response-Content-Type.
      */
-    fun onStoreItem(
+    suspend fun onStoreItem(
         blobUrl: String,
         bodyPath: Path,
         requestHeaders: IHttpHeaders,
