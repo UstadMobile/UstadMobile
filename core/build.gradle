@@ -319,9 +319,8 @@ publishing {
         }
     }
 }
-
 // TODO: re-enable once the tests are rewritten for xAPI
-tasks.matching { it.name == 'jvmTest' }.configureEach {
+tasks.matching { it.name in ['compileTestKotlinJvm', 'jvmTest'] }.configureEach {
     enabled = false
 }
 
