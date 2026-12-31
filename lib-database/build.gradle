@@ -70,7 +70,6 @@ kotlin {
 
             dependencies {
                 api libs.androidx.room.runtime
-                implementation libs.byte.buddy
             }
         }
 
