@@ -32,25 +32,29 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
-import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.UstadAccountManager
+import com.ustadmobile.core.generated.resources.Res
+import com.ustadmobile.core.generated.resources.courses
+import com.ustadmobile.core.generated.resources.library
+import com.ustadmobile.core.generated.resources.messages
+import com.ustadmobile.core.generated.resources.people
 import com.ustadmobile.core.impl.appstate.AppUiState
 import com.ustadmobile.core.impl.appstate.FabUiState
 import com.ustadmobile.core.impl.appstate.SnackBarDispatcher
 import com.ustadmobile.core.impl.nav.NavCommand
 import com.ustadmobile.core.viewmodel.clazz.list.ClazzListViewModel
 import com.ustadmobile.core.viewmodel.contententry.list.ContentEntryListViewModel
+import com.ustadmobile.core.viewmodel.login.LoginViewModel
 import com.ustadmobile.core.viewmodel.message.conversationlist.ConversationListViewModel
 import com.ustadmobile.core.viewmodel.person.list.PersonListViewModel
-import com.ustadmobile.core.viewmodel.redirect.RedirectViewModel
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import moe.tlaster.precompose.navigation.NavOptions
 import moe.tlaster.precompose.navigation.Navigator
 import moe.tlaster.precompose.navigation.PopUpTo
 import moe.tlaster.precompose.navigation.rememberNavigator
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 import org.kodein.di.compose.localDI
 import org.kodein.di.direct
 import org.kodein.di.instance
@@ -97,7 +101,7 @@ fun App(
     navigator: Navigator = rememberNavigator(),
     onAppStateChanged: (AppUiState) -> Unit = { },
     navCommandFlow: Flow<NavCommand>? = null,
-    initialRoute: String = "/${RedirectViewModel.DEST_NAME}",
+    initialRoute: String = "/${LoginViewModel.DEST_NAME}",
 ) {
     val di = localDI()
     val accountManager: UstadAccountManager = di.direct.instance()

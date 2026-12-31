@@ -34,6 +34,9 @@ kotlin {
     android {
         namespace = "com.ustadmobile.core"
 
+        androidResources {
+            enable = true
+        }
         compileSdk {
             version = release(
                     libs.versions.android.compileSdk.get().toInteger()
@@ -197,6 +200,8 @@ kotlin {
                 implementation libs.ktor.server.call.logging
 
                 implementation libs.openeel.xapi.test
+                implementation(libs.androidx.sqlite.bundled)
+
             }
         }
 

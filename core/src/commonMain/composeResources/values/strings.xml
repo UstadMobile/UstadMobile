@@ -2145,4 +2145,8 @@
         <item quantity="one">Are you sure you want to permanently delete %1$d item?</item>
         <item quantity="other">Are you sure you want to permanently delete %1$d items?</item>
     </plurals>
+
+    <string name="xapi_server_url">xAPI server URL</string>
+    <string name="authorization_header">Authorization header</string>
+    <string name="actor_json">Actor (JSON)</string>
 </resources>

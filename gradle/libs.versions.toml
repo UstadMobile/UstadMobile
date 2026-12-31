@@ -141,6 +141,7 @@ baselineprofile-plugin = "1.5.0"
 shadow-plugin = "8.1.1"
 openeel-thriftyhttp = "0.1.0"
 openeel-xapi = "0.1.3"
+androidx-sqlite = "2.7.0"
 
 [plugins]
 
@@ -404,3 +405,6 @@ openeel-xapi-test = { module = "org.openeel.kotlinxapi:lib-xapi-test", version.r
 openeel-xapi-roomdb = { module = "org.openeel.kotlinxapi:lib-xapi-roomdb", version.ref = "openeel-xapi" }
 openeel-dataloadstate = { module = "org.openeel.kotlinxapi:lib-dataloadstate", version.ref = "openeel-xapi" }
 openeel-dataloadstate-ktor-server = { module = "org.openeel.kotlinxapi:lib-dataloadstate-ktor-server", version.ref = "openeel-xapi" }
+
+androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "androidx-sqlite" }
+

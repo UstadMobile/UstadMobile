@@ -48,6 +48,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import org.kodein.di.instanceOrNull
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
@@ -149,12 +150,12 @@ class UstadAccountManager(
     init {
         val currentEndpointStr = settings.getStringOrNull(ACCOUNTS_ACTIVE_ENDPOINT_PREFKEY)
             ?: apiUrlConfig.presetLearningSpaceUrl ?: MANIFEST_URL_FALLBACK
-        val currentDb: UmAppDatabase = di.direct.on(LearningSpace(currentEndpointStr))
-            .instance(tag = DatabaseTag.TAG_DB)
 
-        val initUserSession: UserSessionWithPersonAndLearningSpace = settings.getStringOrNull(ACCOUNTS_ACTIVE_SESSION_PREFKEY)?.let {
-            json.decodeFromString(it)
-        } ?: makeNewTempGuestSession(currentEndpointStr,  currentDb)
+        val initUserSession: UserSessionWithPersonAndLearningSpace =
+            settings.getStringOrNull(ACCOUNTS_ACTIVE_SESSION_PREFKEY)?.let {
+                json.decodeFromString(it)
+            } ?: makeNewTempGuestSession(currentEndpointStr)
+
         _currentUserSession = MutableStateFlow(initUserSession)
         val initEndpoints: List<String> = settings.getStringOrNull(ACCOUNTS_ENDPOINTS_WITH_ACTIVE_SESSION)?.let {
             json.decodeFromString(ListSerializer(String.serializer()), it)
@@ -175,7 +176,7 @@ class UstadAccountManager(
 //            //Previous versions might not save this properly in settings
 //            //Added 7/Jul/24. Should be removed aug-sept.
 //            if(initUserSession.person.let { it.firstNames == null || it.lastName == null }) {
-//                val initSessionPerson = currentDb.personDao().findByUidAsync(
+//                val initSessionPerson = currentDb?.personDao()?.findByUidAsync(
 //                    initUserSession.person.personUid)
 //                if(initSessionPerson?.firstNames != null && initSessionPerson.lastName != null) {
 //                    _currentUserSession.update { prev ->
@@ -188,9 +189,9 @@ class UstadAccountManager(
                 _learningSpacesWithActiveSessions.collectLatest { learningSpacesWithSessions ->
                     learningSpacesWithSessions.forEach { learningSpace ->
                         scope.launch {
-                            val endpointDb: UmAppDatabase = di.on(learningSpace).direct
-                                .instance(tag = DatabaseTag.TAG_DB)
-                            endpointDb.userSessionDao().findAllLocalSessionsLive().collect { learningSpaceSessions ->
+                            val endpointDb: UmAppDatabase? = di.on(learningSpace).direct
+                                .instanceOrNull(tag = DatabaseTag.TAG_DB)
+                            endpointDb?.userSessionDao()?.findAllLocalSessionsLive()?.collect { learningSpaceSessions ->
                                 _activeUserSessions.update { prev ->
                                     prev.filter {
                                         it.learningSpace != learningSpace
@@ -220,11 +221,11 @@ class UstadAccountManager(
         scope.launch {
             _currentUserSession.whenSubscribed {
                 _currentUserSession.collectLatest { session ->
-                    val learningSpaceDb: UmAppDatabase = di.on(session.learningSpace).direct
-                        .instance(tag = DatabaseTag.TAG_DB)
-                    learningSpaceDb.personDao().findByUidWithPictureAsFlow(
+                    val learningSpaceDb: UmAppDatabase? = di.on(session.learningSpace).direct
+                        .instanceOrNull(tag = DatabaseTag.TAG_DB)
+                    learningSpaceDb?.personDao()?.findByUidWithPictureAsFlow(
                         session.userSession.usPersonUid
-                    ).collect { personAndPictureFromDb ->
+                    )?.collect { personAndPictureFromDb ->
                         val nameChanged = personAndPictureFromDb?.person?.fullName() != session.person.fullName()
                         val pictureUriChanged = personAndPictureFromDb?.picture?.personPictureThumbnailUri !=
                                 session.personPicture?.personPictureThumbnailUri
@@ -263,12 +264,12 @@ class UstadAccountManager(
      */
     private fun makeNewTempGuestSession(
         learningSpaceUrl: String,
-        currentDb: UmAppDatabase
+        currentDb: UmAppDatabase?
     ): UserSessionWithPersonAndLearningSpace {
         return UserSessionWithPersonAndLearningSpace(
             userSession = UserSession().apply {
-                usUid = currentDb.doorPrimaryKeyManager.nextId(UserSession.TABLE_ID)
-                usClientNodeId = currentDb.doorWrapperNodeId
+                usUid = currentDb?.doorPrimaryKeyManager?.nextId(UserSession.TABLE_ID) ?: 1L
+                usClientNodeId = currentDb?.doorWrapperNodeId ?: 0L
                 usStartTime = getSystemTimeInMillis()
                 usSessionType = (UserSession.TYPE_TEMP_LOCAL or UserSession.TYPE_GUEST)
                 usStatus = UserSession.STATUS_ACTIVE
@@ -276,8 +277,10 @@ class UstadAccountManager(
             person = GUEST_PERSON,
             learningSpace = LearningSpace(learningSpaceUrl),
         ).also {
-            scope.launch {
-                currentDb.userSessionDao().insertSession(it.userSession)
+            if(currentDb != null) {
+                scope.launch {
+                    currentDb.userSessionDao().insertSession(it.userSession)
+                }
             }
         }
     }
@@ -341,6 +344,25 @@ class UstadAccountManager(
         di.on(learningSpace).direct.instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB)
 
         currentUserSession = session
+    }
+
+    private fun makeNewTempGuestSession(
+        learningSpaceUrl: String
+    ): UserSessionWithPersonAndLearningSpace {
+        val learningSpace = LearningSpace(learningSpaceUrl)
+        val nodeIdAndAuth: NodeIdAndAuth = di.direct.on(learningSpace).instance()
+
+        return UserSessionWithPersonAndLearningSpace(
+            userSession = UserSession().apply {
+                usUid = getSystemTimeInMillis() // temporary ID, not saved to a database
+                usClientNodeId = nodeIdAndAuth.nodeId
+                usStartTime = getSystemTimeInMillis()
+                usSessionType = (UserSession.TYPE_TEMP_LOCAL or UserSession.TYPE_GUEST)
+                usStatus = UserSession.STATUS_ACTIVE
+            },
+            person = GUEST_PERSON,
+            learningSpace = learningSpace,
+        )
     }
 
     suspend fun register(

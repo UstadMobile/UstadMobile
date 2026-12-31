@@ -119,6 +119,7 @@ import com.ustadmobile.libuicompose.view.discussionpost.detail.DiscussionPostDet
 import com.ustadmobile.libuicompose.view.discussionpost.edit.DiscussionPostEditScreen
 import com.ustadmobile.libuicompose.view.htmledit.HtmlEditScreen
 import com.ustadmobile.libuicompose.view.login.LoginScreen
+import com.ustadmobile.libuicompose.view.login.temp.TempLoginScreen
 import com.ustadmobile.libuicompose.view.person.accountedit.PersonAccountEditScreen
 import com.ustadmobile.libuicompose.view.person.detail.PersonDetailScreen
 import com.ustadmobile.libuicompose.view.person.edit.PersonEditScreen
@@ -213,7 +214,7 @@ fun AppNavHost(
     persistNavState: Boolean = false,
     modifier: Modifier,
     navCommandFlow: Flow<NavCommand>? = null,
-    initialRoute: String = "/${RedirectViewModel.DEST_NAME}",
+    initialRoute: String = "/${LoginViewModel.DEST_NAME}",
 ) {
     val di = localDI()
 
@@ -346,7 +347,7 @@ fun AppNavHost(
             contentScene(
                 route = "/${LoginViewModel.DEST_NAME}"
             ) { backStackEntry ->
-                LoginScreen(
+                TempLoginScreen(
                     viewModel = appViewModel(
                         backStackEntry, LoginViewModel::class,
                     ) { di, savedStateHandle ->

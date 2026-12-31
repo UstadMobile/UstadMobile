@@ -1,7 +1,6 @@
 package com.ustadmobile.core.contentformats
 
 import com.ustadmobile.core.account.LearningSpace
-import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.blob.saveandmanifest.SaveLocalUriAsBlobAndManifestUseCase
 import com.ustadmobile.core.domain.blob.saveandmanifest.SaveLocalUriAsBlobAndManifestUseCaseJvm
@@ -73,9 +72,9 @@ abstract class AbstractContentImporterTest: AbstractMainDispatcherTest() {
     @BeforeTest
     fun setup() {
         rootTmpFolder = temporaryFolder.newFolder("video-import-test")
-        db = DummyDatabaseBuilder.databaseBuilder(
-            UmAppDatabase::class, "jdbc:sqlite::memory:", nodeId = 1L
-        ).build()
+//        db = Room.inMemoryDatabaseBuilder<UmAppDatabase>()
+//            .setDriver(BundledSQLiteDriver())
+//            .build()
 
         json = Json {
             encodeDefaults = true

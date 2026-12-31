@@ -1,8 +1,9 @@
 package com.ustadmobile.core.domain.xapi.state
 
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.benasher44.uuid.uuid4
 import com.ustadmobile.core.account.LearningSpace
-import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.interop.HttpApiException
 import com.ustadmobile.core.domain.xapi.XapiJson
@@ -60,10 +61,10 @@ class XapiStateUseCaseIntegrationTest {
     @BeforeTest
     fun setup() {
         xxStringHasher = XXStringHasherCommonJvm()
-        db = DummyDatabaseBuilder.databaseBuilder(
-            UmAppDatabase::class, "jdbc:sqlite::memory:", 1L
-        ).addCallback(DeleteXapiStateUseCase.AddXapiStateAddTriggersCallback())
-            .build()
+//        db = Room.inMemoryDatabaseBuilder<UmAppDatabase>()
+//            .setDriver(BundledSQLiteDriver())
+////            .addCallback(DeleteXapiStateUseCase.AddXapiStateAddTriggersCallback())
+//            .build()
 
         xapiAgent = XapiAgent(
             account = XapiAccount(
@@ -81,9 +82,9 @@ class XapiStateUseCaseIntegrationTest {
             )
         )
 
-        runBlocking {
-            db.actorDao().insertOrIgnoreListAsync(listOf(actorEntities.actor))
-        }
+//        runBlocking {
+//            db.actorDao().insertOrIgnoreListAsync(listOf(actorEntities.actor))
+//        }
 
         val uuid = uuid4()
         xapiSession = XapiSessionEntity(

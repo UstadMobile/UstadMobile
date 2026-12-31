@@ -109,6 +109,9 @@ dependencies {
     implementation(libs.napier)
     implementation(libs.javaffmpeg)
 
+    implementation(libs.androidx.sqlite.bundled)
+
+
     implementation(libs.precompose)
     implementation(libs.precompose.viewmodel)
     implementation(libs.libphonenumber.google)

@@ -1,7 +1,6 @@
 package com.ustadmobile.core.domain.bulkaddusers
 
 import com.ustadmobile.core.account.AuthManager
-import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.clazz.CreateNewClazzUseCase
 import com.ustadmobile.core.domain.clazzenrolment.pendingenrolment.EnrolIntoCourseUseCase
@@ -78,9 +77,9 @@ class BulkAddUsersUseCaseJvmTest {
             }
         }
 
-        activeDb = DummyDatabaseBuilder.databaseBuilder(UmAppDatabase::class,
-            "jdbc:sqlite::memory:", 1L)
-            .build()
+//        activeDb = Room.inMemoryDatabaseBuilder<UmAppDatabase>()
+//            .setDriver(BundledSQLiteDriver())
+//            .build()
     }
 
     private fun readCsv(fileName: String): String = this::class.java.getResourceAsStream(

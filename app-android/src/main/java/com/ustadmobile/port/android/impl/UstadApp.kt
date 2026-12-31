@@ -10,21 +10,30 @@ import coil.ImageLoader
 import coil.ImageLoaderFactory
 import com.russhwolf.settings.Settings
 import com.russhwolf.settings.SharedPreferencesSettings
-import com.ustadmobile.core.account.*
-import com.ustadmobile.core.contentformats.epub.XhtmlFixer
-import com.ustadmobile.core.contentformats.epub.XhtmlFixerJsoup
+import com.toughra.ustadmobile.BuildConfig
+import com.ustadmobile.centralappconfigdb.datasource.CentralAppConfigDbDataSource
+import com.ustadmobile.centralappconfigdb.datasource.CentralAppConfigDbDataSourceSqlDelight
+import com.ustadmobile.centralappconfigdb.datasource.CentralAppConfigDbDataSourceSqlDelight.Companion.CENTRAL_APP_CONFIG_DB_DEFAULT_FILENAME
+import com.ustadmobile.centralappconfigdb.datasource.network.CentralAppConfigDbDataSourceHttp
+import com.ustadmobile.centralappconfigdb.repo.CentralAppConfigDbRepository
+import com.ustadmobile.centralappconfigdb.sqlite.CentralAppConfigDb
+import com.ustadmobile.core.account.AuthManager
+import com.ustadmobile.core.account.LearningSpace
+import com.ustadmobile.core.account.LearningSpaceScope
+import com.ustadmobile.core.account.Pbkdf2Params
+import com.ustadmobile.core.account.UstadAccountManager
 import com.ustadmobile.core.contentformats.ContentImportersManager
 import com.ustadmobile.core.contentformats.epub.EpubContentImporterCommonJvm
+import com.ustadmobile.core.contentformats.epub.XhtmlFixer
+import com.ustadmobile.core.contentformats.epub.XhtmlFixerJsoup
 import com.ustadmobile.core.contentformats.h5p.H5PContentImporter
 import com.ustadmobile.core.contentformats.pdf.PdfContentImporterAndroid
 import com.ustadmobile.core.contentformats.video.VideoContentImporterCommonJvm
 import com.ustadmobile.core.contentformats.xapi.XapiZipContentImporter
-import com.ustadmobile.core.db.*
-import com.ustadmobile.core.impl.*
-import com.ustadmobile.core.util.DiTag
-import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.core.db.DatabaseTag
-import com.ustadmobile.lib.util.sanitizeDbNameFromUrl
+import com.ustadmobile.core.db.NodeIdAndAuth
+import com.ustadmobile.core.db.UmAppDataLayer
+import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.account.CreateNewLocalAccountUseCase
 import com.ustadmobile.core.domain.account.SetPasswordUseCase
 import com.ustadmobile.core.domain.account.SetPasswordUseCaseCommonJvm
@@ -54,7 +63,6 @@ import com.ustadmobile.core.domain.blob.upload.CancelBlobUploadClientUseCaseAndr
 import com.ustadmobile.core.domain.blob.upload.EnqueueBlobUploadClientUseCase
 import com.ustadmobile.core.domain.blob.upload.EnqueueBlobUploadClientUseCaseAndroid
 import com.ustadmobile.core.domain.blob.upload.UpdateFailedTransferJobUseCase
-import com.ustadmobile.core.domain.cachelock.AddOfflineItemInactiveTriggersCallback
 import com.ustadmobile.core.domain.cachelock.UpdateCacheLockJoinUseCase
 import com.ustadmobile.core.domain.cachestoragepath.GetStoragePathForUrlUseCase
 import com.ustadmobile.core.domain.cachestoragepath.GetStoragePathForUrlUseCaseCommonJvm
@@ -82,14 +90,9 @@ import com.ustadmobile.core.domain.contententry.importcontent.EnqueueContentEntr
 import com.ustadmobile.core.domain.contententry.importcontent.EnqueueImportContentEntryUseCaseAndroid
 import com.ustadmobile.core.domain.contententry.importcontent.EnqueueImportContentEntryUseCaseRemote
 import com.ustadmobile.core.domain.contententry.importcontent.ImportContentEntryUseCase
-import com.ustadmobile.core.domain.contententry.server.ContentEntryVersionServerUseCase
-import com.ustadmobile.core.domain.getversion.GetVersionUseCase
-import com.ustadmobile.core.domain.getversion.GetVersionUseCaseAndroid
-import com.ustadmobile.core.domain.htmlcontentdisplayengine.GetHtmlContentDisplayEngineOptionsUseCase
-import com.ustadmobile.core.domain.htmlcontentdisplayengine.GetHtmlContentDisplayEngineUseCase
-import com.ustadmobile.core.domain.htmlcontentdisplayengine.HTML_CONTENT_OPTIONS_ANDROID
-import com.ustadmobile.core.domain.htmlcontentdisplayengine.SetHtmlContentDisplayEngineUseCase
 import com.ustadmobile.core.domain.contententry.launchcontent.xapi.ResolveXapiLaunchHrefUseCase
+import com.ustadmobile.core.domain.contententry.server.ContentEntryVersionServerUseCase
+import com.ustadmobile.core.domain.credentials.SavePersonPasskeyUseCase
 import com.ustadmobile.core.domain.deleteditem.DeletePermanentlyUseCase
 import com.ustadmobile.core.domain.deleteditem.RestoreDeletedItemUseCase
 import com.ustadmobile.core.domain.extractmediametadata.ExtractMediaMetadataUseCase
@@ -101,9 +104,17 @@ import com.ustadmobile.core.domain.getapiurl.GetApiUrlUseCase
 import com.ustadmobile.core.domain.getapiurl.GetApiUrlUseCaseEmbeddedServer
 import com.ustadmobile.core.domain.getdeveloperinfo.GetDeveloperInfoUseCase
 import com.ustadmobile.core.domain.getdeveloperinfo.GetDeveloperInfoUseCaseAndroid
+import com.ustadmobile.core.domain.getversion.GetVersionUseCase
+import com.ustadmobile.core.domain.getversion.GetVersionUseCaseAndroid
+import com.ustadmobile.core.domain.htmlcontentdisplayengine.GetHtmlContentDisplayEngineOptionsUseCase
+import com.ustadmobile.core.domain.htmlcontentdisplayengine.GetHtmlContentDisplayEngineUseCase
+import com.ustadmobile.core.domain.htmlcontentdisplayengine.HTML_CONTENT_OPTIONS_ANDROID
+import com.ustadmobile.core.domain.htmlcontentdisplayengine.SetHtmlContentDisplayEngineUseCase
 import com.ustadmobile.core.domain.interop.oneroster.OneRosterEndpoint
 import com.ustadmobile.core.domain.interop.oneroster.OneRosterHttpServerUseCase
-import com.ustadmobile.core.domain.credentials.SavePersonPasskeyUseCase
+import com.ustadmobile.core.domain.invite.ClazzInviteRedeemUseCase
+import com.ustadmobile.core.domain.invite.EnrollToCourseFromInviteCodeUseCase
+import com.ustadmobile.core.domain.localaccount.GetLocalAccountsSupportedUseCase
 import com.ustadmobile.core.domain.person.AddNewPersonUseCase
 import com.ustadmobile.core.domain.share.ShareTextUseCase
 import com.ustadmobile.core.domain.share.ShareTextUseCaseAndroid
@@ -142,40 +153,38 @@ import com.ustadmobile.core.domain.xapi.state.ListXapiStateIdsUseCase
 import com.ustadmobile.core.domain.xapi.state.RetrieveXapiStateUseCase
 import com.ustadmobile.core.domain.xapi.state.StoreXapiStateUseCase
 import com.ustadmobile.core.domain.xapi.state.h5puserdata.H5PUserDataEndpointUseCase
-import org.openeel.libxxhash.XXHasher64Factory
-import org.openeel.libxxhash.jvmimpl.XXHasher64FactoryCommonJvm
-import org.openeel.libxxhash.jvmimpl.XXStringHasherCommonJvm
-import org.openeel.libxxhash.XXStringHasher
 import com.ustadmobile.core.embeddedhttp.EmbeddedHttpServer
-import io.github.aakira.napier.DebugAntilog
-import io.github.aakira.napier.Napier
-import kotlinx.serialization.json.Json
-import org.kodein.di.*
-import org.xmlpull.v1.XmlPullParserFactory
-import org.xmlpull.v1.XmlSerializer
-import java.io.File
-import com.ustadmobile.core.impl.config.SystemUrlConfig
+import com.ustadmobile.core.impl.UstadMobileConstants
+import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.core.impl.config.BundleBuildConfig
 import com.ustadmobile.core.impl.config.GenderConfig
 import com.ustadmobile.core.impl.config.LocaleSettingDelegateAndroid
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig.Companion.APPCONFIG_KEY_PRESET_LANG
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig.Companion.PREFKEY_ACTIONED_PRESET
+import com.ustadmobile.core.impl.config.SystemUrlConfig
 import com.ustadmobile.core.impl.config.UstadBuildConfig
 import com.ustadmobile.core.impl.nav.NavCommandExecutionTracker
 import com.ustadmobile.core.uri.UriHelper
 import com.ustadmobile.core.uri.UriHelperAndroid
+import com.ustadmobile.core.url.UrlKmp
+import com.ustadmobile.core.util.DiTag
 import com.ustadmobile.core.util.ext.appMetaData
 import com.ustadmobile.core.util.ext.getOrGenerateNodeIdAndAuth
 import com.ustadmobile.core.util.ext.toNullIfBlank
 import com.ustadmobile.lib.db.entities.UmAccount
+import com.ustadmobile.lib.util.sanitizeDbNameFromUrl
 import com.ustadmobile.libcache.CachePathsProvider
 import com.ustadmobile.libcache.UstadCache
 import com.ustadmobile.libcache.UstadCacheBuilder
+import com.ustadmobile.libcache.connectivitymonitor.ConnectivityMonitor
+import com.ustadmobile.libcache.connectivitymonitor.ConnectivityMonitorAndroid
 import com.ustadmobile.libcache.headers.FileMimeTypeHelperImpl
 import com.ustadmobile.libcache.headers.MimeTypeHelper
 import com.ustadmobile.libcache.logging.NapierLoggingAdapter
 import com.ustadmobile.libcache.okhttp.UstadCacheInterceptor
+import io.github.aakira.napier.DebugAntilog
+import io.github.aakira.napier.Napier
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
@@ -187,6 +196,7 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import kotlinx.io.files.Path
 import kotlinx.io.files.SystemFileSystem
+import kotlinx.serialization.json.Json
 import nl.adaptivity.xmlutil.ExperimentalXmlUtilApi
 import nl.adaptivity.xmlutil.serialization.XML
 import nl.adaptivity.xmlutil.serialization.XmlConfig
@@ -196,23 +206,24 @@ import org.acra.config.httpSender
 import org.acra.data.StringFormat
 import org.acra.ktx.initAcra
 import org.acra.sender.HttpSender
+import org.kodein.di.DI
+import org.kodein.di.DIAware
+import org.kodein.di.bind
+import org.kodein.di.direct
+import org.kodein.di.instance
+import org.kodein.di.on
+import org.kodein.di.provider
+import org.kodein.di.registerContextTranslator
+import org.kodein.di.scoped
+import org.kodein.di.singleton
+import org.openeel.libxxhash.XXHasher64Factory
+import org.openeel.libxxhash.XXStringHasher
+import org.openeel.libxxhash.jvmimpl.XXHasher64FactoryCommonJvm
+import org.openeel.libxxhash.jvmimpl.XXStringHasherCommonJvm
+import org.xmlpull.v1.XmlPullParserFactory
+import org.xmlpull.v1.XmlSerializer
 import rawhttp.core.RawHttp
-import com.ustadmobile.core.domain.localaccount.GetLocalAccountsSupportedUseCase
-import com.ustadmobile.centralappconfigdb.datasource.CentralAppConfigDbDataSource
-import com.ustadmobile.centralappconfigdb.repo.CentralAppConfigDbRepository
-import com.toughra.ustadmobile.BuildConfig
-import com.ustadmobile.centralappconfigdb.datasource.CentralAppConfigDbDataSourceSqlDelight
-import com.ustadmobile.centralappconfigdb.datasource.CentralAppConfigDbDataSourceSqlDelight.Companion.CENTRAL_APP_CONFIG_DB_DEFAULT_FILENAME
-import com.ustadmobile.core.url.UrlKmp
-import com.ustadmobile.centralappconfigdb.datasource.network.CentralAppConfigDbDataSourceHttp
-import com.ustadmobile.centralappconfigdb.sqlite.CentralAppConfigDb
-import com.ustadmobile.core.domain.invite.ClazzInviteRedeemUseCase
-import com.ustadmobile.core.domain.invite.EnrollToCourseFromInviteCodeUseCase
-import com.ustadmobile.core.db.DummyDatabaseBuilder
-import com.ustadmobile.core.db.DummyRepositoryConfig
-import com.ustadmobile.core.db.asRepository
-import com.ustadmobile.libcache.connectivitymonitor.ConnectivityMonitor
-import com.ustadmobile.libcache.connectivitymonitor.ConnectivityMonitorAndroid
+import java.io.File
 
 
 class UstadApp : Application(), DIAware, ImageLoaderFactory{
@@ -380,61 +391,59 @@ class UstadApp : Application(), DIAware, ImageLoaderFactory{
         }
 
 
-        bind<DbAndObservers>() with scoped(LearningSpaceScope.Default).singleton {
-            val dbName = sanitizeDbNameFromUrl(context.url)
+//        bind<DbAndObservers>() with scoped(LearningSpaceScope.Default).singleton {
+//            val dbName = sanitizeDbNameFromUrl(context.url)
 
 
-            val nodeIdAndAuth: NodeIdAndAuth = instance()
+//            val nodeIdAndAuth: NodeIdAndAuth = instance()
 
-            val db = DummyDatabaseBuilder.databaseBuilder(
-                context = applicationContext,
-                dbClass = UmAppDatabase::class,
-                dbName = dbName,
-                nodeId = nodeIdAndAuth.nodeId
-            ).addSyncCallback(nodeIdAndAuth)
-                .addCallback(AddOfflineItemInactiveTriggersCallback())
-                .build()
+//            val db = Room.databaseBuilder<UmAppDatabase>(
+//                context = applicationContext,
+//                name = dbName
+//            )
+//                .setDriver(BundledSQLiteDriver())
+//                .addCallback(AddOfflineItemInactiveTriggersCallback())
+//                .build()
 
+//            val cache: UstadCache = instance()
 
-            val cache: UstadCache = instance()
+//            DbAndObservers(
+//                db = db,
+//                updateCacheLockJoinUseCase = UpdateCacheLockJoinUseCase(
+//                    db = db,
+//                    cache = cache,
+//                )
+//            )
+//        }
 
-            DbAndObservers(
-                db = db,
-                updateCacheLockJoinUseCase = UpdateCacheLockJoinUseCase(
-                    db = db,
-                    cache = cache,
-                )
-            )
-        }
-
-        bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(LearningSpaceScope.Default).singleton {
-            instance<DbAndObservers>().db
-        }
-
-        bind<UmAppDataLayer>() with scoped(LearningSpaceScope.Default).singleton {
-            val db: UmAppDatabase = instance(tag = DatabaseTag.TAG_DB)
-            val repo: UmAppDatabase? = if(!context.isLocal) {
-                val nodeIdAndAuth: NodeIdAndAuth = instance()
-                db.asRepository(
-                    DummyRepositoryConfig.repositoryConfig(
-                        context = applicationContext,
-                        endpoint = "${context.url}UmAppDatabase/",
-                        nodeId = nodeIdAndAuth.nodeId,
-                        auth = nodeIdAndAuth.nodeAuth,
-                        httpClient = instance(),
-                        okHttpClient = instance(),
-                        json = instance()
-                    )
-                )
-            }else {
-                null
-            }
-
-            UmAppDataLayer(
-                localDb  = db,
-                repository = repo,
-            )
-        }
+//        bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(LearningSpaceScope.Default).singleton {
+//            DummyUmAppDatabase()
+//        }
+//
+//        bind<UmAppDataLayer>() with scoped(LearningSpaceScope.Default).singleton {
+//            val db: UmAppDatabase = instance(tag = DatabaseTag.TAG_DB)
+//            val repo: UmAppDatabase? = if(!context.isLocal) {
+//                val nodeIdAndAuth: NodeIdAndAuth = instance()
+//                db.asRepository(
+//                    DummyRepositoryConfig.repositoryConfig(
+//                        context = applicationContext,
+//                        endpoint = "${context.url}UmAppDatabase/",
+//                        nodeId = nodeIdAndAuth.nodeId,
+//                        auth = nodeIdAndAuth.nodeAuth,
+//                        httpClient = instance(),
+//                        okHttpClient = instance(),
+//                        json = instance()
+//                    )
+//                )
+//            }else {
+//                null
+//            }
+//
+//            UmAppDataLayer(
+//                localDb  = db,
+//                repository = repo,
+//            )
+//        }
 
         bind<UriHelper>() with singleton {
             UriHelperAndroid(applicationContext)

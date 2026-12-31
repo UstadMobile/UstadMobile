@@ -249,6 +249,8 @@ dependencies {
     // Room (annotation processing takes place only on lib-database to improve build times)
     implementation libs.androidx.room.runtime
 
+    implementation(libs.androidx.sqlite.bundled)
+
     implementation libs.androidx.core.ktx
 
     // Paging

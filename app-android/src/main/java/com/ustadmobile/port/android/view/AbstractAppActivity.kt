@@ -64,6 +64,7 @@ import com.ustadmobile.core.domain.credentials.passkey.request.CreatePublicKeyCr
 import com.ustadmobile.core.domain.credentials.password.SavePasswordUseCaseImpl
 import com.ustadmobile.core.domain.passkey.DecodeUserHandleUseCaseImpl
 import com.ustadmobile.core.domain.passkey.EncodeUserHandleUseCaseImpl
+import com.ustadmobile.core.viewmodel.login.LoginViewModel
 import com.ustadmobile.libuicompose.view.app.App
 import com.ustadmobile.libuicompose.view.app.SizeClass
 import com.ustadmobile.port.android.util.ext.getUstadDeepLink
@@ -270,7 +271,7 @@ abstract class AbstractAppActivity : AppCompatActivity(), DIAware {
 
         val openLink = intent.getUstadDeepLink()
 
-        val initialRoute = defaultInitialRoute ?: ("/" + RedirectViewModel.DEST_NAME.appendQueryArgs(
+        val initialRoute = defaultInitialRoute ?: ("/" + LoginViewModel.DEST_NAME.appendQueryArgs(
             buildMap {
                 if(openLink != null)
                     put(UstadView.ARG_OPEN_LINK, openLink)

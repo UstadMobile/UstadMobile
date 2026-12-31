@@ -1,6 +1,5 @@
 package com.ustadmobile.core.domain.clazzenrolment.pendingenrolment
 
-import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.UNSET_DISTANT_FUTURE
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.util.ext.insertPersonAndGroup
@@ -24,9 +23,9 @@ class RequestEnrolmentUseCaseJvmTest {
 
     @BeforeTest
     fun setup() {
-        database = DummyDatabaseBuilder.databaseBuilder(
-            UmAppDatabase::class, "jdbc:sqlite::memory:", nodeId = 1L
-        ).build()
+//        database = Room.inMemoryDatabaseBuilder<UmAppDatabase>()
+//            .setDriver(BundledSQLiteDriver())
+//            .build()
 
         runBlocking {
             requesterPerson = database.insertPersonAndGroup(Person().apply {

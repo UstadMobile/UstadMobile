@@ -1,7 +1,6 @@
 package com.ustadmobile.core.domain.xapi.coursegroup
 
 import com.ustadmobile.core.account.LearningSpace
-import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.clazz.CreateNewClazzUseCase
 import com.ustadmobile.core.domain.clazzenrolment.pendingenrolment.EnrolIntoCourseUseCase
@@ -32,10 +31,9 @@ class CreateXapiGroupForCourseGroupUseCaseTest {
     @BeforeTest
     fun setup() {
         stringHasher = XXStringHasherCommonJvm()
-        db = DummyDatabaseBuilder.databaseBuilder(
-            UmAppDatabase::class, "jdbc:sqlite::memory:", nodeId = 1L
-        )
-        .build()
+//        db = Room.inMemoryDatabaseBuilder<UmAppDatabase>()
+//            .setDriver(BundledSQLiteDriver())
+//            .build()
     }
 
     @AfterTest

@@ -8,7 +8,6 @@ import com.ustadmobile.core.account.LearningSpaceScope
 import com.ustadmobile.core.account.Pbkdf2Params
 import com.ustadmobile.core.account.UstadAccountManager
 import com.ustadmobile.core.db.DatabaseTag
-import com.ustadmobile.core.db.DummyDatabaseBuilder
 import com.ustadmobile.core.db.DummyRepositoryConfig.Companion.repositoryConfig
 import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.core.db.UmAppDataLayer
@@ -201,7 +200,7 @@ class ViewModelTestBuilder<T: ViewModel> internal constructor(
 //            val dbUrl = "jdbc:sqlite::memory:"
 //            val nodeIdAndAuth: NodeIdAndAuth = instance()
 //            spy(
-//                DummyDatabaseBuilder.databaseBuilder(UmAppDatabase::class, dbUrl,
+//                Room.databaseBuilder(UmAppDatabase::class, dbUrl,
 //                    nodeId = nodeIdAndAuth.nodeId)
 //                .addSyncCallback(nodeIdAndAuth)
 ////                .addMigrations(*migrationList().toTypedArray())
