@@ -1,6 +1,6 @@
 package com.ustadmobile.view.courseterminology.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.locale.StringProvider
@@ -42,7 +42,7 @@ val CourseTerminologyEditScreenComponent2 = FC <CourseTerminologyEditScreenProps
             UstadTextField {
                 id = "terms_title"
                 value = props.uiState.entity?.ctTitle ?: ""
-                label = ReactNode(strings[MR.strings.name_key])
+                label = ReactNode(strings[Res.string.name_key])
                 error = props.uiState.titleError != null
                 helperText = props.uiState.titleError?.let { ReactNode(it) }
                 disabled = !props.uiState.fieldsEnabled
@@ -54,7 +54,7 @@ val CourseTerminologyEditScreenComponent2 = FC <CourseTerminologyEditScreenProps
                 }
             }
 
-            + strings[MR.strings.your_words_for]
+            + strings[Res.string.your_words_for]
 
             props.uiState.terminologyTermList.forEach { terminologyTerm ->
                 UstadTextField {

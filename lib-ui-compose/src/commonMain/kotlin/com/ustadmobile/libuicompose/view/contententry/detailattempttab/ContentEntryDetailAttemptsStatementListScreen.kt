@@ -30,7 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.xapi.formatresponse.FormatStatementResponseUseCase
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.util.SortOrderOption
@@ -52,7 +52,7 @@ import com.ustadmobile.libuicompose.util.rememberEmptyFlow
 import com.ustadmobile.libuicompose.util.rememberFormattedDateTime
 import com.ustadmobile.libuicompose.util.rememberFormattedDuration
 import com.ustadmobile.libuicompose.util.rememberHtmlToPlainText
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.datetime.TimeZone
@@ -188,7 +188,7 @@ fun ContentEntryDetailAttemptsStatementList(
 
                         formattedResponse.takeIf { it.hasResponse }?.also { response ->
                             Text(buildString {
-                                append(stringResource(MR.strings.response) + ": ")
+                                append(stringResource(Res.string.response) + ": ")
                                 response.string?.also { append(it) }
                                 response.stringResource?.also { append(stringResource(it)) }
                             })
@@ -216,7 +216,7 @@ fun ContentEntryDetailAttemptsStatementList(
                         item?.statementEntity?.extensionProgress?.also { progressVal ->
                             UstadProgressBarWithLabel(
                                 labelContent = {
-                                    Text(stringResource(MR.strings.progress_key).capitalizeFirstLetter())
+                                    Text(stringResource(Res.string.progress_key).capitalizeFirstLetter())
                                 },
                                 progress = { progressVal.toFloat() / 100f },
                                 modifier = Modifier.fillMaxWidth(),
@@ -226,7 +226,7 @@ fun ContentEntryDetailAttemptsStatementList(
                         item?.statementEntity?.resultScoreScaled?.also { scoreScaledVal ->
                             UstadProgressBarWithLabel(
                                 labelContent = {
-                                    Text(stringResource(MR.strings.content_score).capitalizeFirstLetter())
+                                    Text(stringResource(Res.string.content_score).capitalizeFirstLetter())
                                 },
                                 progress = { scoreScaledVal },
                                 modifier = Modifier.fillMaxWidth(),

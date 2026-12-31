@@ -24,8 +24,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.ustadmobile.libuicompose.components.UstadBottomSheetOption
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.UstadContextMenuItem
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.util.MessageIdOption2
@@ -81,7 +81,7 @@ fun ContentEntryListScreenForViewModel(
                     viewModel.onClickNewFolder()
                 },
                 headlineContent = {
-                    Text(stringResource(MR.strings.content_editor_create_new_category))
+                    Text(stringResource(Res.string.content_editor_create_new_category))
                 },
                 leadingContent = {
                     Icon(Icons.Default.Folder, contentDescription = null)
@@ -94,7 +94,7 @@ fun ContentEntryListScreenForViewModel(
                     filePickLauncher(UstadPickFileOpts())
                 },
                 headlineContent = {
-                    Text(stringResource(MR.strings.content_from_file))
+                    Text(stringResource(Res.string.content_from_file))
                 },
                 leadingContent = {
                     Icon(Icons.Default.FileUpload, contentDescription = null)
@@ -106,7 +106,7 @@ fun ContentEntryListScreenForViewModel(
                     viewModel.onClickImportFromLink()
                 },
                 headlineContent = {
-                    Text(stringResource(MR.strings.content_from_link))
+                    Text(stringResource(Res.string.content_from_link))
                 },
                 leadingContent = {
                     Icon(Icons.Default.Link, contentDescription = null)
@@ -161,7 +161,7 @@ fun ContentEntryListScreen(
                         ListItem(
                             modifier = Modifier.clickable { onClickImportFile() },
                             headlineContent = {
-                                Text(stringResource(MR.strings.import_from_file))
+                                Text(stringResource(Res.string.import_from_file))
                             },
                             leadingContent = {
                                 Box(
@@ -180,7 +180,7 @@ fun ContentEntryListScreen(
                         ListItem(
                             modifier = Modifier.clickable { onClickImportFromLink() },
                             headlineContent = {
-                                Text(stringResource(MR.strings.import_from_link))
+                                Text(stringResource(Res.string.import_from_link))
                             },
                             leadingContent = {
                                 Box(
@@ -227,7 +227,7 @@ fun ContentEntryListScreen(
                     .defaultItemPadding(),
                 onClick = onClickSelectThisFolder,
             ) {
-                Text(stringResource(MR.strings.move_entries_to_this_folder))
+                Text(stringResource(Res.string.move_entries_to_this_folder))
             }
         }
     }

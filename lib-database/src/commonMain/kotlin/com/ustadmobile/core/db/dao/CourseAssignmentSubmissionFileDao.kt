@@ -2,14 +2,11 @@ package com.ustadmobile.core.db.dao
 
 import androidx.room.Insert
 import androidx.room.Query
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.composites.CourseAssignmentSubmissionFileAndTransferJob
 import com.ustadmobile.lib.db.entities.CourseAssignmentSubmissionFile
 import kotlinx.coroutines.flow.Flow
 
-@DoorDao
-@Repository
-expect abstract class CourseAssignmentSubmissionFileDao : BaseDao<CourseAssignmentSubmissionFile> {
+abstract class CourseAssignmentSubmissionFileDao : BaseDao<CourseAssignmentSubmissionFile> {
 
 
     @Insert
@@ -29,9 +26,6 @@ expect abstract class CourseAssignmentSubmissionFileDao : BaseDao<CourseAssignme
     ): Flow<List<CourseAssignmentSubmissionFileAndTransferJob>>
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT CourseAssignmentSubmissionFile.*, TransferJobItem.*
           FROM CourseAssignmentSubmissionFile
@@ -51,9 +45,6 @@ expect abstract class CourseAssignmentSubmissionFileDao : BaseDao<CourseAssignme
         assignmentUid: Long,
     ): Flow<List<CourseAssignmentSubmissionFileAndTransferJob>>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-    )
     @Query("""
         SELECT CourseAssignmentSubmissionFile.*, TransferJobItem.*
           FROM CourseAssignmentSubmissionFile

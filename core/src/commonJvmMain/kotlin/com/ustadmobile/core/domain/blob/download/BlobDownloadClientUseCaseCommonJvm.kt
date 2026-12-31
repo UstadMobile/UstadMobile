@@ -18,7 +18,7 @@ import io.github.aakira.napier.Napier
 import kotlinx.coroutines.isActive
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.blob.transferjobitem.TransferJobItemStatusUpdater
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.libcache.UstadCache
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext

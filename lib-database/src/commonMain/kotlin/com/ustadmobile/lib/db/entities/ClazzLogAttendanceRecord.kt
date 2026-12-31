@@ -2,25 +2,10 @@ package com.ustadmobile.lib.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import kotlinx.serialization.Serializable
 
-@ReplicateEntity(
-    tableId = ClazzLogAttendanceRecord.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW
-)
 @Entity
 @Serializable
-@Triggers(arrayOf(
- Trigger(
-     name = "clazzlogattendancerecord_remote_insert",
-     order = Trigger.Order.INSTEAD_OF,
-     on = Trigger.On.RECEIVEVIEW,
-     events = [Trigger.Event.INSERT],
-     conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-     sqlStatements = [TRIGGER_UPSERT],
- )
-))
 open class ClazzLogAttendanceRecord {
 
     @PrimaryKey(autoGenerate = true)
@@ -32,17 +17,12 @@ open class ClazzLogAttendanceRecord {
 
     var attendanceStatus: Int = 0
 
-    @MasterChangeSeqNum
     var clazzLogAttendanceRecordMasterChangeSeqNum: Long = 0
 
-    @LocalChangeSeqNum
     var clazzLogAttendanceRecordLocalChangeSeqNum: Long = 0
 
-    @LastChangedBy
     var clazzLogAttendanceRecordLastChangedBy: Int = 0
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var clazzLogAttendanceRecordLastChangedTime: Long = 0
 
 

@@ -9,9 +9,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Text
 import com.ustadmobile.core.util.ext.hasFlag
-import dev.icerock.moko.resources.StringResource
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 
 fun LazyListScope.UstadPermissionLabelsListItems(
     permissionLabels: List<Pair<StringResource, Long>>,
@@ -25,9 +25,9 @@ fun LazyListScope.UstadPermissionLabelsListItems(
             headlineContent = { Text(stringResource(it.first)) },
             leadingContent = {
                 if(value.hasFlag(it.second)) {
-                    Icon(Icons.Default.Check, contentDescription = stringResource(MR.strings.enabled))
+                    Icon(Icons.Default.Check, contentDescription = stringResource(Res.string.enabled))
                 }else {
-                    Icon(Icons.Default.Close, contentDescription = stringResource(MR.strings.disabled))
+                    Icon(Icons.Default.Close, contentDescription = stringResource(Res.string.disabled))
                 }
             }
         )

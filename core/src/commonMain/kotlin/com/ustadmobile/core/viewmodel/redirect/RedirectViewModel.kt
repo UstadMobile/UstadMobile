@@ -9,7 +9,7 @@ import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.util.ext.navigateToLink
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.UstadViewModel
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import kotlinx.coroutines.launch
 import org.kodein.di.DI
 import org.kodein.di.direct
@@ -52,7 +52,7 @@ class RedirectViewModel(
         val activeLearningSpace = accountManager.activeLearningSpace
         if (!activeLearningSpace.url.contains("localhost")) {
             val db = di.direct.on(activeLearningSpace).instance<UmAppDatabase>(
-                tag = DoorTag.TAG_DB
+                tag = DatabaseTag.TAG_DB
             )
             println(db)
         }

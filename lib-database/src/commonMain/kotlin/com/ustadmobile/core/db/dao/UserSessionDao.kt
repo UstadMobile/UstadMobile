@@ -1,17 +1,13 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Insert
 import androidx.room.Query
 import com.ustadmobile.core.db.dao.UserSessionDaoCommon.FIND_LOCAL_SESSIONS_SQL
 import kotlinx.coroutines.flow.Flow
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.*
 import com.ustadmobile.lib.db.entities.UserSession.Companion.STATUS_ACTIVE
 
-@DoorDao
-@Repository
-expect abstract class UserSessionDao {
+abstract class UserSessionDao {
 
     @Insert
     abstract suspend fun insertSession(session: UserSession): Long
@@ -29,18 +25,18 @@ expect abstract class UserSessionDao {
     @Query(FIND_LOCAL_SESSIONS_SQL)
     abstract suspend fun findAllLocalSessionsAsync(): List<UserSessionAndPerson>
 
-    @Query("""
-            SELECT UserSession.*, Person.*
-              FROM UserSession
-                   JOIN Person ON UserSession.usPersonUid = Person.personUid
-             WHERE Person.username = :username
-               AND UserSession.usClientNodeId = (
-                   SELECT COALESCE(
-                          (SELECT nodeClientId 
-                            FROM SyncNode
-                           LIMIT 1), 0))
-               AND UserSession.usStatus = ${UserSession.STATUS_ACTIVE}        
-            """)
+//    @Query("""
+//            SELECT UserSession.*, Person.*
+//              FROM UserSession
+//                   JOIN Person ON UserSession.usPersonUid = Person.personUid
+//             WHERE Person.username = :username
+//               AND UserSession.usClientNodeId = (
+//                   SELECT COALESCE(
+//                          (SELECT nodeClientId
+//                            FROM SyncNode
+//                           LIMIT 1), 0))
+//               AND UserSession.usStatus = ${UserSession.STATUS_ACTIVE}
+//            """)
     abstract suspend fun findLocalSessionByUsername(username: String?): UserSessionAndPerson?
 
     /**
@@ -50,20 +46,20 @@ expect abstract class UserSessionDao {
      *
      * This will not include any temporary local sessions
      */
-    @Query("""
-        SELECT COUNT(*)
-          FROM UserSession
-               JOIN Person 
-                    ON UserSession.usPersonUid = Person.personUid
-         WHERE UserSession.usClientNodeId = (
-                   SELECT COALESCE(
-                          (SELECT nodeClientId 
-                            FROM SyncNode
-                           LIMIT 1), 0))
-           AND UserSession.usStatus = ${UserSession.STATUS_ACTIVE}                
-           AND (:maxDateOfBirth = 0 OR Person.dateOfBirth < :maxDateOfBirth)
-           AND (UserSession.usSessionType & ${UserSession.TYPE_TEMP_LOCAL}) != ${UserSession.TYPE_TEMP_LOCAL}            
-    """)
+//    @Query("""
+//        SELECT COUNT(*)
+//          FROM UserSession
+//               JOIN Person
+//                    ON UserSession.usPersonUid = Person.personUid
+//         WHERE UserSession.usClientNodeId = (
+//                   SELECT COALESCE(
+//                          (SELECT nodeClientId
+//                            FROM SyncNode
+//                           LIMIT 1), 0))
+//           AND UserSession.usStatus = ${UserSession.STATUS_ACTIVE}
+//           AND (:maxDateOfBirth = 0 OR Person.dateOfBirth < :maxDateOfBirth)
+//           AND (UserSession.usSessionType & ${UserSession.TYPE_TEMP_LOCAL}) != ${UserSession.TYPE_TEMP_LOCAL}
+//    """)
     abstract suspend fun countAllLocalSessionsAsync(maxDateOfBirth: Long): Int
 
     @Query("""

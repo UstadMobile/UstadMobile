@@ -17,8 +17,8 @@ import com.ustadmobile.core.domain.compress.originalSizeHeaders
 import com.ustadmobile.core.domain.compress.pdf.CompressPdfUseCase
 import com.ustadmobile.core.domain.contententry.ContentConstants
 import com.ustadmobile.core.uri.UriHelper
-import com.ustadmobile.core.util.ext.requireSourceAsDoorUri
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
+import com.ustadmobile.core.util.ext.requireSourceUri
+import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.lib.db.entities.ContentEntryImportJob
 import com.ustadmobile.lib.db.entities.ContentEntryVersion
 import com.ustadmobile.libcache.UstadCache
@@ -54,7 +54,7 @@ abstract class AbstractPdfContentImportCommonJvm(
         progressListener: ContentImportProgressListener,
     ): ContentEntryVersion = withContext(Dispatchers.IO) {
         val jobUri =  getStoragePathForUrlUseCase.getLocalUriIfRemote(
-            jobItem.requireSourceAsDoorUri())
+            jobItem.requireSourceUri())
         val compressParams = CompressParams(
             compressionLevel = CompressionLevel.forValue(jobItem.cjiCompressionLevel)
         )
@@ -102,7 +102,7 @@ abstract class AbstractPdfContentImportCommonJvm(
             cevContentEntryUid = jobItem.cjiContentEntryUid,
             cevManifestUrl = manifestUrl,
             cevOpenUri = pdfManifestUri,
-            cevOriginalSize = uriHelper.getSize(jobUri),
+            cevOriginalSize = uriHelper.getSize(jobUri.toString()),
             cevStorageSize = manifestEntriesAndBlobs.sumOf { it.savedBlob.storageSize },
         )
 

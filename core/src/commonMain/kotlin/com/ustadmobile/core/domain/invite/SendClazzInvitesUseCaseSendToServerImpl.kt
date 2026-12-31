@@ -1,7 +1,7 @@
 package com.ustadmobile.core.domain.invite
 
 import com.ustadmobile.core.account.LearningSpace
-import com.ustadmobile.door.ext.setBodyJson
+import com.ustadmobile.core.util.ext.setBodyJson
 import io.github.aakira.napier.Napier
 import io.ktor.client.HttpClient
 import io.ktor.client.request.post

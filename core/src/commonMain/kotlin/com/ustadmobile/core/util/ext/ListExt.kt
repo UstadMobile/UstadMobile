@@ -1,6 +1,6 @@
 package com.ustadmobile.core.util.ext
 
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 
 /**
  * "Upsert" for a list, commonly required for edit scenarios where an element has been returned

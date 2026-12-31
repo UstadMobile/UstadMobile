@@ -1,6 +1,6 @@
 package com.ustadmobile.view.settings
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.settings.SettingsUiState
@@ -115,22 +115,22 @@ val SettingsComponent2 = FC<SettingsProps> { props ->
             UstadDetailField2 {
                 leadingContent = LanguageIcon.create()
                 labelContent = ReactNode(props.uiState.currentLanguage)
-                valueContent = ReactNode(strings[MR.strings.app_language])
+                valueContent = ReactNode(strings[Res.string.app_language])
                 onClick = props.onClickAppLanguage
             }
 
             UstadDetailField2 {
                 leadingContent = DeleteIcon.create()
-                valueContent = ReactNode(strings[MR.strings.deleted_items])
-                labelContent = ReactNode(strings[MR.strings.delete_or_restore_items])
+                valueContent = ReactNode(strings[Res.string.deleted_items])
+                labelContent = ReactNode(strings[Res.string.delete_or_restore_items])
                 onClick = props.onClickDeletedItems
             }
 
             if (props.uiState.workspaceSettingsVisible){
                 UstadDetailField2 {
                     leadingContent = AccountBalanceIcon.create()
-                    labelContent = ReactNode(strings[MR.strings.manage_site_settings])
-                    valueContent = ReactNode(strings[MR.strings.site])
+                    labelContent = ReactNode(strings[Res.string.manage_site_settings])
+                    valueContent = ReactNode(strings[Res.string.site])
                     onClick = props.onClickWorkspace
                 }
             }
@@ -138,8 +138,8 @@ val SettingsComponent2 = FC<SettingsProps> { props ->
             if (props.uiState.reasonLeavingVisible){
                 UstadDetailField {
                     icon = ExitToAppIcon.create()
-                    labelText = strings[MR.strings.leaving_reason_manage]
-                    valueText = ReactNode(strings[MR.strings.leaving_reason])
+                    labelText = strings[Res.string.leaving_reason_manage]
+                    valueText = ReactNode(strings[Res.string.leaving_reason])
                     onClick = props.onClickLeavingReason
                 }
             }

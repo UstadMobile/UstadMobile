@@ -2,7 +2,7 @@ package com.ustadmobile.core.test
 
 import com.ustadmobile.core.contentformats.manifest.ContentManifest
 import com.ustadmobile.core.io.ext.readSha256
-import com.ustadmobile.door.util.NullOutputStream
+import com.ustadmobile.core.io.NullOutputStream
 import com.ustadmobile.libcache.UstadCache
 import com.ustadmobile.libcache.io.useAndReadSha256
 import com.ustadmobile.ihttp.request.iRequestBuilder
@@ -20,7 +20,7 @@ import kotlin.test.assertTrue
 
 fun InputStream.useAndDigest(digest: MessageDigest): ByteArray {
     return DigestInputStream(this, digest).use {
-        copyTo(NullOutputStream())
+        copyTo(NullOutputStream)
         digest.digest()
     }
 }

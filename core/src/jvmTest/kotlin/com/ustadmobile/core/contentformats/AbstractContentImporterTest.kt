@@ -16,7 +16,6 @@ import com.ustadmobile.core.util.newTestHttpClient
 import com.ustadmobile.core.util.newTestOkHttpClient
 import com.ustadmobile.core.util.newTestUstadCache
 import com.ustadmobile.core.util.test.AbstractMainDispatcherTest
-import com.ustadmobile.door.DatabaseBuilder
 import com.ustadmobile.libcache.UstadCache
 import com.ustadmobile.libcache.headers.FileMimeTypeHelperImpl
 import io.ktor.client.HttpClient
@@ -73,9 +72,9 @@ abstract class AbstractContentImporterTest: AbstractMainDispatcherTest() {
     @BeforeTest
     fun setup() {
         rootTmpFolder = temporaryFolder.newFolder("video-import-test")
-        db = DatabaseBuilder.databaseBuilder(
-            UmAppDatabase::class, "jdbc:sqlite::memory:", nodeId = 1L
-        ).build()
+//        db = Room.inMemoryDatabaseBuilder<UmAppDatabase>()
+//            .setDriver(BundledSQLiteDriver())
+//            .build()
 
         json = Json {
             encodeDefaults = true
@@ -121,7 +120,7 @@ abstract class AbstractContentImporterTest: AbstractMainDispatcherTest() {
 
     @AfterTest
     fun tearDown() {
-        db.close()
+//        db.close()
         ustadCache.close()
         httpClient.close()
     }

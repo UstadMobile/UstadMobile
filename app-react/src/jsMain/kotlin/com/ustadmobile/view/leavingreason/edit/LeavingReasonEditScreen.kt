@@ -1,6 +1,6 @@
 package com.ustadmobile.view.leavingreason.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.locale.StringProvider
@@ -33,7 +33,7 @@ val LeavingReasonEditScreenComponent = FC<LeavingReasonEditScreenProps> { props 
 
             UstadTextEditField {
                 value = props.uiState.leavingReason?.leavingReasonTitle ?: ""
-                label = strings[MR.strings.description]
+                label = strings[Res.string.description]
                 error = props.uiState.reasonTitleError
                 enabled = props.uiState.fieldsEnabled
                 onChange = {

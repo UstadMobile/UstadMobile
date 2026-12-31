@@ -1,7 +1,7 @@
 package com.ustadmobile.mui.components
 
 import com.ustadmobile.core.controller.SubmissionConstants
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.clazzassignment.detailoverview.ClazzAssignmentDetailOverviewUiState
 import com.ustadmobile.lib.db.entities.CourseAssignmentSubmission.Companion.NOT_SUBMITTED
@@ -38,8 +38,8 @@ val UstadAssignmentSubmissionHeader = FC<UstadAssignmentSubmissionHeaderProps> {
                 }
                 ListItemText {
                     primary = ReactNode(strings[SubmissionConstants.STATUS_MAP
-                        [props.uiState.submissionStatus ?: NOT_SUBMITTED] ?: MR.strings.not_submitted_cap])
-                    secondary = ReactNode(strings[MR.strings.status])
+                        [props.uiState.submissionStatus ?: NOT_SUBMITTED] ?: Res.string.not_submitted_cap])
+                    secondary = ReactNode(strings[Res.string.status])
                 }
             }
         }
@@ -50,7 +50,7 @@ val UstadAssignmentSubmissionHeader = FC<UstadAssignmentSubmissionHeaderProps> {
                 + "/"
                 + (props.uiState.courseBlock?.cbMaxPoints?.toString() ?: "")
                 + " "
-                + strings[MR.strings.points]
+                + strings[Res.string.points]
                 + " "
 
                 if (props.uiState.latePenaltyVisible) {
@@ -59,7 +59,7 @@ val UstadAssignmentSubmissionHeader = FC<UstadAssignmentSubmissionHeaderProps> {
                             color = rgb(255, 0,0, 1.0)
                         }
 
-                        + strings.format(MR.strings.late_penalty,
+                        + strings.format(Res.string.late_penalty,
                             (props.uiState.courseBlock?.cbLateSubmissionPenalty ?: 0).toString() + "%"
                         )
                     }
@@ -68,7 +68,7 @@ val UstadAssignmentSubmissionHeader = FC<UstadAssignmentSubmissionHeaderProps> {
 
             UstadDetailField2 {
                 valueContent = pointsElement
-                labelContent = ReactNode(strings[MR.strings.xapi_result_header])
+                labelContent = ReactNode(strings[Res.string.xapi_result_header])
                 leadingContent = EmojiEventsIcon.create()
             }
         }

@@ -1,7 +1,7 @@
 package com.ustadmobile.core.domain.account
 
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.util.NodeIdAuthCache
+import com.ustadmobile.core.db.NodeIdAuthCache
 
 /**
  * Use to verify that the given client as per a nodeId and NodeAuth has a valid userSession

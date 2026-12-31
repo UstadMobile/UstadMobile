@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.account.addaccountselectneworexisting
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.AdultAccountRequiredException
 import com.ustadmobile.core.account.ConsentNotGrantedException
 import com.ustadmobile.core.account.LearningSpace
@@ -183,13 +183,13 @@ class AddAccountSelectNewOrExistingViewModel(
 
                 goToNextDestAfterSignIn(account.toPerson(), learningSpace.url)
             } catch (e: AdultAccountRequiredException) {
-                errorMessage = impl.getString(MR.strings.adult_account_required)
+                errorMessage = impl.getString(Res.string.adult_account_required)
             } catch (e: UnauthorizedException) {
-                errorMessage = impl.getString(MR.strings.wrong_user_pass_combo)
+                errorMessage = impl.getString(Res.string.wrong_user_pass_combo)
             } catch (e: ConsentNotGrantedException) {
-                errorMessage = impl.getString(MR.strings.your_account_needs_approved)
+                errorMessage = impl.getString(Res.string.your_account_needs_approved)
             } catch (e: Exception) {
-                errorMessage = impl.getString(MR.strings.login_network_error)
+                errorMessage = impl.getString(Res.string.login_network_error)
             } finally {
                 loadingState = LoadingUiState.NOT_LOADING
                 if (errorMessage != null){

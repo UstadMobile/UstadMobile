@@ -1,6 +1,6 @@
 package com.ustadmobile.view.person.addaccount
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.hooks.useUstadViewModel
 import com.ustadmobile.core.impl.locale.StringProvider
 import com.ustadmobile.core.hooks.collectAsState
@@ -72,7 +72,7 @@ val AddAccountSelectNewOrExistingComponent2 = FC<AddAccountSelectNewOrExistingPr
                 }
             }
             Typography {
-                +strings[MR.strings.app_name]
+                +strings[Res.string.app_name]
                 variant = TypographyVariant.h6
                 align = TypographyAlign.center
             }
@@ -88,7 +88,7 @@ val AddAccountSelectNewOrExistingComponent2 = FC<AddAccountSelectNewOrExistingPr
                 onClick = { props.onClickNewUser() }
                 variant = ButtonVariant.outlined
                 fullWidth = true
-                +strings[MR.strings.new_user]
+                +strings[Res.string.new_user]
                 id="new_user"
             }
             Box {
@@ -101,7 +101,7 @@ val AddAccountSelectNewOrExistingComponent2 = FC<AddAccountSelectNewOrExistingPr
                 onClick = { props.onClickExistingUser() }
                 variant = ButtonVariant.outlined
                 fullWidth = true
-                +strings[MR.strings.existing_user]
+                +strings[Res.string.existing_user]
                 id="existing_user"
             }
         }

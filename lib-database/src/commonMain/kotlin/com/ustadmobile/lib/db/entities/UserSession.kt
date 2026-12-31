@@ -3,43 +3,23 @@ package com.ustadmobile.lib.db.entities
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import kotlinx.serialization.Serializable
 
 @Entity(indices = [
     Index(value = ["usPersonUid", "usStatus", "usClientNodeId"], name = "person_status_node_idx"),
     Index(value = ["usClientNodeId", "usStatus", "usPersonUid"], name = "node_status_person_idx")])
 @Serializable
-@ReplicateEntity(
-    tableId = UserSession.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
-@Triggers(arrayOf(
- Trigger(
-     name = "usersession_remote_insert",
-     order = Trigger.Order.INSTEAD_OF,
-     on = Trigger.On.RECEIVEVIEW,
-     events = [Trigger.Event.INSERT],
-     conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-     sqlStatements = [TRIGGER_UPSERT],
- )
-))
 class UserSession {
 
     @PrimaryKey(autoGenerate = true)
     var usUid: Long = 0
 
-    @MasterChangeSeqNum
     var usPcsn: Long = 0
 
-    @LocalChangeSeqNum
     var usLcsn: Long = 0
 
-    @LastChangedBy
     var usLcb: Long = 0
 
-    @ReplicateEtag
-    @ReplicateLastModified
     var usLct: Long = 0
 
     var usPersonUid: Long = 0

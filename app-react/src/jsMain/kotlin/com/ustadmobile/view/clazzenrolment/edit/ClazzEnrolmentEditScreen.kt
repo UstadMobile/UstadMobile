@@ -1,7 +1,7 @@
 package com.ustadmobile.view.clazzenrolment.edit
 
 import com.ustadmobile.core.db.UNSET_DISTANT_FUTURE
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.locale.StringProvider
@@ -44,16 +44,16 @@ val ClazzEnrolmentEditScreenComponent = FC<ClazzEnrolmentEditScreenProps> { prop
             UstadSelectField<Int> {
                 id = "enrolment_role"
                 value = props.uiState.clazzEnrolment?.clazzEnrolmentRole ?: ClazzEnrolment.ROLE_STUDENT
-                label = strings[MR.strings.role] + "*"
+                label = strings[Res.string.role] + "*"
                 options = props.uiState.roleOptions
                 error = props.uiState.roleSelectedError != null
-                helperText = ReactNode(props.uiState.roleSelectedError ?: strings[MR.strings.required])
+                helperText = ReactNode(props.uiState.roleSelectedError ?: strings[Res.string.required])
                 enabled = props.uiState.fieldsEnabled
                 itemValue = { "$it" }
                 itemLabel = {
                     val messageId = when(it) {
-                        ClazzEnrolment.ROLE_TEACHER -> MR.strings.teacher
-                        else -> MR.strings.student
+                        ClazzEnrolment.ROLE_TEACHER -> Res.string.teacher
+                        else -> Res.string.student
                     }
 
                     ReactNode(props.uiState.courseTerminology?.get(messageId) ?: strings[messageId])
@@ -70,10 +70,10 @@ val ClazzEnrolmentEditScreenComponent = FC<ClazzEnrolmentEditScreenProps> { prop
             UstadDateField {
                 id = "date_joined"
                 timeInMillis = props.uiState.clazzEnrolment?.clazzEnrolmentDateJoined ?: 0
-                label = ReactNode(strings[MR.strings.start_date] + "*")
+                label = ReactNode(strings[Res.string.start_date] + "*")
                 disabled = !props.uiState.fieldsEnabled
                 error = props.uiState.startDateError != null
-                helperText = ReactNode(props.uiState.startDateError ?: strings[MR.strings.required])
+                helperText = ReactNode(props.uiState.startDateError ?: strings[Res.string.required])
                 timeZoneId = props.uiState.clazzEnrolment?.timeZone ?: "UTC"
                 onChange = {
                     props.onClazzEnrolmentChanged(
@@ -86,7 +86,7 @@ val ClazzEnrolmentEditScreenComponent = FC<ClazzEnrolmentEditScreenProps> { prop
             UstadDateField {
                 id = "date_left"
                 timeInMillis = props.uiState.clazzEnrolment?.clazzEnrolmentDateLeft ?: 0
-                label = ReactNode(strings[MR.strings.end_date])
+                label = ReactNode(strings[Res.string.end_date])
                 disabled = !props.uiState.fieldsEnabled
                 error = props.uiState.endDateError != null
                 helperText = props.uiState.endDateError?.let { ReactNode(it) }
@@ -106,7 +106,7 @@ val ClazzEnrolmentEditScreenComponent = FC<ClazzEnrolmentEditScreenProps> { prop
                     id = "outcome"
                     value = props.uiState.clazzEnrolment?.clazzEnrolmentOutcome
                         ?: ClazzEnrolment.OUTCOME_IN_PROGRESS
-                    label = strings[MR.strings.outcome]
+                    label = strings[Res.string.outcome]
                     options = OutcomeConstants.OUTCOME_MESSAGE_IDS
                     enabled = props.uiState.fieldsEnabled
                     onChange = {

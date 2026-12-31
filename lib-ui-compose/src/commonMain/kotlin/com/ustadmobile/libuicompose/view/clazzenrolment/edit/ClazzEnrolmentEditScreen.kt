@@ -10,7 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.locale.entityconstants.OutcomeConstants
 import com.ustadmobile.core.viewmodel.clazzenrolment.edit.ClazzEnrolmentEditUiState
 import com.ustadmobile.core.viewmodel.clazzenrolment.edit.ClazzEnrolmentEditViewModel
@@ -23,7 +23,7 @@ import com.ustadmobile.libuicompose.components.UstadInputFieldLayout
 import com.ustadmobile.libuicompose.components.UstadMessageIdOptionExposedDropDownMenuField
 import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
@@ -53,12 +53,12 @@ fun ClazzEnrolmentEditScreen(
         UstadExposedDropDownMenuField(
             value = uiState.clazzEnrolment?.clazzEnrolmentRole ?: ClazzEnrolment.ROLE_STUDENT,
             modifier = Modifier.testTag("role").defaultItemPadding().fillMaxWidth(),
-            label = stringResource(MR.strings.role) + "*",
+            label = stringResource(Res.string.role) + "*",
             itemText = {
                 val messageId = if(it == ClazzEnrolment.ROLE_STUDENT) {
-                    MR.strings.student
+                    Res.string.student
                 }else {
-                    MR.strings.teacher
+                    Res.string.teacher
                 }
 
                 uiState.courseTerminology?.get(messageId) ?: stringResource(messageId)
@@ -70,7 +70,7 @@ fun ClazzEnrolmentEditScreen(
                 })
             },
             supportingText = {
-                Text(uiState.roleSelectedError ?: stringResource(MR.strings.required))
+                Text(uiState.roleSelectedError ?: stringResource(Res.string.required))
             }
         )
 
@@ -83,7 +83,7 @@ fun ClazzEnrolmentEditScreen(
                     .testTag("start_date")
                     .fillMaxWidth(),
                 value = uiState.clazzEnrolment?.clazzEnrolmentDateJoined ?: 0,
-                label = { Text(stringResource(MR.strings.start_date) + "*") },
+                label = { Text(stringResource(Res.string.start_date) + "*") },
                 enabled = uiState.fieldsEnabled,
                 isError = uiState.startDateError != null,
                 timeZoneId = uiState.clazzEnrolment?.timeZone ?: "UTC",
@@ -93,7 +93,7 @@ fun ClazzEnrolmentEditScreen(
                     })
                 },
                 supportingText = {
-                    Text(uiState.startDateError ?: stringResource(MR.strings.required))
+                    Text(uiState.startDateError ?: stringResource(Res.string.required))
                 }
             )
 
@@ -104,7 +104,7 @@ fun ClazzEnrolmentEditScreen(
                 UstadDateField(
                     modifier = Modifier.testTag("end_date").fillMaxWidth(),
                     value = uiState.clazzEnrolment?.clazzEnrolmentDateLeft ?: 0,
-                    label = { Text(stringResource(MR.strings.end_date)) },
+                    label = { Text(stringResource(Res.string.end_date)) },
                     enabled = uiState.fieldsEnabled,
                     isError = uiState.endDateError != null,
                     timeZoneId = uiState.clazzEnrolment?.timeZone ?: "UTC",
@@ -121,7 +121,7 @@ fun ClazzEnrolmentEditScreen(
             UstadMessageIdOptionExposedDropDownMenuField(
                 modifier = Modifier.testTag("outcome").fillMaxWidth().defaultItemPadding(),
                 value = uiState.clazzEnrolment?.clazzEnrolmentOutcome ?: ClazzEnrolment.OUTCOME_IN_PROGRESS,
-                label = stringResource(MR.strings.outcome),
+                label = stringResource(Res.string.outcome),
                 options = OutcomeConstants.OUTCOME_MESSAGE_IDS,
                 enabled = uiState.fieldsEnabled,
                 onOptionSelected = {

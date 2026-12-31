@@ -1,7 +1,7 @@
 package com.ustadmobile.core.impl.config
 
 import com.russhwolf.settings.Settings
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.UstadMobileConstants
 import com.ustadmobile.core.impl.UstadMobileSystemCommon
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
@@ -128,7 +128,7 @@ class SupportedLanguagesConfig (
     fun supportedUiLanguagesAndSysDefault(
         systemImpl: UstadMobileSystemImpl
     ) : List<UstadMobileSystemCommon.UiLanguage>{
-        return supportedUiLanguagesAndSysDefault(systemImpl.getString(MR.strings.use_device_language))
+        return supportedUiLanguagesAndSysDefault(systemImpl.getString(Res.string.use_device_language))
     }
 
     /**

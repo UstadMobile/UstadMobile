@@ -3,8 +3,7 @@ package com.ustadmobile.core.domain.extractmediametadata.mediainfo
 import com.ustadmobile.core.domain.cachestoragepath.GetStoragePathForUrlUseCase
 import com.ustadmobile.core.domain.cachestoragepath.getLocalUriIfRemote
 import com.ustadmobile.core.domain.extractmediametadata.ExtractMediaMetadataUseCase
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toFile
+import com.ustadmobile.core.io.ext.parseKmpUriStringToFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -14,10 +13,10 @@ class ExtractMediaMetadataUseCaseMediaInfo (
 ): ExtractMediaMetadataUseCase {
 
     override suspend fun invoke(
-        uri: DoorUri,
+        uri: String,
     ): ExtractMediaMetadataUseCase.MediaMetaData = withContext(Dispatchers.IO) {
         val localUri = getStoragePathForUrlUseCase.getLocalUriIfRemote(uri)
-        val file = localUri.toFile()
+        val file = localUri.parseKmpUriStringToFile()
 
         try {
             val mediaInfo = executeMediaInfoUseCase(file)

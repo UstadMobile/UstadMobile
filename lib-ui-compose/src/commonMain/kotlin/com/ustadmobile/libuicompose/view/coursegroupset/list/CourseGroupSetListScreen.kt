@@ -8,7 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.util.SortOrderOption
 import com.ustadmobile.core.viewmodel.coursegroupset.list.CourseGroupSetListUiState
@@ -22,7 +22,7 @@ import com.ustadmobile.libuicompose.components.ustadPagedItems
 import com.ustadmobile.libuicompose.paging.rememberDoorRepositoryPager
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
 import com.ustadmobile.libuicompose.util.rememberEmptyFlow
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.flow.Flow
 
 @Suppress("unused") // Pending
@@ -71,7 +71,7 @@ fun CourseGroupSetListScreen(
         if(uiState.showAddItem) {
             item(key = "additem") {
                 UstadAddListItem(
-                    text = stringResource(MR.strings.add_new_groups),
+                    text = stringResource(Res.string.add_new_groups),
                     onClickAdd = onClickNewItem,
                 )
             }

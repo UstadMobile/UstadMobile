@@ -1,6 +1,6 @@
 package com.ustadmobile.view.person.registerminorwaitforparent
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.person.registerminorwaitforparent.RegisterMinorWaitForParentUiState
@@ -43,13 +43,13 @@ val RegisterMinorWaitForParentComponent2 = FC<RegisterMinorWaitForParentScreenPr
 
             UstadDetailField {
                 valueText = ReactNode(props.uiState.username)
-                labelText = strings[MR.strings.username]
+                labelText = strings[Res.string.username]
                 icon = AccountCircleIcon.create()
             }
 
             UstadDetailField {
                 valueText = ReactNode(password)
-                labelText = strings[MR.strings.password]
+                labelText = strings[Res.string.password]
                 icon = KeyIcon.create()
 
                 secondaryActionContent = IconButton.create {
@@ -66,14 +66,14 @@ val RegisterMinorWaitForParentComponent2 = FC<RegisterMinorWaitForParentScreenPr
             }
 
             Typography {
-                + strings.format(MR.strings.we_sent_a_message_to_your_parent, props.uiState.parentContact)
+                + strings.format(Res.string.we_sent_a_message_to_your_parent, props.uiState.parentContact)
             }
 
             Button {
                 variant = ButtonVariant.contained
                 onClick = { props.onClickOk() }
 
-                + strings[MR.strings.ok]
+                + strings[Res.string.ok]
             }
         }
     }

@@ -43,8 +43,8 @@ import com.ustadmobile.core.viewmodel.clazz.list.ClazzListUiState
 import com.ustadmobile.core.viewmodel.clazz.list.ClazzListViewModel
 import com.ustadmobile.lib.db.entities.Clazz
 import com.ustadmobile.lib.db.entities.ClazzWithListDisplayDetails
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.AppUiState
 import com.ustadmobile.core.impl.appstate.SnackBarDispatcher
 import com.ustadmobile.core.impl.nav.NavResultReturner
@@ -121,7 +121,7 @@ fun ClazzListScreen(
                     createNewOptionsVisible = false
                     viewModel.onClickJoinExistingClazz()
                 },
-                headlineContent = { Text(stringResource(MR.strings.join_existing_course)) },
+                headlineContent = { Text(stringResource(Res.string.join_existing_course)) },
                 leadingContent = { Icon(Icons.AutoMirrored.Default.Login, contentDescription = null) },
             )
 
@@ -131,7 +131,7 @@ fun ClazzListScreen(
                         createNewOptionsVisible = false
                         viewModel.onClickAdd()
                     },
-                    headlineContent = { Text(stringResource(MR.strings.add_a_new_course)) },
+                    headlineContent = { Text(stringResource(Res.string.add_a_new_course)) },
                     leadingContent = { Icon(Icons.Default.Add, contentDescription = null) },
                 )
             }
@@ -179,7 +179,7 @@ fun ClazzListScreen(
 
         if(hasPendingEnrolments) {
             item(key = "pending_enrolments_header", span = { GridItemSpan(maxLineSpan) }) {
-                UstadDetailHeader { Text(stringResource(MR.strings.pending_requests)) }
+                UstadDetailHeader { Text(stringResource(Res.string.pending_requests)) }
             }
 
             items(
@@ -307,8 +307,8 @@ fun ClazzListItem(
                 clazz.terminology
             )
             val stringResource = when(enrolment.clazzEnrolmentRole) {
-                ClazzEnrolment.ROLE_STUDENT -> MR.strings.student
-                ClazzEnrolment.ROLE_TEACHER -> MR.strings.teacher
+                ClazzEnrolment.ROLE_STUDENT -> Res.string.student
+                ClazzEnrolment.ROLE_TEACHER -> Res.string.teacher
                 else -> null
             }
             if(stringResource != null) {

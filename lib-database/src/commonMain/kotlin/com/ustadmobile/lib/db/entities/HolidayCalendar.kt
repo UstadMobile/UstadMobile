@@ -2,7 +2,6 @@ package com.ustadmobile.lib.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import kotlinx.serialization.Serializable
 
 /**
@@ -11,20 +10,6 @@ import kotlinx.serialization.Serializable
  */
 @Entity
 @Serializable
-@ReplicateEntity(
-    tableId = HolidayCalendar.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW
-)
-@Triggers(arrayOf(
- Trigger(
-     name = "holidaycalendar_remote_insert",
-     order = Trigger.Order.INSTEAD_OF,
-     on = Trigger.On.RECEIVEVIEW,
-     events = [Trigger.Event.INSERT],
-     conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-     sqlStatements = [TRIGGER_UPSERT]
- )
-))
 open class HolidayCalendar() {
 
     @PrimaryKey(autoGenerate = true)
@@ -39,17 +24,12 @@ open class HolidayCalendar() {
     //active
     var umCalendarActive: Boolean = true
     
-    @MasterChangeSeqNum
     var umCalendarMasterChangeSeqNum: Long = 0
 
-    @LocalChangeSeqNum
     var umCalendarLocalChangeSeqNum: Long = 0
 
-    @LastChangedBy
     var umCalendarLastChangedBy: Int = 0
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var umCalendarLct: Long = 0
 
     constructor(name: String, category: Int): this() {

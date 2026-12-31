@@ -18,9 +18,9 @@ import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.viewmodel.interop.externalapppermissionrequest.ExternalAppPermissionRequestUiState
 import com.ustadmobile.core.viewmodel.interop.externalapppermissionrequest.ExternalAppPermissionRequestViewModel
 import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.libuicompose.view.interop.InteropIconComponent
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ExternalAppPermissionRequestScreen(
@@ -56,7 +56,7 @@ fun ExternalAppPermissionRequestScreen(
         Text(uiState.appName)
 
         Text(
-            text = stringResource(MR.strings.this_app_will_receive),
+            text = stringResource(Res.string.this_app_will_receive),
             modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp)
         )
 
@@ -64,14 +64,14 @@ fun ExternalAppPermissionRequestScreen(
             onClick = onClickAccept,
             modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp),
         ) {
-            Text(stringResource(MR.strings.accept))
+            Text(stringResource(Res.string.accept))
         }
 
         OutlinedButton(
             onClick = onClickCancel,
             modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp),
         ) {
-            Text(stringResource(MR.strings.cancel))
+            Text(stringResource(Res.string.cancel))
         }
     }
 

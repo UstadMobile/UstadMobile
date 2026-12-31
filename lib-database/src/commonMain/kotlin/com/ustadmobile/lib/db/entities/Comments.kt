@@ -3,7 +3,6 @@ package com.ustadmobile.lib.db.entities
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import kotlinx.serialization.Serializable
 
 @Entity(
@@ -11,20 +10,6 @@ import kotlinx.serialization.Serializable
         Index("commentsEntityUid", "commentsForSubmitterUid", name = "idx_comments_entity_submitter")
     )
 )
-@ReplicateEntity(
-    tableId = Comments.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW
-)
-@Triggers(arrayOf(
- Trigger(
-     name = "comments_remote_insert",
-     order = Trigger.Order.INSTEAD_OF,
-     on = Trigger.On.RECEIVEVIEW,
-     events = [Trigger.Event.INSERT],
-     conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-     sqlStatements = [TRIGGER_UPSERT],
- )
-))
 @Serializable
 // only used for assignment comments
 data class Comments(
@@ -60,8 +45,6 @@ data class Comments(
 
     var commentsDateTimeAdded : Long = 0,
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var commentsLct: Long = 0,
 ) {
 

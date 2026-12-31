@@ -11,8 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import com.ustadmobile.core.viewmodel.site.edit.SiteEditUiState
 import com.ustadmobile.lib.db.entities.Site
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.UstadMobileSystemCommon
 import com.ustadmobile.core.viewmodel.site.edit.SiteEditViewModel
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
@@ -66,18 +66,18 @@ fun SiteEditScreen(
                     siteName = it
                 })
             },
-            label = { Text(stringResource(MR.strings.name_key) + "*") },
+            label = { Text(stringResource(Res.string.name_key) + "*") },
             isError = uiState.siteNameError != null,
             enabled = uiState.fieldsEnabled,
             supportingText = {
-                Text(uiState.siteNameError ?: stringResource(MR.strings.required))
+                Text(uiState.siteNameError ?: stringResource(Res.string.required))
             }
         )
 
         UstadSwitchField(
             modifier = Modifier.defaultItemPadding().testTag("guest_login_enabled"),
             checked = uiState.site?.guestLogin ?: false,
-            label = stringResource(MR.strings.guest_login_enabled),
+            label = stringResource(Res.string.guest_login_enabled),
             onChange = {
                 onSiteChanged(uiState.site?.shallowCopy {
                     guestLogin = it
@@ -91,7 +91,7 @@ fun SiteEditScreen(
             UstadSwitchField(
                 modifier = Modifier.defaultItemPadding().testTag("registration_allowed"),
                 checked = uiState.site?.registrationAllowed ?: false,
-                label = stringResource(MR.strings.registration_allowed),
+                label = stringResource(Res.string.registration_allowed),
                 onChange = {
                     onSiteChanged(uiState.site?.shallowCopy {
                         registrationAllowed = it
@@ -100,7 +100,7 @@ fun SiteEditScreen(
             )
         }
 
-        UstadEditHeader(stringResource(MR.strings.terms_and_policies))
+        UstadEditHeader(stringResource(Res.string.terms_and_policies))
 
         UstadSetLanguageDropDown(
             langList = uiState.uiLangs,
@@ -113,9 +113,9 @@ fun SiteEditScreen(
             html = uiState.currentSiteTermsHtml ?: "",
             onHtmlChange = onChangeTermsHtml,
             onClickToEditInNewScreen = onClickEditTermsInNewScreen,
-            placeholderText = stringResource(MR.strings.terms_and_policies),
+            placeholderText = stringResource(Res.string.terms_and_policies),
             modifier = Modifier.defaultItemPadding().fillMaxWidth(),
-            editInNewScreenLabel = stringResource(MR.strings.terms_and_policies) +
+            editInNewScreenLabel = stringResource(Res.string.terms_and_policies) +
                     " (${uiState.currentSiteTermsLang.langDisplay})",
         )
 

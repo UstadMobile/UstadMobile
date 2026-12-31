@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.kodein.di.DI
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.blob.download.CancelDownloadUseCase
 import com.ustadmobile.core.domain.blob.download.MakeContentEntryAvailableOfflineUseCase
 import com.ustadmobile.core.domain.contententry.importcontent.CancelImportContentEntryUseCase
@@ -27,7 +27,7 @@ import com.ustadmobile.core.util.ext.localFirstThenRepoIfNull
 import com.ustadmobile.core.util.ext.onActiveLearningSpace
 import com.ustadmobile.core.viewmodel.clazz.launchSetTitleFromClazzUid
 import com.ustadmobile.core.viewmodel.contententry.list.ContentEntryListViewModel
-import com.ustadmobile.door.entities.NodeIdAndAuth
+import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.lib.db.composites.ContentEntryAndDetail
 import com.ustadmobile.lib.db.composites.ContentEntryImportJobProgress
 import com.ustadmobile.lib.db.composites.OfflineItemAndState
@@ -176,9 +176,9 @@ class ContentEntryDetailOverviewViewModel(
                 if(clazzUid == 0L && parentEntryUid != 0L) {
                     launch {
                         val parentTitle = if(parentEntryUid == ContentEntryListViewModel.LIBRARY_ROOT_CONTENT_ENTRY_UID) {
-                            systemImpl.getString(MR.strings.library)
+                            systemImpl.getString(Res.string.library)
                         }else {
-                            activeRepoWithFallback.localFirstThenRepoIfNull { db ->
+                            activeDataLayer.localFirstThenRepoIfNull { db ->
                                 db.contentEntryDao().findTitleByUidAsync(parentEntryUid)
                             }
                         }
@@ -308,7 +308,7 @@ class ContentEntryDetailOverviewViewModel(
                 loadingState = LoadingUiState.INDETERMINATE
                 Napier.d("ContentEntryDetailOverviewViewModel: onClickOpen launched")
                 _uiState.update { it.copy(openButtonEnabled = false) }
-                val latestContentEntryVersion = activeRepoWithFallback.localFirstThenRepoIfNull {
+                val latestContentEntryVersion = activeDataLayer.localFirstThenRepoIfNull {
                     it.contentEntryVersionDao().findLatestVersionUidByContentEntryUidEntity(entityUidArg)
                 }
 
@@ -334,10 +334,10 @@ class ContentEntryDetailOverviewViewModel(
                     )
                 }else {
                     Napier.d("ContentEntryDetailOverviewViewModel: onClickOpen: latestContentEntryVersion = null")
-                    snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.content_not_ready_try_later)))
+                    snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.content_not_ready_try_later)))
                 }
             }catch(e: Throwable) {
-                snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.error) + ":${e.message}"))
+                snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.error) + ":${e.message}"))
                 Napier.w("ContentEntryDetailOverview: Exception opening content", e)
             }finally {
                 loadingState = LoadingUiState.NOT_LOADING
@@ -349,7 +349,7 @@ class ContentEntryDetailOverviewViewModel(
     fun onCancelImport(jobUid: Long) {
         viewModelScope.launch {
             cancelImportContentEntryUseCase?.invoke(jobUid)
-            snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.canceled)))
+            snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.canceled)))
         }
     }
 
@@ -357,9 +357,9 @@ class ContentEntryDetailOverviewViewModel(
         viewModelScope.launch {
             try {
                 cancelRemoteContentEntryImportUseCase(jobUid, activeUserPersonUid)
-                snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.canceled)))
+                snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.canceled)))
             }catch(e: Throwable) {
-                snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.error)))
+                snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.error)))
             }
         }
     }
@@ -377,7 +377,7 @@ class ContentEntryDetailOverviewViewModel(
             }catch(e: Throwable) {
                 //Error dismissing error? Unlucky day
                 Napier.w { "ContentEntryDetailoverview: could not dismiss remote error message"}
-                snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.error)))
+                snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.error)))
             }
         }
     }

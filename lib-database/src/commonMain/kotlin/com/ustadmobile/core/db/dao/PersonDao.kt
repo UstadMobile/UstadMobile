@@ -4,16 +4,13 @@ import androidx.room.*
 import com.ustadmobile.core.db.dao.PersonDaoCommon.SQL_SELECT_LIST_WITH_PERMISSION
 import app.cash.paging.PagingSource
 import kotlinx.coroutines.flow.Flow
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.composites.PersonAndListDisplayDetails
 import com.ustadmobile.lib.db.composites.PersonAndPicture
 import com.ustadmobile.lib.db.composites.PersonNames
 import com.ustadmobile.lib.db.entities.*
 
 
-@DoorDao
-@Repository
-expect abstract class PersonDao : BaseDao<Person> {
+abstract class PersonDao : BaseDao<Person> {
 
     @Insert
     abstract suspend fun insertListAsync(entityList: List<Person>)
@@ -23,9 +20,6 @@ expect abstract class PersonDao : BaseDao<Person> {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     abstract suspend fun insertOrReplace(person: Person)
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.HTTP_OR_THROW,
-    )
     @Query("SELECT COUNT(*) FROM Person where Person.username = :username")
     abstract suspend fun countUsername(username: String): Int
 
@@ -71,9 +65,6 @@ expect abstract class PersonDao : BaseDao<Person> {
     @Query("SELECT * FROM PERSON WHERE Person.personUid = :uid")
     abstract fun findByUid(uid: Long): Person?
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT Person.*, PersonPicture.*
           FROM Person
@@ -95,9 +86,6 @@ expect abstract class PersonDao : BaseDao<Person> {
     @Query("SELECT * From Person WHERE personUid = :uid")
     abstract fun findByUidLive(uid: Long): Flow<Person?>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("SELECT * FROM Person WHERE personUid = :uid")
     abstract suspend fun findByUidAsync(uid: Long) : Person?
 
@@ -125,37 +113,6 @@ expect abstract class PersonDao : BaseDao<Person> {
     ): List<PersonAndListDisplayDetails>
 
     @Query(SQL_SELECT_LIST_WITH_PERMISSION)
-    @HttpAccessible(
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("findPersonsWithPermissionAsPagingSource"),
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUid",
-                functionDao = SystemPermissionDao::class,
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            ),
-            HttpServerFunctionCall(
-                functionName = "findApplicableCoursePermissionEntitiesForAccountPerson",
-                functionDao = CoursePermissionDao::class,
-            ),
-            HttpServerFunctionCall(
-                functionName = "findClazzEnrolmentEntitiesForPersonViewPermissionCheck",
-                functionDao = ClazzEnrolmentDao::class,
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "otherPersonUid",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "0",
-                    )
-                )
-            )
-        )
-    )
     abstract fun findPersonsWithPermissionAsPagingSource(
         timestamp: Long,
         excludeClazz: Long,
@@ -176,7 +133,6 @@ expect abstract class PersonDao : BaseDao<Person> {
                 LIMIT 1)     
          WHERE Person.personUid = :personUid
         """)
-    @QueryLiveTables(["Person", "PersonParentJoin"])
     abstract fun findByUidWithDisplayDetailsLive(personUid: Long, activeUserPersonUid: Long): Flow<PersonAndDisplayDetail?>
 
 
@@ -204,8 +160,6 @@ expect abstract class PersonDao : BaseDao<Person> {
                           
          WHERE Person.personUid = :personUid
         """)
-    @QueryLiveTables(["Person", "PersonPicture", "PersonParentJoin", "TransferJobItem"])
-    @HttpAccessible
     abstract fun findByUidWithDisplayDetailsFlow(
         personUid: Long,
         accountPersonUid: Long
@@ -215,12 +169,6 @@ expect abstract class PersonDao : BaseDao<Person> {
     @Query("SELECT * FROM Person")
     abstract fun getAllPerson(): List<Person>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(functionName = "findByUidAsync")
-        )
-    )
     @Query("""
         SELECT Person.firstNames, Person.lastName
           FROM Person
@@ -228,12 +176,6 @@ expect abstract class PersonDao : BaseDao<Person> {
     """)
     abstract fun getNamesByUid(uid: Long): Flow<PersonNames?>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(functionName = "findByUidAsync")
-        )
-    )
     @Query("""
         SELECT Person.firstNames, Person.lastName
           FROM Person

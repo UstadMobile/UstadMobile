@@ -29,8 +29,8 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
-import dev.icerock.moko.resources.compose.stringResource
+import com.ustadmobile.core.generated.resources.*
+import org.jetbrains.compose.resources.stringResource
 
 
 @Composable
@@ -69,7 +69,7 @@ fun NewMessageBox(
                     disabledIndicatorColor = Color.Transparent
                 ),
                 placeholder = {
-                    Text(text = stringResource(MR.strings.message))
+                    Text(text = stringResource(Res.string.message))
                 }
             )
 
@@ -83,7 +83,7 @@ fun NewMessageBox(
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Send,
-                        contentDescription = stringResource(MR.strings.send),
+                        contentDescription = stringResource(Res.string.send),
                         modifier = Modifier.fillMaxSize().padding(8.dp)
                     )
                 }

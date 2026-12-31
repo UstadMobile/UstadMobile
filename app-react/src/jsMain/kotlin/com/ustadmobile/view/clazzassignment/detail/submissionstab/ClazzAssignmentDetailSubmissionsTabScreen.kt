@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazzassignment.detail.submissionstab
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.paging.ListPagingSource
@@ -122,12 +122,12 @@ private val ClazzAssignmentDetailSubmissionsTabComponent = FC<ClazzAssignmentDet
                     ClazzAssignmentSummaryColumn {
                         total = props.uiState.progressSummary?.totalStudents
                         label = if(props.uiState.progressSummary?.isGroupAssignment == true) {
-                            strings[MR.strings.groups]
+                            strings[Res.string.groups]
                         }else {
                             courseTerminologyResource(
                                 terminologyEntries = courseTerminologyEntries,
                                 stringProvider = strings,
-                                stringResource = MR.strings.students,
+                                stringResource = Res.string.students,
                             )
                         }
                         showDivider = true
@@ -135,13 +135,13 @@ private val ClazzAssignmentDetailSubmissionsTabComponent = FC<ClazzAssignmentDet
 
                     ClazzAssignmentSummaryColumn {
                         total = props.uiState.progressSummary?.submittedStudents
-                        label = strings[MR.strings.submitted_cap]
+                        label = strings[Res.string.submitted_cap]
                         showDivider = true
                     }
 
                     ClazzAssignmentSummaryColumn {
                         total = props.uiState.progressSummary?.markedStudents
-                        label = strings[MR.strings.marked_key]
+                        label = strings[Res.string.marked_key]
                     }
                 }
             }

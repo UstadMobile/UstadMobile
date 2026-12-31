@@ -1,7 +1,7 @@
 package com.ustadmobile.core.viewmodel.clazz.list
 
 import com.ustadmobile.core.db.dao.ClazzDaoCommon
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.util.MessageIdOption2
 import com.ustadmobile.core.util.SortOrderOption
@@ -18,7 +18,7 @@ import com.ustadmobile.core.util.ext.dayStringResource
 import com.ustadmobile.core.viewmodel.clazz.detail.ClazzDetailViewModel
 import com.ustadmobile.core.viewmodel.clazz.edit.ClazzEditViewModel
 import com.ustadmobile.core.viewmodel.clazz.joinwithcode.JoinWithCodeViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.EnrolmentRequestAndCoursePic
 import com.ustadmobile.lib.db.entities.Clazz
 import com.ustadmobile.lib.db.entities.ClazzWithListDisplayDetails
@@ -26,7 +26,7 @@ import com.ustadmobile.lib.db.entities.EnrolmentRequest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -53,8 +53,8 @@ data class ClazzListUiState(
     val pendingEnrolments: List<EnrolmentRequestAndCoursePic> = emptyList(),
 
     val filterOptions: List<MessageIdOption2> = listOf(
-        MessageIdOption2(MR.strings.currently_enrolled, ClazzDaoCommon.FILTER_CURRENTLY_ENROLLED),
-        MessageIdOption2(MR.strings.all, 0)
+        MessageIdOption2(Res.string.currently_enrolled, ClazzDaoCommon.FILTER_CURRENTLY_ENROLLED),
+        MessageIdOption2(Res.string.all, 0)
     ),
 
     val dayOfWeekStrings: Map<DayOfWeek, String> = emptyMap(),
@@ -67,10 +67,10 @@ data class ClazzListUiState(
     companion object {
 
         val DEFAULT_SORT_OTIONS = listOf(
-            SortOrderOption(MR.strings.name_key, ClazzDaoCommon.SORT_CLAZZNAME_ASC, true),
-            SortOrderOption(MR.strings.name_key, ClazzDaoCommon.SORT_CLAZZNAME_DESC, false),
-            SortOrderOption(MR.strings.attendance, ClazzDaoCommon.SORT_ATTENDANCE_ASC, true),
-            SortOrderOption(MR.strings.attendance, ClazzDaoCommon.SORT_ATTENDANCE_DESC, false)
+            SortOrderOption(Res.string.name_key, ClazzDaoCommon.SORT_CLAZZNAME_ASC, true),
+            SortOrderOption(Res.string.name_key, ClazzDaoCommon.SORT_CLAZZNAME_DESC, false),
+            SortOrderOption(Res.string.attendance, ClazzDaoCommon.SORT_ATTENDANCE_ASC, true),
+            SortOrderOption(Res.string.attendance, ClazzDaoCommon.SORT_ATTENDANCE_DESC, false)
         )
 
     }
@@ -101,7 +101,7 @@ class ClazzListViewModel(
             excludeSelectedClazzList = filterAlreadySelectedList,
             sortOrder = _uiState.value.activeSortOrderOption.flag,
             filter = _uiState.value.selectedChipId,
-            currentTime = systemTimeInMillis(),
+            currentTime = getSystemTimeInMillis(),
             permission = filterByPermission,
         )
     }
@@ -111,10 +111,10 @@ class ClazzListViewModel(
             prev.copy(
                 navigationVisible = true,
                 searchState = createSearchEnabledState(),
-                title = listTitle(MR.strings.courses, MR.strings.courses),
+                title = listTitle(Res.string.courses, Res.string.courses),
                 fabState = createFabState(
                     hasAddPermission = activeUserPersonUid != 0L,
-                    stringResource = MR.strings.course,
+                    stringResource = Res.string.course,
                 )
             )
         }
@@ -200,9 +200,9 @@ class ClazzListViewModel(
             activeRepoWithFallback.enrolmentRequestDao().updateStatus(
                 uid = enrolmentRequest.erUid,
                 status = EnrolmentRequest.STATUS_CANCELED,
-                updateTime = systemTimeInMillis(),
+                updateTime = getSystemTimeInMillis(),
             )
-            snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.canceled_enrolment_request)))
+            snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.canceled_enrolment_request)))
         }
     }
 

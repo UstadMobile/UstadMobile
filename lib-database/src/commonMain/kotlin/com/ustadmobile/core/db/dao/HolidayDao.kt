@@ -1,14 +1,10 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Insert
 import androidx.room.Query
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.Holiday
 
-@DoorDao
-@Repository
-expect abstract class HolidayDao: BaseDao<Holiday>, OneToManyJoinDao<Holiday> {
+abstract class HolidayDao: BaseDao<Holiday>, OneToManyJoinDao<Holiday> {
 
     @Query("SELECT * FROM Holiday WHERE holHolidayCalendarUid = :holidayCalendarUid")
     abstract fun findByHolidayCalendaUid(holidayCalendarUid: Long): List<Holiday>

@@ -2,20 +2,20 @@ package com.ustadmobile.core.domain.xapi.formatresponse
 
 import app.cash.turbine.test
 import com.benasher44.uuid.uuid4
+import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.xapi.StoreActivitiesUseCase
 import com.ustadmobile.core.domain.xapi.XapiJson
 import com.ustadmobile.core.domain.xapi.XapiStatementResource
-import com.ustadmobile.door.DatabaseBuilder
+import com.ustadmobile.core.generated.resources.Res
+import com.ustadmobile.core.generated.resources.true_key
 import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity
 import kotlinx.coroutines.runBlocking
+import org.openeel.libxxhash.jvmimpl.XXHasher64FactoryCommonJvm
+import org.openeel.libxxhash.jvmimpl.XXStringHasherCommonJvm
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import com.ustadmobile.core.MR
-import com.ustadmobile.core.account.LearningSpace
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXHasher64FactoryCommonJvm
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
 
 class FormatStatementAuthenticatorAssertionResponseJSONUseCaseTest {
 
@@ -46,9 +46,9 @@ class FormatStatementAuthenticatorAssertionResponseJSONUseCaseTest {
             xseRegistrationHi = uuid.mostSignificantBits,
             xseRegistrationLo = uuid.leastSignificantBits,
         )
-        db = DatabaseBuilder.databaseBuilder(
-            UmAppDatabase::class, "jdbc:sqlite::memory:", nodeId = 1L
-        ).build()
+//        db = Room.inMemoryDatabaseBuilder<UmAppDatabase>()
+//            .setDriver(BundledSQLiteDriver())
+//            .build()
 
         storeActivitiesUseCase = StoreActivitiesUseCase(db, null)
 
@@ -152,7 +152,7 @@ class FormatStatementAuthenticatorAssertionResponseJSONUseCaseTest {
         assertFormattedResponseForStatement(
             statementResourcePath = "/com/ustadmobile/core/domain/xapi/true-false-response-statement.json",
             expectedResponseValidator = {
-                assertEquals(MR.strings.true_key, it.stringResource)
+                assertEquals(Res.string.true_key, it.stringResource)
             }
         )
     }

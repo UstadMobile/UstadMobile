@@ -15,9 +15,9 @@ import com.ustadmobile.core.util.ext.awaitItemWhere
 import com.ustadmobile.core.util.ext.onActiveLearningSpace
 import com.ustadmobile.core.util.test.AbstractMainDispatcherTest
 import com.ustadmobile.core.view.UstadView
-import com.ustadmobile.door.ext.DoorTag
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.lib.db.entities.Clazz
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.entities.CoursePermission
@@ -27,7 +27,7 @@ import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeout
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.TimeZone
 import org.kodein.di.bind
 import org.kodein.di.direct
@@ -63,7 +63,7 @@ class ClazzEnrolmentEditViewModelTest : AbstractMainDispatcherTest()  {
             extendDi {
                 bind<EnrolIntoCourseUseCase>() with scoped(learningSpaceScope).singleton {
                     EnrolIntoCourseUseCase(
-                        db = instance(tag = DoorTag.TAG_DB),
+                        db = instance(tag = DatabaseTag.TAG_DB),
                         repo = instance<UmAppDataLayer>().repository
                     )
                 }

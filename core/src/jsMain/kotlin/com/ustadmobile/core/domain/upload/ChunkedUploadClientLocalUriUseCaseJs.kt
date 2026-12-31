@@ -3,7 +3,6 @@ package com.ustadmobile.core.domain.upload
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus
 import com.ustadmobile.core.util.stringvalues.IStringValues
 import com.ustadmobile.core.util.stringvalues.asIStringValues
-import com.ustadmobile.door.DoorUri
 import io.github.aakira.napier.Napier
 import js.objects.jso
 import js.promise.await
@@ -17,7 +16,7 @@ class ChunkedUploadClientLocalUriUseCaseJs: ChunkedUploadClientLocalUriUseCase {
 
     override suspend fun invoke(
         uploadUuid: String,
-        localUri: DoorUri,
+        localUri: String,
         remoteUrl: String,
         fromByte: Long,
         chunkSize: Int,
@@ -29,10 +28,10 @@ class ChunkedUploadClientLocalUriUseCaseJs: ChunkedUploadClientLocalUriUseCase {
         try {
             Napier.d("$logPrefix : starting")
             val blob = try {
-                fetch(localUri.uri.toString()).blob().await()
+                fetch(localUri).blob().await()
             }catch(e: Throwable) {
                 Napier.e("$logPrefix exception fetching local uri $localUri", e)
-                throw IllegalStateException("$logPrefix: failed to fetch blob for local uri ${localUri.uri}", e)
+                throw IllegalStateException("$logPrefix: failed to fetch blob for local uri $localUri", e)
             }
 
             val totalSize = blob.size

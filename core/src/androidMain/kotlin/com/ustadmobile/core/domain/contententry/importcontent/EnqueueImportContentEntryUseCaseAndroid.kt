@@ -1,14 +1,13 @@
 package com.ustadmobile.core.domain.contententry.importcontent
 
 import android.content.Context
+import android.net.Uri
 import androidx.work.Data
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.core.io.ext.isRemote
-import com.ustadmobile.door.DoorUri
 import com.ustadmobile.lib.db.entities.ContentEntryImportJob
 
 /**
@@ -24,8 +23,10 @@ class EnqueueImportContentEntryUseCaseAndroid(
     override suspend fun invoke(
         contentJobItem: ContentEntryImportJob,
     ) {
-        val sourceUri = DoorUri.parse(contentJobItem.sourceUri!!)
-        if(sourceUri.isRemote()) {
+        val sourceUri = contentJobItem.sourceUri!!
+        val sourceScheme = Uri.parse(sourceUri).scheme
+        if(sourceScheme.equals("http", ignoreCase = true) ||
+            sourceScheme.equals("https", ignoreCase = true)) {
             enqueueRemoteImport(contentJobItem)
         }else{
             val uid = db.contentEntryImportJobDao().insertJobItem(contentJobItem)

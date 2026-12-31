@@ -14,7 +14,7 @@ import react.useRequiredContext
 import mui.material.Stack
 import mui.material.StackDirection
 import mui.system.responsive
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import mui.material.IconButton
 import mui.material.ListItem
 import mui.material.ListItemButton
@@ -43,7 +43,7 @@ val CourseAssignmentSubmissionComponent = FC<CourseAssignmentSubmissionProps> { 
         timeInMillis = props.submission.casTimestamp,
         timezoneId = TimeZone.currentSystemDefault().id,
     )
-    val expandLabel = if(props.isCollapsed) strings[MR.strings.expand] else strings[MR.strings.collapse]
+    val expandLabel = if(props.isCollapsed) strings[Res.string.expand] else strings[Res.string.collapse]
 
     Stack {
         direction = responsive(StackDirection.column)
@@ -56,7 +56,7 @@ val CourseAssignmentSubmissionComponent = FC<CourseAssignmentSubmissionProps> { 
                 }
 
                 ListItemText {
-                    primary = ReactNode("${strings[MR.strings.submission]} ${props.submissionNum}")
+                    primary = ReactNode("${strings[Res.string.submission]} ${props.submissionNum}")
                     secondary = ReactNode(submittedTime)
                 }
             }

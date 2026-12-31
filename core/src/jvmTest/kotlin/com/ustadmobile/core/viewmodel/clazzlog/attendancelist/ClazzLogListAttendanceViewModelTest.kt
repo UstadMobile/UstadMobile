@@ -11,8 +11,8 @@ import com.ustadmobile.core.util.ext.loadFirstList
 import com.ustadmobile.core.util.test.AbstractMainDispatcherTest
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.person.list.EmptyPagingSource
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Clazz
 import com.ustadmobile.lib.db.entities.ClazzLog
 import com.ustadmobile.lib.db.entities.CoursePermission
@@ -57,7 +57,7 @@ class ClazzLogListAttendanceViewModelTest  : AbstractMainDispatcherTest() {
                 activeDb.takeIf { addExistingLog }?.clazzLogDao()?.insertAsync(
                     ClazzLog().apply {
                         clazzLogClazzUid = clazz.clazzUid
-                        logDate = systemTimeInMillis()
+                        logDate = getSystemTimeInMillis()
                         clazzLogUid = generateUid()
                     }
                 )

@@ -25,7 +25,7 @@ import web.cssom.Contain
 import web.cssom.Height
 import web.cssom.Overflow
 import web.cssom.pct
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.hooks.useDoorRemoteMediator
 import com.ustadmobile.hooks.useEmptyFlow
@@ -113,7 +113,7 @@ val DeletedItemListScreen = FC<Props> {
                     viewModel.onDismissConfirmDialog()
                 }
 
-                + strings[MR.strings.cancel]
+                + strings[Res.string.cancel]
             }
 
             Button {
@@ -122,7 +122,7 @@ val DeletedItemListScreen = FC<Props> {
                     viewModel.onConfirmDeletePermanently()
                 }
 
-                + strings[MR.strings.confirm]
+                + strings[Res.string.confirm]
             }
         }
     }

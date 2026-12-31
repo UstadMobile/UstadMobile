@@ -1,14 +1,12 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.PersonAuth
 
-@DoorDao
-expect abstract class PersonAuthDao : BaseDao<PersonAuth> {
+abstract class PersonAuthDao : BaseDao<PersonAuth> {
 
 
     @Query("SELECT * FROM PersonAuth WHERE personAuthUid = :uid")

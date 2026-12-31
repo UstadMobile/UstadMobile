@@ -1,19 +1,19 @@
 package com.ustadmobile.core.domain.cachelock
 
-import com.ustadmobile.door.DoorDatabaseCallbackSync
-import com.ustadmobile.door.DoorSqlDatabase
-import com.ustadmobile.door.ext.dbType
+import com.ustadmobile.core.db.DummyDoorDatabaseCallbackSync
+import com.ustadmobile.core.db.DummyDoorSqlDatabase
+import com.ustadmobile.core.db.dbType
 
-class AddRetainAllActiveUriTriggersCallback: DoorDatabaseCallbackSync {
+class AddRetainAllActiveUriTriggersCallback: DummyDoorDatabaseCallbackSync {
 
     val useCase = AddRetainAllActiveUriTriggersUseCase()
-    override fun onCreate(db: DoorSqlDatabase) {
+    override fun onCreate(db: DummyDoorSqlDatabase) {
         useCase(db.dbType()).forEach { sql ->
             db.execSQL(sql)
         }
     }
 
-    override fun onOpen(db: DoorSqlDatabase) {
+    override fun onOpen(db: DummyDoorSqlDatabase) {
 
     }
 }

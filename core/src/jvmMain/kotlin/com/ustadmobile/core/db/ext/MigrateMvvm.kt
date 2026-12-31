@@ -1,15 +1,16 @@
 package com.ustadmobile.core.db.ext
 
-import com.ustadmobile.door.DoorConstants
-import com.ustadmobile.door.jdbc.ext.mapRows
-import com.ustadmobile.door.migration.DoorMigration
-import com.ustadmobile.door.migration.DoorMigrationSync
+import com.ustadmobile.core.db.DummyDoorConstants
+import com.ustadmobile.core.db.DummyDoorMigration
+import com.ustadmobile.core.db.DummyDoorMigrationSync
+import com.ustadmobile.lib.util.ext.mapRows
+import java.sql.Connection
 
 fun MigrateMvvm(
     onRan: () -> Unit,
-) : DoorMigration = DoorMigrationSync(109, 120) { db ->
+) : DummyDoorMigration = DummyDoorMigrationSync(109, 120) { db: Connection ->
     //Only postgres is supported here
-    db.connection.createStatement().use { stmt ->
+    db.createStatement().use { stmt ->
         //1: Drop all triggers
         val triggerAndTableNames = stmt.executeQuery(
             """
@@ -48,7 +49,7 @@ fun MigrateMvvm(
         val doorReceiveViewNames = stmt.executeQuery("""
         SELECT table_name 
           FROM information_schema.views
-         WHERE lower(table_name) LIKE '%${DoorConstants.RECEIVE_VIEW_SUFFIX.lowercase()}'
+         WHERE lower(table_name) LIKE '%${DummyDoorConstants.RECEIVE_VIEW_SUFFIX.lowercase()}'
     """).use { results ->
             results.mapRows { resultSet ->
                 resultSet.getString(1)

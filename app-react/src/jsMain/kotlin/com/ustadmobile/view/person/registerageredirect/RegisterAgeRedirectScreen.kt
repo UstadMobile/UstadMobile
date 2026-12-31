@@ -1,6 +1,6 @@
 package com.ustadmobile.view.person.registerageredirect
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.UstadMobileConstants
@@ -57,17 +57,17 @@ val RegisterAgeRedirectComponent2 = FC<RegisterAgeRedirectProps> { props ->
             spacing = responsive(15.px)
 
             Typography {
-                + strings[MR.strings.what_is_your_date_of_birth]
+                + strings[Res.string.what_is_your_date_of_birth]
             }
 
             UstadDateField {
                 id = "age_date_of_birth"
                 timeInMillis = props.uiState.dateOfBirth
                 timeZoneId = UstadMobileConstants.UTC
-                label = ReactNode(strings[MR.strings.birthday] + "*")
+                label = ReactNode(strings[Res.string.birthday] + "*")
                 onChange = { props.onSetDate(it) }
                 error = props.uiState.dateOfBirthError != null
-                helperText = ReactNode(props.uiState.dateOfBirthError ?: strings[MR.strings.required])
+                helperText = ReactNode(props.uiState.dateOfBirthError ?: strings[Res.string.required])
             }
 
         }

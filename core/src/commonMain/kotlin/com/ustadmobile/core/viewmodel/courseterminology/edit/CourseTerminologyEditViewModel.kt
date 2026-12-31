@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.courseterminology.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
 import com.ustadmobile.core.impl.appstate.LoadingUiState
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
@@ -8,7 +8,7 @@ import com.ustadmobile.core.util.ext.encodeToStringMap
 import com.ustadmobile.core.util.ext.replace
 import com.ustadmobile.core.util.ext.toTerminologyEntries
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
+import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.lib.db.entities.CourseTerminology
 import com.ustadmobile.core.impl.locale.TerminologyEntry
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
@@ -43,7 +43,7 @@ class CourseTerminologyEditViewModel(
     init {
         _appUiState.update { prev ->
             prev.copy(
-                title = createEditTitle(MR.strings.add_new_terminology, MR.strings.edit_terminology),
+                title = createEditTitle(Res.string.add_new_terminology, Res.string.edit_terminology),
                 loadingState = LoadingUiState.INDETERMINATE
             )
         }
@@ -78,7 +78,7 @@ class CourseTerminologyEditViewModel(
                 prev.copy(
                     actionBarButtonState = ActionBarButtonUiState(
                         visible = true,
-                        text = systemImpl.getString(MR.strings.save),
+                        text = systemImpl.getString(Res.string.save),
                         onClick = this@CourseTerminologyEditViewModel::onClickSave
                     ),
                     loadingState = LoadingUiState.NOT_LOADING,

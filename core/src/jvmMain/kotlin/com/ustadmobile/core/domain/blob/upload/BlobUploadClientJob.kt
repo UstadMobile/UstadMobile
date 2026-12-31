@@ -6,7 +6,7 @@ import com.ustadmobile.core.domain.blob.InterruptableCoroutineJob
 import com.ustadmobile.core.util.ext.di
 import com.ustadmobile.core.util.ext.isNotCancelled
 import com.ustadmobile.core.util.ext.scheduleRetryOrThrow
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import org.kodein.di.direct
@@ -27,7 +27,7 @@ class BlobUploadClientJob: InterruptableCoroutineJob() {
         val blobUploadClientUseCase: BlobUploadClientUseCase = di.on(endpoint).direct.instance()
         val updateFailedTransferJobUseCase: UpdateFailedTransferJobUseCase by di.on(endpoint)
             .instance()
-        val db: UmAppDatabase = di.on(endpoint).direct.instance(tag = DoorTag.TAG_DB)
+        val db: UmAppDatabase = di.on(endpoint).direct.instance(tag = DatabaseTag.TAG_DB)
 
         val jobUid = jobDataMap.getInt(AbstractEnqueueBlobUploadClientUseCase.DATA_JOB_UID)
 

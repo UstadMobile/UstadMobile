@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.clazzenrolment.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.domain.clazzenrolment.pendingenrolment.EnrolIntoCourseUseCase
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
@@ -12,7 +12,7 @@ import com.ustadmobile.core.util.MS_PER_HOUR
 import com.ustadmobile.core.util.ext.onActiveLearningSpace
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.entities.ClazzEnrolmentWithLeavingReason
 import kotlinx.coroutines.async
@@ -62,8 +62,8 @@ class ClazzEnrolmentEditViewModel(
             prev.copy(
                 loadingState = LoadingUiState.INDETERMINATE,
                 title = createEditTitle(
-                    newEntityStringResource = MR.strings.new_enrolment,
-                    editEntityStringResource = MR.strings.edit_enrolment,
+                    newEntityStringResource = Res.string.new_enrolment,
+                    editEntityStringResource = Res.string.edit_enrolment,
                 ),
             )
         }
@@ -88,7 +88,7 @@ class ClazzEnrolmentEditViewModel(
                             ?: throw IllegalArgumentException("No clazzUid for enrolment!")
                         clazzEnrolmentPersonUid = savedStateHandle[UstadView.ARG_PERSON_UID]?.toLong()
                             ?: throw IllegalArgumentException("No personuid for enrolment!")
-                        clazzEnrolmentDateJoined = systemTimeInMillis()
+                        clazzEnrolmentDateJoined = getSystemTimeInMillis()
                         clazzEnrolmentRole = savedStateHandle[ARG_ROLE]?.toInt()
                             ?: ClazzEnrolment.ROLE_STUDENT
                         timeZone = activeRepoWithFallback.clazzDao().getClazzTimeZoneByClazzUidAsync(
@@ -146,7 +146,7 @@ class ClazzEnrolmentEditViewModel(
                     loadingState = LoadingUiState.NOT_LOADING,
                     actionBarButtonState = ActionBarButtonUiState(
                         visible = true,
-                        text = systemImpl.getString(MR.strings.save),
+                        text = systemImpl.getString(Res.string.save),
                         onClick = this@ClazzEnrolmentEditViewModel::onClickSave
                     )
                 )
@@ -185,6 +185,13 @@ class ClazzEnrolmentEditViewModel(
     }
 
     fun onClickSave() {
+
+        viewModelScope.launch { onClickSaveSuspending() }
+
+    }
+
+
+    private suspend fun onClickSaveSuspending() {
         if(loadingState == LoadingUiState.INDETERMINATE)
             return
 
@@ -203,7 +210,7 @@ class ClazzEnrolmentEditViewModel(
         if(entity.clazzEnrolmentRole == 0) {
             _uiState.update { prev ->
                 prev.copy(
-                    roleSelectedError = systemImpl.getString(MR.strings.field_required_prompt)
+                    roleSelectedError = systemImpl.getString(Res.string.field_required_prompt)
                 )
             }
         }
@@ -211,7 +218,7 @@ class ClazzEnrolmentEditViewModel(
         if(entity.clazzEnrolmentDateJoined <= MS_PER_HOUR * 24) {
             _uiState.update { prev ->
                 prev.copy(
-                    startDateError = systemImpl.getString(MR.strings.field_required_prompt)
+                    startDateError = systemImpl.getString(Res.string.field_required_prompt)
                 )
             }
         }
@@ -219,7 +226,7 @@ class ClazzEnrolmentEditViewModel(
         if(entity.clazzEnrolmentDateLeft <= entity.clazzEnrolmentDateJoined) {
             _uiState.update { prev ->
                 prev.copy(
-                    endDateError = systemImpl.getString(MR.strings.end_is_before_start_error)
+                    endDateError = systemImpl.getString(Res.string.end_is_before_start_error)
                 )
             }
         }

@@ -1,7 +1,7 @@
 package com.ustadmobile.core.domain.validateusername
 
-import com.ustadmobile.core.MR
-import dev.icerock.moko.resources.StringResource
+import com.ustadmobile.core.generated.resources.*
+import org.jetbrains.compose.resources.StringResource
 
 /**
  * Validates whether a username meets all required criteria:
@@ -12,10 +12,10 @@ import dev.icerock.moko.resources.StringResource
 data class ValidationResult(val errorMessage: StringResource? = null) {
     companion object {
         val Valid = ValidationResult()
-        val TooShort = ValidationResult(MR.strings.username_too_short)
-        val TooLong = ValidationResult(MR.strings.username_too_long)
-        val StartsWithNumber = ValidationResult(MR.strings.username_starts_with_number)
-        val InvalidCharacters = ValidationResult(MR.strings.invalid_username)
+        val TooShort = ValidationResult(Res.string.username_too_short)
+        val TooLong = ValidationResult(Res.string.username_too_long)
+        val StartsWithNumber = ValidationResult(Res.string.username_starts_with_number)
+        val InvalidCharacters = ValidationResult(Res.string.invalid_username)
     }
 }
 

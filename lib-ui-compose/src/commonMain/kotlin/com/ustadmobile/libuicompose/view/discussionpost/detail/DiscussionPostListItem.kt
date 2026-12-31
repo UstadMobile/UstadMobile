@@ -19,11 +19,11 @@ import com.ustadmobile.lib.db.composites.DiscussionPostAndPosterNames
 import com.ustadmobile.libuicompose.components.UstadHtmlText
 import com.ustadmobile.libuicompose.components.UstadPersonAvatar
 import com.ustadmobile.libuicompose.util.rememberDayOrDate
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import java.text.DateFormat
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 
 @Composable
 fun DiscussionPostListItem(
@@ -75,7 +75,7 @@ fun DiscussionPostListItem(
                     IconButton(
                         onClick = { menuExpanded = true }
                     ) {
-                        Icon(Icons.Default.MoreVert, contentDescription = stringResource(MR.strings.more_options))
+                        Icon(Icons.Default.MoreVert, contentDescription = stringResource(Res.string.more_options))
                     }
 
                     DropdownMenu(
@@ -87,7 +87,7 @@ fun DiscussionPostListItem(
                                 menuExpanded = false
                                 onClickDelete()
                             },
-                            text = { Text(stringResource(MR.strings.delete)) },
+                            text = { Text(stringResource(Res.string.delete)) },
                         )
                     }
                 }

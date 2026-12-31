@@ -1,6 +1,6 @@
 package com.ustadmobile.core.impl.config
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.locale.entityconstants.PersonConstants.GENDER_MESSAGE_IDS
 import com.ustadmobile.core.util.MessageIdOption2
 import com.ustadmobile.core.util.ext.toNullIfBlank
@@ -21,7 +21,7 @@ class GenderConfig(
         it.value in genderOptions
     }
 
-    val genderMessageIdsAndUnset = genderMessageIds + listOf(MessageIdOption2(MR.strings.blank, Person.GENDER_UNSET))
+    val genderMessageIdsAndUnset = genderMessageIds + listOf(MessageIdOption2(Res.string.blank, Person.GENDER_UNSET))
 
     companion object {
 

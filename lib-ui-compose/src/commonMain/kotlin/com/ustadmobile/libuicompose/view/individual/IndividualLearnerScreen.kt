@@ -24,14 +24,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.individual.ExtractionStatus
 import com.ustadmobile.core.viewmodel.individual.IndividualLearnerViewModel
 import com.ustadmobile.libuicompose.components.UstadPickFileOpts
 import com.ustadmobile.libuicompose.components.rememberUstadFilePickLauncher
 import com.ustadmobile.libuicompose.images.UstadImage
 import com.ustadmobile.libuicompose.images.ustadAppImagePainter
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun IndividualLearnerScreen(viewModel: IndividualLearnerViewModel) {
@@ -64,13 +64,13 @@ fun IndividualLearnerScreenContent(viewModel: IndividualLearnerViewModel) {
                     },
                     headlineContent = {
                         Text(
-                            text = stringResource(MR.strings.create_new_local_account_title),
+                            text = stringResource(Res.string.create_new_local_account_title),
                             fontSize = MaterialTheme.typography.bodyMedium.fontSize,
                         )
                     },
                     supportingContent = {
                         Text(
-                            text = stringResource(MR.strings.create_new_local_account_description),
+                            text = stringResource(Res.string.create_new_local_account_description),
                             fontSize = MaterialTheme.typography.bodySmall.fontSize,
                         )
 
@@ -92,13 +92,13 @@ fun IndividualLearnerScreenContent(viewModel: IndividualLearnerViewModel) {
 
                     headlineContent = {
                         Text(
-                            text = stringResource(MR.strings.restore_local_account_title),
+                            text = stringResource(Res.string.restore_local_account_title),
                             fontSize = MaterialTheme.typography.bodyMedium.fontSize,
                         )
                     },
                     supportingContent = {
                         Text(
-                            text = stringResource(MR.strings.restore_local_account_description),
+                            text = stringResource(Res.string.restore_local_account_description),
                             fontSize = MaterialTheme.typography.bodySmall.fontSize,
                         )
 

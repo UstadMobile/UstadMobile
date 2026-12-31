@@ -2,11 +2,6 @@ package com.ustadmobile.lib.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.ReplicateEntity
-import com.ustadmobile.door.annotation.ReplicateEtag
-import com.ustadmobile.door.annotation.ReplicateLastModified
-import com.ustadmobile.door.annotation.Trigger
-import com.ustadmobile.door.annotation.Triggers
 import kotlinx.serialization.Serializable
 
 /**
@@ -18,22 +13,6 @@ import kotlinx.serialization.Serializable
  * (e.g. video import etc)
  *
  */
-@ReplicateEntity(
-    tableId = ContentJob.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
-@Triggers(
-    arrayOf(
-        Trigger(
-            name = "contentjob_remote_insert",
-            order = Trigger.Order.INSTEAD_OF,
-            events = [Trigger.Event.INSERT],
-            on = Trigger.On.RECEIVEVIEW,
-            conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-            sqlStatements = [TRIGGER_UPSERT],
-        )
-    )
-)
 @Serializable
 @Entity
 data class ContentJob(
@@ -54,8 +33,6 @@ data class ContentJob(
 
         var params: String? = null,
 
-        @ReplicateEtag
-        @ReplicateLastModified
         var cjLct: Long = 0,
 ) {
     companion object {

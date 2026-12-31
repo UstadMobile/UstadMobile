@@ -5,12 +5,11 @@ import com.ustadmobile.core.domain.blob.upload.BlobUploadClientUseCaseJvm
 import com.ustadmobile.core.domain.upload.ChunkedUploadClientUseCaseKtorImpl
 import com.ustadmobile.core.io.ext.readSha256
 import com.ustadmobile.core.util.ext.encodeBase64
-import com.ustadmobile.door.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.util.test.ext.newFileFromResource
 import kotlinx.coroutines.runBlocking
 import kotlinx.io.files.Path
 import okhttp3.Request
-import okhttp3.internal.headersContentLength
 import org.junit.Test
 import java.net.URLEncoder
 import java.util.UUID
@@ -62,7 +61,7 @@ class SaveLocalUrisAsBlobsUseCaseJvmIntegrationTest : AbstractSaveLocalUrisInteg
 
         val blobsToSave = listOf(
             SaveLocalUrisAsBlobsUseCase.SaveLocalUriAsBlobItem(
-                localUri = pdfFile.toDoorUri().toString(),
+                localUri = pdfFile.toUriString(),
                 entityUid = 42,
                 tableId = 1,
                 deleteLocalUriAfterSave = true,
@@ -97,7 +96,7 @@ class SaveLocalUrisAsBlobsUseCaseJvmIntegrationTest : AbstractSaveLocalUrisInteg
         assertEquals(200, blobHttpResponse.code)
         assertEquals("application/pdf", blobHttpResponse.header("content-type"))
         assertTrue(blobHttpResponse.header("cache-control")?.contains("immutable") == true)
-        assertEquals(pdfFile.length(), blobHttpResponse.headersContentLength())
+        assertEquals(pdfFile.length(), blobHttpResponse.header("Content-Length")?.toLong() ?: -1L)
         val blobBodyBytes = blobHttpResponse.body!!.bytes()
         assertTrue(pdfFile.readBytes().contentEquals(blobBodyBytes))
         assertEquals(0, clientRootTmpDir.list()!!.size,

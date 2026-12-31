@@ -2,14 +2,12 @@ package com.ustadmobile.core.db.dao
 
 import androidx.room.Insert
 import androidx.room.Query
-import com.ustadmobile.door.annotation.DoorDao
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus.Companion.STATUS_COMPLETE_INT
 import com.ustadmobile.lib.db.entities.TransferJobItem
 import kotlinx.coroutines.flow.Flow
 
-@DoorDao
-expect abstract class TransferJobItemDao {
+abstract class TransferJobItemDao {
 
     @Insert
     abstract suspend fun insertList(items: List<TransferJobItem>)
@@ -63,24 +61,24 @@ expect abstract class TransferJobItemDao {
      * e.g. the upload of a picture and thumbnail. In this case the OutgoingReplication will only
      * be inserted when there is no further pending (incomplete) transferJobItem for the same entity.
      */
-    @Query("""
-        INSERT INTO OutgoingReplication(destNodeId, orTableId, orPk1, orPk2)
-        SELECT :destNodeId AS destNodeId, 
-              TransferJobItem.tjiTableId AS orTableId,
-              TransferJobItem.tjiEntityUid AS orPk1,
-              0 AS orPk2
-        FROM TransferJobItem
-       WHERE TransferJobItem.tjiUid = :transferJobItemUid
-         AND TransferJobItem.tjiTableId != 0
-         AND TransferJobItem.tjiStatus = $STATUS_COMPLETE_INT
-         AND NOT EXISTS(
-             SELECT OtherJob.tjiUid
-               FROM TransferJobItem OtherJob
-              WHERE OtherJob.tjiTableId = TransferJobItem.tjiTableId
-                AND OtherJob.tjiEntityUid = TransferJobItem.tjiEntityUid
-                AND OtherJob.tjiEntityEtag = TransferJobItem.tjiEntityEtag
-                AND OtherJob.tjiStatus != $STATUS_COMPLETE_INT)
-    """)
+//    @Query("""
+//        INSERT INTO OutgoingReplication(destNodeId, orTableId, orPk1, orPk2)
+//        SELECT :destNodeId AS destNodeId,
+//              TransferJobItem.tjiTableId AS orTableId,
+//              TransferJobItem.tjiEntityUid AS orPk1,
+//              0 AS orPk2
+//        FROM TransferJobItem
+//       WHERE TransferJobItem.tjiUid = :transferJobItemUid
+//         AND TransferJobItem.tjiTableId != 0
+//         AND TransferJobItem.tjiStatus = $STATUS_COMPLETE_INT
+//         AND NOT EXISTS(
+//             SELECT OtherJob.tjiUid
+//               FROM TransferJobItem OtherJob
+//              WHERE OtherJob.tjiTableId = TransferJobItem.tjiTableId
+//                AND OtherJob.tjiEntityUid = TransferJobItem.tjiEntityUid
+//                AND OtherJob.tjiEntityEtag = TransferJobItem.tjiEntityEtag
+//                AND OtherJob.tjiStatus != $STATUS_COMPLETE_INT)
+//    """)
     abstract suspend fun insertOutgoingReplicationForTransferJobItemIfDone(
         destNodeId: Long,
         transferJobItemUid: Int,

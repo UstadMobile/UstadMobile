@@ -1,6 +1,6 @@
 package com.ustadmobile.view.discussionpost.detail
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.hooks.useDayOrDate
 import com.ustadmobile.lib.db.composites.DiscussionPostAndPosterNames
@@ -117,7 +117,7 @@ val DiscussionPostListItem = FC<DiscussionPostListItemProps> { props ->
                                 overflowAnchor = null
                             }
 
-                            + strings[MR.strings.delete]
+                            + strings[Res.string.delete]
                         }
                     }
                 }

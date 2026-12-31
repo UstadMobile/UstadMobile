@@ -16,8 +16,8 @@ import com.ustadmobile.core.impl.locale.entityconstants.ScheduleConstants
 import com.ustadmobile.core.viewmodel.schedule.edit.ScheduleEditUiState
 import com.ustadmobile.core.viewmodel.schedule.edit.ScheduleEditViewModel
 import com.ustadmobile.lib.db.entities.Schedule
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import com.ustadmobile.libuicompose.components.UstadInputFieldLayout
 import com.ustadmobile.libuicompose.components.UstadMessageIdOptionExposedDropDownMenuField
@@ -49,7 +49,7 @@ fun ScheduleEditScreen(
         UstadMessageIdOptionExposedDropDownMenuField(
             modifier = Modifier.fillMaxWidth().defaultItemPadding(),
             value = uiState.entity?.scheduleDay ?: 0,
-            label = stringResource(MR.strings.day),
+            label = stringResource(Res.string.day),
             options = ScheduleConstants.DAY_MESSAGE_IDS,
             onOptionSelected = {
                 onScheduleChanged(uiState.entity?.shallowCopy{
@@ -69,7 +69,7 @@ fun ScheduleEditScreen(
             ) {
                 UstadTimeField(
                     value = (uiState.entity?.sceduleStartTime ?: 0).toInt(),
-                    label = { Text(stringResource(MR.strings.from)) },
+                    label = { Text(stringResource(Res.string.from)) },
                     isError = uiState.fromTimeError != null,
                     enabled = uiState.fieldsEnabled,
                     onValueChange = {
@@ -86,7 +86,7 @@ fun ScheduleEditScreen(
             ) {
                 UstadTimeField(
                     value = (uiState.entity?.scheduleEndTime ?: 0).toInt(),
-                    label = { Text(stringResource(MR.strings.to_key)) },
+                    label = { Text(stringResource(Res.string.to_key)) },
                     isError = uiState.toTimeError != null,
                     enabled = uiState.fieldsEnabled,
                     onValueChange = {

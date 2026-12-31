@@ -27,7 +27,7 @@ class EndSessionPersonAuth2IncomingReplicationListener(
                     " except from node id $pauthLcb (where password was changed)")
                 val numSessionsEnded = txDb.userSessionDao.endOtherSessions(authUid, pauthLcb,
                     UserSession.STATUS_NEEDS_REAUTH, UserSession.REASON_PASSWORD_CHANGED,
-                    systemTimeInMillis())
+                    getSystemTimeInMillis())
             }
         }
         */

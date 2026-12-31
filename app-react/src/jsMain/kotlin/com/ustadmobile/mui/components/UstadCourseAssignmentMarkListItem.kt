@@ -1,6 +1,6 @@
 package com.ustadmobile.mui.components
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.util.ext.penaltyPercentage
 import com.ustadmobile.core.viewmodel.clazzassignment.UstadCourseAssignmentMarkListItemUiState
@@ -38,7 +38,7 @@ val UstadCourseAssignmentMarkListItem = FC<UstadCourseAssignmentMarkListItemProp
     var text = props.uiState.markerName
 
     if (props.uiState.markerGroupNameVisible){
-        text += " (${strings.format(MR.strings.group_number, props.uiState.peerGroupNumber.toString())})"
+        text += " (${strings.format(Res.string.group_number, props.uiState.peerGroupNumber.toString())})"
     }
 
     val dayOrDateStr = useDayOrDate(
@@ -76,7 +76,7 @@ val UstadCourseAssignmentMarkListItem = FC<UstadCourseAssignmentMarkListItemProp
 
                 + "${props.uiState.mark.courseAssignmentMark?.camMark}"
                 + "/${props.uiState.mark.courseAssignmentMark?.camMaxMark}"
-                + " ${strings[MR.strings.points]}"
+                + " ${strings[Res.string.points]}"
                 + " "
 
                 if (props.uiState.camPenaltyVisible) {
@@ -85,7 +85,7 @@ val UstadCourseAssignmentMarkListItem = FC<UstadCourseAssignmentMarkListItemProp
                             color = rgb(255, 0,0, 1.0)
                         }
 
-                        + strings.format(MR.strings.late_penalty,
+                        + strings.format(Res.string.late_penalty,
                             props.uiState.mark.courseAssignmentMark?.penaltyPercentage().toString() + "%"
                         )
                     }

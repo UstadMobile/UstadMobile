@@ -2,7 +2,6 @@ package com.ustadmobile.core.domain.upload
 
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus
 import com.ustadmobile.core.util.stringvalues.IStringValues
-import com.ustadmobile.door.DoorUri
 
 /**
  * Chunked upload client use case where data is read from a local URI. This can be a file or other
@@ -30,7 +29,7 @@ interface ChunkedUploadClientLocalUriUseCase {
      */
     suspend operator fun invoke(
         uploadUuid: String,
-        localUri: DoorUri,
+        localUri: String,
         remoteUrl: String,
         fromByte: Long = 0,
         chunkSize: Int = DEFAULT_CHUNK_SIZE,

@@ -2,25 +2,10 @@ package com.ustadmobile.lib.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import kotlinx.serialization.Serializable
 
 @Entity
 @Serializable
-@ReplicateEntity(
-    tableId = SiteTerms.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW
-)
-@Triggers(arrayOf(
- Trigger(
-     name = "siteterms_remote_insert",
-     order = Trigger.Order.INSTEAD_OF,
-     on = Trigger.On.RECEIVEVIEW,
-     events = [Trigger.Event.INSERT],
-     conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-     sqlStatements = [ TRIGGER_UPSERT]
- )
-))
 open class SiteTerms {
 
     @PrimaryKey(autoGenerate = true)
@@ -36,17 +21,12 @@ open class SiteTerms {
 
     var sTermsActive: Boolean = true
 
-    @LastChangedBy
     var sTermsLastChangedBy: Int = 0
 
-    @MasterChangeSeqNum
     var sTermsPrimaryCsn: Long = 0
 
-    @LocalChangeSeqNum
     var sTermsLocalCsn: Long = 0
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var sTermsLct: Long = 0
 
     companion object {

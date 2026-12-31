@@ -4,8 +4,8 @@ import com.benasher44.uuid.uuid4
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.xapi.model.XapiActor
 import com.ustadmobile.core.domain.xapi.model.identifierHash
-import com.ustadmobile.xxhashkmp.XXStringHasher
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
+import org.openeel.libxxhash.XXStringHasher
+import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity
 import com.ustadmobile.lib.util.randomString
 import io.github.aakira.napier.Napier

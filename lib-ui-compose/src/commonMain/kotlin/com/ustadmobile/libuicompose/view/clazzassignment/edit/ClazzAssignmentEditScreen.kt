@@ -17,7 +17,7 @@ import com.ustadmobile.core.viewmodel.clazzassignment.edit.ClazzAssignmentEditUi
 import com.ustadmobile.core.viewmodel.clazzassignment.edit.ClazzAssignmentEditViewModel
 import com.ustadmobile.lib.db.entities.CourseBlock
 import com.ustadmobile.libuicompose.components.UstadInputFieldLayout
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import com.ustadmobile.libuicompose.components.UstadClickableTextField
 import com.ustadmobile.libuicompose.components.UstadCourseBlockEdit
@@ -31,7 +31,7 @@ import com.ustadmobile.libuicompose.util.compose.rememberCourseTerminologyEntrie
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
 import com.ustadmobile.libuicompose.view.app.LocalWidthClass
 import com.ustadmobile.libuicompose.view.app.SizeClass
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
@@ -81,7 +81,7 @@ fun ClazzAssignmentEditScreen(
 
         UstadSwitchField(
             checked = uiState.groupSubmissionOn,
-            label = stringResource(MR.strings.group_submission),
+            label = stringResource(Res.string.group_submission),
             onChange = onGroupSubmissionOnChanged,
             modifier = Modifier.defaultItemPadding().testTag("group_submission"),
             enabled = uiState.fieldsEnabled,
@@ -93,12 +93,12 @@ fun ClazzAssignmentEditScreen(
                     .fillMaxWidth()
                     .defaultItemPadding(),
                 value = uiState.entity?.assignmentCourseGroupSetName
-                    ?: "(${stringResource(MR.strings.unset)})",
-                label = { Text(stringResource(MR.strings.groups) + "*") },
+                    ?: "(${stringResource(Res.string.unset)})",
+                label = { Text(stringResource(Res.string.groups) + "*") },
                 enabled = uiState.groupSetEnabled,
                 onClick = onClickSubmissionType,
                 supportingText = {
-                    Text(uiState.groupSetError ?: stringResource(MR.strings.required))
+                    Text(uiState.groupSetError ?: stringResource(Res.string.required))
                 },
                 isError = uiState.groupSetError != null,
                 onValueChange = {},
@@ -113,7 +113,7 @@ fun ClazzAssignmentEditScreen(
             UstadSwitchField(
                 modifier = Modifier
                     .testTag("require_file_submission"),
-                label = stringResource(MR.strings.require_file_submission),
+                label = stringResource(Res.string.require_file_submission),
                 checked = uiState.entity?.assignment?.caRequireFileSubmission ?: false,
                 onChange = {
                     onChangeAssignment(
@@ -134,7 +134,7 @@ fun ClazzAssignmentEditScreen(
                     .defaultItemPadding()
                     .testTag("file_type"),
                 value = uiState.entity?.assignment?.caFileType ?: 0,
-                label = stringResource(MR.strings.file_type),
+                label = stringResource(Res.string.file_type),
                 options = FileTypeConstants.FILE_TYPE_MESSAGE_IDS,
                 enabled = uiState.fieldsEnabled,
                 onOptionSelected = {
@@ -153,7 +153,7 @@ fun ClazzAssignmentEditScreen(
                     .fillMaxWidth()
                     .testTag("size_limit"),
                 value = (uiState.entity?.assignment?.caSizeLimit ?: 0).toFloat(),
-                label = { Text(stringResource(MR.strings.size_limit)) },
+                label = { Text(stringResource(Res.string.size_limit)) },
                 enabled = uiState.fieldsEnabled,
                 isError = uiState.sizeLimitError != null,
                 keyboardOptions = KeyboardOptions(
@@ -177,7 +177,7 @@ fun ClazzAssignmentEditScreen(
                     .fillMaxWidth()
                     .testTag("number_of_files"),
                 value = (uiState.entity?.assignment?.caNumberOfFiles ?: 0).toFloat(),
-                label = { Text(stringResource(MR.strings.number_of_files)) },
+                label = { Text(stringResource(Res.string.number_of_files)) },
                 enabled = uiState.fieldsEnabled,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Number
@@ -199,7 +199,7 @@ fun ClazzAssignmentEditScreen(
             UstadSwitchField(
                 modifier = Modifier
                     .testTag("require_text_submission"),
-                label = stringResource(MR.strings.require_text_submission),
+                label = stringResource(Res.string.require_text_submission),
                 checked = uiState.entity?.assignment?.caRequireTextSubmission ?: false,
                 onChange = {
                     onChangeAssignment(
@@ -220,7 +220,7 @@ fun ClazzAssignmentEditScreen(
                     .fillMaxWidth()
                     .testTag("limit"),
                 value = uiState.entity?.assignment?.caTextLimitType ?: 0,
-                label = stringResource(MR.strings.limit),
+                label = stringResource(Res.string.limit),
                 options = TextLimitTypeConstants.TEXT_LIMIT_TYPE_MESSAGE_IDS,
                 enabled = uiState.fieldsEnabled,
                 onOptionSelected = {
@@ -238,7 +238,7 @@ fun ClazzAssignmentEditScreen(
                     .fillMaxWidth()
                     .testTag("maximum"),
                 value = (uiState.entity?.assignment?.caTextLimit ?: 0).toFloat(),
-                label = { Text(stringResource(MR.strings.maximum)) },
+                label = { Text(stringResource(Res.string.maximum)) },
                 enabled = uiState.fieldsEnabled,
                 onValueChange = {
                     onChangeAssignment(
@@ -256,7 +256,7 @@ fun ClazzAssignmentEditScreen(
                 .defaultItemPadding()
                 .testTag("submission_policy"),
             value = uiState.entity?.assignment?.caSubmissionPolicy ?: 0,
-            label = stringResource(MR.strings.submission_policy),
+            label = stringResource(Res.string.submission_policy),
             options = SubmissionPolicyConstants.SUBMISSION_POLICY_MESSAGE_IDS,
             enabled = uiState.fieldsEnabled,
             onOptionSelected = {
@@ -273,16 +273,16 @@ fun ClazzAssignmentEditScreen(
                 .defaultItemPadding()
                 .testTag("marked_by"),
             value = MarkingType.valueOf(uiState.entity?.assignment?.caMarkingType ?: 0),
-            label = stringResource(MR.strings.marked_by),
+            label = stringResource(Res.string.marked_by),
             options = MarkingType.values().toList(),
             enabled = uiState.markingTypeEnabled,
             itemText = { markingType ->
                 if(markingType == MarkingType.PEERS) {
-                    stringResource(MR.strings.peers)
+                    stringResource(Res.string.peers)
                 }else {
                     courseTerminologyEntryResource(
                         terminologyEntries = terminologyEntries,
-                        stringResource = MR.strings.teacher,
+                        stringResource = Res.string.teacher,
                     )
                 }
             },
@@ -307,7 +307,7 @@ fun ClazzAssignmentEditScreen(
                             .defaultItemPadding()
                             .fillMaxWidth(),
                         value = (uiState.entity?.assignment?.caPeerReviewerCount ?: 0).toFloat(),
-                        label = { Text(stringResource(MR.strings.reviews_per_user_group)) },
+                        label = { Text(stringResource(Res.string.reviews_per_user_group)) },
                         enabled = uiState.fieldsEnabled,
                         isError = uiState.reviewerCountError != null,
                         onValueChange = {
@@ -330,7 +330,7 @@ fun ClazzAssignmentEditScreen(
                             .testTag("assign_reviewers_button"),
                         enabled = uiState.fieldsEnabled,
                     ) {
-                        Text(stringResource(MR.strings.assign_reviewers))
+                        Text(stringResource(Res.string.assign_reviewers))
                     }
                 }
             }else {
@@ -344,7 +344,7 @@ fun ClazzAssignmentEditScreen(
                             .testTag("reviews_per_user_or_group")
                             .weight(0.7F),
                         value = (uiState.entity?.assignment?.caPeerReviewerCount ?: 0).toFloat(),
-                        label = { Text(stringResource(MR.strings.reviews_per_user_group)) },
+                        label = { Text(stringResource(Res.string.reviews_per_user_group)) },
                         enabled = uiState.fieldsEnabled,
                         isError = uiState.reviewerCountError != null,
                         onValueChange = {
@@ -368,7 +368,7 @@ fun ClazzAssignmentEditScreen(
                             .testTag("assign_reviewers_button"),
                         enabled = uiState.fieldsEnabled,
                     ) {
-                        Text(stringResource(MR.strings.assign_reviewers))
+                        Text(stringResource(Res.string.assign_reviewers))
                     }
                 }
             }
@@ -379,7 +379,7 @@ fun ClazzAssignmentEditScreen(
             modifier = Modifier
                 .defaultItemPadding()
                 .testTag("allow_class_comments"),
-            label = stringResource(MR.strings.allow_class_comments),
+            label = stringResource(Res.string.allow_class_comments),
             checked = uiState.entity?.assignment?.caClassCommentEnabled ?: false,
             onChange = {
                 onChangeAssignment(uiState.entity?.assignment?.shallowCopy {
@@ -393,7 +393,7 @@ fun ClazzAssignmentEditScreen(
             modifier = Modifier
                 .defaultItemPadding()
                 .testTag("allow_private_comments_from_students"),
-            label = stringResource(MR.strings.allow_private_comments_from_students),
+            label = stringResource(Res.string.allow_private_comments_from_students),
             checked = uiState.entity?.assignment?.caPrivateCommentsEnabled ?: false,
             onChange = {
                 onChangeAssignment(uiState.entity?.assignment?.shallowCopy {

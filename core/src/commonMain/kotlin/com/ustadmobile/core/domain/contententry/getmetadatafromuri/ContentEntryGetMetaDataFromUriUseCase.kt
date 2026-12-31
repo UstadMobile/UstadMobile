@@ -2,7 +2,6 @@ package com.ustadmobile.core.domain.contententry.getmetadatafromuri
 
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.contentjob.MetadataResult
-import com.ustadmobile.door.DoorUri
 
 /**
  * @param processedBytes the bytes uploaded (on JS)
@@ -31,7 +30,7 @@ interface ContentEntryGetMetaDataFromUriUseCase {
      * @param onProgress
      */
     suspend operator fun invoke(
-        contentUri: DoorUri,
+        contentUri: String,
         fileName: String?,
         learningSpace: LearningSpace,
         onProgress: (ContentEntryGetMetadataStatus) -> Unit,

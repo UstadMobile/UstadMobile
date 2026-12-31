@@ -1,7 +1,7 @@
 package com.ustadmobile.mui.components
 
 import com.ustadmobile.core.db.dao.ClazzDaoCommon
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.util.MessageIdOption2
 import web.cssom.Margin
@@ -59,9 +59,9 @@ val UstadListFilterChipsHeaderPreview = FC<Props> {
     UstadListFilterChipsHeader {
         onClickFilterChip = { }
         filterOptions = listOf(
-            MessageIdOption2(MR.strings.currently_enrolled, ClazzDaoCommon.FILTER_CURRENTLY_ENROLLED),
-            MessageIdOption2(MR.strings.past_enrollments, ClazzDaoCommon.FILTER_PAST_ENROLLMENTS),
-            MessageIdOption2(MR.strings.all, 0)
+            MessageIdOption2(Res.string.currently_enrolled, ClazzDaoCommon.FILTER_CURRENTLY_ENROLLED),
+            MessageIdOption2(Res.string.past_enrollments, ClazzDaoCommon.FILTER_PAST_ENROLLMENTS),
+            MessageIdOption2(Res.string.all, 0)
         )
         selectedChipId = ClazzDaoCommon.FILTER_CURRENTLY_ENROLLED
 

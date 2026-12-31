@@ -2,40 +2,16 @@ package com.ustadmobile.core.db.dao
 
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Query
 import androidx.room.Update
 import app.cash.paging.PagingSource
 import kotlinx.coroutines.flow.Flow
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.composites.DiscussionPostAndPosterNames
 import com.ustadmobile.lib.db.composites.PersonAndPicture
 import com.ustadmobile.lib.db.entities.*
 
-@DoorDao
-@Repository
-expect abstract class DiscussionPostDao: BaseDao<DiscussionPost>{
+abstract class DiscussionPostDao: BaseDao<DiscussionPost>{
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            //Get the top level posts themselves
-            HttpServerFunctionCall(
-                functionName = "getTopLevelPostsByCourseBlockUid",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true"
-                    ),
-                )
-            ),
-            //Get the person entity associated with the post
-            HttpServerFunctionCall("getTopLevelPostsByCourseBlockUidPersons"),
-            //Get the most recent reply.
-            HttpServerFunctionCall("getTopLevelPostsByCourseBlockUidLatestMessage"),
-        )
-    )
     @Query("""
         SELECT DiscussionPost.*,
                Person.firstNames as authorPersonFirstNames,
@@ -129,22 +105,6 @@ expect abstract class DiscussionPostDao: BaseDao<DiscussionPost>{
     abstract suspend fun updateAsync(entity: DiscussionPost): Int
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findByPostIdWithAllReplies",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            ),
-            HttpServerFunctionCall("findByPostIdWithAllRepliesPersons"),
-        )
-    )
     @Query("""
         SELECT DiscussionPost.*,
                Person.firstNames,

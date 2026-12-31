@@ -2,7 +2,7 @@ package com.ustadmobile.core.viewmodel.clazzassignment.detailoverview
 
 import com.ustadmobile.core.db.dao.CourseAssignmentMarkDaoCommon
 import com.ustadmobile.core.domain.assignment.submitassignment.SubmitAssignmentUseCase
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.LoadingUiState
 import com.ustadmobile.core.impl.appstate.Snack
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
@@ -36,9 +36,9 @@ import com.ustadmobile.core.viewmodel.clazzassignment.hasUpdatedMarks
 import com.ustadmobile.core.viewmodel.clazzassignment.latestUniqueMarksByMarker
 import com.ustadmobile.core.viewmodel.clazzassignment.submissionStatusFor
 import com.ustadmobile.core.viewmodel.coursegroupset.detail.CourseGroupSetDetailViewModel
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.CommentsAndName
 import com.ustadmobile.lib.db.composites.CourseAssignmentMarkAndMarkerName
 import com.ustadmobile.lib.db.composites.CourseAssignmentSubmissionFileAndTransferJob
@@ -60,7 +60,7 @@ import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -106,8 +106,8 @@ data class ClazzAssignmentDetailOverviewUiState(
     val selectedChipId: Int = CourseAssignmentMarkDaoCommon.ARG_FILTER_RECENT_SCORES,
 
     val gradeFilterChips: List<MessageIdOption2> = listOf(
-        MessageIdOption2(MR.strings.most_recent, CourseAssignmentMarkDaoCommon.ARG_FILTER_RECENT_SCORES),
-        MessageIdOption2(MR.strings.all, CourseAssignmentMarkDaoCommon.ARG_FILTER_ALL_SCORES)
+        MessageIdOption2(Res.string.most_recent, CourseAssignmentMarkDaoCommon.ARG_FILTER_RECENT_SCORES),
+        MessageIdOption2(Res.string.all, CourseAssignmentMarkDaoCommon.ARG_FILTER_ALL_SCORES)
     ),
 
     val submissionHeaderUiState: UstadAssignmentSubmissionHeaderUiState =
@@ -168,7 +168,7 @@ data class ClazzAssignmentDetailOverviewUiState(
 
     val isWithinDeadlineOrGracePeriod: Boolean
         get() {
-            val timeNow = systemTimeInMillis()
+            val timeNow = getSystemTimeInMillis()
             if(timeNow < (courseBlock?.cbDeadlineDate ?: UNSET_DISTANT_FUTURE)) {
                 return true
             }
@@ -373,7 +373,7 @@ class ClazzAssignmentDetailOverviewViewModel(
                                 submitterUid = assignmentData?.submitterUid ?: 0,
                                 courseGroupSet = assignmentData?.courseGroupSet,
                                 unassignedError = if(isEnrolledButNotInGroup) {
-                                    systemImpl.getString(MR.strings.unassigned_error)
+                                    systemImpl.getString(Res.string.unassigned_error)
                                 }else {
                                     null
                                 },
@@ -536,7 +536,7 @@ class ClazzAssignmentDetailOverviewViewModel(
                     commentsFromSubmitterUid = _uiState.value.submitterUid
                     commentsEntityUid = entityUidArg
                     commentsText = _newPrivateCommentText.value
-                    commentsDateTimeAdded = systemTimeInMillis()
+                    commentsDateTimeAdded = getSystemTimeInMillis()
                 })
                 _newPrivateCommentText.value = ""
             }finally {
@@ -561,7 +561,7 @@ class ClazzAssignmentDetailOverviewViewModel(
                     commentsFromPersonUid = activeUserPersonUid
                     commentsEntityUid = entityUidArg
                     commentsText = _newCourseCommentText.value
-                    commentsDateTimeAdded = systemTimeInMillis()
+                    commentsDateTimeAdded = getSystemTimeInMillis()
                 })
 
                 _newCourseCommentText.value = ""
@@ -579,7 +579,7 @@ class ClazzAssignmentDetailOverviewViewModel(
     ) {
         val assignmentSizeLimit = _uiState.value.assignment?.caSizeLimit ?: 0
         if(size > (assignmentSizeLimit * 1024 * 1024)) {
-            snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.import_link_big_size)))
+            snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.import_link_big_size)))
             return
         }
 
@@ -655,7 +655,7 @@ class ClazzAssignmentDetailOverviewViewModel(
                     )
                 }
 
-                snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.submitted_key)))
+                snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.submitted_key)))
             }catch(e: Exception) {
                 Napier.e("Exception submitting assignment: $e", e)
                 _uiState.update { prev ->
@@ -692,7 +692,7 @@ class ClazzAssignmentDetailOverviewViewModel(
                 activeRepoWithFallback.courseAssignmentSubmissionFileDao().setDeleted(
                     casaUid = file.submissionFile?.casaUid ?: 0,
                     deleted = true,
-                    updateTime = systemTimeInMillis(),
+                    updateTime = getSystemTimeInMillis(),
                 )
             }
 
@@ -742,9 +742,9 @@ class ClazzAssignmentDetailOverviewViewModel(
             activeRepoWithFallback.commentsDao().updateDeletedByCommentUid(
                 uid = comments.commentsUid,
                 deleted = true,
-                changeTime = systemTimeInMillis()
+                changeTime = getSystemTimeInMillis()
             )
-            snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.deleted)))
+            snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.deleted)))
         }
     }
 

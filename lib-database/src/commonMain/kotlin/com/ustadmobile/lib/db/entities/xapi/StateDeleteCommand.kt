@@ -1,11 +1,6 @@
 package com.ustadmobile.lib.db.entities.xapi
 
 import androidx.room.Entity
-import com.ustadmobile.door.annotation.ReplicateEntity
-import com.ustadmobile.door.annotation.ReplicateEtag
-import com.ustadmobile.door.annotation.ReplicateLastModified
-import com.ustadmobile.door.annotation.Trigger
-import com.ustadmobile.door.annotation.Triggers
 import com.ustadmobile.lib.db.entities.TRIGGER_CONDITION_WHERE_NEWER
 import com.ustadmobile.lib.db.entities.TRIGGER_UPSERT
 import kotlinx.serialization.Serializable
@@ -31,30 +26,12 @@ import kotlinx.serialization.Serializable
     primaryKeys = arrayOf("sdcActorUid", "sdcHash")
 )
 @Serializable
-@ReplicateEntity(
-    tableId = StateDeleteCommand.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
-@Triggers(
-    arrayOf(
-        Trigger(
-            name = "statedeletecommand_remote_insert",
-            order = Trigger.Order.INSTEAD_OF,
-            on = Trigger.On.RECEIVEVIEW,
-            events = [Trigger.Event.INSERT],
-            conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-            sqlStatements = [ TRIGGER_UPSERT ]
-        )
-    )
-)
 
 data class StateDeleteCommand(
     var sdcActorUid: Long = 0,
     var sdcHash: Long = 0,
     var sdcActivityUid: Long = 0,
     var sdcStateId: String? = null,
-    @ReplicateEtag
-    @ReplicateLastModified
     var sdcLastMod: Long = 0,
     var sdcRegistrationHi: Long? = null,
     var sdcRegistrationLo: Long? = null,

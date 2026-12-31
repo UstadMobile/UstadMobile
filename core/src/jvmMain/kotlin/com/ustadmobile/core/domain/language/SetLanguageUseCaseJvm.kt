@@ -3,7 +3,7 @@ package com.ustadmobile.core.domain.language
 import com.ustadmobile.core.impl.UstadMobileSystemCommon
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
 import com.ustadmobile.core.impl.nav.UstadNavController
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import java.util.Locale
 
 class SetLanguageUseCaseJvm(
@@ -29,7 +29,7 @@ class SetLanguageUseCaseJvm(
         navController.navigate(
             viewName = currentDestination,
             args = buildMap {
-                put("invalidated", systemTimeInMillis().toString())
+                put("invalidated", getSystemTimeInMillis().toString())
                 putAll(navArgs)
             },
             UstadMobileSystemCommon.UstadGoOptions(

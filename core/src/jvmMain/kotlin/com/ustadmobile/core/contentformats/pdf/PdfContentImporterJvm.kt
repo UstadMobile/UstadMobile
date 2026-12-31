@@ -12,9 +12,8 @@ import com.ustadmobile.core.domain.compress.pdf.CompressPdfUseCase
 import com.ustadmobile.core.uri.UriHelper
 import com.ustadmobile.core.util.ext.displayFilename
 import com.ustadmobile.core.util.uuid.randomUuidAsString
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toDoorUri
-import com.ustadmobile.door.ext.toFile
+import com.ustadmobile.core.io.ext.toUriString
+import com.ustadmobile.core.io.ext.parseKmpUriStringToFile
 import com.ustadmobile.lib.db.entities.ContentEntry
 import com.ustadmobile.lib.db.entities.ContentEntryPicture2
 import com.ustadmobile.lib.db.entities.ContentEntryWithLanguage
@@ -56,7 +55,7 @@ class PdfContentImporterJvm(
 
     @Suppress("NewApi") //This is JVM only, warning is wrong
     override suspend fun extractMetadata(
-        uri: DoorUri,
+        uri: String,
         originalFilename: String?,
     ): MetadataResult? = withContext(Dispatchers.IO)  {
         val shouldBePdf = originalFilename?.substringAfterLast(".")?.lowercase()?.endsWith("pdf") == true
@@ -66,7 +65,7 @@ class PdfContentImporterJvm(
 
         try {
             val localUri = getStoragePathForUrlUseCase.getLocalUriIfRemote(uri)
-            val pdfFile = localUri.toFile()
+            val pdfFile = localUri.parseKmpUriStringToFile()
 
             val pdfPDDocument: PDDocument = Loader.loadPDF(pdfFile)
 
@@ -92,7 +91,7 @@ class PdfContentImporterJvm(
                 val firstPageBlob = saveLocalUriAsBlobUseCase.invoke(
                     listOf(
                         SaveLocalUrisAsBlobsUseCase.SaveLocalUriAsBlobItem(
-                            localUri = tmpFile.toDoorUri().toString(),
+                            localUri = tmpFile.toUriString(),
                         )
                     )
                 )

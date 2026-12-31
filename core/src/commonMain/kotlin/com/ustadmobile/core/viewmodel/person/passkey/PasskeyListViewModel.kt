@@ -1,7 +1,7 @@
 package com.ustadmobile.core.viewmodel.person.passkey
 
 import app.cash.paging.PagingSource
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.paging.RefreshCommand
@@ -49,7 +49,7 @@ class PasskeyListViewModel(
     init {
         _appUiState.update { prev ->
             prev.copy(
-                title = impl.getString(MR.strings.passkeys),
+                title = impl.getString(Res.string.passkeys),
                 userAccountIconVisible = false,
                 navigationVisible = true,
             )

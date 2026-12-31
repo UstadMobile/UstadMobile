@@ -1,10 +1,10 @@
 package com.ustadmobile.core.viewmodel.schedule.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
+import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.lib.db.entities.Schedule
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,10 +39,10 @@ class ScheduleEditViewModel(
     init {
         _appUiState.update { prev ->
             prev.copy(
-                title = createEditTitle(MR.strings.add_a_schedule, MR.strings.edit_schedule),
+                title = createEditTitle(Res.string.add_a_schedule, Res.string.edit_schedule),
                 actionBarButtonState = ActionBarButtonUiState(
                     visible = true,
-                    text = systemImpl.getString(MR.strings.done),
+                    text = systemImpl.getString(Res.string.done),
                     onClick = this::onClickSave
                 ),
                 hideBottomNavigation = true,
@@ -97,14 +97,14 @@ class ScheduleEditViewModel(
         _uiState.update { prev ->
             prev.copy(
                 fromTimeError =  if(schedule.sceduleStartTime == 0L) {
-                    systemImpl.getString(MR.strings.field_required_prompt)
+                    systemImpl.getString(Res.string.field_required_prompt)
                 }else {
                     null
                 },
                 toTimeError = if(schedule.scheduleEndTime == 0L) {
-                    systemImpl.getString(MR.strings.field_required_prompt)
+                    systemImpl.getString(Res.string.field_required_prompt)
                 }else if(schedule.scheduleEndTime <= schedule.sceduleStartTime) {
-                    systemImpl.getString(MR.strings.end_is_before_start_error)
+                    systemImpl.getString(Res.string.end_is_before_start_error)
                 }else {
                     null
                 }

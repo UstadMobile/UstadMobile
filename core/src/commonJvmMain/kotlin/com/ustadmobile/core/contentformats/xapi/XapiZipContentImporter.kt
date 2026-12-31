@@ -20,11 +20,10 @@ import com.ustadmobile.core.domain.compress.originalSizeHeaders
 import com.ustadmobile.core.domain.contententry.ContentConstants
 import com.ustadmobile.core.io.ext.*
 import com.ustadmobile.core.uri.UriHelper
-import com.ustadmobile.core.util.ext.requireSourceAsDoorUri
+import com.ustadmobile.core.util.ext.requireSourceUri
 import com.ustadmobile.core.viewmodel.xapicontent.XapiContentViewModel
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.*
 import com.ustadmobile.libcache.UstadCache
 import com.ustadmobile.libcache.headers.MimeTypeHelper
@@ -65,7 +64,7 @@ class XapiZipContentImporter(
         get() = PLUGIN_ID
 
     override suspend fun extractMetadata(
-        uri: DoorUri,
+        uri: String,
         originalFilename: String?,
     ): MetadataResult? {
         val size = uriHelper.getSize(uri)
@@ -101,7 +100,7 @@ class XapiZipContentImporter(
                         description = activity.desc
                         leaf = true
                         entryId = activity.id
-                        sourceUrl = uri.uri.toString()
+                        sourceUrl = uri
                     }
                     MetadataResult(entry, PLUGIN_ID)
                 }
@@ -120,13 +119,13 @@ class XapiZipContentImporter(
         jobItem: ContentEntryImportJob,
         progressListener: ContentImportProgressListener
     ): ContentEntryVersion {
-        val jobUri = jobItem.requireSourceAsDoorUri()
+        val jobUri = jobItem.requireSourceUri()
         val compressParams = CompressParams(
             compressionLevel = CompressionLevel.forValue(jobItem.cjiCompressionLevel)
         )
 
         val tinCanEntry = ZipInputStream(
-            uriHelper.openSource(jobUri).asInputStream()
+            uriHelper.openSource(jobUri.toString()).asInputStream()
         ).use { zipIn ->
             zipIn.skipToEntry { it.name == TINCAN_FILENAME }
         } ?: throw FatalContentJobException("XapiImportPlugin: no tincan entry file")
@@ -137,8 +136,8 @@ class XapiZipContentImporter(
         val urlPrefix = createContentUrlPrefix(contentEntryVersionUid)
         val manifestUrl = "$urlPrefix${ContentConstants.MANIFEST_NAME}"
 
-        val workTmpPath = Path(tmpPath, "xapi-import-${systemTimeInMillis()}")
-        val xapiZipEntries = uriHelper.openSource(jobUri).use { zipSource ->
+        val workTmpPath = Path(tmpPath, "xapi-import-${getSystemTimeInMillis()}")
+        val xapiZipEntries = uriHelper.openSource(jobUri.toString()).use { zipSource ->
             zipSource.unzipTo(workTmpPath)
         }
 
@@ -195,7 +194,7 @@ class XapiZipContentImporter(
                 cevManifestUrl = manifestUrl,
                 cevOpenUri = tinCanEntry.name,
                 cevStorageSize = xapiManifestEntries.totalStorageSize(),
-                cevOriginalSize = uriHelper.getSize(jobUri)
+                cevOriginalSize = uriHelper.getSize(jobUri.toString())
             )
         }finally {
             File(workTmpPath.toString()).deleteRecursively()

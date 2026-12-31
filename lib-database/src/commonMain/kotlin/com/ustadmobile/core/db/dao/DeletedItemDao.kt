@@ -2,17 +2,10 @@ package com.ustadmobile.core.db.dao
 
 import androidx.room.Query
 import app.cash.paging.PagingSource
-import com.ustadmobile.door.annotation.DoorDao
-import com.ustadmobile.door.annotation.HttpAccessible
-import com.ustadmobile.door.annotation.HttpServerFunctionCall
-import com.ustadmobile.door.annotation.HttpServerFunctionParam
-import com.ustadmobile.door.annotation.Repository
 import com.ustadmobile.lib.db.entities.ContentEntryParentChildJoin
 import com.ustadmobile.lib.db.entities.DeletedItem
 
-@DoorDao
-@Repository
-expect abstract class DeletedItemDao {
+abstract class DeletedItemDao {
 
     @Query("""
         INSERT INTO DeletedItem(delItemName, delItemIconUri, delItemLastModTime, delItemTimeDeleted, delItemEntityTable, delItemEntityUid, delItemDeletedByPersonUid, delItemStatus, delItemIsFolder)
@@ -55,21 +48,6 @@ expect abstract class DeletedItemDao {
     ): List<DeletedItem>
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findDeletedItemsForUser",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeActionedItems",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true"
-                    )
-                )
-            )
-        )
-    )
     @Query("""
         SELECT DeletedItem.*
           FROM DeletedItem

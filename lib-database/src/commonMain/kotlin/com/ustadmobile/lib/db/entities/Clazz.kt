@@ -3,25 +3,9 @@ package com.ustadmobile.lib.db.entities
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
-import com.ustadmobile.lib.db.entities.Clazz.Companion.TABLE_ID
 import kotlinx.serialization.Serializable
 
 @Entity
-@ReplicateEntity(
-    tableId = TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW
-)
-@Triggers(arrayOf(
- Trigger(
-     name = "clazz_remote_insert",
-     order = Trigger.Order.INSTEAD_OF,
-     on = Trigger.On.RECEIVEVIEW,
-     events = [Trigger.Event.INSERT],
-     conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-     sqlStatements = [TRIGGER_UPSERT],
- )
-))
 @Serializable
 open class Clazz() {
 
@@ -61,17 +45,12 @@ open class Clazz() {
     @ColumnInfo(defaultValue = "${('e'.code shl(8)) + 'n'.code}")
     var clazzTerminologyUid: Long = (('e'.code shl(8)) + 'n'.code).toLong()
 
-    @MasterChangeSeqNum
     var clazzMasterChangeSeqNum: Long = 0
 
-    @LocalChangeSeqNum
     var clazzLocalChangeSeqNum: Long = 0
 
-    @LastChangedBy
     var clazzLastChangedBy: Int = 0
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var clazzLct: Long = 0
 
     /**

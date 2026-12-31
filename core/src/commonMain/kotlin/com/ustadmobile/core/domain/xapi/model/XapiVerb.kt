@@ -1,7 +1,7 @@
 package com.ustadmobile.core.domain.xapi.model
 
 import com.ustadmobile.core.domain.xapi.xapiRequireValidIRI
-import com.ustadmobile.xxhashkmp.XXStringHasher
+import org.openeel.libxxhash.XXStringHasher
 import com.ustadmobile.lib.db.entities.xapi.VerbEntity
 import com.ustadmobile.lib.db.entities.xapi.VerbLangMapEntry
 import kotlinx.serialization.Serializable

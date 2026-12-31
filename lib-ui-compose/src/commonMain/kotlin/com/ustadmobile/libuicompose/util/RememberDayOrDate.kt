@@ -2,13 +2,14 @@ package com.ustadmobile.libuicompose.util
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import dev.icerock.moko.resources.compose.stringResource
-import kotlinx.datetime.Instant
+import com.ustadmobile.core.generated.resources.Res
+import com.ustadmobile.core.generated.resources.today
+import com.ustadmobile.core.generated.resources.yesterday
+import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
-import com.ustadmobile.core.MR
-import kotlinx.datetime.DayOfWeek
+import org.jetbrains.compose.resources.stringResource
 import java.text.DateFormat
 import java.util.Date
 
@@ -32,21 +33,21 @@ fun rememberDayOrDate(
     dateFormatter: DateFormat,
     dayOfWeekStringMap: Map<DayOfWeek, String>,
 ) : String {
-    val todayStr = stringResource(MR.strings.today)
-    val yesterdayStr = stringResource(MR.strings.yesterday)
+    val todayStr = stringResource(Res.string.today)
+    val yesterdayStr = stringResource(Res.string.yesterday)
 
     return remember(timestamp, localDateTimeNow) {
-        val timestampInstant = Instant.fromEpochMilliseconds(timestamp)
+        val timestampInstant = kotlin.time.Instant.fromEpochMilliseconds(timestamp)
         val timestampLocalDateTime = timestampInstant.toLocalDateTime(timeZone)
         val epochDaysPassed = localDateTimeNow.date.toEpochDays() - timestampLocalDateTime.date.toEpochDays()
 
         when {
-            epochDaysPassed == 0 -> if(showTimeIfToday) {
+            epochDaysPassed == 0L -> if(showTimeIfToday) {
                 timeFormatter.format(Date(timestamp))
             }else {
                 todayStr
             }
-            epochDaysPassed == 1 -> yesterdayStr
+            epochDaysPassed == 1L -> yesterdayStr
             epochDaysPassed <= 7 -> dayOfWeekStringMap[timestampLocalDateTime.dayOfWeek] ?: ""
             else -> dateFormatter.format(Date(timestamp))
         }

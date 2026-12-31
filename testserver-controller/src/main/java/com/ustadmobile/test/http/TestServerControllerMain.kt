@@ -1,7 +1,7 @@
 package com.ustadmobile.test.http
 
 import io.ktor.http.Url
-import io.ktor.server.engine.commandLineEnvironment
+import io.ktor.server.engine.CommandLineConfig
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.netty.Netty
 
@@ -45,7 +45,15 @@ class TestServerControllerMain {
             }.toTypedArray()
 
 
-            embeddedServer(Netty, commandLineEnvironment(environmentArgs)).start(wait = true)
+            val cliConfig = CommandLineConfig(environmentArgs)
+
+            embeddedServer(
+                factory = Netty,
+                rootConfig = cliConfig.rootConfig,
+                configure = {
+                    takeFrom(cliConfig.engineConfig)
+                }
+            ).start(wait = true)
         }
     }
 

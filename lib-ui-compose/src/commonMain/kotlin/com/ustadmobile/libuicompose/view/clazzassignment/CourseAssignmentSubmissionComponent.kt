@@ -15,8 +15,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.ustadmobile.lib.db.entities.CourseAssignmentSubmission
 import com.ustadmobile.libuicompose.components.UstadHtmlText
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.libuicompose.components.UstadTooltipBox
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
 import com.ustadmobile.libuicompose.util.rememberFormattedDateTime
@@ -34,7 +34,7 @@ fun CourseAssignmentSubmissionComponent(
         timeInMillis = submission.casTimestamp,
         timeZoneId = timeZoneId,
     )
-    val labelText = stringResource(if(isCollapsed) MR.strings.expand else MR.strings.collapse)
+    val labelText = stringResource(if(isCollapsed) Res.string.expand else Res.string.collapse)
 
     Column(
         modifier = Modifier.fillMaxWidth()
@@ -42,7 +42,7 @@ fun CourseAssignmentSubmissionComponent(
         ListItem(
             modifier = Modifier.clickable { onToggleCollapse() },
             headlineContent = {
-                Text("${stringResource(MR.strings.submission)} $submissionNum")
+                Text("${stringResource(Res.string.submission)} $submissionNum")
             },
             supportingContent = {
                 Text(submittedTimeStamp)

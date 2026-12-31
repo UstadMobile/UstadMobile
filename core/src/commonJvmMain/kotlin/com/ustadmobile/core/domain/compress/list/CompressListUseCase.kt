@@ -8,10 +8,10 @@ import com.ustadmobile.core.domain.compress.CompressionLevel
 import com.ustadmobile.core.domain.compress.audio.CompressAudioUseCase
 import com.ustadmobile.core.domain.compress.image.CompressImageUseCase
 import com.ustadmobile.core.domain.compress.video.CompressVideoUseCase
-import com.ustadmobile.core.io.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.core.util.ext.fileExtensionOrNull
 import com.ustadmobile.libcache.headers.MimeTypeHelper
-import com.ustadmobile.libcache.uuid.randomUuid
+import com.ustadmobile.core.util.uuid.randomUuidAsString
 import kotlinx.io.files.FileSystem
 import kotlinx.io.files.Path
 import kotlinx.io.files.SystemFileSystem
@@ -42,7 +42,7 @@ class CompressListUseCase(
     ) {
 
         val localUri: String
-            get() = compressedResult?.uri ?: originalItem.path.toDoorUri().toString()
+            get() = compressedResult?.uri ?: originalItem.path.toUriString()
 
         val mimeType: String?
             get() = compressedResult?.mimeType ?: originalItem.mimeType
@@ -94,10 +94,10 @@ class CompressListUseCase(
             }
 
             val compressResult = if(compressor != null) {
-                val toPath = Path(workDir, randomUuid())
+                val toPath = Path(workDir, randomUuidAsString())
                 compressor(
-                    fromUri = item.path.toDoorUri().toString(),
-                    toUri = toPath.toDoorUri().toString(),
+                    fromUri = item.path.toUriString(),
+                    toUri = toPath.toUriString(),
                     params = params,
                     onProgress = {
                         onProgress?.invoke(

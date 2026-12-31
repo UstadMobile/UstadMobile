@@ -6,10 +6,10 @@ import com.ustadmobile.hooks.courseTerminologyResource
 import com.ustadmobile.lib.db.composites.CoursePermissionAndListDetail
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.mui.components.UstadPermissionListItem
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import react.FC
 import react.Props
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.lib.db.entities.CoursePermission
 import react.ReactNode
 
@@ -27,9 +27,9 @@ val CoursePermissionListItem = FC<CoursePermissionListItemProps> { props ->
     val strings = useStringProvider()
     val toRole = props.coursePermission?.coursePermission?.cpToEnrolmentRole ?: 0
     val toTerminology = if(toRole == ClazzEnrolment.ROLE_TEACHER)
-        MR.strings.teachers_literal
+        Res.string.teachers_literal
     else
-        MR.strings.students
+        Res.string.students
 
     val terminologyStr = courseTerminologyResource(props.courseTerminologyEntries,
         strings, toTerminology)

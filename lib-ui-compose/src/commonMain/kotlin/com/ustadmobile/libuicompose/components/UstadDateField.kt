@@ -13,7 +13,7 @@ import androidx.compose.material.icons.filled.Event
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,7 +32,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.util.ext.isDateSet
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.math.min
@@ -195,14 +195,14 @@ fun UstadDateField(
                     },
                     enabled = datePickerState.selectedDateMillis != null
                 ) {
-                    Text(stringResource(MR.strings.ok))
+                    Text(stringResource(Res.string.ok))
                 }
             },
             dismissButton = {
                 TextButton(
                     onClick = { isDialogOpen = false }
                 ) {
-                    Text(stringResource(MR.strings.cancel))
+                    Text(stringResource(Res.string.cancel))
                 }
             }
         ) {
@@ -210,7 +210,7 @@ fun UstadDateField(
                 title = {
                     Text(
                         modifier = Modifier.padding(16.dp),
-                        text = stringResource(MR.strings.select_date)
+                        text = stringResource(Res.string.select_date)
                     )
                 },
                 state = datePickerState

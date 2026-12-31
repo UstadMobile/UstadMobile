@@ -4,9 +4,9 @@ import com.benasher44.uuid.Uuid
 import com.benasher44.uuid.uuidFrom
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.domain.xapi.XapiException
-import com.ustadmobile.xxhashkmp.XXHasher64Factory
-import com.ustadmobile.xxhashkmp.XXStringHasher
-import com.ustadmobile.door.DoorPrimaryKeyManager
+import org.openeel.libxxhash.XXHasher64Factory
+import org.openeel.libxxhash.XXStringHasher
+import com.ustadmobile.core.db.DummyDoorPrimaryKeyManager
 import com.ustadmobile.lib.db.entities.xapi.XapiEntityObjectTypeFlags
 import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity
 import kotlinx.serialization.DeserializationStrategy
@@ -89,7 +89,7 @@ fun XapiStatementObject.objectForeignKeys(
  */
 fun XapiStatementObject.objectToEntities(
     stringHasher: XXStringHasher,
-    primaryKeyManager: DoorPrimaryKeyManager,
+    primaryKeyManager: DummyDoorPrimaryKeyManager,
     hasherFactory: XXHasher64Factory,
     json: Json,
     xapiSession: XapiSessionEntity,

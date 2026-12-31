@@ -1,6 +1,6 @@
 package com.ustadmobile.hooks
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.util.MS_PER_HOUR
 import com.ustadmobile.core.util.MS_PER_MIN
@@ -23,13 +23,13 @@ fun useFormattedDuration(timeInMillis: Long): String {
 
         buildString {
             if(hours > 0)
-                append("$hours ${stringsXml[MR.strings.xapi_hours]} ")
+                append("$hours ${stringsXml[Res.string.xapi_hours]} ")
 
             if(mins > 0)
-                append("$mins ${stringsXml[MR.strings.xapi_minutes]}")
+                append("$mins ${stringsXml[Res.string.xapi_minutes]}")
 
             if (secs > 0 || (hours == 0L && mins.toLong() == 0L))
-                append("$secs ${stringsXml[MR.strings.xapi_seconds]}")
+                append("$secs ${stringsXml[Res.string.xapi_seconds]}")
         }
     }
 }

@@ -6,7 +6,11 @@ import com.russhwolf.settings.Settings
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.account.LearningSpaceScope
 import com.ustadmobile.core.contentformats.ContentImportersDiModuleJvm
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.db.DummyRepositoryConfig
+import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.core.db.UmAppDatabase
+import com.ustadmobile.core.db.asRepository
 import com.ustadmobile.core.domain.blob.saveandmanifest.SaveLocalUriAsBlobAndManifestUseCase
 import com.ustadmobile.core.domain.blob.saveandmanifest.SaveLocalUriAsBlobAndManifestUseCaseJvm
 import com.ustadmobile.core.domain.blob.upload.BlobUploadClientUseCase
@@ -19,15 +23,11 @@ import com.ustadmobile.core.domain.upload.ChunkedUploadClientUseCaseKtorImpl
 import com.ustadmobile.core.domain.upload.DEFAULT_CHUNK_SIZE
 import com.ustadmobile.core.util.ext.getOrGenerateNodeIdAndAuth
 import com.ustadmobile.core.util.ext.retryWait
-import com.ustadmobile.door.RepositoryConfig
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.ext.DoorTag
-import com.ustadmobile.door.ext.asRepository
-import com.ustadmobile.door.flow.doorFlow
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus
 import com.ustadmobile.lib.db.entities.ContentEntryVersion
 import com.ustadmobile.lib.util.sanitizeDbNameFromUrl
 import com.ustadmobile.libcache.headers.FileMimeTypeHelperImpl
+import com.ustadmobile.door.flow.doorFlow
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.filter
 import org.kodein.di.DI
@@ -96,15 +96,15 @@ class XferTestClient(
                 )
             }
 
-            bind<UmAppDatabase>(tag = DoorTag.TAG_REPO) with scoped(node.learningSpaceScope).singleton {
+            bind<UmAppDatabase>(tag = DatabaseTag.TAG_REPO) with scoped(node.learningSpaceScope).singleton {
                 val nodeIdAndAuth: NodeIdAndAuth = instance()
-                val db = instance<UmAppDatabase>(tag = DoorTag.TAG_DB)
+                val db = instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB)
                 db.asRepository(
-                    RepositoryConfig.repositoryConfig(
+                    DummyRepositoryConfig.repositoryConfig(
                         context = Any(),
                         endpoint = "${context.url}UmAppDatabase/",
                         nodeId = nodeIdAndAuth.nodeId,
-                        auth = nodeIdAndAuth.auth,
+                        auth = nodeIdAndAuth.nodeAuth,
                         httpClient = instance(),
                         okHttpClient = instance(),
                         json = instance()
@@ -120,15 +120,15 @@ class XferTestClient(
                     httpClient = node.httpClient,
                     httpCache = node.httpCache,
                     json = instance(),
-                    db = instance(tag = DoorTag.TAG_DB),
-                    repo = instance(tag = DoorTag.TAG_REPO),
+                    db = instance(tag = DatabaseTag.TAG_DB),
+                    repo = instance(tag = DatabaseTag.TAG_REPO),
                     learningSpace = context,
                     chunkSize = uploadChunkSize,
                 )
             }
 
             bind<UpdateFailedTransferJobUseCase>() with scoped(node.learningSpaceScope).singleton {
-                UpdateFailedTransferJobUseCase(db = instance(tag = DoorTag.TAG_DB))
+                UpdateFailedTransferJobUseCase(db = instance(tag = DatabaseTag.TAG_DB))
             }
 
             bind<SaveLocalUriAsBlobAndManifestUseCase>() with scoped(node.learningSpaceScope).singleton {
@@ -142,7 +142,7 @@ class XferTestClient(
                 EnqueueBlobUploadClientUseCaseJvm(
                     scheduler = instance(),
                     learningSpace = context,
-                    db = instance(tag = DoorTag.TAG_DB),
+                    db = instance(tag = DatabaseTag.TAG_DB),
                     cache = instance()
                 )
             }
@@ -151,7 +151,7 @@ class XferTestClient(
 
             bind<ImportContentEntryUseCase>() with scoped(node.learningSpaceScope).singleton {
                 ImportContentEntryUseCase(
-                    db = instance(tag = DoorTag.TAG_DB),
+                    db = instance(tag = DatabaseTag.TAG_DB),
                     importersManager = instance(),
                     enqueueBlobUploadClientUseCase = instance<EnqueueBlobUploadClientUseCase>(),
                     createRetentionLocksForManifestUseCase = instance(),
@@ -172,7 +172,7 @@ class XferTestClient(
         contentEntryVersionUid: Long,
         timeout: Int = 15,
     ) {
-        val db: UmAppDatabase = di.on(learningSpace).direct.instance(tag = DoorTag.TAG_DB)
+        val db: UmAppDatabase = di.on(learningSpace).direct.instance(tag = DatabaseTag.TAG_DB)
         val transferJobFlow = db.doorFlow(arrayOf("TransferJob", "TransferJobItem")) {
             db.transferJobDao().findJobByEntityAndTableUid(
                 tableId = ContentEntryVersion.TABLE_ID,
@@ -192,7 +192,7 @@ class XferTestClient(
     override fun close() {
         di.direct.instance<Scheduler>().shutdown()
         reposToClose.forEach {
-            it.close()
+            (it as? AutoCloseable)?.close()
         }
         node.close()
     }

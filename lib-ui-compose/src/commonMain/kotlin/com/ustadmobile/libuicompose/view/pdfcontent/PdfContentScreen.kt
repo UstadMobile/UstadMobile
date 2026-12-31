@@ -15,12 +15,12 @@ import androidx.compose.ui.Modifier
 import com.ustadmobile.core.domain.cachestoragepath.GetStoragePathForUrlUseCase
 import com.ustadmobile.core.viewmodel.pdfcontent.PdfContentUiState
 import com.ustadmobile.core.viewmodel.pdfcontent.PdfContentViewModel
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toFile
 import com.ustadmobile.libuicompose.components.UstadDownloadUrlStatus
 import org.kodein.di.compose.localDI
 import org.kodein.di.direct
 import org.kodein.di.instance
+import java.io.File
+import java.net.URI
 
 @Composable
 fun PdfContentScreen(
@@ -64,7 +64,7 @@ fun PdfContentScreen(
     }
     val fileUri = cacheDownloadState.fileUri
     val file = remember(fileUri) {
-        fileUri?.let { DoorUri.parse(it) }?.toFile()
+        fileUri?.let { File(URI(it)) }
     }
 
     when {

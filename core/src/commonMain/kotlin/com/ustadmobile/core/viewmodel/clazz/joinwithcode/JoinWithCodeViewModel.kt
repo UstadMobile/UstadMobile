@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import org.kodein.di.DI
 import org.kodein.di.instance
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.clazzenrolment.pendingenrolment.AlreadyEnroledInClassException
 import com.ustadmobile.core.domain.clazzenrolment.pendingenrolment.AlreadyHasPendingRequestException
 import com.ustadmobile.core.impl.UstadMobileSystemCommon
@@ -52,7 +52,7 @@ class JoinWithCodeViewModel(
         ) {
             _appUiState.update { prev ->
                 prev.copy(
-                    title = systemImpl.getString(MR.strings.join_existing_course)
+                    title = systemImpl.getString(Res.string.join_existing_course)
                 )
             }
         }
@@ -84,7 +84,7 @@ class JoinWithCodeViewModel(
                 )
 
                 snackDispatcher.showSnackBar(
-                    Snack(systemImpl.getString(MR.strings.request_submitted))
+                    Snack(systemImpl.getString(Res.string.request_submitted))
                 )
 
                 if(expectedResultDest != null) {
@@ -98,10 +98,10 @@ class JoinWithCodeViewModel(
                 }
             }catch(e: Throwable) {
                 val errorMessage = when(e) {
-                    is IllegalArgumentException -> MR.strings.invalid_invite_code
-                    is AlreadyHasPendingRequestException -> MR.strings.request_to_enrol_already_pending
-                    is AlreadyEnroledInClassException -> MR.strings.you_are_already_in_class
-                    else -> MR.strings.error
+                    is IllegalArgumentException -> Res.string.invalid_invite_code
+                    is AlreadyHasPendingRequestException -> Res.string.request_to_enrol_already_pending
+                    is AlreadyEnroledInClassException -> Res.string.you_are_already_in_class
+                    else -> Res.string.error
                 }
 
                 _uiState.update { prev ->

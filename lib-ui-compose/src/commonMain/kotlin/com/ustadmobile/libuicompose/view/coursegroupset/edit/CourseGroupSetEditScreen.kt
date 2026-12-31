@@ -14,8 +14,8 @@ import com.ustadmobile.core.viewmodel.coursegroupset.edit.CourseGroupSetEditUiSt
 import com.ustadmobile.core.viewmodel.coursegroupset.edit.CourseGroupSetEditViewModel
 import com.ustadmobile.core.viewmodel.coursegroupset.edit.appendGroupNumIfNotInList
 import com.ustadmobile.lib.db.entities.*
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import com.ustadmobile.libuicompose.components.UstadExposedDropDownMenuField
 import com.ustadmobile.libuicompose.components.UstadLazyColumn
@@ -65,11 +65,11 @@ fun CourseGroupSetEditScreen(
                         cgsName = it
                     })
                 },
-                label = { Text(stringResource(MR.strings.title) + "*") },
+                label = { Text(stringResource(Res.string.title) + "*") },
                 isError = uiState.courseTitleError != null,
                 singleLine = true,
                 supportingText = {
-                    Text(uiState.courseTitleError ?: stringResource(MR.strings.required))
+                    Text(uiState.courseTitleError ?: stringResource(Res.string.required))
                 }
             )
         }
@@ -82,7 +82,7 @@ fun CourseGroupSetEditScreen(
                     .fillMaxWidth(),
                 enabled = uiState.fieldsEnabled,
                 value = uiState.courseGroupSet?.cgsTotalGroups?.toFloat() ?: 0f,
-                label = { Text(stringResource(MR.strings.number_of_groups) + "*") },
+                label = { Text(stringResource(Res.string.number_of_groups) + "*") },
                 isError = uiState.numOfGroupsError != null,
                 onValueChange = {
                     onCourseGroupSetChange(uiState.courseGroupSet?.shallowCopy{
@@ -90,7 +90,7 @@ fun CourseGroupSetEditScreen(
                     })
                 },
                 supportingText = {
-                    Text(uiState.numOfGroupsError ?: stringResource(MR.strings.required))
+                    Text(uiState.numOfGroupsError ?: stringResource(Res.string.required))
                 }
             )
         }
@@ -105,7 +105,7 @@ fun CourseGroupSetEditScreen(
                     .defaultItemPadding(8.dp),
 
             ) {
-                Text(stringResource(MR.strings.assign_to_random_groups))
+                Text(stringResource(Res.string.assign_to_random_groups))
             }
         }
 
@@ -113,9 +113,9 @@ fun CourseGroupSetEditScreen(
 
         val itemTextFn: @Composable (groupNum: Int) -> String = {
             if(it == 0) {
-                stringResource(MR.strings.unassigned)
+                stringResource(Res.string.unassigned)
             }else {
-                "${stringResource(MR.strings.group)} $it"
+                "${stringResource(Res.string.group)} $it"
             }
         }
 

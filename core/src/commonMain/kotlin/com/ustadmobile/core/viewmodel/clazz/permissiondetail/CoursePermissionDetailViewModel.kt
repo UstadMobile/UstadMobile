@@ -12,11 +12,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.kodein.di.DI
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.viewmodel.clazz.CoursePermissionConstants
 import com.ustadmobile.core.viewmodel.clazz.getTitleForCoursePermission
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -53,7 +53,7 @@ class CoursePermissionDetailViewModel(
         _appUiState.update { prev ->
             prev.copy(
                 fabState = FabUiState(
-                    text = systemImpl.getString(MR.strings.edit),
+                    text = systemImpl.getString(Res.string.edit),
                     icon = FabUiState.FabIcon.EDIT,
                     onClick = this@CoursePermissionDetailViewModel::onClickEdit
                 )

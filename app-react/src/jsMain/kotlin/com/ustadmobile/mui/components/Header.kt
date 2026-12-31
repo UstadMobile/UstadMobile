@@ -1,6 +1,6 @@
 package com.ustadmobile.mui.components
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.account.UserSessionWithPersonAndLearningSpace
 import com.ustadmobile.core.account.UstadAccountManager
@@ -84,14 +84,14 @@ val Header = FC<HeaderProps> { props ->
         )
 
     var appBarTitle by useState {
-        strings[MR.strings.app_name]
+        strings[Res.string.app_name]
     }
 
     val appUiStateTitle = props.appUiState.title
     useEffect(appUiStateTitle) {
         if(appUiStateTitle != null && appUiStateTitle != appBarTitle) {
             appBarTitle = appUiStateTitle
-            document.title = "${strings[MR.strings.app_name]} : $appUiStateTitle"
+            document.title = "${strings[Res.string.app_name]} : $appUiStateTitle"
         }
     }
 
@@ -158,7 +158,7 @@ val Header = FC<HeaderProps> { props ->
 
                 props.showMenuIcon && props.appUiState.navigationVisible -> {
                     IconButton {
-                        ariaLabel = strings[MR.strings.menu]
+                        ariaLabel = strings[Res.string.menu]
                         onClick = {
                             props.onClickMenuIcon()
                         }
@@ -184,14 +184,14 @@ val Header = FC<HeaderProps> { props ->
 
             if(location.pathname in ROOT_LOCATIONS && !props.appUiState.hideSettingsIcon) {
                 Tooltip {
-                    title = ReactNode(strings[MR.strings.settings])
+                    title = ReactNode(strings[Res.string.settings])
 
                     IconButton {
                         id = "settings_button"
                         onClick = {
                             navigateFn("/${SettingsViewModel.DEST_NAME}")
                         }
-                        ariaLabel = strings[MR.strings.settings]
+                        ariaLabel = strings[Res.string.settings]
 
                         SettingsIcon {
                             sx {

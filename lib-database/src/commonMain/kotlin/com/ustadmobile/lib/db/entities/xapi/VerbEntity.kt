@@ -2,7 +2,6 @@ package com.ustadmobile.lib.db.entities.xapi
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.TRIGGER_CONDITION_WHERE_NEWER
 import com.ustadmobile.lib.db.entities.TRIGGER_UPSERT
 import com.ustadmobile.lib.db.entities.xapi.VerbEntity.Companion.TABLE_ID
@@ -10,20 +9,6 @@ import kotlinx.serialization.Serializable
 
 @Entity
 @Serializable
-@ReplicateEntity(
-    tableId = TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW
-)
-@Triggers(arrayOf(
- Trigger(
-     name = "verbentity_remote_insert",
-     order = Trigger.Order.INSTEAD_OF,
-     on = Trigger.On.RECEIVEVIEW,
-     events = [Trigger.Event.INSERT],
-     conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-     sqlStatements = [ TRIGGER_UPSERT ]
- )
-))
 /**
  * Verb as per the xAPI spec. Verb only has two properties ( id and display ) as per the spec:
  * https://github.com/adlnet/xAPI-Spec/blob/master/xAPI-Data.md#243-verb
@@ -40,8 +25,6 @@ data class VerbEntity(
 
     var verbDeleted: Boolean = false,
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var verbLct: Long = 0,
 ) {
 

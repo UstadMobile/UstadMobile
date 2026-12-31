@@ -1,6 +1,7 @@
 package com.ustadmobile.core.domain.interop.oneroster
 
 import com.ustadmobile.core.account.LearningSpace
+import com.ustadmobile.core.db.UmAppDataLayer
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.interop.oneroster.model.Clazz
 import com.ustadmobile.core.domain.interop.oneroster.model.LineItem
@@ -10,8 +11,8 @@ import com.ustadmobile.core.domain.interop.oneroster.model.toOneRosterClass
 import com.ustadmobile.core.domain.interop.oneroster.model.toOneRosterLineItem
 import com.ustadmobile.core.domain.interop.oneroster.model.toOneRosterResult
 import com.ustadmobile.core.domain.interop.oneroster.model.toStudentResult
-import com.ustadmobile.xxhashkmp.XXStringHasher
-import com.ustadmobile.xxhashkmp.toLongOrHash
+import org.openeel.libxxhash.XXStringHasher
+import com.ustadmobile.core.util.toLongOrHash
 import com.ustadmobile.core.util.ext.localFirstThenRepoIfFalse
 import com.ustadmobile.core.util.ext.localFirstThenRepoIfNull
 import kotlinx.serialization.json.Json
@@ -35,6 +36,7 @@ class OneRosterEndpoint(
     private val json: Json,
 ) {
 
+    private val dataLayer = UmAppDataLayer(db, repo)
     private val repoOrDb = repo ?: db
 
     data class PutResponse(
@@ -98,7 +100,7 @@ class OneRosterEndpoint(
         val courseBlock = lineItem.toCourseBlock(xxHasher, json)
 
         if(
-            !repoOrDb.localFirstThenRepoIfFalse {
+            !dataLayer.localFirstThenRepoIfFalse {
                 it.clazzDao().clazzUidExistsAsync(courseBlock.cbClazzUid)
             }
         ) {
@@ -129,7 +131,7 @@ class OneRosterEndpoint(
         val lineItemUid = xxHasher.toLongOrHash(result.lineItem.sourcedId)
         val isUpdate = db.studentResultDao().existsByUid(srUid)
 
-        val blockUidAndClazzUid = repoOrDb.localFirstThenRepoIfNull {
+        val blockUidAndClazzUid = dataLayer.localFirstThenRepoIfNull {
             it.courseBlockDao().findCourseBlockAndClazzUidByCbUid(
                 lineItemUid, accountPersonUid
             )
@@ -140,7 +142,7 @@ class OneRosterEndpoint(
         )
 
         if(
-            repoOrDb.localFirstThenRepoIfNull {
+            dataLayer.localFirstThenRepoIfNull {
                 it.personDao().findByUidAsync(studentResult.srStudentPersonUid)
             } == null
         ) {

@@ -3,7 +3,7 @@ package com.ustadmobile.core.domain.upload
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus
 import com.ustadmobile.core.uri.UriHelper
 import com.ustadmobile.core.uri.UriHelperJvm
-import com.ustadmobile.door.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.libcache.headers.FileMimeTypeHelperImpl
 import com.ustadmobile.libcache.io.RangeInputStream
 import com.ustadmobile.util.test.ext.newFileFromResource
@@ -89,7 +89,7 @@ class ChunkedUploadClientUseCaseTest  {
         runBlocking {
             uploader(
                 uploadUuid = uuid.toString(),
-                localUri = testFile.toDoorUri(),
+                localUri = testFile.toUriString(),
                 remoteUrl = mockWebServer.url("/").toString(),
                 chunkSize = chunkSize,
                 fromByte = fromByte,

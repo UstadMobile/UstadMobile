@@ -23,6 +23,7 @@ gen/
 # Gradle files
 .gradle/
 build/
+.kotlin/
 
 # Android Studio classes generated when running unit tests in the Ide
 classes/

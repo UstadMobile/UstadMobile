@@ -31,8 +31,8 @@ import com.ustadmobile.lib.db.entities.ReportFilter
 import com.ustadmobile.lib.db.entities.UidAndLabel
 import com.ustadmobile.libuicompose.components.UstadInputFieldLayout
 import com.ustadmobile.libuicompose.components.UstadMessageIdOptionExposedDropDownMenuField
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 
 
@@ -58,7 +58,7 @@ fun ReportFilterEditScreen(
                 UstadMessageIdOptionExposedDropDownMenuField(
                     modifier = Modifier.fillMaxWidth(),
                     value = uiState.reportFilter?.reportFilterField ?: 0,
-                    label = stringResource(MR.strings.report_filter_edit_field),
+                    label = stringResource(Res.string.report_filter_edit_field),
                     options = FieldConstants.FIELD_MESSAGE_IDS,
                     isError = uiState.fieldError != null,
                     enabled = uiState.fieldsEnabled,
@@ -84,7 +84,7 @@ fun ReportFilterEditScreen(
                     UstadMessageIdOptionExposedDropDownMenuField(
                         modifier = Modifier.weight(0.5F),
                         value = uiState.reportFilter?.reportFilterCondition ?: 0,
-                        label = stringResource(MR.strings.report_filter_edit_condition),
+                        label = stringResource(Res.string.report_filter_edit_condition),
                         options = ConditionConstants.CONDITION_MESSAGE_IDS,
                         isError = uiState.conditionsError != null,
                         enabled = uiState.fieldsEnabled,
@@ -104,7 +104,7 @@ fun ReportFilterEditScreen(
                     UstadMessageIdOptionExposedDropDownMenuField(
                         modifier = Modifier.weight(0.5F),
                         value = uiState.reportFilter?.reportFilterDropDownValue ?: 0,
-                        label = stringResource(MR.strings.report_filter_edit_values),
+                        label = stringResource(Res.string.report_filter_edit_values),
                         options = ContentCompletionStatusConstants.CONTENT_COMPLETION_STATUS_MESSAGE_IDS,
                         isError = uiState.valuesError != null,
                         enabled = uiState.fieldsEnabled,
@@ -123,7 +123,7 @@ fun ReportFilterEditScreen(
             item {
                 OutlinedTextField(
                     value = uiState.reportFilter?.reportFilterValue ?: "",
-                    label = { Text(stringResource(MR.strings.report_filter_edit_values)) },
+                    label = { Text(stringResource(Res.string.report_filter_edit_values)) },
                     supportingText = uiState.valuesError?.let{
                         { Text(it) }
                     },
@@ -148,7 +148,7 @@ fun ReportFilterEditScreen(
                         modifier = Modifier.weight(0.5F),
                         value = uiState.reportFilter?.reportFilterValueBetweenX ?: "",
                         label = {
-                            Text(stringResource(MR.strings.from))
+                            Text(stringResource(Res.string.from))
                         },
                         onValueChange = {
                             onReportFilterChanged(uiState.reportFilter?.shallowCopy{
@@ -167,7 +167,7 @@ fun ReportFilterEditScreen(
                         modifier = Modifier.weight(0.5F),
                         value = uiState.reportFilter?.reportFilterValueBetweenY ?: "",
                         label = {
-                            Text(stringResource(MR.strings.toC))
+                            Text(stringResource(Res.string.toC))
                         },
                         supportingText = uiState.valuesError?.let {
                             { Text(it) }
@@ -214,7 +214,7 @@ fun ReportFilterEditScreen(
                         IconButton(onClick = { onClickRemoveFilter(uidAndLabel) }) {
                             Icon(
                                 imageVector = Icons.Filled.Delete,
-                                contentDescription = stringResource(MR.strings.delete),
+                                contentDescription = stringResource(Res.string.delete),
                             )
                         }
                     }

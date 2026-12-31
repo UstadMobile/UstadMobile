@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazzassignment.submitterdetail
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.locale.StringProvider
@@ -115,7 +115,7 @@ val ClazzAssignmentSubmitterDetailComponent = FC<ClazzAssignmentSubmitterDetailP
                                 map = SUBMISSION_STAUTUS_MESSAGE_ID
                             ).capitalizeFirstLetter()
                         )
-                        secondary = ReactNode(strings[MR.strings.status])
+                        secondary = ReactNode(strings[Res.string.status])
                     }
                 }
             }
@@ -127,8 +127,8 @@ val ClazzAssignmentSubmitterDetailComponent = FC<ClazzAssignmentSubmitterDetailP
                             EmojiEventsIcon { }
                         }
                         ListItemText {
-                            primary = ReactNode("${props.uiState.averageScore} ${strings[MR.strings.points]}")
-                            secondary = ReactNode(strings[MR.strings.score])
+                            primary = ReactNode("${props.uiState.averageScore} ${strings[Res.string.points]}")
+                            secondary = ReactNode(strings[Res.string.score])
                         }
                     }
                 }
@@ -162,7 +162,7 @@ val ClazzAssignmentSubmitterDetailComponent = FC<ClazzAssignmentSubmitterDetailP
 
             item(key = "gradesheader") {
                 UstadDetailHeader.create {
-                    header = ReactNode(strings[MR.strings.grades_scoring])
+                    header = ReactNode(strings[Res.string.grades_scoring])
                 }
             }
 
@@ -206,14 +206,14 @@ val ClazzAssignmentSubmitterDetailComponent = FC<ClazzAssignmentSubmitterDetailP
             if(props.uiState.newPrivateCommentTextVisible) {
                 item(key = "private_comment_header") {
                     UstadDetailHeader.create {
-                        header = ReactNode(strings[MR.strings.private_comments])
+                        header = ReactNode(strings[Res.string.private_comments])
                     }
                 }
 
                 item(key = "new_private_comment") {
                     AssignmentCommentTextFieldListItem.create {
                         onChange = props.onChangePrivateComment
-                        label = ReactNode(strings[MR.strings.add_private_comment])
+                        label = ReactNode(strings[Res.string.add_private_comment])
                         value = props.newPrivateCommentFlow
                         activeUserPersonUid = props.uiState.activeUserPersonUid
                         activeUserPersonName = props.uiState.activeUserPersonName

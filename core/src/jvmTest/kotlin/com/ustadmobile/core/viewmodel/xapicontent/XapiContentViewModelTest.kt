@@ -13,7 +13,7 @@ import com.ustadmobile.core.util.DiTag
 import com.ustadmobile.core.util.stringvalues.emptyStringValues
 import com.ustadmobile.core.util.test.AbstractMainDispatcherTest
 import com.ustadmobile.core.viewmodel.UstadViewModel
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
+import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.lib.db.entities.ContentEntryVersion
 import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity
 import com.ustadmobile.util.test.ext.newFileFromResource
@@ -56,7 +56,7 @@ class XapiContentViewModelTest : AbstractMainDispatcherTest() {
 
                 bind<ResolveXapiLaunchHrefUseCase>() with scoped(learningSpaceScope).singleton {
                     ResolveXapiLaunchHrefUseCase(
-                        activeRepoOrDb = instance<UmAppDataLayer>().repositoryOrLocalDb,
+                        dataLayer = instance(),
                         httpClient = instance(),
                         json = instance(),
                         xppFactory = instance(tag = DiTag.XPP_FACTORY_NSAWARE),

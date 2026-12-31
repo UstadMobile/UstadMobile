@@ -1,6 +1,6 @@
 package com.ustadmobile.core.domain.message
 
-import com.ustadmobile.door.DoorDbType
+import com.ustadmobile.core.db.DummyDoorDbType
 import com.ustadmobile.lib.db.entities.Message
 import com.ustadmobile.lib.db.entities.UserSession
 
@@ -26,7 +26,7 @@ class GenerateOutgoingReplicationForMessageTriggerUseCase {
         """
 
         when(dbType) {
-            DoorDbType.SQLITE -> {
+            DummyDoorDbType.SQLITE -> {
                 add("""
                     CREATE TRIGGER IF NOT EXISTS message_send_trigger
                     AFTER INSERT ON Message
@@ -37,7 +37,7 @@ class GenerateOutgoingReplicationForMessageTriggerUseCase {
                 """)
             }
 
-            DoorDbType.POSTGRES -> {
+            DummyDoorDbType.POSTGRES -> {
                 add("""
                     CREATE OR REPLACE FUNCTION message_send_fn() RETURNS TRIGGER AS $$
                     BEGIN

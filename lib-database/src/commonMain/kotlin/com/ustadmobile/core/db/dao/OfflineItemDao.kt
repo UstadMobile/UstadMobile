@@ -2,9 +2,6 @@ package com.ustadmobile.core.db.dao
 
 import androidx.room.Insert
 import androidx.room.Query
-import com.ustadmobile.door.annotation.DoorDao
-import com.ustadmobile.door.annotation.QueryLiveTables
-import com.ustadmobile.door.annotation.Repository
 import com.ustadmobile.lib.db.composites.OfflineItemAndState
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus
 import com.ustadmobile.lib.db.entities.ContentEntryVersion
@@ -13,9 +10,7 @@ import com.ustadmobile.lib.db.entities.TransferJob
 import kotlinx.coroutines.flow.Flow
 
 
-@DoorDao
-@Repository
-expect abstract class OfflineItemDao {
+abstract class OfflineItemDao {
 
     @Insert
     abstract suspend fun insertAsync(item: OfflineItem) : Long
@@ -55,7 +50,6 @@ expect abstract class OfflineItemDao {
       ORDER BY OfflineItem.oiLct DESC
          LIMIT 1     
     """)
-    @QueryLiveTables(arrayOf("OfflineItem", "TransferJob", "TransferJobItem"))
     abstract fun findByContentEntryUid(
         contentEntryUid: Long,
         nodeId: Long

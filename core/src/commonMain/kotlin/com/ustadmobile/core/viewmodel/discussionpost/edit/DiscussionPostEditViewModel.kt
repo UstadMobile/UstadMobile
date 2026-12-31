@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.discussionpost.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
 import com.ustadmobile.core.impl.appstate.AppUiState
 import com.ustadmobile.core.impl.appstate.LoadingUiState
@@ -8,9 +8,9 @@ import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
 import com.ustadmobile.core.viewmodel.discussionpost.detail.DiscussionPostDetailViewModel
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.DiscussionPost
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import kotlinx.coroutines.async
@@ -53,9 +53,9 @@ class DiscussionPostEditViewModel (
         loadingState = LoadingUiState.INDETERMINATE
 
         val title = if(discussionPostUid == 0L)
-            systemImpl.getString(MR.strings.add_new_post)
+            systemImpl.getString(Res.string.add_new_post)
         else
-            systemImpl.getString(MR.strings.edit)
+            systemImpl.getString(Res.string.edit)
 
         _appUiState.update {
             AppUiState(
@@ -80,7 +80,7 @@ class DiscussionPostEditViewModel (
                                     .nextIdAsync(DiscussionPost.TABLE_ID)
                                 it.discussionPostCourseBlockUid = courseBlockUidArg
                                 it.discussionPostStartedPersonUid = accountManager.currentAccount.personUid
-                                it.discussionPostStartDate = systemTimeInMillis()
+                                it.discussionPostStartDate = getSystemTimeInMillis()
                             }
                         },
                         uiUpdate = { entityToDisplay ->
@@ -103,7 +103,7 @@ class DiscussionPostEditViewModel (
                 prev.copy(
                     actionBarButtonState = ActionBarButtonUiState(
                         visible = true,
-                        text = systemImpl.getString(MR.strings.post),
+                        text = systemImpl.getString(Res.string.post),
                         onClick = this@DiscussionPostEditViewModel::onClickSave
                     ),
                     loadingState = LoadingUiState.NOT_LOADING
@@ -157,12 +157,12 @@ class DiscussionPostEditViewModel (
         _uiState.update { prev ->
             prev.copy(
                 discussionPostTitleError = if(post.discussionPostTitle.isNullOrEmpty()){
-                    systemImpl.getString(MR.strings.field_required_prompt)
+                    systemImpl.getString(Res.string.field_required_prompt)
                 }else{
                     null
                 },
                 discussionPostDescError =  if(post.discussionPostMessage.isNullOrEmpty()){
-                    systemImpl.getString(MR.strings.field_required_prompt)
+                    systemImpl.getString(Res.string.field_required_prompt)
                 }else{
                     null
                 }

@@ -1,8 +1,8 @@
 package com.ustadmobile.core.domain.deleteditem
 
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.ContentEntryParentChildJoin
 import com.ustadmobile.lib.db.entities.DeletedItem
 
@@ -16,7 +16,7 @@ class RestoreDeletedItemUseCase(
 
     suspend operator fun invoke(items: List<DeletedItem>) {
         val itemsByType = items.groupBy { it.delItemEntityTable }
-        val timeNow = systemTimeInMillis()
+        val timeNow = getSystemTimeInMillis()
 
         repoOrDb.withDoorTransactionAsync {
             itemsByType.forEach { typeAndList ->

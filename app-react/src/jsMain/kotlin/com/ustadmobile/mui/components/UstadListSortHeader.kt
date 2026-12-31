@@ -1,7 +1,7 @@
 package com.ustadmobile.mui.components
 
 import com.ustadmobile.core.db.dao.ClazzDaoCommon
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.util.SortOrderOption
 import com.ustadmobile.util.ext.description
@@ -89,7 +89,7 @@ val UstadListSortHeaderPreview = FC<Props> {
 
     UstadListSortHeader {
         activeSortOrderOption = SortOrderOption(
-                MR.strings.name_key,
+                Res.string.name_key,
                 ClazzDaoCommon.SORT_CLAZZNAME_ASC,
                 true
             )

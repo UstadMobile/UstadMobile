@@ -1,7 +1,13 @@
 package com.ustadmobile.core.viewmodel.contententry.detailattemptlisttab
 
 import app.cash.paging.PagingSource
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
+import com.ustadmobile.core.generated.resources.by_score
+import com.ustadmobile.core.generated.resources.first_name
+import com.ustadmobile.core.generated.resources.last_name
+import com.ustadmobile.core.generated.resources.least_recent
+import com.ustadmobile.core.generated.resources.most_recent
+import com.ustadmobile.core.generated.resources.progress_key
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.paging.RefreshCommand
@@ -31,8 +37,8 @@ data class ContentEntryDetailAttemptsPersonListUiState(
     val attemptsPersonList: () -> PagingSource<Int, PersonAndPictureAndNumAttempts> =
         { EmptyPagingSource() },
     val sortOptions: List<SortOrderOption> = listOf(
-        SortOrderOption(MR.strings.most_recent, SORT_BY_RECENT_ATTEMPT_DESC, null),
-        SortOrderOption(MR.strings.least_recent, SORT_BY_RECENT_ATTEMPT_ASC, null),
+        SortOrderOption(Res.string.most_recent, SORT_BY_RECENT_ATTEMPT_DESC, null),
+        SortOrderOption(Res.string.least_recent, SORT_BY_RECENT_ATTEMPT_ASC, null),
     ),
     val sortOption: SortOrderOption = sortOptions.first(),
     val showSortOptions: Boolean = true,
@@ -105,29 +111,29 @@ class ContentEntryDetailAttemptsPersonListViewModel(
 
         return buildList {
             addAll(listOf(
-                SortOrderOption(MR.strings.first_name, SORT_FIRST_NAME_ASC, true),
-                SortOrderOption(MR.strings.first_name, SORT_FIRST_NAME_DESC, false),
-                SortOrderOption(MR.strings.last_name, SORT_LAST_NAME_ASC, true),
-                SortOrderOption(MR.strings.last_name, SORT_LAST_NAME_DESC, false)
+                SortOrderOption(Res.string.first_name, SORT_FIRST_NAME_ASC, true),
+                SortOrderOption(Res.string.first_name, SORT_FIRST_NAME_DESC, false),
+                SortOrderOption(Res.string.last_name, SORT_LAST_NAME_ASC, true),
+                SortOrderOption(Res.string.last_name, SORT_LAST_NAME_DESC, false)
             ))
 
             if(hasScoreData) {
                 addAll(listOf(
-                    SortOrderOption(MR.strings.by_score, SORT_BY_SCORE_ASC, true),
-                    SortOrderOption(MR.strings.by_score, SORT_BY_SCORE_DESC, false)
+                    SortOrderOption(Res.string.by_score, SORT_BY_SCORE_ASC, true),
+                    SortOrderOption(Res.string.by_score, SORT_BY_SCORE_DESC, false)
                 ))
             }
 
             if(hasProgressData) {
                 addAll(listOf(
-                    SortOrderOption(MR.strings.progress_key, SORT_BY_COMPLETION_ASC, true),
-                    SortOrderOption(MR.strings.progress_key, SORT_BY_COMPLETION_DESC, false)
+                    SortOrderOption(Res.string.progress_key, SORT_BY_COMPLETION_ASC, true),
+                    SortOrderOption(Res.string.progress_key, SORT_BY_COMPLETION_DESC, false)
                 ))
             }
 
             addAll(listOf(
-                SortOrderOption(MR.strings.most_recent, SORT_BY_RECENT_ATTEMPT_DESC, null),
-                SortOrderOption(MR.strings.least_recent, SORT_BY_RECENT_ATTEMPT_ASC, null),
+                SortOrderOption(Res.string.most_recent, SORT_BY_RECENT_ATTEMPT_DESC, null),
+                SortOrderOption(Res.string.least_recent, SORT_BY_RECENT_ATTEMPT_ASC, null),
             ))
         }
     }

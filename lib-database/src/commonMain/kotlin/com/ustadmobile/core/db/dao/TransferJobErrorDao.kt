@@ -2,11 +2,9 @@ package com.ustadmobile.core.db.dao
 
 import androidx.room.Insert
 import androidx.room.Query
-import com.ustadmobile.door.annotation.DoorDao
 import com.ustadmobile.lib.db.entities.TransferJobError
 
-@DoorDao
-expect abstract class TransferJobErrorDao {
+abstract class TransferJobErrorDao {
 
     @Insert
     abstract suspend fun insertAsync(error: TransferJobError)

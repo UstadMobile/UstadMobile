@@ -1,13 +1,13 @@
 package com.ustadmobile.core.domain.compress.pdf
 
+import com.ustadmobile.core.io.ext.parseKmpUriStringToFile
+
 import com.ustadmobile.core.domain.compress.CompressParams
 import com.ustadmobile.core.domain.compress.CompressProgressUpdate
 import com.ustadmobile.core.domain.compress.CompressResult
 import com.ustadmobile.core.domain.compress.CompressUseCase
 import com.ustadmobile.core.util.ext.waitForAsync
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toDoorUri
-import com.ustadmobile.door.ext.toFile
+import com.ustadmobile.core.io.ext.toUriString
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
@@ -35,10 +35,10 @@ class CompressPdfUseCaseJvm(
         params: CompressParams,
         onProgress: CompressUseCase.OnCompressProgress?
     ): CompressResult? = withContext(Dispatchers.IO) {
-        val inFile = DoorUri.parse(fromUri).toFile()
+        val inFile = fromUri.parseKmpUriStringToFile()
 
         val destFile = if(toUri != null) {
-            DoorUri.parse(toUri).toFile()
+            toUri.parseKmpUriStringToFile()
         }else {
             File(workDir, UUID.randomUUID().toString())
         }
@@ -99,7 +99,7 @@ class CompressPdfUseCaseJvm(
             }
 
             CompressResult(
-                uri = destFile.toDoorUri().toString(),
+                uri = destFile.toUriString(),
                 mimeType = "application/pdf",
                 compressedSize = compressedSize,
                 originalSize = fileSizeIn,

@@ -1,6 +1,6 @@
 package com.ustadmobile.mui.components
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.hooks.useFormattedDateAndTime
 import com.ustadmobile.lib.db.entities.*
@@ -59,7 +59,7 @@ val UstadAssignmentSubmissionListItem = FC<UstadAssignmentSubmissionListItemProp
                 if (props.submission.casTimestamp.isSetDate()){
 
                     secondary = ReactNode(
-                        "${strings[MR.strings.submitted_cap]}: $formattedDateTime")
+                        "${strings[Res.string.submitted_cap]}: $formattedDateTime")
 
                 }
             }
@@ -68,7 +68,7 @@ val UstadAssignmentSubmissionListItem = FC<UstadAssignmentSubmissionListItemProp
         val onClickDeleteSubmission = props.onClickDeleteSubmission
         if (onClickDeleteSubmission != null) {
             secondaryAction = IconButton.create {
-                ariaLabel = strings[MR.strings.delete]
+                ariaLabel = strings[Res.string.delete]
                 onClick = {
                     onClickDeleteSubmission(props.submission)
                 }

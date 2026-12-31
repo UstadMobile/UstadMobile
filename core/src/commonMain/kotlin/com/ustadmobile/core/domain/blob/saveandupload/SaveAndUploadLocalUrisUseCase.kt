@@ -4,8 +4,8 @@ import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.blob.savelocaluris.SaveLocalUrisAsBlobsUseCase
 import com.ustadmobile.core.domain.blob.upload.EnqueueBlobUploadClientUseCase
 import com.ustadmobile.core.util.uuid.randomUuidAsString
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.CourseAssignmentSubmissionFile
 
 /**
@@ -26,7 +26,7 @@ class SaveAndUploadLocalUrisUseCase(
     private suspend fun UmAppDatabase.updateUris(
         blobs: List<SaveLocalUrisAsBlobsUseCase.SavedBlob>
     ) {
-        val timeNow = systemTimeInMillis()
+        val timeNow = getSystemTimeInMillis()
         withDoorTransactionAsync { _ ->
             blobs.forEach {
                 when(it.tableId) {

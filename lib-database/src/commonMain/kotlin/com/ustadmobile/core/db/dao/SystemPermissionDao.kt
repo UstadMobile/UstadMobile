@@ -7,19 +7,12 @@ import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.db.dao.SystemPermissionDaoCommon.SELECT_SYSTEM_PERMISSIONS_EXISTS_FOR_ACCOUNTUID_SQL
 import com.ustadmobile.core.db.dao.SystemPermissionDaoCommon.SYSTEM_PERMISSIONS_EXISTS_FOR_ACCOUNTUID_SQL_PT1
 import com.ustadmobile.core.db.dao.SystemPermissionDaoCommon.SYSTEM_PERMISSIONS_EXISTS_FOR_ACCOUNTUID_SQL_PT2
-import com.ustadmobile.door.annotation.DoorDao
-import com.ustadmobile.door.annotation.HttpAccessible
-import com.ustadmobile.door.annotation.HttpServerFunctionCall
-import com.ustadmobile.door.annotation.HttpServerFunctionParam
-import com.ustadmobile.door.annotation.Repository
 import com.ustadmobile.lib.db.composites.EditAndViewPermission
 import com.ustadmobile.lib.db.composites.PermissionPair
 import com.ustadmobile.lib.db.entities.SystemPermission
 import kotlinx.coroutines.flow.Flow
 
-@DoorDao
-@Repository
-expect abstract class SystemPermissionDao {
+abstract class SystemPermissionDao {
 
     @Query("""
         SELECT SystemPermission.*
@@ -43,9 +36,6 @@ expect abstract class SystemPermissionDao {
     ): List<SystemPermission>
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-    )
     @Query("""
         SELECT SystemPermission.*
           FROM SystemPermission
@@ -68,42 +58,12 @@ expect abstract class SystemPermissionDao {
     ): SystemPermission
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUid",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            )
-        )
-    )
     @Query(SELECT_SYSTEM_PERMISSIONS_EXISTS_FOR_ACCOUNTUID_SQL)
     abstract suspend fun personHasSystemPermission(
         accountPersonUid: Long,
         permission: Long,
     ): Boolean
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUid",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            )
-        )
-    )
     @Query(SELECT_SYSTEM_PERMISSIONS_EXISTS_FOR_ACCOUNTUID_SQL)
     abstract fun personHasSystemPermissionAsFlow(
         accountPersonUid: Long,
@@ -111,21 +71,6 @@ expect abstract class SystemPermissionDao {
     ): Flow<Boolean>
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUid",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            )
-        )
-    )
     @Query("""
         SELECT ($SYSTEM_PERMISSIONS_EXISTS_FOR_ACCOUNTUID_SQL_PT1
                 :firstPermission
@@ -143,21 +88,6 @@ expect abstract class SystemPermissionDao {
 
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUid",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            )
-        )
-    )
     @Query("""
         SELECT ($SYSTEM_PERMISSIONS_EXISTS_FOR_ACCOUNTUID_SQL_PT1
                 :firstPermission
@@ -173,30 +103,6 @@ expect abstract class SystemPermissionDao {
     ): PermissionPair
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findApplicableCoursePermissionEntitiesForAccountPerson",
-                functionDao = CoursePermissionDao::class,
-            ),
-            HttpServerFunctionCall(
-                functionName = "findClazzEnrolmentEntitiesForPersonViewPermissionCheck",
-                functionDao = ClazzEnrolmentDao::class,
-            ),
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUid",
-                functionDao = SystemPermissionDao::class,
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            ),
-        )
-    )
     @Query("""
         /* Similar to the query used on list all persons, however it uses the the otherpersonuid param 
          * in the WHERE clauses to narrow down the search. 

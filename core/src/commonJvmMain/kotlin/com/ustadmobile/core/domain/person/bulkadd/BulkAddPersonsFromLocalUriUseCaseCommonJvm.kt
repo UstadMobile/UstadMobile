@@ -1,7 +1,6 @@
 package com.ustadmobile.core.domain.person.bulkadd
 
 import com.ustadmobile.core.uri.UriHelper
-import com.ustadmobile.door.DoorUri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.io.readString
@@ -12,17 +11,17 @@ class BulkAddPersonsFromLocalUriUseCaseCommonJvm(
 ): BulkAddPersonsFromLocalUriUseCase {
 
     override suspend fun invoke(
-        uri: DoorUri,
+        uri: String,
         accountPersonUid: Long,
         onProgress: BulkAddPersonsUseCase.BulkAddOnProgress,
     ): BulkAddPersonsUseCase.BulkAddUsersResult {
         val csvString = withContext(Dispatchers.IO) {
-            val size = uriHelper.getSize(uri)
+            val size = uriHelper.getSize(uri.toString())
             if(size > MAX_IMPORT_SIZE) {
                 throw IllegalArgumentException("File too big")
             }
 
-            uriHelper.openSource(uri).use {
+            uriHelper.openSource(uri.toString()).use {
                 it.readString()
             }
         }

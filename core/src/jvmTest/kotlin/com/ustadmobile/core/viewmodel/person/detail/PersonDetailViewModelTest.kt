@@ -10,9 +10,9 @@ import com.ustadmobile.core.test.viewmodeltest.testViewModel
 import com.ustadmobile.core.util.ext.insertPersonAndGroup
 import com.ustadmobile.core.util.test.AbstractMainDispatcherTest
 import com.ustadmobile.core.view.UstadView
-import com.ustadmobile.door.ext.DoorTag
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.PersonParentJoin
 import com.ustadmobile.lib.db.entities.SystemPermission
@@ -148,7 +148,7 @@ class PersonDetailViewModelTest: AbstractMainDispatcherTest() {
                 val childInDb = Person().apply {
                     firstNames = "Bob"
                     lastName = "Young"
-                    dateOfBirth = systemTimeInMillis() - (10 * 365 * 24 * 60 * 60 * 1000L)
+                    dateOfBirth = getSystemTimeInMillis() - (10 * 365 * 24 * 60 * 60 * 1000L)
                     username = "young"
                 }
 
@@ -181,13 +181,13 @@ class PersonDetailViewModelTest: AbstractMainDispatcherTest() {
     fun givenActiveUserIsNotParent_whenOpenChildProfile_thenShouldShowManageParentalConsent() {
         testViewModel<PersonDetailViewModel> {
             val activeUser = setActiveUser(endpoint)
-            val db: UmAppDatabase = di.direct.on(endpoint).instance(tag = DoorTag.TAG_DB)
+            val db: UmAppDatabase = di.direct.on(endpoint).instance(tag = DatabaseTag.TAG_DB)
 
             db.withDoorTransactionAsync {
                 db.insertPersonAndGroup(Person().apply {
                     firstNames = "Bob"
                     lastName = "Young"
-                    dateOfBirth = systemTimeInMillis() - (10 * 365 * 24 * 60 * 60 * 1000L)
+                    dateOfBirth = getSystemTimeInMillis() - (10 * 365 * 24 * 60 * 60 * 1000L)
                     username = "young"
                 })
             }

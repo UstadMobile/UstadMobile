@@ -16,10 +16,14 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import com.ustadmobile.core.viewmodel.clazz.joinwithcode.JoinWithCodeUiState
 import com.ustadmobile.libuicompose.util.ext.defaultScreenPadding
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
+import com.ustadmobile.core.generated.resources.invite_code
+import com.ustadmobile.core.generated.resources.join_code_instructions
+import com.ustadmobile.core.generated.resources.required
+import com.ustadmobile.core.generated.resources.submit
 import com.ustadmobile.core.viewmodel.clazz.joinwithcode.JoinWithCodeViewModel
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 
 @Composable
@@ -51,7 +55,7 @@ fun JoinWithCodeScreen(
     ){
 
        Text(
-           stringResource(MR.strings.join_code_instructions),
+           stringResource(Res.string.join_code_instructions),
            modifier = Modifier.defaultItemPadding()
        )
 
@@ -60,7 +64,7 @@ fun JoinWithCodeScreen(
                 .fillMaxWidth(),
             value = uiState.code,
             label = {
-                Text(stringResource(MR.strings.invite_code) + "*")
+                Text(stringResource(Res.string.invite_code) + "*")
             },
             isError = uiState.codeError != null,
             enabled = uiState.fieldsEnabled,
@@ -68,7 +72,7 @@ fun JoinWithCodeScreen(
                 onCodeValueChange(it)
             },
             supportingText = {
-                Text(uiState.codeError ?: stringResource(MR.strings.required))
+                Text(uiState.codeError ?: stringResource(Res.string.required))
             },
             maxLines = 1,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
@@ -85,7 +89,7 @@ fun JoinWithCodeScreen(
                 .testTag("submit_button"),
             enabled = uiState.fieldsEnabled,
         ) {
-            Text(stringResource(MR.strings.submit))
+            Text(stringResource(Res.string.submit))
         }
     }
 }

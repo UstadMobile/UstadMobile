@@ -1,9 +1,8 @@
 package com.ustadmobile.core.domain.xapi.model
 
 import com.ustadmobile.core.domain.xapi.XapiException
-import com.ustadmobile.xxhashkmp.XXHasher64Factory
-import com.ustadmobile.xxhashkmp.XXStringHasher
-import com.ustadmobile.door.DoorPrimaryKeyManager
+import org.openeel.libxxhash.XXStringHasher
+import com.ustadmobile.core.db.DummyDoorPrimaryKeyManager
 import com.ustadmobile.lib.db.entities.xapi.ActorEntity
 import com.ustadmobile.lib.db.entities.xapi.GroupMemberActorJoin
 import kotlinx.serialization.DeserializationStrategy
@@ -12,6 +11,7 @@ import kotlinx.serialization.json.JsonContentPolymorphicSerializer
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import org.openeel.libxxhash.XXHasher64Factory
 
 /**
  * An XapiActor can be an Agent or Group as per the spec
@@ -61,7 +61,7 @@ data class ActorEntities(
 
 fun XapiActor.toEntities(
     stringHasher: XXStringHasher,
-    primaryKeyManager: DoorPrimaryKeyManager,
+    primaryKeyManager: DummyDoorPrimaryKeyManager,
     hasherFactory: XXHasher64Factory,
     knownActorUidToPersonUidMap: Map<Long, Long> = emptyMap(),
 ): ActorEntities {

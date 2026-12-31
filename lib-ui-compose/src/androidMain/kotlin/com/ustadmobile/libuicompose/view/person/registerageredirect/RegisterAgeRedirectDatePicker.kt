@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.libuicompose.components.DatePickerSpinner
 
 @Composable
@@ -27,7 +27,7 @@ actual fun RegisterAgeRedirectDatePicker(
     ) {
         DatePickerSpinner(
             date = if(date == 0L) {
-                systemTimeInMillis()
+                getSystemTimeInMillis()
             }else {
                 date
             },

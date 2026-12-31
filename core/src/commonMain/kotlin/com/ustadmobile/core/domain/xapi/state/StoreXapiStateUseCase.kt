@@ -6,12 +6,12 @@ import com.ustadmobile.core.domain.interop.HttpApiException
 import com.ustadmobile.core.domain.xapi.XapiJson
 import com.ustadmobile.core.domain.xapi.model.XapiAgent
 import com.ustadmobile.core.domain.xapi.model.identifierHash
-import com.ustadmobile.xxhashkmp.XXHasher64Factory
-import com.ustadmobile.xxhashkmp.XXStringHasher
+import org.openeel.libxxhash.XXHasher64Factory
+import org.openeel.libxxhash.XXStringHasher
 import com.ustadmobile.core.util.ext.encodeBase64
 import com.ustadmobile.core.util.ext.requireBodyAsBytes
 import com.ustadmobile.core.util.ext.requireBodyAsText
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.ihttp.request.IHttpRequest
 import com.ustadmobile.lib.db.entities.xapi.StateEntity
 import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity
@@ -143,7 +143,7 @@ class StoreXapiStateUseCase(
         val activityUid = xapiStateParams.activityUid(xxStringHasher)
         val registrationUuid = xapiStateParams.registrationUuid
 
-        val lastModTime = systemTimeInMillis()
+        val lastModTime = getSystemTimeInMillis()
 
         val stateEntity = StateEntity(
             seActorUid = agentActorUid,

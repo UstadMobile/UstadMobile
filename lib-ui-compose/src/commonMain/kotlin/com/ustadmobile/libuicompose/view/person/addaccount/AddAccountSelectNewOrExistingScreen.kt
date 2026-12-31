@@ -19,14 +19,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.UstadMobileSystemCommon
 import com.ustadmobile.core.viewmodel.account.addaccountselectneworexisting.AddAccountSelectNewOrExistingViewModel
 import com.ustadmobile.core.viewmodel.account.addaccountselectneworexisting.AddAccountSelectNewOrExistingUiState
 import com.ustadmobile.libuicompose.components.UstadSetLanguageDropDown
 import com.ustadmobile.libuicompose.components.UstadWaitForRestartDialog
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
 @Composable
@@ -80,7 +80,7 @@ fun AddAccountSelectNewOrExistingScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = stringResource(MR.strings.app_name),
+                text = stringResource(Res.string.app_name),
                 style = MaterialTheme.typography.titleSmall,
                 textAlign = TextAlign.Center,
             )
@@ -93,14 +93,14 @@ fun AddAccountSelectNewOrExistingScreen(
             onClick = onClickNewUser,
             modifier = Modifier.fillMaxWidth().defaultItemPadding()
         ) {
-            Text(stringResource(MR.strings.new_user))
+            Text(stringResource(Res.string.new_user))
         }
 
         OutlinedButton(
             onClick = onClickExistingUser,
             modifier = Modifier.fillMaxWidth().defaultItemPadding()
         ) {
-            Text(stringResource(MR.strings.existing_user))
+            Text(stringResource(Res.string.existing_user))
         }
     }
 }

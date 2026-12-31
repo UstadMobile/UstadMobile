@@ -20,11 +20,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.clazz.inviteredeem.ClazzInviteRedeemViewModel
 import com.ustadmobile.core.viewmodel.clazz.inviteredeem.ClazzInviteRedeemUiState
 import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 
 
 @Composable
@@ -57,7 +57,7 @@ fun ClazzInviteRedeemScreen(
                 ) {
                     Icon(Icons.Default.Info, contentDescription = null)
                     Spacer(modifier = Modifier.height(16.dp))
-                    Text(stringResource(MR.strings.invite_has_been_used))
+                    Text(stringResource(Res.string.invite_has_been_used))
 
                     uiState.errorText?.also { errorText ->
                         Text(color = MaterialTheme.colorScheme.error, text = errorText)
@@ -67,17 +67,17 @@ fun ClazzInviteRedeemScreen(
 
             uiState.showButtons -> {
                 Spacer(modifier = Modifier.height(16.dp))
-                Text(text = stringResource(MR.strings.do_you_want_to_join_this_course))
+                Text(text = stringResource(Res.string.do_you_want_to_join_this_course))
                 Spacer(modifier = Modifier.height(26.dp))
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     Button(onClick = { processDecision(true) } ) {
-                        Text(text = stringResource(MR.strings.accept))
+                        Text(text = stringResource(Res.string.accept))
                     }
 
                     OutlinedButton(onClick = { processDecision(false) } ) {
-                        Text(text = stringResource(MR.strings.decline))
+                        Text(text = stringResource(Res.string.decline))
                     }
                 }
 

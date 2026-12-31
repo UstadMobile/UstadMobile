@@ -9,7 +9,6 @@ import com.ustadmobile.core.domain.person.bulkadd.BulkAddPersonsUseCaseImpl
 import com.ustadmobile.core.domain.phonenumber.PhoneNumValidatorUseCase
 import com.ustadmobile.core.domain.validateemail.ValidateEmailUseCase
 import com.ustadmobile.core.io.ext.readString
-import com.ustadmobile.door.DatabaseBuilder
 import com.ustadmobile.lib.db.entities.Clazz
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.entities.Person
@@ -78,9 +77,9 @@ class BulkAddUsersUseCaseJvmTest {
             }
         }
 
-        activeDb = DatabaseBuilder.databaseBuilder(UmAppDatabase::class,
-            "jdbc:sqlite::memory:", 1L)
-            .build()
+//        activeDb = Room.inMemoryDatabaseBuilder<UmAppDatabase>()
+//            .setDriver(BundledSQLiteDriver())
+//            .build()
     }
 
     private fun readCsv(fileName: String): String = this::class.java.getResourceAsStream(

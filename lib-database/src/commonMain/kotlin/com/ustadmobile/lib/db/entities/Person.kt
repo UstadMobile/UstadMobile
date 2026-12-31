@@ -3,45 +3,12 @@ package com.ustadmobile.lib.db.entities
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import kotlinx.serialization.Serializable
 
 /**
  * Represents an actual person in the system. May or may not have a user account.
  */
 @Entity
-@ReplicateEntity(
-    tableId = Person.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW
-)
- @Triggers(arrayOf(
-     Trigger(
-         name = "person_remote_insert",
-         order = Trigger.Order.INSTEAD_OF,
-         on = Trigger.On.RECEIVEVIEW,
-         events = [Trigger.Event.INSERT],
-         //Temporary check to avoid other instances (e.g. previous versions on same url) interfering.
-         conditionSql = """
-             SELECT 
-                    ((NEW.username IS NULL
-                     OR (SELECT NOT EXISTS(
-                            SELECT Person.personUid
-                              FROM Person
-                             WHERE Person.username = NEW.username))  
-                     OR NEW.personUid = 
-                        (SELECT Person.personUid
-                           FROM Person
-                          WHERE Person.username = NEW.username)))
-                  AND CAST(NEW.personLct AS BIGINT) > 
-                         (SELECT COALESCE(
-                                  (SELECT Person.personLct
-                                     FROM Person
-                                    WHERE Person.personUid = CAST(NEW.personUid AS BIGINT)), 0))   
-                            
-         """,
-         sqlStatements = [ TRIGGER_UPSERT ]
-     )
- ))
 @Serializable
 data class Person(
     @PrimaryKey(autoGenerate = true)
@@ -79,8 +46,6 @@ data class Person(
     //The PersonGroup that is created for this individual
     var personGroupUid: Long = 0L,
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var personLct: Long = 0,
 
     var personCountry: String? = null,
@@ -89,15 +54,12 @@ data class Person(
     var personType: Int = TYPE_NORMAL_PERSON,
 
     @Deprecated("Will be removed in Aug/24 once door update that handles missing columns in replication goes online")
-    @MasterChangeSeqNum
     var personMasterChangeSeqNum: Long = 0,
 
     @Deprecated("Will be removed in Aug/24 once door update that handles missing columns in replication goes online")
-    @LocalChangeSeqNum
     var personLocalChangeSeqNum: Long = 0,
 
     @Deprecated("Will be removed in Aug/24 once door update that handles missing columns in replication goes online")
-    @LastChangedBy
     var personLastChangedBy: Int = 0,
 
     @Deprecated("Will be removed in Aug/24 once door update that handles missing columns in replication goes online")

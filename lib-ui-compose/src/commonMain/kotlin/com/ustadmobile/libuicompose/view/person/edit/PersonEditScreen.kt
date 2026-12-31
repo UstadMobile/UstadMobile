@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.viewmodel.person.edit.PersonEditUiState
 import com.ustadmobile.core.viewmodel.person.edit.PersonEditViewModel
 import com.ustadmobile.lib.db.entities.PersonParentJoin
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.validateusername.ValidateUsernameUseCase
 import com.ustadmobile.core.impl.UstadMobileConstants
 import com.ustadmobile.lib.db.entities.Person
@@ -31,7 +31,7 @@ import com.ustadmobile.libuicompose.components.UstadPasswordField
 import com.ustadmobile.libuicompose.components.UstadPhoneNumberTextField
 import com.ustadmobile.libuicompose.components.UstadVerticalScrollColumn
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
@@ -74,7 +74,7 @@ fun PersonEditScreen(
             modifier = Modifier.testTag("first_names").fillMaxWidth()
                 .defaultItemPadding(),
             value = uiState.person?.firstNames ?: "",
-            label = { Text(stringResource(MR.strings.first_names)+"*") },
+            label = { Text(stringResource(Res.string.first_names)+"*") },
             isError = uiState.firstNameError != null,
             enabled = uiState.fieldsEnabled,
             singleLine = true,
@@ -84,7 +84,7 @@ fun PersonEditScreen(
                 })
             },
             supportingText = {
-                Text(uiState.firstNameError ?: stringResource(MR.strings.required))
+                Text(uiState.firstNameError ?: stringResource(Res.string.required))
             }
         )
 
@@ -92,7 +92,7 @@ fun PersonEditScreen(
             modifier = Modifier.testTag("last_name").fillMaxWidth()
                 .defaultItemPadding(),
             value = uiState.person?.lastName ?: "",
-            label = { Text(stringResource(MR.strings.last_name) +"*") },
+            label = { Text(stringResource(Res.string.last_name) +"*") },
             isError = uiState.lastNameError != null,
             enabled = uiState.fieldsEnabled,
             singleLine = true,
@@ -102,7 +102,7 @@ fun PersonEditScreen(
                 })
             },
             supportingText = {
-                Text(uiState.lastNameError ?: stringResource(MR.strings.required))
+                Text(uiState.lastNameError ?: stringResource(Res.string.required))
             }
         )
 
@@ -112,8 +112,8 @@ fun PersonEditScreen(
                 .testTag("gender")
                 .defaultItemPadding()
                 .fillMaxWidth(),
-            label = stringResource(MR.strings.gender_literal) + "*",
-            options = uiState.genderOptions.filter { it.stringResource != MR.strings.blank },
+            label = stringResource(Res.string.gender_literal) + "*",
+            options = uiState.genderOptions.filter { it.stringResource != Res.string.blank },
             onOptionSelected = {
                 onPersonChanged(uiState.person?.shallowCopy{
                     gender = it.value
@@ -122,7 +122,7 @@ fun PersonEditScreen(
             isError = uiState.genderError != null,
             enabled = uiState.fieldsEnabled,
             supportingText = {
-                Text(uiState.genderError ?: stringResource(MR.strings.required))
+                Text(uiState.genderError ?: stringResource(Res.string.required))
             }
         )
 
@@ -130,7 +130,7 @@ fun PersonEditScreen(
             OutlinedTextField(
                 modifier = Modifier.testTag("parents_email_address").fillMaxWidth().defaultItemPadding(),
                 value = uiState.approvalPersonParentJoin?.ppjEmail ?: "",
-                label = { Text(stringResource(MR.strings.parents_email_address)) },
+                label = { Text(stringResource(Res.string.parents_email_address)) },
                 isError = uiState.parentContactError != null,
                 singleLine = true,
                 enabled = uiState.fieldsEnabled,
@@ -142,7 +142,7 @@ fun PersonEditScreen(
                     )
                 },
                 supportingText = {
-                    Text(uiState.parentContactError ?: stringResource(MR.strings.required))
+                    Text(uiState.parentContactError ?: stringResource(Res.string.required))
                 }
             )
         }
@@ -151,7 +151,7 @@ fun PersonEditScreen(
             UstadDateField(
                 modifier = Modifier.testTag("birthday").fillMaxWidth().defaultItemPadding(),
                 value = uiState.person?.dateOfBirth ?: 0,
-                label = { Text(stringResource(MR.strings.birthday)) },
+                label = { Text(stringResource(Res.string.birthday)) },
                 isError = uiState.dateOfBirthError != null,
                 enabled = uiState.fieldsEnabled,
                 timeZoneId = UstadMobileConstants.UTC,
@@ -170,7 +170,7 @@ fun PersonEditScreen(
             UstadPhoneNumberTextField(
                 value = uiState.person?.phoneNum ?: "",
                 modifier = Modifier.testTag("phone_number").fillMaxWidth().defaultItemPadding(),
-                label = { Text(stringResource(MR.strings.phone_number)) },
+                label = { Text(stringResource(Res.string.phone_number)) },
                 onValueChange = {
                     onPersonChanged(
                         uiState.person?.shallowCopy{
@@ -193,7 +193,7 @@ fun PersonEditScreen(
             OutlinedTextField(
                 modifier = Modifier.testTag("email").fillMaxWidth().defaultItemPadding(),
                 value = uiState.person?.emailAddr ?: "",
-                label = { Text(stringResource(MR.strings.email)) },
+                label = { Text(stringResource(Res.string.email)) },
                 isError = uiState.emailError != null,
                 singleLine = true,
                 enabled = uiState.fieldsEnabled,
@@ -212,7 +212,7 @@ fun PersonEditScreen(
             OutlinedTextField(
                 modifier = Modifier.testTag("address").fillMaxWidth().defaultItemPadding(),
                 value = uiState.person?.personAddress ?: "",
-                label = { Text(stringResource(MR.strings.address)) },
+                label = { Text(stringResource(Res.string.address)) },
                 enabled = uiState.fieldsEnabled,
                 singleLine = true,
                 onValueChange = {
@@ -236,7 +236,7 @@ fun PersonEditScreen(
                         } else false
                     },
                 value = uiState.person?.username ?: "",
-                label = { Text(stringResource(MR.strings.username)) },
+                label = { Text(stringResource(Res.string.username)) },
                 enabled = uiState.fieldsEnabled,
                 isError = uiState.usernameError != null,
                 singleLine = true,
@@ -248,7 +248,7 @@ fun PersonEditScreen(
                     )
                 },
                 supportingText = {
-                    Text(uiState.usernameError ?: stringResource(MR.strings.required))
+                    Text(uiState.usernameError ?: stringResource(Res.string.required))
                 }
             )
         }
@@ -257,13 +257,13 @@ fun PersonEditScreen(
             UstadPasswordField(
                 modifier = Modifier.testTag("password").fillMaxWidth().defaultItemPadding(),
                 value = uiState.password ?: "",
-                label = { Text(stringResource(MR.strings.password)) },
+                label = { Text(stringResource(Res.string.password)) },
                 enabled = uiState.fieldsEnabled,
                 onValueChange = {
                     onPasswordChanged(it)
                 },
                 supportingText = {
-                    Text(stringResource(MR.strings.required))
+                    Text(stringResource(Res.string.required))
                 }
             )
         }

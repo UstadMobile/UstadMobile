@@ -1,6 +1,6 @@
 package com.ustadmobile.mui.components
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.socialwarning.ShowSocialWarningUseCase.Companion.SOCIAL_WARNING_WEB_URL
 import com.ustadmobile.core.hooks.useStringProvider
 import js.objects.jso
@@ -37,12 +37,12 @@ val SocialWarningListItem = FC<SocialWarningProps> { props ->
         }
 
         ListItemText {
-            primary = ReactNode(strings[MR.strings.be_careful_interacting_online])
+            primary = ReactNode(strings[Res.string.be_careful_interacting_online])
             secondary = Stack.create {
                 direction = responsive(StackDirection.column)
 
                 div {
-                    + strings[MR.strings.be_careful_not_to_share]
+                    + strings[Res.string.be_careful_not_to_share]
                 }
 
                 Stack {
@@ -55,7 +55,7 @@ val SocialWarningListItem = FC<SocialWarningProps> { props ->
                     Button {
                         variant = ButtonVariant.text
                         onClick = { props.onDismiss() }
-                        +strings[MR.strings.got_it]
+                        +strings[Res.string.got_it]
                     }
 
                     Button {
@@ -66,7 +66,7 @@ val SocialWarningListItem = FC<SocialWarningProps> { props ->
                                 WindowTarget._blank
                             )
                         }
-                        +strings[MR.strings.learn_more]
+                        +strings[Res.string.learn_more]
                     }
                 }
             }

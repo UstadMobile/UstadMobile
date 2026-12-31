@@ -10,8 +10,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.db.dao.ClazzDaoCommon
 import com.ustadmobile.core.util.MessageIdOption2
-import com.ustadmobile.core.MR
-import dev.icerock.moko.resources.compose.stringResource as mrStringResource
+import com.ustadmobile.core.generated.resources.*
+import org.jetbrains.compose.resources.stringResource as mrStringResource
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
@@ -50,9 +50,9 @@ fun UstadListFilterChipsHeader(
 private fun UstadListFilterChipsHeaderPreview() {
     UstadListFilterChipsHeader(
         filterOptions = listOf(
-            MessageIdOption2(MR.strings.currently_enrolled, ClazzDaoCommon.FILTER_CURRENTLY_ENROLLED),
-            MessageIdOption2(MR.strings.past_enrollments, ClazzDaoCommon.FILTER_PAST_ENROLLMENTS),
-            MessageIdOption2(MR.strings.all, 0),
+            MessageIdOption2(Res.string.currently_enrolled, ClazzDaoCommon.FILTER_CURRENTLY_ENROLLED),
+            MessageIdOption2(Res.string.past_enrollments, ClazzDaoCommon.FILTER_PAST_ENROLLMENTS),
+            MessageIdOption2(Res.string.all, 0),
         ),
         selectedChipId = ClazzDaoCommon.FILTER_CURRENTLY_ENROLLED
     )

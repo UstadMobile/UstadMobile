@@ -2,24 +2,17 @@ package com.ustadmobile.core.db.dao
 
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Query
 import androidx.room.Update
-import com.ustadmobile.door.annotation.*
 import app.cash.paging.PagingSource
 import com.ustadmobile.lib.db.entities.CourseGroupSet
 import kotlinx.coroutines.flow.Flow
 
-@Repository
-@DoorDao
-expect abstract class CourseGroupSetDao : BaseDao<CourseGroupSet> {
+abstract class CourseGroupSetDao : BaseDao<CourseGroupSet> {
 
     @Update
     abstract suspend fun updateAsync(entity: CourseGroupSet): Int
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT *
          FROM CourseGroupSet
@@ -60,9 +53,6 @@ expect abstract class CourseGroupSetDao : BaseDao<CourseGroupSet> {
     """)
     abstract suspend fun findAllCourseGroupSetForClazzListAsync(clazzUid: Long): List<CourseGroupSet>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-    )
     @Query("""
         SELECT * 
          FROM CourseGroupSet 

@@ -2,7 +2,7 @@ package com.ustadmobile.core.domain.xapi.model
 
 import com.benasher44.uuid.Uuid
 import com.ustadmobile.lib.db.entities.xapi.StatementContextActivityJoin
-import com.ustadmobile.xxhashkmp.XXStringHasher
+import org.openeel.libxxhash.XXStringHasher
 import com.ustadmobile.core.util.ext.decodeListOrSingleObjectAsList
 import com.ustadmobile.core.util.ext.toEmptyIfNull
 import com.ustadmobile.lib.db.entities.xapi.ActivityEntity

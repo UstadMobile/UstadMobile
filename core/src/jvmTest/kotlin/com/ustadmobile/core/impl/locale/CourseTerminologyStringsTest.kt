@@ -1,11 +1,11 @@
 package com.ustadmobile.core.impl.locale
 
 import com.ustadmobile.core.controller.TerminologyKeys
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.core.util.ext.encodeStringMapToString
 import com.ustadmobile.lib.db.entities.CourseTerminology
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import kotlinx.serialization.json.Json
 import org.junit.Test
 import org.mockito.kotlin.any
@@ -30,7 +30,7 @@ class CourseTerminologyStringsTest {
 
         val terminologyStrings = CourseTerminologyStrings(terminology, systemImpl, json)
 
-        assertEquals("course participant", terminologyStrings[MR.strings.student],
+        assertEquals("course participant", terminologyStrings[Res.string.student],
             "Terminology string will be overriden if present")
     }
 
@@ -38,7 +38,7 @@ class CourseTerminologyStringsTest {
     fun givenEmptyTerminologyStrings_whenKeyNotPresent_thenWillBeNull() {
         val terminologyStrings = CourseTerminologyStrings(emptyList())
 
-        assertNull(terminologyStrings[MR.strings.student])
+        assertNull(terminologyStrings[Res.string.student])
     }
 
 }

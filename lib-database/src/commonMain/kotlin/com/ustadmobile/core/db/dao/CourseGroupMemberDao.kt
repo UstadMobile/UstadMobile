@@ -1,6 +1,5 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
@@ -8,15 +7,12 @@ import androidx.room.Update
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.db.dao.CourseGroupMemberDaoCommon.CASE_CLAZZ_UID_WHEN_NOT_ZERO_USEIT_ELSE_LOOKUP_CGS_UID_SQL
 import com.ustadmobile.core.db.dao.CourseGroupMemberDaoCommon.FIND_BY_COURSEGROUPSET_AND_CLAZZ_SQL
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.composites.CourseGroupMemberAndPerson
 import com.ustadmobile.lib.db.composites.PersonAndPicture
 import com.ustadmobile.lib.db.entities.*
 import kotlinx.coroutines.flow.Flow
 
-@Repository
-@DoorDao
-expect abstract class CourseGroupMemberDao: BaseDao<CourseGroupMember> {
+abstract class CourseGroupMemberDao: BaseDao<CourseGroupMember> {
 
 
     @Query("""
@@ -41,20 +37,6 @@ expect abstract class CourseGroupMemberDao: BaseDao<CourseGroupMember> {
     @Update
     abstract suspend fun updateListAsync(entityList: List<CourseGroupMember>)
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findByCourseGroupSetAndClazz"
-            ),
-            HttpServerFunctionCall(
-                functionName = "findByCourseGroupSetAndClazzAsFlowPersons",
-            ),
-            HttpServerFunctionCall(
-                functionName = "findByCourseGroupSetAndClazzAsFlowEnrolments"
-            ),
-        )
-    )
     @Query(FIND_BY_COURSEGROUPSET_AND_CLAZZ_SQL)
     /**
      * @param cgsUid CourseGroupSetUid - might be 0 if not created yet
@@ -71,22 +53,7 @@ expect abstract class CourseGroupMemberDao: BaseDao<CourseGroupMember> {
         accountPersonUid: Long,
     ): List<CourseGroupMemberAndName>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findByCourseGroupSetAndClazzAsFlow"
-            ),
-            HttpServerFunctionCall(
-                functionName = "findByCourseGroupSetAndClazzAsFlowPersons",
-            ),
-            HttpServerFunctionCall(
-                functionName = "findByCourseGroupSetAndClazzAsFlowEnrolments"
-            ),
-        )
-    )
     @Query(FIND_BY_COURSEGROUPSET_AND_CLAZZ_SQL)
-    @QueryLiveTables(arrayOf("ClazzEnrolment", "Person", "PersonPicture", "CourseGroupMember", "CourseGroupSet"))
     abstract fun findByCourseGroupSetAndClazzAsFlow(
         cgsUid: Long,
         clazzUid: Long,
@@ -124,9 +91,6 @@ expect abstract class CourseGroupMemberDao: BaseDao<CourseGroupMember> {
     abstract suspend fun upsertListAsync(list: List<CourseGroupMember>)
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT CourseGroupMember.*, Person.*
           FROM CourseGroupMember

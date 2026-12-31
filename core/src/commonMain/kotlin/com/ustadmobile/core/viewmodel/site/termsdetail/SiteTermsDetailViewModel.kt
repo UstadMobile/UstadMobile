@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.kodein.di.DI
 import org.kodein.di.instance
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.UmAppDataLayer
 import com.ustadmobile.core.db.UmAppDatabase
@@ -59,7 +59,7 @@ class SiteTermsDetailViewModel(
                 navigationVisible = !acceptButtonMode,
                 userAccountIconVisible = false,
                 hideBottomNavigation = true,
-                title = systemImpl.getString(MR.strings.terms_and_policies)
+                title = systemImpl.getString(Res.string.terms_and_policies)
             )
         }
 
@@ -86,7 +86,7 @@ class SiteTermsDetailViewModel(
             }else {
                 _uiState.update { prev ->
                     prev.copy(
-                        error = systemImpl.getString(MR.strings.login_network_error)
+                        error = systemImpl.getString(Res.string.login_network_error)
                     )
                 }
             }

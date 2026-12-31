@@ -1,6 +1,6 @@
 package com.ustadmobile.core.util.ext
 
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
@@ -14,7 +14,7 @@ class ProcessExtTest {
     @Test
     fun givenProcessStarted_whenWaitForInterrupted_thenWillDestroyProcess() {
         Assume.assumeTrue(File("/usr/bin/sleep").exists())
-        val startTime = systemTimeInMillis()
+        val startTime = getSystemTimeInMillis()
         runBlocking {
             val process = ProcessBuilder(listOf("/usr/bin/sleep", "30")).start()
             val processResult = async {
@@ -30,7 +30,7 @@ class ProcessExtTest {
             println("Canceled")
 
             assertTrue(
-                systemTimeInMillis() - startTime < 1000,
+                getSystemTimeInMillis() - startTime < 1000,
                 "If cancellation worked as expected, then the full 30s should not have happened")
         }
     }

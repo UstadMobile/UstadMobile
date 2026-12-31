@@ -12,7 +12,7 @@ import react.create
 import com.ustadmobile.lib.db.entities.Comments
 import com.ustadmobile.mui.components.UstadLinkify
 import com.ustadmobile.view.components.UstadPersonAvatar
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.hooks.useDayOrDate
 import com.ustadmobile.mui.components.ThemeContext
 import com.ustadmobile.wrappers.intl.Intl
@@ -66,7 +66,7 @@ val UstadCommentListItem = FC<UstadCommentListItemProps> { props ->
 
     val groupNumSuffix = props.commentsAndName?.comment
         ?.takeIf { it.isFromSubmitterGroup }
-        ?.let { "(${strings[MR.strings.group]} ${it.commentsFromSubmitterUid})"}
+        ?.let { "(${strings[Res.string.group]} ${it.commentsFromSubmitterUid})"}
         ?: ""
 
     var overflowAnchor by useState<Element?> { null }
@@ -134,7 +134,7 @@ val UstadCommentListItem = FC<UstadCommentListItemProps> { props ->
                                 overflowAnchor = null
                             }
 
-                            + strings[MR.strings.delete]
+                            + strings[Res.string.delete]
                         }
                     }
                 }

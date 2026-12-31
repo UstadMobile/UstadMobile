@@ -15,11 +15,11 @@ import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.viewmodel.courseblock.CourseBlockViewModelConstants.CompletionCriteria
 import com.ustadmobile.core.viewmodel.courseblock.edit.CourseBlockEditUiState
 import com.ustadmobile.lib.db.entities.CourseBlock
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.UNSET_DISTANT_FUTURE
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
 import com.ustadmobile.core.util.ext.capitalizeFirstLetter
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun UstadCourseBlockEdit(
@@ -39,7 +39,7 @@ fun UstadCourseBlockEdit(
                     Text(selectedContentEntry.title ?: "")
                 },
                 supportingContent = {
-                    Text(stringResource(MR.strings.selected_content))
+                    Text(stringResource(Res.string.selected_content))
                 },
                 leadingContent = {
                     Icon(Icons.Outlined.Book, contentDescription = null)
@@ -47,12 +47,12 @@ fun UstadCourseBlockEdit(
                 trailingContent = if(uiState.canEditSelectedContentEntry) {
                     {
                         UstadTooltipBox(
-                            tooltipText = stringResource(MR.strings.edit)
+                            tooltipText = stringResource(Res.string.edit)
                         ) {
                             IconButton(
                                 onClick = onClickEditContentEntry
                             ) {
-                                Icon(Icons.Default.Edit, contentDescription = stringResource(MR.strings.edit))
+                                Icon(Icons.Default.Edit, contentDescription = stringResource(Res.string.edit))
                             }
                         }
                     }
@@ -79,12 +79,12 @@ fun UstadCourseBlockEdit(
                 .testTag("title")
                 .defaultItemPadding(),
             value = uiState.block?.courseBlock?.cbTitle ?: "",
-            label = { Text(stringResource(MR.strings.title) + "*") },
+            label = { Text(stringResource(Res.string.title) + "*") },
             isError = uiState.caTitleError != null,
             enabled = uiState.fieldsEnabled,
             singleLine = true,
             supportingText = {
-                Text(uiState.caTitleError ?: stringResource(MR.strings.required))
+                Text(uiState.caTitleError ?: stringResource(Res.string.required))
             },
             onValueChange = {
                 onCourseBlockChange(uiState.block?.courseBlock?.copy(cbTitle = it))
@@ -101,8 +101,8 @@ fun UstadCourseBlockEdit(
                 }
             },
             onClickToEditInNewScreen = onClickEditDescription,
-            editInNewScreenLabel = stringResource(MR.strings.description),
-            placeholderText = stringResource(MR.strings.description),
+            editInNewScreenLabel = stringResource(Res.string.description),
+            placeholderText = stringResource(Res.string.description),
         )
 
         UstadInputFieldLayout(
@@ -113,8 +113,8 @@ fun UstadCourseBlockEdit(
                 value = uiState.block?.courseBlock?.cbHideUntilDate ?: 0,
                 modifier = Modifier
                     .testTag("dont_show_before"),
-                dateLabel = { Text(stringResource(MR.strings.dont_show_before)) },
-                timeLabel = { Text(stringResource(MR.strings.time)) },
+                dateLabel = { Text(stringResource(Res.string.dont_show_before)) },
+                timeLabel = { Text(stringResource(Res.string.time)) },
                 timeZoneId = uiState.timeZone,
                 onValueChange = {
                     onCourseBlockChange(uiState.block?.courseBlock?.copy(cbHideUntilDate = it))
@@ -134,7 +134,7 @@ fun UstadCourseBlockEdit(
                     value = CompletionCriteria.valueOf(
                         uiState.block?.courseBlock?.cbCompletionCriteria ?: 0
                     ),
-                    label = stringResource(MR.strings.completion_criteria),
+                    label = stringResource(Res.string.completion_criteria),
                     itemText = { stringResource(it.stringResource).capitalizeFirstLetter() },
                     options = uiState.completionCriteriaOptions,
                     onOptionSelected = {
@@ -155,11 +155,11 @@ fun UstadCourseBlockEdit(
                         .weight(0.5F)
                         .defaultItemPadding(start = 0.dp),
                     value = (uiState.block?.courseBlock?.cbMinPoints),
-                    label = { Text(stringResource(MR.strings.points)) },
+                    label = { Text(stringResource(Res.string.points)) },
                     enabled = uiState.fieldsEnabled,
                     trailingIcon = {
                         Text(
-                            text = stringResource(MR.strings.points),
+                            text = stringResource(Res.string.points),
                             modifier = Modifier.padding(end = 16.dp)
                         )
                     },
@@ -183,7 +183,7 @@ fun UstadCourseBlockEdit(
                 label = {
                     Text(
                         buildString {
-                            append(stringResource(MR.strings.maximum_points))
+                            append(stringResource(Res.string.maximum_points))
                             if(uiState.maxPointsRequired)
                                 append("*")
                         }
@@ -191,7 +191,7 @@ fun UstadCourseBlockEdit(
                 },
                 trailingIcon = {
                     Text(
-                        text = stringResource(MR.strings.points),
+                        text = stringResource(Res.string.points),
                         modifier = Modifier.padding(end = 16.dp)
                     )
                 },
@@ -208,7 +208,7 @@ fun UstadCourseBlockEdit(
                     }
 
                     uiState.maxPointsRequired -> {
-                        { Text (stringResource(MR.strings.required)) }
+                        { Text (stringResource(Res.string.required)) }
                     }
 
                     else -> null
@@ -227,8 +227,8 @@ fun UstadCourseBlockEdit(
                     value = uiState.block?.courseBlock?.cbDeadlineDate ?: 0,
                     isError = uiState.caDeadlineError != null,
                     unsetDefault = UNSET_DISTANT_FUTURE,
-                    dateLabel = { Text(stringResource(MR.strings.deadline)) },
-                    timeLabel = { stringResource(MR.strings.time) },
+                    dateLabel = { Text(stringResource(Res.string.deadline)) },
+                    timeLabel = { stringResource(Res.string.time) },
                     timeZoneId = uiState.timeZone,
                     onValueChange = {
                         onCourseBlockChange(
@@ -250,8 +250,8 @@ fun UstadCourseBlockEdit(
                     modifier = Modifier.testTag("end_of_grace_period"),
                     value = uiState.block?.courseBlock?.cbGracePeriodDate ?: 0,
                     unsetDefault = UNSET_DISTANT_FUTURE,
-                    dateLabel = { Text(stringResource(MR.strings.end_of_grace_period)) },
-                    timeLabel = { stringResource(MR.strings.time) },
+                    dateLabel = { Text(stringResource(Res.string.end_of_grace_period)) },
+                    timeLabel = { stringResource(Res.string.time) },
                     timeZoneId = uiState.timeZone,
                     baseTestTag = "end_of_grace_period",
                     onValueChange = {
@@ -268,7 +268,7 @@ fun UstadCourseBlockEdit(
                     .fillMaxWidth()
                     .testTag("late_submission_penalty"),
                 value = (uiState.block?.courseBlock?.cbLateSubmissionPenalty?.toFloat() ?: 0f),
-                label = { Text(stringResource(MR.strings.late_submission_penalty)) },
+                label = { Text(stringResource(Res.string.late_submission_penalty)) },
                 enabled = uiState.fieldsEnabled,
                 trailingIcon = {
                     Text(text = "%", modifier = Modifier.padding(end = 16.dp))
@@ -280,7 +280,7 @@ fun UstadCourseBlockEdit(
                     )
                 },
                 supportingText = {
-                    Text(stringResource(MR.strings.penalty_label))
+                    Text(stringResource(Res.string.penalty_label))
                 }
             )
         }

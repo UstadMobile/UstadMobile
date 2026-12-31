@@ -3,7 +3,7 @@ package com.ustadmobile.core.viewmodel.login
 import com.ustadmobile.core.account.AdultAccountRequiredException
 import com.ustadmobile.core.account.ConsentNotGrantedException
 import com.ustadmobile.core.account.UnauthorizedException
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.domain.filterusername.FilterUsernameUseCase
 import com.ustadmobile.core.domain.getversion.GetVersionUseCase
@@ -31,8 +31,11 @@ import com.ustadmobile.core.viewmodel.contententry.list.ContentEntryListViewMode
 import com.ustadmobile.core.viewmodel.signup.SignUpViewModel.Companion.ARG_IS_PERSONAL_ACCOUNT
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.Site
+import com.ustadmobile.core.domain.xapi.model.XapiAgent
 import io.github.aakira.napier.Napier
 import io.ktor.client.*
+import io.ktor.client.request.*
+import io.ktor.http.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -48,9 +51,15 @@ import org.kodein.di.on
 data class LoginUiState(
     val username: String = "",
     val password: String = "",
+    val xapiUrl: String = "",
+    val authorizationHeader: String = "",
+    val actorJson: String = "",
     val fieldsEnabled: Boolean = true,
     val usernameError: String? = null,
     val passwordError: String? = null,
+    val xapiUrlError: String? = null,
+    val authorizationHeaderError: String? = null,
+    val actorJsonError: String? = null,
     val versionInfo: String = "v42",
     val connectAsGuestVisible: Boolean = false,
     val loginIntentMessage: String? = null,
@@ -62,8 +71,7 @@ data class LoginUiState(
     val showPoweredBy: Boolean = false,
     val isPersonalAccount: Boolean = false,
     val errorText: String? = null,
-
-    )
+)
 
 class LoginViewModel(
     di: DI,
@@ -74,9 +82,9 @@ class LoginViewModel(
 
     val uiState: Flow<LoginUiState> = _uiState.asStateFlow()
 
-    private var nextDestination: String
+    private var nextDestination: String = ""
 
-    private var serverUrl: String
+    private var serverUrl: String = ""
 
     private val impl: UstadMobileSystemImpl by instance()
 
@@ -110,69 +118,67 @@ class LoginViewModel(
     private val parseCredentialUsernameUseCase: ParseCredentialUsernameUseCase by instance()
 
     init {
-        nextDestination = savedStateHandle[UstadView.ARG_NEXT] ?: ClazzListViewModel.DEST_NAME_HOME
-
-        serverUrl = savedStateHandle[UstadView.ARG_LEARNINGSPACE_URL]
-            ?: apiUrlConfig.presetLearningSpaceUrl ?: "http://localhost"
-        savedStateHandle[UstadView.ARG_LEARNINGSPACE_URL] = serverUrl
-
-        _uiState.update { prev ->
-            prev.copy(
-                versionInfo = "${systemImpl.getString(MR.strings.version)}: " +
-                        getVersionUseCase?.invoke()?.versionString,
-                loginIntentMessage = savedStateHandle[UstadView.ARG_INTENT_MESSAGE],
-                currentLanguage = languagesConfig.getCurrentLanguage(systemImpl),
-                languageList = languagesConfig.supportedUiLanguagesAndSysDefault(systemImpl),
-                showPoweredBy = getShowPoweredByUseCase?.invoke() ?: false,
-            )
-        }
-
-        if (savedStateHandle[ARG_IS_PERSONAL_ACCOUNT] == "true") {
-            _uiState.update { prev ->
-                prev.copy(isPersonalAccount = true)
-            }
-        }
-
+//        nextDestination = savedStateHandle[UstadView.ARG_NEXT] ?: ClazzListViewModel.DEST_NAME_HOME
+//
+//        serverUrl = savedStateHandle[UstadView.ARG_LEARNINGSPACE_URL]
+//            ?: apiUrlConfig.presetLearningSpaceUrl ?: "http://localhost"
+//        savedStateHandle[UstadView.ARG_LEARNINGSPACE_URL] = serverUrl
+//
+//        _uiState.update { prev ->
+//            prev.copy(
+//                versionInfo = "${systemImpl.getString(Res.string.version)}: " +
+//                        getVersionUseCase?.invoke()?.versionString,
+//                loginIntentMessage = savedStateHandle[UstadView.ARG_INTENT_MESSAGE],
+//                currentLanguage = languagesConfig.getCurrentLanguage(systemImpl),
+//                languageList = languagesConfig.supportedUiLanguagesAndSysDefault(systemImpl),
+//                showPoweredBy = getShowPoweredByUseCase?.invoke() ?: false,
+//            )
+//        }
+//
+//        if (savedStateHandle[ARG_IS_PERSONAL_ACCOUNT] == "true") {
+//            _uiState.update { prev ->
+//                prev.copy(isPersonalAccount = true)
+//            }
+//        }
+//
         val baseAppUiState = AppUiState(
             navigationVisible = false,
             userAccountIconVisible = false,
-            title = impl.getString(MR.strings.login),
+            title = impl.getString(Res.string.login),
         )
-
-        serverUrl = serverUrl.requirePostfix("/")
-        val siteJsonStr: String? = savedStateHandle[UstadView.ARG_SITE]
-        if (siteJsonStr != null) {
+//
+//        serverUrl = serverUrl.requirePostfix("/")
+//        val siteJsonStr: String? = savedStateHandle[UstadView.ARG_SITE]
+//        if (siteJsonStr != null) {
+//            _appUiState.value = baseAppUiState
+//            onSiteVerified(json.decodeFromString(siteJsonStr))
+//        } else {
+//            _uiState.update { prev ->
+//                prev.copy(
+//                    fieldsEnabled = false,
+//                )
+//            }
             _appUiState.value = baseAppUiState
-            onSiteVerified(json.decodeFromString(siteJsonStr))
-        } else {
-            _uiState.update { prev ->
-                prev.copy(
-                    fieldsEnabled = false,
-                )
-            }
-            _appUiState.value = baseAppUiState.copy(
-                loadingState = LoadingUiState.INDETERMINATE
-            )
-
-            viewModelScope.launch {
-                while (verifiedSite == null) {
-                    try {
-                        val site = httpClient.verifySite(serverUrl, 10000, json)
-                        onSiteVerified(site) // onSiteVerified will set the workspace var, and exit the loop
-                    } catch (e: Exception) {
-                        Napier.w("Could not load site object for $serverUrl", e)
-                        _uiState.update { prev ->
-                            prev.copy(
-                                errorMessage = impl.getString(MR.strings.login_network_error)
-                            )
-                        }
-                        delay(10000)
-                    }
-                }
-            }
-        }
-
-        getCredentials()
+//
+//            viewModelScope.launch {
+//                while (verifiedSite == null) {
+//                    try {
+//                        val site = httpClient.verifySite(serverUrl, 10000, json)
+//                        onSiteVerified(site) // onSiteVerified will set the workspace var, and exit the loop
+//                    } catch (e: Exception) {
+//                        Napier.w("Could not load site object for $serverUrl", e)
+//                        _uiState.update { prev ->
+//                            prev.copy(
+//                                errorMessage = impl.getString(Res.string.login_network_error)
+//                            )
+//                        }
+//                        delay(10000)
+//                    }
+//                }
+//            }
+//        }
+//
+//        getCredentials()
     }
 
     private fun onSiteVerified(site: Site) {
@@ -202,6 +208,18 @@ class LoginViewModel(
         _uiState.update { prev ->
             prev.copy(password = password)
         }
+    }
+
+    fun onXapiUrlChanged(newValue: String) {
+        _uiState.update { it.copy(xapiUrl = newValue, xapiUrlError = null) }
+    }
+
+    fun onAuthorizationHeaderChanged(newValue: String) {
+        _uiState.update { it.copy(authorizationHeader = newValue, authorizationHeaderError = null) }
+    }
+
+    fun onActorJsonChanged(newValue: String) {
+        _uiState.update { it.copy(actorJson = newValue, actorJsonError = null) }
     }
 
     /**
@@ -270,13 +288,13 @@ class LoginViewModel(
 
                     goToNextDestAfterLoginOrGuestSelected(account.toPerson())
                 } catch (e: AdultAccountRequiredException) {
-                    errorMessage = impl.getString(MR.strings.adult_account_required)
+                    errorMessage = impl.getString(Res.string.adult_account_required)
                 } catch (e: UnauthorizedException) {
-                    errorMessage = impl.getString(MR.strings.wrong_user_pass_combo)
+                    errorMessage = impl.getString(Res.string.wrong_user_pass_combo)
                 } catch (e: ConsentNotGrantedException) {
-                    errorMessage = impl.getString(MR.strings.your_account_needs_approved)
+                    errorMessage = impl.getString(Res.string.your_account_needs_approved)
                 } catch (e: Exception) {
-                    errorMessage = impl.getString(MR.strings.login_network_error)
+                    errorMessage = impl.getString(Res.string.login_network_error)
                 } finally {
                     loadingState = LoadingUiState.NOT_LOADING
                     _uiState.update { prev ->
@@ -293,12 +311,12 @@ class LoginViewModel(
                 prev.copy(
                     fieldsEnabled = true,
                     usernameError = if (prev.username.isEmpty()) {
-                        impl.getString(MR.strings.field_required_prompt)
+                        impl.getString(Res.string.field_required_prompt)
                     } else {
                         null
                     },
                     passwordError = if (prev.password.isEmpty()) {
-                        impl.getString(MR.strings.field_required_prompt)
+                        impl.getString(Res.string.field_required_prompt)
                     } else {
                         null
                     }
@@ -387,6 +405,62 @@ class LoginViewModel(
                 }
             } catch (e: Exception) {
                 Napier.e { "Error occurred: ${e.message}"}
+            }
+        }
+    }
+
+    fun onClickXapianLogin() {
+        val state = _uiState.value
+        val xapiUrl = state.xapiUrl
+        val authorizationHeader = state.authorizationHeader
+        val actorJson = state.actorJson
+
+        _uiState.update {
+            it.copy(
+                xapiUrlError = if (xapiUrl.isBlank()) "Required field" else null,
+                authorizationHeaderError = if (authorizationHeader.isBlank()) "Required field" else null,
+                actorJsonError = if (actorJson.isBlank()) "Required field" else null,
+                errorText = null
+            )
+        }
+
+        if (_uiState.value.xapiUrlError != null ||
+            _uiState.value.authorizationHeaderError != null ||
+            _uiState.value.actorJsonError != null) {
+            return
+        }
+
+        launchWithLoadingIndicator({ enabled -> _uiState.update { it.copy(fieldsEnabled = enabled) } }) {
+            try {
+                val agent = json.decodeFromString(XapiAgent.serializer(), actorJson)
+
+                val response = httpClient.get(xapiUrl) {
+                    header(HttpHeaders.Authorization, authorizationHeader)
+                    header("X-Experience-API-Version", "1.0.3")
+                }
+
+                if (response.status.isSuccess()) {
+                    Napier.d("xAPI login successful for agent: ${agent.name}")
+                    val person = Person(
+                        personUid = 1L,
+                        firstNames = agent.name ?: "xAPI User",
+                        username = agent.mbox ?: agent.account?.name ?: "xapi_user"
+                    )
+                    goToNextDestAfterLoginOrGuestSelected(person)
+                } else {
+                    _uiState.update {
+                        it.copy(
+                            errorText = "xAPI Login failed with status: ${response.status}"
+                        )
+                    }
+                }
+            } catch (e: Exception) {
+                Napier.e(e) { "xAPI Login error" }
+                _uiState.update {
+                    it.copy(
+                        errorText = e.message ?: "xAPI Login failed"
+                    )
+                }
             }
         }
     }

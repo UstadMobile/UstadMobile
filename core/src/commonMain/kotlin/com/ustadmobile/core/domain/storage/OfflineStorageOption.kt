@@ -1,6 +1,6 @@
 package com.ustadmobile.core.domain.storage
 
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 
 
 data class OfflineStorageOption(

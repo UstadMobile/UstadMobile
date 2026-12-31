@@ -1,6 +1,6 @@
 package com.ustadmobile.view.coursegroupset.list
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.appstate.AppUiState
@@ -100,7 +100,7 @@ val CourseGroupSetListComponent = FC<CourseGroupSetListComponentProps> { props -
                     if(props.uiState.showAddItem) {
                         UstadAddListItem {
                             id = "add_new_groups"
-                            text = strings[MR.strings.add_new_groups]
+                            text = strings[Res.string.add_new_groups]
                             onClickAdd = props.onClickAddItem
                         }
                     }else {

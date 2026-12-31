@@ -6,7 +6,7 @@ import com.ustadmobile.core.contentjob.InvalidContentException
 import com.ustadmobile.core.domain.compress.pdf.CompressPdfUseCase
 import com.ustadmobile.core.domain.compress.pdf.CompressPdfUseCaseJvm
 import com.ustadmobile.core.test.assertCachedBodyMatchesFileContent
-import com.ustadmobile.door.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.lib.db.entities.ContentEntryImportJob
 import com.ustadmobile.lib.util.SysPathUtil
 import com.ustadmobile.ihttp.request.iRequestBuilder
@@ -52,7 +52,7 @@ class PdfContentImporterJvmTest : AbstractContentImporterTest() {
         )
 
         val metadata = runBlocking {
-            pdfPlugin.extractMetadata(testPdfFile.toDoorUri(),
+            pdfPlugin.extractMetadata(testPdfFile.toUriString(),
                 "validPDFMetadata.pdf")
         }
         assertEquals("A Valid PDF for testing", metadata?.entry?.title)
@@ -77,7 +77,7 @@ class PdfContentImporterJvmTest : AbstractContentImporterTest() {
         )
 
         val metadata = runBlocking {
-            pdfPlugin.extractMetadata(testNotPdfFile.toDoorUri(),
+            pdfPlugin.extractMetadata(testNotPdfFile.toUriString(),
                 "testFile.txt")
         }
 
@@ -102,7 +102,7 @@ class PdfContentImporterJvmTest : AbstractContentImporterTest() {
 
         runBlocking {
             try {
-                pdfPlugin.extractMetadata(invalidPdf.toDoorUri(), "testFile.pdf")
+                pdfPlugin.extractMetadata(invalidPdf.toUriString(), "testFile.pdf")
                 throw IllegalStateException("Should not make it here")
             }catch(e: InvalidContentException) {
                 assertNotNull(e)
@@ -129,7 +129,7 @@ class PdfContentImporterJvmTest : AbstractContentImporterTest() {
         val result = runBlocking {
             pdfPlugin.importContent(
                 jobItem = ContentEntryImportJob(
-                    sourceUri = testPdfFile.toDoorUri().toString(),
+                    sourceUri = testPdfFile.toUriString(),
                     cjiOriginalFilename = "validPDFMetadata.pdf",
                 ),
                 progressListener =  { }
@@ -172,7 +172,7 @@ class PdfContentImporterJvmTest : AbstractContentImporterTest() {
             val result = runBlocking {
                 pdfPlugin.importContent(
                     jobItem = ContentEntryImportJob(
-                        sourceUri = testPdfFile.toDoorUri().toString(),
+                        sourceUri = testPdfFile.toUriString(),
                         cjiOriginalFilename = mockWebServer.url("/com/ustadmobile/core/container/validPDFMetadata.pdf").toString(),
                     ),
                     progressListener =  { }

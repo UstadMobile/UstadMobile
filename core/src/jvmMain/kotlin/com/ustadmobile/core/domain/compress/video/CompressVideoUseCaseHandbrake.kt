@@ -1,5 +1,7 @@
 package com.ustadmobile.core.domain.compress.video
 
+import com.ustadmobile.core.io.ext.parseKmpUriStringToFile
+
 import com.ustadmobile.core.domain.compress.CompressParams
 import com.ustadmobile.core.domain.compress.CompressProgressUpdate
 import com.ustadmobile.core.domain.compress.CompressResult
@@ -10,9 +12,7 @@ import com.ustadmobile.core.domain.extractmediametadata.ExtractMediaMetadataUseC
 import com.ustadmobile.core.ext.requireExtension
 import com.ustadmobile.core.util.UMFileUtil
 import com.ustadmobile.core.util.ext.waitForAsync
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toDoorUri
-import com.ustadmobile.door.ext.toFile
+import com.ustadmobile.core.io.ext.toUriString
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -209,9 +209,9 @@ class CompressVideoUseCaseHandbrake(
     ): CompressResult? = withContext(Dispatchers.IO) {
         //fromUri will always be a file here. VideoContentImporter will use path to the cached version
         //if required
-        val fromFile = DoorUri.parse(fromUri).toFile()
+        val fromFile = fromUri.parseKmpUriStringToFile()
         val mediaInfo = extractMediaMetadataUseCase(
-            DoorUri.parse(fromUri)
+            fromUri
         )
         if(!mediaInfo.hasVideo) {
             throw IllegalArgumentException("${fromFile.absolutePath} has no video")
@@ -233,7 +233,7 @@ class CompressVideoUseCaseHandbrake(
         }
 
         val destFile = if(toUri != null) {
-            DoorUri.parse(toUri).toFile().requireExtension("mp4")
+            toUri.parseKmpUriStringToFile().requireExtension("mp4")
         }else {
             File(workDir, UUID.randomUUID().toString() + ".mp4")
         }
@@ -292,7 +292,7 @@ class CompressVideoUseCaseHandbrake(
 
             if(compressedFileSize < fromFileSize) {
                 CompressResult(
-                    uri = destFile.toDoorUri().toString(),
+                    uri = destFile.toUriString(),
                     mimeType = "video/mp4",
                     originalSize = fromFileSize,
                     compressedSize = compressedFileSize,

@@ -10,7 +10,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.Res
+import com.ustadmobile.core.generated.resources.words
+import com.ustadmobile.core.generated.resources.characters
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
@@ -18,7 +21,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.ustadmobile.core.viewmodel.HtmlEditUiState
 import com.ustadmobile.core.viewmodel.HtmlEditViewModel
 import com.ustadmobile.libuicompose.components.AztecEditor
-import com.ustadmobile.core.R as CR
 
 @Composable
 fun HtmlEditScreen(
@@ -35,8 +37,8 @@ fun HtmlEditScreen(
 
 
         if(uiState.wordLimit != null || uiState.charLimit != null) {
-            val words = stringResource(CR.string.words)
-            val characters = stringResource(CR.string.characters)
+            val words = stringResource(Res.string.words)
+            val characters = stringResource(Res.string.characters)
             val errorColor = MaterialTheme.colors.error
             val annotatedStr = remember(
                 uiState.wordCount, uiState.wordLimit, uiState.charCount, uiState.charLimit

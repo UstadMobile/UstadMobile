@@ -22,7 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.schedule.totalAttendeeStatusRecorded
 import com.ustadmobile.core.util.MessageIdOption2
@@ -36,8 +36,7 @@ import com.ustadmobile.libuicompose.components.ustadPagedItems
 import com.ustadmobile.libuicompose.paging.rememberDoorRepositoryPager
 import com.ustadmobile.libuicompose.util.rememberEmptyFlow
 import com.ustadmobile.libuicompose.util.rememberFormattedDateTime
-import dev.icerock.moko.resources.compose.colorResource
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.flow.Flow
 import kotlin.math.max
 
@@ -139,7 +138,7 @@ private fun ClazzLogListItem(
                     ClazzLogListItemAttendanceStatusBox(
                         numerator = clazzLog?.clazzLogNumPresent ?: 0,
                         denominator = clazzLog?.totalAttendeeStatusRecorded ?: 1,
-                        color = colorResource(MR.colors.success),
+                        color = Color(0xFF4CAF50),
                     )
                     ClazzLogListItemAttendanceStatusBox(
                         numerator = clazzLog?.clazzLogNumPartial ?: 0,
@@ -154,13 +153,13 @@ private fun ClazzLogListItem(
                 }
 
                 Text(text = stringResource(
-                    MR.strings.three_num_items_with_name_with_comma,
+                    Res.string.three_num_items_with_name_with_comma,
                     clazzLog?.clazzLogNumPresent ?: 0,
-                    stringResource(MR.strings.present),
+                    stringResource(Res.string.present),
                     clazzLog?.clazzLogNumPartial ?: 0,
-                    stringResource(MR.strings.partial),
+                    stringResource(Res.string.partial),
                     clazzLog?.clazzLogNumAbsent ?: 0,
-                    stringResource(MR.strings.absent)
+                    stringResource(Res.string.absent)
                 ))
             }
         }

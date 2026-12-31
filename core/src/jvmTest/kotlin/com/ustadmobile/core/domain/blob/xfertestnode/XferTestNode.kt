@@ -1,10 +1,13 @@
 package com.ustadmobile.core.domain.blob.xfertestnode
 
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.account.LearningSpaceScope
 import com.ustadmobile.core.contentformats.epub.XhtmlFixer
 import com.ustadmobile.core.contentformats.epub.XhtmlFixerJsoup
 import com.ustadmobile.core.contentformats.manifest.ContentManifest
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.blob.savelocaluris.SaveLocalUrisAsBlobsUseCase
 import com.ustadmobile.core.domain.blob.savelocaluris.SaveLocalUrisAsBlobsUseCaseJvm
@@ -26,18 +29,17 @@ import com.ustadmobile.core.uri.UriHelperJvm
 import com.ustadmobile.core.util.DiTag
 import com.ustadmobile.core.util.ext.fileExtensionOrNull
 import com.ustadmobile.core.util.newTestHttpClient
-import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.ihttp.request.iRequestBuilder
 import com.ustadmobile.lib.util.SysPathUtil
 import com.ustadmobile.libcache.UstadCache
 import com.ustadmobile.libcache.UstadCacheBuilder
+import com.ustadmobile.libcache.connectivitymonitor.ConnectivityMonitorJvm
 import com.ustadmobile.libcache.headers.FileMimeTypeHelperImpl
 import com.ustadmobile.libcache.headers.MimeTypeHelper
 import com.ustadmobile.libcache.integrity.sha256Integrity
 import com.ustadmobile.libcache.io.useAndReadSha256
 import com.ustadmobile.libcache.logging.NapierLoggingAdapter
 import com.ustadmobile.libcache.okhttp.UstadCacheInterceptor
-import com.ustadmobile.ihttp.request.iRequestBuilder
 import com.ustadmobile.libcache.response.bodyAsUncompressedSourceIfContentEncoded
 import io.ktor.client.HttpClient
 import kotlinx.io.files.Path
@@ -96,7 +98,7 @@ class XferTestNode(
 
     init {
         httpCache = UstadCacheBuilder(
-            dbUrl = cacheDbUrl,
+            dbFile = File(temporaryFolder.newFolder(), "ustadcache.db"),
             storagePath = Path(cacheDir.absolutePath),
             logger = NapierLoggingAdapter(),
             cacheName = "client",
@@ -115,6 +117,7 @@ class XferTestNode(
                     tmpDirProvider = { File(rootTmpDir, "okhttp-tmp") },
                     logger = NapierLoggingAdapter(),
                     json = json,
+                    connectivityMonitor = ConnectivityMonitorJvm(),
                 )
             )
             .build()
@@ -162,12 +165,13 @@ class XferTestNode(
                 uriHelper
             }
 
-            bind<UmAppDatabase>(tag = DoorTag.TAG_DB) with scoped(learningSpaceScope).singleton {
-                DatabaseBuilder.databaseBuilder(UmAppDatabase::class, dbUrl(context), nodeId = 1L)
-                    .build().also {
-                        dbsToClose.add(it)
-                    }
-            }
+//            bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(learningSpaceScope).singleton {
+////                Room.inMemoryDatabaseBuilder<UmAppDatabase>()
+////                    .setDriver(BundledSQLiteDriver())
+////                    .build().also {
+////                        dbsToClose.add(it)
+////                    }
+//            }
 
             bind<XML>() with singleton {
                 XML {
@@ -233,7 +237,7 @@ class XferTestNode(
         }
     }
 
-    fun getManifest(url: String): ContentManifest {
+    suspend fun getManifest(url: String): ContentManifest {
         return httpCache.retrieve(iRequestBuilder(url))
             ?.bodyAsUncompressedSourceIfContentEncoded()
             ?.readString()?.let {
@@ -242,7 +246,7 @@ class XferTestNode(
     }
 
 
-    fun assertManifestStoredOnNode(
+    suspend fun assertManifestStoredOnNode(
         manifest: ContentManifest,
         url: String,
         expectedDefaultContentType: Boolean = true,
@@ -278,7 +282,7 @@ class XferTestNode(
         httpClient.close()
         httpCache.close()
         dbsToClose.forEach {
-            it.close()
+            (it as? AutoCloseable)?.close()
         }
     }
 }

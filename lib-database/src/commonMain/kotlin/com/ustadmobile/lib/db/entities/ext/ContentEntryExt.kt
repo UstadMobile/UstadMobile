@@ -1,9 +1,6 @@
 package com.ustadmobile.lib.db.entities.ext
 
-import com.ustadmobile.door.annotation.ShallowCopy
 import com.ustadmobile.lib.db.entities.ContentEntry
 
-@ShallowCopy
-expect fun ContentEntry.shallowCopy(
-    block: ContentEntry.() -> Unit,
-): ContentEntry
+fun ContentEntry.shallowCopy(block: ContentEntry.() -> Unit): ContentEntry =
+    throw UnsupportedOperationException("Shallow-copy generation is unavailable during the Room migration")

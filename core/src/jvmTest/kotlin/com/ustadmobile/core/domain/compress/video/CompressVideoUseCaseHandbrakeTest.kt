@@ -1,14 +1,13 @@
 package com.ustadmobile.core.domain.compress.video
 
+import com.ustadmobile.core.io.ext.parseKmpUriStringToFile
+
 import com.ustadmobile.core.domain.extractmediametadata.ExtractMediaMetadataUseCase
 import com.ustadmobile.core.domain.extractmediametadata.mediainfo.ExecuteMediaInfoUseCase
 import com.ustadmobile.core.domain.extractmediametadata.mediainfo.ExtractMediaMetadataUseCaseMediaInfo
 import com.ustadmobile.core.util.mockGetStoragePathUseCase
 import com.ustadmobile.core.util.requireHandBrakeCommand
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toDoorUri
-import com.ustadmobile.door.ext.toFile
-import com.ustadmobile.door.ext.writeToFile
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.util.test.initNapierLog
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
@@ -58,7 +57,7 @@ class CompressVideoUseCaseHandbrakeTest {
         val videoFile = File(System.getProperty("user.dir"), "tmp-bigbuckbunny.mp4")
         try {
             this::class.java.getResourceAsStream("/com/ustadmobile/core/container/BigBuckBunny.mp4")!!.use { inStream ->
-                inStream.writeToFile(videoFile)
+                videoFile.outputStream().use { inStream.copyTo(it) }
             }
 
 
@@ -71,10 +70,10 @@ class CompressVideoUseCaseHandbrakeTest {
 
             runBlocking {
                 val result = useCase(
-                    fromUri = videoFile.toDoorUri().toString()
+                    fromUri = videoFile.toUriString()
                 )
 
-                val outputFile = DoorUri.parse(result?.uri!!).toFile()
+                val outputFile = result?.uri!!.parseKmpUriStringToFile()
                 assertTrue(outputFile.exists(), "Output file $outputFile should exist")
                 assertTrue(outputFile.length() > 0,
                     "Output file $outputFile should have file size > 0 (actual ${outputFile.length()}bytes)")

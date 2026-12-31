@@ -14,9 +14,9 @@ import com.ustadmobile.core.util.ext.loadFirstList
 import com.ustadmobile.core.util.test.AbstractMainDispatcherTest
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.UstadViewModel
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.CommentsAndName
 import com.ustadmobile.lib.db.entities.Clazz
 import com.ustadmobile.lib.db.entities.ClazzAssignment
@@ -365,12 +365,12 @@ class ClazzAssignmentDetailOverviewViewModelTest : AbstractMainDispatcherTest() 
                             casAssignmentUid = testContext.assignment.caUid
                             casSubmitterUid = testContext.person.personUid
                             casSubmitterPersonUid = testContext.person.personUid
-                            casTimestamp = systemTimeInMillis()
+                            casTimestamp = getSystemTimeInMillis()
                             casClazzUid = testContext.clazz.clazzUid
                         }
                     )
                     SubmitAssignmentUseCase.SubmitAssignmentResult(submission.shallowCopy {
-                        casTimestamp = systemTimeInMillis()
+                        casTimestamp = getSystemTimeInMillis()
                     })
                 }
             }
@@ -554,7 +554,7 @@ class ClazzAssignmentDetailOverviewViewModelTest : AbstractMainDispatcherTest() 
                 commentsText = teacherComment
                 commentsEntityUid = testContext.assignment.caUid
                 commentsForSubmitterUid = testContext.person.personUid
-                commentsDateTimeAdded = systemTimeInMillis()
+                commentsDateTimeAdded = getSystemTimeInMillis()
             })
 
             viewModelFactory {

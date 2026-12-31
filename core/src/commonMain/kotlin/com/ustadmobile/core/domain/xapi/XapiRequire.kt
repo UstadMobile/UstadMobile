@@ -2,7 +2,6 @@ package com.ustadmobile.core.domain.xapi
 
 import com.benasher44.uuid.Uuid
 import com.benasher44.uuid.uuidFrom
-import com.ustadmobile.door.DoorUri
 import kotlinx.datetime.Instant
 import kotlin.time.Duration
 
@@ -63,7 +62,7 @@ fun xapiRequireValidUuidOrNullAsString(
 fun xapiRequireValidIRIOrNull(iri: String?, errorMessage: String = "Invalid IRI:") : String? {
     if(iri != null) {
         try {
-            DoorUri.parse(iri)
+            iri
         }catch(e: Throwable) {
             throw XapiException(400, "$errorMessage: ${e.message}", e)
         }

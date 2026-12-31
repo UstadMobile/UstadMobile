@@ -18,8 +18,8 @@ import com.ustadmobile.core.viewmodel.courseterminology.edit.CourseTerminologyEd
 import com.ustadmobile.lib.db.entities.CourseTerminology
 import com.ustadmobile.libuicompose.components.UstadErrorText
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
 import com.ustadmobile.libuicompose.components.UstadLazyColumn
 import kotlinx.coroutines.Dispatchers
@@ -49,7 +49,7 @@ fun CourseTerminologyEditScreen(
                             ctTitle = it
                         })
                     },
-                    label = { Text(stringResource(MR.strings.name_key)) },
+                    label = { Text(stringResource(Res.string.name_key)) },
                     enabled = uiState.fieldsEnabled,
                 )
 
@@ -60,7 +60,7 @@ fun CourseTerminologyEditScreen(
         item(key = "your_words_for") {
             Text(
                 modifier = Modifier.padding(start = 16.dp),
-                text = stringResource(MR.strings.your_words_for)
+                text = stringResource(Res.string.your_words_for)
             )
         }
 

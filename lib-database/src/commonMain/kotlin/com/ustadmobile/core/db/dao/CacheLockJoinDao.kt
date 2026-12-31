@@ -3,13 +3,11 @@ package com.ustadmobile.core.db.dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
-import com.ustadmobile.door.annotation.DoorDao
 import com.ustadmobile.lib.db.entities.CacheLockJoin
 import com.ustadmobile.lib.db.entities.CacheLockJoin.Companion.STATUS_PENDING_DELETE
 import com.ustadmobile.lib.db.entities.CacheLockJoin.Companion.STATUS_PENDING_CREATION
 
-@DoorDao
-expect abstract class CacheLockJoinDao {
+abstract class CacheLockJoinDao {
 
     @Query("""
         SELECT CacheLockJoin.*

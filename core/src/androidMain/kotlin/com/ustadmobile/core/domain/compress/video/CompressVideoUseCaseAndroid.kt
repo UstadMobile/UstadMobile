@@ -6,6 +6,7 @@ import android.media.MediaMetadataRetriever
 import android.net.Uri
 import androidx.annotation.OptIn
 import androidx.core.net.toFile
+import androidx.core.net.toUri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.UnstableApi
@@ -27,8 +28,6 @@ import com.ustadmobile.core.domain.compress.CompressionLevel
 import com.ustadmobile.core.ext.requireExtension
 import com.ustadmobile.core.uri.UriHelper
 import com.ustadmobile.core.util.UMFileUtil
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toDoorUri
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -129,7 +128,7 @@ class CompressVideoUseCaseAndroid(
             File(appContext.cacheDir, UUID.randomUUID().toString() + ".mp4")
         }
 
-        val sizeIn = uriHelper.getSize(DoorUri.parse(fromUri))
+        val sizeIn = uriHelper.getSize(fromUri)
         val metaRetriever = MediaMetadataRetriever()
         metaRetriever.setDataSource(appContext, Uri.parse(fromUri))
         val originalWidth = metaRetriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toInt() ?: 0
@@ -249,7 +248,7 @@ class CompressVideoUseCaseAndroid(
         val resultSize = destFile.length()
         return if(resultSize < sizeIn) {
             CompressResult(
-                uri = destFile.toDoorUri().toString(),
+                uri = destFile.toUri().toString(),
                 mimeType = "video/mp4",
                 compressedSize = resultSize,
                 originalSize = sizeIn,

@@ -69,7 +69,7 @@ import com.ustadmobile.xxhashkmp.jsimpl.XXHasher64FactoryJs
 import com.ustadmobile.xxhashkmp.XXStringHasher
 import com.ustadmobile.xxhashkmp.jsimpl.XXStringHasherJs
 import com.ustadmobile.core.util.DiTag
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import org.kodein.di.DI
 import org.kodein.di.bind
 import org.kodein.di.instance
@@ -149,7 +149,7 @@ fun DomainDiModuleJs(endpointScope: LearningSpaceScope) = DI.Module("DomainDiMod
         SavePictureUseCase(
             saveLocalUrisAsBlobUseCase = instance(),
             enqueueBlobUploadClientUseCase = null,
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
             compressImageUseCase = CompressImageUseCaseJs(),
             deleteUrisUseCase = instance(),
@@ -161,7 +161,7 @@ fun DomainDiModuleJs(endpointScope: LearningSpaceScope) = DI.Module("DomainDiMod
             chunkedUploadClientLocalUriUseCase = instance(),
             learningSpace = context,
             json = instance(),
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
         )
     }
 
@@ -183,7 +183,7 @@ fun DomainDiModuleJs(endpointScope: LearningSpaceScope) = DI.Module("DomainDiMod
 
     bind<ResolveXapiLaunchHrefUseCase>() with scoped(endpointScope).provider {
         ResolveXapiLaunchHrefUseCase(
-            activeRepoOrDb = instance<UmAppDataLayer>().repositoryOrLocalDb,
+            dataLayer = instance(),
             httpClient = instance(),
             json = instance<XapiJson>().json,
             xppFactory = instance(tag = DiTag.XPP_FACTORY_NSAWARE),
@@ -254,7 +254,7 @@ fun DomainDiModuleJs(endpointScope: LearningSpaceScope) = DI.Module("DomainDiMod
         SaveAndUploadLocalUrisUseCase(
             saveLocalUrisAsBlobsUseCase = instance(),
             enqueueBlobUploadClientUseCase = null,
-            activeDb = instance(tag = DoorTag.TAG_DB),
+            activeDb = instance(tag = DatabaseTag.TAG_DB),
             activeRepo = instance<UmAppDataLayer>().repository,
         )
     }
@@ -296,14 +296,14 @@ fun DomainDiModuleJs(endpointScope: LearningSpaceScope) = DI.Module("DomainDiMod
 
     bind<StoreActivitiesUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         StoreActivitiesUseCase(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
         )
     }
 
     bind<XapiStatementResource>() with scoped(LearningSpaceScope.Default).singleton {
         XapiStatementResource(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
             xxHasher = instance(),
             learningSpace = context,
@@ -337,7 +337,7 @@ fun DomainDiModuleJs(endpointScope: LearningSpaceScope) = DI.Module("DomainDiMod
 
     bind<AddNewPersonUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         AddNewPersonUseCase(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             repo = instance<UmAppDataLayer>().repository,
         )
     }

@@ -1,14 +1,11 @@
 package com.ustadmobile.core.db.dao
 
 import androidx.room.*
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.ContentEntry
 import com.ustadmobile.lib.db.entities.ContentEntryParentChildJoin
 import kotlin.js.JsName
 
-@Repository
-@DoorDao
-expect abstract class ContentEntryParentChildJoinDao : BaseDao<ContentEntryParentChildJoin> {
+abstract class ContentEntryParentChildJoinDao : BaseDao<ContentEntryParentChildJoin> {
 
     @JsName("insertListAsync")
     @Insert

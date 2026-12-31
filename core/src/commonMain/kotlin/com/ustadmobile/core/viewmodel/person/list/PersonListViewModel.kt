@@ -1,7 +1,7 @@
 package com.ustadmobile.core.viewmodel.person.list
 
 import com.ustadmobile.core.db.dao.PersonDaoCommon
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.util.SortOrderOption
 import com.ustadmobile.core.util.UMFileUtil
@@ -38,10 +38,10 @@ import org.kodein.di.instance
 data class PersonListUiState(
     val personList: () -> PagingSource<Int, PersonAndListDisplayDetails> = { EmptyPagingSource() },
     val sortOptions: List<SortOrderOption> = listOf(
-        SortOrderOption(MR.strings.first_name, PersonDaoCommon.SORT_FIRST_NAME_ASC, true),
-        SortOrderOption(MR.strings.first_name, PersonDaoCommon.SORT_FIRST_NAME_DESC, false),
-        SortOrderOption(MR.strings.last_name, PersonDaoCommon.SORT_LAST_NAME_ASC, true),
-        SortOrderOption(MR.strings.last_name, PersonDaoCommon.SORT_LAST_NAME_DESC, false)
+        SortOrderOption(Res.string.first_name, PersonDaoCommon.SORT_FIRST_NAME_ASC, true),
+        SortOrderOption(Res.string.first_name, PersonDaoCommon.SORT_FIRST_NAME_DESC, false),
+        SortOrderOption(Res.string.last_name, PersonDaoCommon.SORT_LAST_NAME_ASC, true),
+        SortOrderOption(Res.string.last_name, PersonDaoCommon.SORT_LAST_NAME_DESC, false)
     ),
     val sortOption: SortOrderOption = sortOptions.first(),
     val showAddItem: Boolean = false,
@@ -112,9 +112,9 @@ class PersonListViewModel(
             prev.copy(
                 navigationVisible = true,
                 searchState = createSearchEnabledState(visible = false),
-                title = savedStateHandle[ARG_TITLE] ?: listTitle(MR.strings.people, MR.strings.select_person),
+                title = savedStateHandle[ARG_TITLE] ?: listTitle(Res.string.people, Res.string.select_person),
                 fabState = FabUiState(
-                    text = systemImpl.getString(MR.strings.person),
+                    text = systemImpl.getString(Res.string.person),
                     icon = FabUiState.FabIcon.ADD,
                     onClick = this::onClickFab,
                 )
@@ -212,7 +212,7 @@ class PersonListViewModel(
     fun onClickCopyInviteCode() {
         _uiState.value.inviteCode?.also { inviteCode ->
             setClipboardStringUseCase(inviteCode)
-            snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.copied_to_clipboard)))
+            snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.copied_to_clipboard)))
         }
     }
     fun onClickInviteViaContact() {

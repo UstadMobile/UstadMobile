@@ -6,10 +6,10 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import com.ustadmobile.core.util.ext.toTerminologyEntries
 import com.ustadmobile.lib.db.entities.CourseTerminology
 import com.ustadmobile.core.impl.locale.TerminologyEntry
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import org.kodein.di.direct
 import org.kodein.di.instance
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import org.kodein.di.compose.localDI
 
 /**
@@ -52,7 +52,7 @@ fun rememberCourseTerminologyEntries(
  * string will be used.
  *
  * @param terminologyEntries terminology entries e.g. as per rememberCourseTerminologyEntries
- * @param stringResource the StringResource to lookup e.g. MR.strings.teacher MR.strings.student etc.
+ * @param stringResource the StringResource to lookup e.g. Res.string.teacher Res.string.student etc.
  *
  */
 @Composable

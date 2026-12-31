@@ -4,8 +4,8 @@ import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.util.ext.UNSET_DISTANT_FUTURE
 import com.ustadmobile.core.util.ext.toLocalEndOfDay
 import com.ustadmobile.core.util.ext.toLocalMidnight
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import kotlinx.datetime.Instant
 
@@ -29,7 +29,7 @@ class EnrolIntoCourseUseCase(
             .getAllEnrolmentsAtTimeByClazzAndPerson(
                 clazzUid = enrolment.clazzEnrolmentClazzUid,
                 accountPersonUid = enrolment.clazzEnrolmentPersonUid,
-                time = systemTimeInMillis(),
+                time = getSystemTimeInMillis(),
             )
 
         if(currentEnrolment.isNotEmpty()) {

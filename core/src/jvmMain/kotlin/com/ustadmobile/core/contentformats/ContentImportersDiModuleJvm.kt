@@ -12,7 +12,7 @@ import com.ustadmobile.core.domain.blob.saveandmanifest.SaveLocalUriAsBlobAndMan
 import com.ustadmobile.core.domain.cachestoragepath.GetStoragePathForUrlUseCase
 import com.ustadmobile.core.uri.UriHelper
 import com.ustadmobile.core.util.DiTag
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.libcache.UstadCache
 import com.ustadmobile.libcache.headers.MimeTypeHelper
 import kotlinx.io.files.Path
@@ -34,7 +34,7 @@ val ContentImportersDiModuleJvm = DI.Module("ContentImporters-Jvm"){
         val uriHelper: UriHelper = instance()
         val xml: XML = instance()
         val xhtmlFixer: XhtmlFixer = instance()
-        val db: UmAppDatabase = instance(tag = DoorTag.TAG_DB)
+        val db: UmAppDatabase = instance(tag = DatabaseTag.TAG_DB)
         val saveAndManifestUseCase: SaveLocalUriAsBlobAndManifestUseCase = instance()
         val tmpRoot: File = instance(tag = DiTag.TAG_TMP_DIR)
         val contentImportTmpPath = Path(tmpRoot.absolutePath, "contentimport")

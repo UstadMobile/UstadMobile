@@ -11,8 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 
 @Composable
 fun UstadNothingHereYet() {
@@ -22,6 +22,6 @@ fun UstadNothingHereYet() {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(Icons.Default.CropFree, contentDescription = null)
-        Text(stringResource(MR.strings.nothing_here_yet))
+        Text(stringResource(Res.string.nothing_here_yet))
     }
 }

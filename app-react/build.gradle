@@ -1,9 +1,7 @@
 plugins {
-    id 'org.jetbrains.kotlin.multiplatform'
-
-    id 'org.jetbrains.kotlin.plugin.serialization'
-    id 'dev.icerock.mobile.multiplatform-resources'
-    id 'com.github.gmazzo.buildconfig'
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.serialization)
+    alias(libs.plugins.buildconfig)
 }
 
 group = rootProject.group
@@ -21,7 +19,7 @@ kotlin {
             //Specify distribution bundle output directory - this is used by app-ktor-server as a
             // resource directory
             distribution {
-                directory = project.file("build/dist-web/umapp")
+                outputDirectory.set(project.file("build/dist-web/umapp"))
             }
 
             commonWebpackConfig {
@@ -54,9 +52,8 @@ kotlin {
                 implementation project(":core")
                 implementation project(":lib-util")
                 implementation project(":lib-database")
-                api libs.moko.resources
 
-                implementation enforcedPlatform("org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom:$kotlinWrappersVersion")
+                implementation(project.dependencies.enforcedPlatform("org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom:${libs.versions.kotlin.wrappers.get()}"))
                 implementation libs.kotlin.wrappers.kotlin.react
                 implementation libs.kotlin.wrappers.kotlin.react.dom
                 implementation libs.kotlin.wrappers.kotlin.react.router.dom
@@ -80,9 +77,7 @@ kotlin {
 
                 implementation npm("@date-io/moment","$version_npm_mement_io")
                 implementation npm("date-fns","$version_npm_date_fns")
-                implementation libs.door.room.annotations
                 implementation libs.kodein.di
-                implementation libs.door.runtime
                 implementation libs.ktor.client.content.negotiation
                 implementation libs.ktor.client.js
                 implementation libs.ktor.serialization.kotlinx.json
@@ -125,9 +120,4 @@ buildConfig {
     buildConfigField("String", "PASSKEY_RP_ID", "\"${rootProject.ext.buildConfigProperties.getProperty("com.ustadmobile.system.passkeyRpId")}\"")
     buildConfigField("String", "PRESET_LEARNING_SPACE_URL", "\"${rootProject.ext.buildConfigProperties.getProperty("com.ustadmobile.system.presetLsUrl")}\"")
     buildConfigField("String", "NEW_PERSONAL_ACCOUNT_LEARNING_SPACE_URL", "\"${rootProject.ext.buildConfigProperties.getProperty("com.ustadmobile.system.newPersonalAccountsLsUrl")}\"")
-}
-
-
-multiplatformResources {
-    multiplatformResourcesPackage = "com.ustadmobile.appreact"
 }

@@ -15,8 +15,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.util.SortOrderOption
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.libuicompose.util.ext.description
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -32,7 +32,7 @@ fun UstadSortOptionsBottomSheet(
         Text(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             style = MaterialTheme.typography.headlineSmall,
-            text = stringResource(MR.strings.sort_by)
+            text = stringResource(Res.string.sort_by)
         )
 
         HorizontalDivider(thickness = 1.dp)

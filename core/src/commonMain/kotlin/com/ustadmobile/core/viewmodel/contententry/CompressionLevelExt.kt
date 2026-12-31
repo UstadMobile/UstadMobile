@@ -1,15 +1,15 @@
 package com.ustadmobile.core.viewmodel.contententry
 
 import com.ustadmobile.core.domain.compress.CompressionLevel
-import dev.icerock.moko.resources.StringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.StringResource
+import com.ustadmobile.core.generated.resources.*
 
 val CompressionLevel.stringResource: StringResource
     get() = when(this) {
-        CompressionLevel.HIGHEST -> MR.strings.compression_highest
-        CompressionLevel.HIGH -> MR.strings.compression_high
-        CompressionLevel.MEDIUM -> MR.strings.compression_medium
-        CompressionLevel.LOW -> MR.strings.compression_low
-        CompressionLevel.LOWEST -> MR.strings.compression_lowest
-        CompressionLevel.NONE -> MR.strings.compression_none
+        CompressionLevel.HIGHEST -> Res.string.compression_highest
+        CompressionLevel.HIGH -> Res.string.compression_high
+        CompressionLevel.MEDIUM -> Res.string.compression_medium
+        CompressionLevel.LOW -> Res.string.compression_low
+        CompressionLevel.LOWEST -> Res.string.compression_lowest
+        CompressionLevel.NONE -> Res.string.compression_none
     }

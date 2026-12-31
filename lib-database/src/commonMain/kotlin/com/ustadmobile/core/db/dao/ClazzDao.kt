@@ -1,6 +1,5 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Query
 import androidx.room.Update
 import com.ustadmobile.core.db.dao.ClazzDaoCommon.FILTER_CURRENTLY_ENROLLED
@@ -10,7 +9,6 @@ import com.ustadmobile.core.db.dao.ClazzDaoCommon.SORT_ATTENDANCE_DESC
 import com.ustadmobile.core.db.dao.ClazzDaoCommon.SORT_CLAZZNAME_ASC
 import com.ustadmobile.core.db.dao.ClazzDaoCommon.SORT_CLAZZNAME_DESC
 import kotlinx.coroutines.flow.Flow
-import com.ustadmobile.door.annotation.*
 import app.cash.paging.PagingSource
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.db.dao.CoursePermissionDaoCommon.PERSON_COURSE_PERMISSION_CLAUSE_FOR_ACCOUNT_PERSON_UID_AND_CLAZZUID_SQL_PT1
@@ -24,9 +22,7 @@ import com.ustadmobile.lib.db.entities.ClazzEnrolment.Companion.ROLE_STUDENT
 import com.ustadmobile.lib.db.entities.ClazzEnrolment.Companion.ROLE_TEACHER
 import com.ustadmobile.lib.db.entities.ClazzLog.Companion.STATUS_RECORDED
 
-@Repository
-@DoorDao
-expect abstract class ClazzDao : BaseDao<Clazz> {
+abstract class ClazzDao : BaseDao<Clazz> {
 
 
     @Query("SELECT * FROM Clazz WHERE clazzUid = :uid")
@@ -35,12 +31,10 @@ expect abstract class ClazzDao : BaseDao<Clazz> {
     @Query("SELECT * From Clazz WHERE clazzUid = :uid")
     abstract fun findByUidLive(uid: Long): Flow<Clazz?>
 
-    @HttpAccessible(clientStrategy = HttpAccessible.ClientStrategy.HTTP_WITH_FALLBACK)
     @Query("SELECT * FROM Clazz WHERE clazzCode = :code")
     abstract suspend fun findByClazzCode(code: String): Clazz?
 
     @Query("SELECT * FROM Clazz WHERE clazzCode = :code")
-    @Repository(Repository.METHOD_DELEGATE_TO_WEB)
     abstract suspend fun findByClazzCodeFromWeb(code: String): Clazz?
 
     @Query(SELECT_ACTIVE_CLAZZES)
@@ -52,12 +46,6 @@ expect abstract class ClazzDao : BaseDao<Clazz> {
     @Query("SELECT * FROM Clazz WHERE clazzUid = :clazzUid")
     abstract suspend fun findByUidAsync(clazzUid: Long) : Clazz?
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("findByUidAsync")
-        )
-    )
     @Query("""
         SELECT EXISTS(
                SELECT Clazz.clazzUid
@@ -67,15 +55,9 @@ expect abstract class ClazzDao : BaseDao<Clazz> {
     abstract suspend fun clazzUidExistsAsync(clazzUid: Long): Boolean
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-    )
     @Query("SELECT * FROM Clazz WHERE clazzUid = :uid")
     abstract fun findByUidAsFlow(uid: Long): Flow<Clazz?>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT Clazz.*, 
                CoursePicture.*,
@@ -96,35 +78,6 @@ expect abstract class ClazzDao : BaseDao<Clazz> {
     @Update
     abstract suspend fun updateAsync(entity: Clazz): Int
 
-    @HttpAccessible(
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findClazzesWithPermission"
-            ),
-            HttpServerFunctionCall(
-                functionName = "personHasPermissionWithClazzEntities2",
-                functionDao = CoursePermissionDao::class,
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "clazzUid",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "0",
-                    )
-                )
-            ),
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUid",
-                functionDao = SystemPermissionDao::class,
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            ),
-        )
-    )
     @Query("""
         SELECT Clazz.*, ClazzEnrolment.*, CoursePicture.*,
                (SELECT COUNT(DISTINCT ClazzEnrolment.clazzEnrolmentPersonUid) 
@@ -197,7 +150,6 @@ expect abstract class ClazzDao : BaseDao<Clazz> {
                ELSE ''
                END DESC
     """)
-    @QueryLiveTables(["Clazz", "ClazzEnrolment", "CoursePermission", "SystemPermission", "CourseTerminology", "CoursePicture"])
     abstract fun findClazzesWithPermission(
         searchQuery: String,
         accountPersonUid: Long,
@@ -232,47 +184,9 @@ expect abstract class ClazzDao : BaseDao<Clazz> {
                clazzLct = :timeChanged         
          WHERE clazzUid = :clazzUid
     """)
-    @PostgresQuery("""
-        UPDATE Clazz 
-           SET attendanceAverage = 
-               COALESCE(CAST(
-                    (SELECT SUM(clazzLogNumPresent) 
-                       FROM ClazzLog 
-                      WHERE clazzLogClazzUid = :clazzUid
-                       AND clazzLogStatusFlag = 4) AS REAL) /
-                    
-                    CAST(GREATEST(1.0, 
-                        (SELECT SUM(clazzLogNumPresent) + SUM(clazzLogNumPartial) + SUM(clazzLogNumAbsent)
-                        FROM ClazzLog 
-                       WHERE clazzLogClazzUid = :clazzUid 
-                        AND clazzLogStatusFlag = $STATUS_RECORDED)) AS REAL), 0),
-               clazzLct = :timeChanged         
-         WHERE clazzUid = :clazzUid
-    """)
     abstract suspend fun updateClazzAttendanceAverageAsync(clazzUid: Long, timeChanged: Long)
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "personHasPermissionWithClazzEntities2",
-                functionDao = CoursePermissionDao::class,
-            ),
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUid",
-                functionDao = SystemPermissionDao::class,
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            ),
-            HttpServerFunctionCall("clazzAndDetailPermissionsAsFlow"),
-        )
-    )
     @Query("""
         SELECT Clazz.*,
                (  $PERSON_COURSE_PERMISSION_CLAUSE_FOR_ACCOUNT_PERSON_UID_AND_CLAZZUID_SQL_PT1 
@@ -302,16 +216,12 @@ expect abstract class ClazzDao : BaseDao<Clazz> {
                   $PERSON_COURSE_PERMISSION_CLAUSE_FOR_ACCOUNT_PERSON_UID_AND_CLAZZUID_SQL_PT3
                )
     """)
-    @QueryLiveTables(arrayOf("Clazz", "CoursePermission", "ClazzEnrolment", "SystemPermission"))
     abstract fun clazzAndDetailPermissionsAsFlow(
         accountPersonUid: Long,
         clazzUid: Long,
     ): Flow<ClazzAndDetailPermissions?>
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT Clazz.*, 
                CoursePicture.*,
@@ -376,12 +286,6 @@ expect abstract class ClazzDao : BaseDao<Clazz> {
     """)
     abstract fun findClazzesWithEffectiveHolidayCalendarAndFilter(filterUid: Long): List<ClazzWithHolidayCalendarAndAndTerminology>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("findByUidAsync")
-        ),
-    )
     @Query("""
         SELECT Clazz.clazzName
           FROM Clazz
@@ -390,13 +294,6 @@ expect abstract class ClazzDao : BaseDao<Clazz> {
     abstract fun getTitleByUidAsFlow(clazzUid: Long): Flow<String?>
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("getClazzNameAndTerminologyAsFlow"),
-            HttpServerFunctionCall("findByUidAsync")
-        )
-    )
     @Query("""
         SELECT Clazz.clazzName AS clazzName,
                CourseTerminology.*
@@ -407,13 +304,6 @@ expect abstract class ClazzDao : BaseDao<Clazz> {
     """)
     abstract fun getClazzNameAndTerminologyAsFlow(clazzUid: Long): Flow<ClazzNameAndTerminology?>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("getClazzNameAndTerminologyAsFlow"),
-            HttpServerFunctionCall("findByUidAsync")
-        )
-    )
     @Query("""
         SELECT Clazz.clazzName AS clazzName
           FROM Clazz
@@ -422,11 +312,6 @@ expect abstract class ClazzDao : BaseDao<Clazz> {
     abstract fun getClazzNameAsFlow(clazzUid: Long): Flow<String?>
 
 
-    @HttpAccessible(
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("findByUidAsync")
-        ),
-    )
     @Query("""
         SELECT Clazz.clazzTimeZone
           FROM Clazz
@@ -434,9 +319,6 @@ expect abstract class ClazzDao : BaseDao<Clazz> {
     """)
     abstract suspend fun getClazzTimeZoneByClazzUidAsync(clazzUid: Long): String?
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-    )
     @Query("""
         SELECT Clazz.*
           FROM Clazz
@@ -445,34 +327,6 @@ expect abstract class ClazzDao : BaseDao<Clazz> {
     abstract suspend fun getCoursesByName(names: List<String>): List<Clazz>
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("findOneRosterUserClazzes"),
-            HttpServerFunctionCall(
-                functionName = "personHasPermissionWithClazzEntities2",
-                functionDao = CoursePermissionDao::class,
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "clazzUid",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "0",
-                    )
-                )
-            ),
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUid",
-                functionDao = SystemPermissionDao::class,
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true",
-                    )
-                )
-            ),
-        )
-    )
     /**
      *
      * @param accountPersonUid the personuid for the auth token holder

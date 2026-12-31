@@ -1,6 +1,6 @@
 package com.ustadmobile.core.ext
 
-import com.ustadmobile.door.util.NullOutputStream
+import com.ustadmobile.core.io.NullOutputStream
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
@@ -31,7 +31,7 @@ fun File.copyAndGetMd5(dest: OutputStream, inflate: Boolean = false): ByteArray 
 }
 
 val File.md5Sum: ByteArray
-    get() = copyAndGetMd5(NullOutputStream())
+    get() = copyAndGetMd5(NullOutputStream)
 
 fun File.copyAndGetMd5(dest: File) = FileOutputStream(dest).use {
     copyAndGetMd5(it)
@@ -70,4 +70,3 @@ fun File.isChildOf(parent: File): Boolean {
 
     return false
 }
-

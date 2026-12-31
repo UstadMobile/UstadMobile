@@ -1,9 +1,9 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 
 suspend fun ClazzEnrolmentDao.updateDateLeft(clazzEnrolmentUidList: List<Long>, endDate: Long) {
-    val updateTime = systemTimeInMillis()
+    val updateTime = getSystemTimeInMillis()
     clazzEnrolmentUidList.forEach {
         updateDateLeftByUid(it, endDate, updateTime)
     }

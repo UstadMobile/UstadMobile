@@ -1,5 +1,6 @@
 package com.ustadmobile.core.domain.blob.upload
 
+import kotlinx.coroutines.launch
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.domain.blob.upload.BlobUploadClientUseCase.Companion.BLOB_RESPONSE_HEADER_PREFIX
 import com.ustadmobile.core.domain.upload.ChunkInfo
@@ -25,9 +26,9 @@ import com.ustadmobile.core.domain.blob.BlobTransferStatusUpdate
 import com.ustadmobile.core.domain.blob.transferjobitem.TransferJobItemStatusUpdater
 import com.ustadmobile.core.domain.upload.ChunkedUploadClientChunkGetterUseCase
 import com.ustadmobile.core.domain.upload.DEFAULT_CHUNK_SIZE
-import com.ustadmobile.door.ext.setBodyJson
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.util.ext.setBodyJson
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus
 import com.ustadmobile.lib.db.entities.TransferJobError
 import com.ustadmobile.libcache.RemoveLockRequest
@@ -288,9 +289,11 @@ class BlobUploadClientUseCaseJvm(
                             it.transferItem.lockIdToRelease != 0L
                         ) {
                             Napier.d { "$logPrefix: release cache lock #(${it.transferItem.lockIdToRelease}) for ${it.transferItem.blobUrl}" }
-                            httpCache.removeRetentionLocks(
+                            launch {
+                                httpCache.removeRetentionLocks(
                                 listOf(RemoveLockRequest(it.transferItem.blobUrl, it.transferItem.lockIdToRelease))
                             )
+                            }
                         }
                     },
                 )
@@ -314,7 +317,7 @@ class BlobUploadClientUseCaseJvm(
                     transferJobItemStatusUpdater.onFinished()
                     db.transferJobErrorDao().insertAsync(
                         TransferJobError(
-                            tjeTime = systemTimeInMillis(),
+                            tjeTime = getSystemTimeInMillis(),
                             tjeErrorStr = e.message ?: e::class.java.name,
                             tjeTjUid = transferJob.tjUid,
                         )

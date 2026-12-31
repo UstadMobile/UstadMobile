@@ -11,8 +11,7 @@ import com.ustadmobile.core.domain.compress.image.CompressImageUseCase
 import com.ustadmobile.core.domain.tmpfiles.DeleteUrisUseCase
 import com.ustadmobile.core.io.ext.isRemote
 import com.ustadmobile.core.util.uuid.randomUuidAsString
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.ContentEntryPicture2
 import com.ustadmobile.lib.db.entities.CourseBlockPicture
 import com.ustadmobile.lib.db.entities.CoursePicture
@@ -72,9 +71,9 @@ class SavePictureUseCase(
         pictureUri: String?,
     ) {
         if(pictureUri?.ifEmpty { null } != null) {
-            val pictureDoorUri = DoorUri.parse(pictureUri)
+            val pictureUriString = pictureUri
             val compressFromUri = getStoragePathForUrlUseCase
-                ?.getLocalUriIfRemote(pictureDoorUri) ?: pictureDoorUri
+                ?.getLocalUriIfRemote(pictureUriString) ?: pictureUriString
 
             val mainCompressionResult = compressImageUseCase(
                 fromUri = compressFromUri.toString()
@@ -123,7 +122,7 @@ class SavePictureUseCase(
                      * local
                      */
                     val saveOriginalPictureUriAsBlob = (mainCompressionResult == null || thumbnailCompressionResult == null)
-                            && !pictureDoorUri.isRemote()
+                            && !pictureUriString.isRemote()
                     if(saveOriginalPictureUriAsBlob) {
                         add(
                             SaveLocalUrisAsBlobsUseCase.SaveLocalUriAsBlobItem(
@@ -141,7 +140,7 @@ class SavePictureUseCase(
 
             val originalPictureBlobUrl = savedBlobs.firstOrNull {
                 it.localUri == pictureUri
-            }?.blobUrl ?: pictureDoorUri.toString()
+            }?.blobUrl ?: pictureUriString
 
             val pictureBlobUrl = savedBlobs.firstOrNull {
                 it.localUri == mainCompressionResult?.uri
@@ -158,10 +157,10 @@ class SavePictureUseCase(
                  * it has not been uploaded.
                  */
                 val uploadOriginalUriItem = if(
-                    (mainCompressionResult == null || thumbnailCompressionResult == null) && pictureDoorUri.isRemote()
+                    (mainCompressionResult == null || thumbnailCompressionResult == null) && pictureUriString.isRemote()
                 ) {
                     EnqueueBlobUploadClientUseCase.EnqueueBlobUploadItem(
-                        blobUrl = pictureDoorUri.toString(),
+                        blobUrl = pictureUriString,
                         tableId = tableId,
                         entityUid = entityUid,
                         retentionLockIdToRelease = 0,
@@ -174,7 +173,7 @@ class SavePictureUseCase(
                     uid = entityUid,
                     uri = pictureBlobUrl,
                     thumbnailUri = thumbnailBlobUrl,
-                    time = systemTimeInMillis()
+                    time = getSystemTimeInMillis()
                 )
 
                 Napier.d("SavePictureUseCase: Set picture url = $pictureBlobUrl on entity=$entityUid table=$tableId")
@@ -196,7 +195,7 @@ class SavePictureUseCase(
                     uid = entityUid,
                     uri = pictureBlobUrl,
                     thumbnailUri = thumbnailBlobUrl,
-                    time = systemTimeInMillis()
+                    time = getSystemTimeInMillis()
                 )
             }
         }else {
@@ -204,7 +203,7 @@ class SavePictureUseCase(
                 uid = entityUid,
                 uri = null,
                 thumbnailUri = null,
-                time = systemTimeInMillis(),
+                time = getSystemTimeInMillis(),
             )
         }
     }

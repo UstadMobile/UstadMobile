@@ -17,12 +17,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.account.addaccountselectusertype.AddAccountSelectNewOrExistingUserTypeUiState
 import com.ustadmobile.core.viewmodel.account.addaccountselectusertype.AddAccountSelectNewOrExistingUserTypeViewModel
 import com.ustadmobile.libuicompose.images.UstadImage
 import com.ustadmobile.libuicompose.images.ustadAppImagePainter
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
 
@@ -72,12 +72,12 @@ fun AddAccountSelectNewOrExistingUserTypeScreen(
                         },
                         headlineContent = {
                             Text(
-                                text = stringResource(MR.strings.personal_account),
+                                text = stringResource(Res.string.personal_account),
                             )
                         },
                         supportingContent = {
                             Text(
-                                text = stringResource(MR.strings.access_educational_content_download_offline),
+                                text = stringResource(Res.string.access_educational_content_download_offline),
                             )
                         },
                         modifier = Modifier
@@ -99,13 +99,13 @@ fun AddAccountSelectNewOrExistingUserTypeScreen(
                     },
                     headlineContent = {
                         Text(
-                            text = stringResource(MR.strings.join_learning_space),
+                            text = stringResource(Res.string.join_learning_space),
                             fontSize = MaterialTheme.typography.bodyMedium.fontSize,
                         )
                     },
                     supportingContent = {
                         Text(
-                            text = stringResource(MR.strings.eg_for_your_school_organization),
+                            text = stringResource(Res.string.eg_for_your_school_organization),
                         )
                     },
                     modifier = Modifier.clickable {
@@ -125,7 +125,7 @@ fun AddAccountSelectNewOrExistingUserTypeScreen(
                     },
                     headlineContent = {
                         Text(
-                            text = stringResource(MR.strings.new_learning_space),
+                            text = stringResource(Res.string.new_learning_space),
                             fontSize = MaterialTheme.typography.bodyMedium.fontSize,
                         )
                     },

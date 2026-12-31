@@ -1,12 +1,12 @@
 package com.ustadmobile.core.domain.compress.image
 
+import com.ustadmobile.core.io.ext.parseKmpUriStringToFile
+
 import com.ustadmobile.core.domain.compress.CompressParams
 import com.ustadmobile.core.domain.compress.CompressResult
 import com.ustadmobile.core.domain.compress.CompressUseCase
 import com.ustadmobile.core.ext.requireExtension
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toDoorUri
-import com.ustadmobile.door.ext.toFile
+import com.ustadmobile.core.io.ext.toUriString
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import net.coobird.thumbnailator.Thumbnails
@@ -23,15 +23,15 @@ class CompressImageUseCaseJvm: CompressImageUseCase {
         params: CompressParams,
         onProgress: CompressUseCase.OnCompressProgress?
     ): CompressResult? = withContext(Dispatchers.IO){
-        val fileIn = DoorUri.parse(fromUri).toFile()
+        val fileIn = fromUri.parseKmpUriStringToFile()
         if(fileIn.length() < COMPRESS_MIN_SIZE)
             return@withContext null
 
         //Output file MUST have the expected extension, otherwise ImageIO will fail.
-        val outFile = toUri?.let { DoorUri.parse(it).toFile().requireExtension("webp") }
+        val outFile = toUri?.let { it.parseKmpUriStringToFile().requireExtension("webp") }
             ?: File.createTempFile("compress-image-out", ".webp")
         Thumbnails
-            .fromFiles(listOf(DoorUri.parse(fromUri).toFile()))
+            .fromFiles(listOf(fromUri.parseKmpUriStringToFile()))
             .outputFormat("webp")
             .size(params.maxWidth, params.maxHeight)
             .toFile(outFile)
@@ -41,7 +41,7 @@ class CompressImageUseCaseJvm: CompressImageUseCase {
 
         if(compressedSize < originalSize) {
             CompressResult(
-                uri = outFile.toDoorUri().toString(),
+                uri = outFile.toUriString(),
                 mimeType = "image/webp",
                 compressedSize = compressedSize,
                 originalSize = originalSize,

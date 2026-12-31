@@ -2,7 +2,6 @@ package com.ustadmobile.core.db.dao
 
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Query
 import androidx.room.Update
 import com.ustadmobile.core.db.MAX_VALID_DATE
@@ -14,7 +13,6 @@ import com.ustadmobile.core.db.dao.ClazzAssignmentDaoCommon.SORT_NAME_ASC
 import com.ustadmobile.core.db.dao.ClazzAssignmentDaoCommon.SORT_NAME_DESC
 import com.ustadmobile.core.db.dao.ClazzAssignmentDaoCommon.SUBMITTER_LIST_CTE2_SQL
 import kotlinx.coroutines.flow.Flow
-import com.ustadmobile.door.annotation.*
 import app.cash.paging.PagingSource
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.db.dao.ClazzAssignmentDaoCommon.SELECT_ASSIGNMENT_IS_PEERMARKED_SQL
@@ -24,9 +22,7 @@ import com.ustadmobile.lib.db.entities.*
 import com.ustadmobile.lib.db.entities.CourseAssignmentSubmission.Companion.MIN_SUBMITTER_UID_FOR_PERSON
 
 
-@DoorDao
-@Repository
-expect abstract class ClazzAssignmentDao : BaseDao<ClazzAssignment>, OneToManyJoinDao<ClazzAssignment> {
+abstract class ClazzAssignmentDao : BaseDao<ClazzAssignment>, OneToManyJoinDao<ClazzAssignment> {
 
     @Query("""
         SELECT * 
@@ -82,14 +78,6 @@ expect abstract class ClazzAssignmentDao : BaseDao<ClazzAssignment>, OneToManyJo
                  FROM ClazzAssignment
                 WHERE ClazzAssignment.caUid = :assignmentUid) AS isGroupAssignment
     """)
-    @QueryLiveTables(
-        arrayOf(
-            "SystemPermission", "CoursePermission", "ClazzAssignment",
-            "ClazzEnrolment", "PeerReviewerAllocation", "Person", "CourseGroupMember",
-            "CourseAssignmentSubmission", "CourseAssignmentMark", "Comments",
-            "PersonPicture"
-        )
-    )
     /**
      * Get a summary of the numbers that have submitted/been marked for a given assignment.
      */
@@ -100,56 +88,6 @@ expect abstract class ClazzAssignmentDao : BaseDao<ClazzAssignment>, OneToManyJo
         group: String,
     ): Flow<AssignmentProgressSummary?>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "getAssignmentSubmitterSummaryListForAssignment"
-            ),
-            //Get permission entities for this assignment / user
-            HttpServerFunctionCall(
-                functionName = "personHasPermissionWithClazzEntities2",
-                functionDao = CoursePermissionDao::class,
-            ),
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUidEntities",
-                functionDao = SystemPermissionDao::class,
-            ),
-            //Get the assignment entity itself
-            HttpServerFunctionCall(
-                functionName = "findByUidAsync",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "uid",
-                        argType = HttpServerFunctionParam.ArgType.MAP_OTHER_PARAM,
-                        fromName = "assignmentUid"
-                    )
-                )
-
-            ),
-            //Get all ClazzEnrolment and Person entities for this assignment
-            HttpServerFunctionCall(
-                functionName = "findEnrolmentsAndPersonByClazzUidWithPermissionCheck",
-                functionDao = ClazzEnrolmentDao::class,
-            ),
-            //Get CourseGroupMember entities for this assignment
-            HttpServerFunctionCall(
-                functionName = "getCourseGroupMembersByAssignmentUid"
-            ),
-            //Submissinos
-            HttpServerFunctionCall(
-                functionName = "getAssignmentSubmissionsByAssignmentUid"
-            ),
-            //and marks
-            HttpServerFunctionCall(
-                functionName = "getAssignmentMarksByAssignmentUid"
-            ),
-            //PeerReviewAllocations
-            HttpServerFunctionCall(
-                functionName = "getPeerReviewerAllocationsByAssignmentUid"
-            )
-        )
-    )
     @Query("""
         WITH $HAS_LEARNINGRECORD_AND_MEMBER_VIEW_PERMISSION_CTE_SQL,
              $ASSIGNMENT_CLAZZ_UID_CTE_SQL,
@@ -204,14 +142,6 @@ expect abstract class ClazzAssignmentDao : BaseDao<ClazzAssignment>, OneToManyJo
                WHEN $SORT_NAME_DESC THEN SubmitterList.name
                ELSE '' END DESC
     """)
-    @QueryLiveTables(
-        arrayOf(
-            "SystemPermission", "CoursePermission", "ClazzAssignment",
-            "ClazzEnrolment", "PeerReviewerAllocation", "Person", "CourseGroupMember",
-            "CourseAssignmentSubmission", "CourseAssignmentMark", "Comments",
-            "PersonPicture"
-        )
-    )
     /**
      * Used by the ClazzAssignmentDetailSubmissionsListTab - gets a list of the name (e.g. the
      * person name when submissions are by individual students, "group (groupnum)" when submissions
@@ -371,31 +301,6 @@ expect abstract class ClazzAssignmentDao : BaseDao<ClazzAssignment>, OneToManyJo
     ): List<Long>
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "getAllClazzEnrolledAtTimeAsync",
-                functionDao = ClazzEnrolmentDao::class,
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "roleFilter",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "${ClazzEnrolment.ROLE_STUDENT}",
-                    ),
-                    HttpServerFunctionParam(
-                        name = "personUidFilter",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "0"
-                    )
-                )
-            ),
-            HttpServerFunctionCall(
-                functionName = "findByGroupSetUidAsync",
-                functionDao = CourseGroupMemberDao::class,
-            )
-        )
-    )
     /**
      * Query to get a list of submitter uids and names. This query is used by assignment edit /
      * peer reviewer allocation edit, so it has to work before the asignment is saved to the
@@ -451,31 +356,6 @@ expect abstract class ClazzAssignmentDao : BaseDao<ClazzAssignment>, OneToManyJo
 
 
     //Needs enrolment for person
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            //Get the assignment itself
-            HttpServerFunctionCall(
-                functionName = "findByUidAsync",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "uid",
-                        argType = HttpServerFunctionParam.ArgType.MAP_OTHER_PARAM,
-                        fromName = "assignmentUid"
-                    )
-                )
-            ),
-            //Get Person and Enrolment entities for the accountpersonuid
-            HttpServerFunctionCall(
-                functionName = "findEnrolmentsAndPersonByClazzUidWithPermissionCheck",
-                functionDao = ClazzEnrolmentDao::class,
-            ),
-            //Get the CourseGroupMember if any for the accountpersonuid
-            HttpServerFunctionCall(
-                functionName = "findCourseGroupMembersByPersonUidAndAssignmentUid",
-            )
-        )
-    )
     //Note: clazzUid is used in http replicate query calls, it is added within the query because
     //Room does not allow unused parameters.
     @Query("""
@@ -493,9 +373,6 @@ expect abstract class ClazzAssignmentDao : BaseDao<ClazzAssignment>, OneToManyJo
     @Update
     abstract suspend fun updateAsync(clazzAssignment: ClazzAssignment)
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT * 
           FROM ClazzAssignment 
@@ -504,9 +381,6 @@ expect abstract class ClazzAssignmentDao : BaseDao<ClazzAssignment>, OneToManyJo
     abstract suspend fun findByUidAsync(uid: Long): ClazzAssignment?
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT * 
           FROM ClazzAssignment 
@@ -539,9 +413,6 @@ expect abstract class ClazzAssignmentDao : BaseDao<ClazzAssignment>, OneToManyJo
     """)
     abstract suspend fun getMarkingTypeFromAssignment(uid: Long): Int
 
-    @HttpAccessible(
-
-    )
     @Query("""
         SELECT * 
           FROM ClazzAssignment
@@ -583,26 +454,6 @@ expect abstract class ClazzAssignmentDao : BaseDao<ClazzAssignment>, OneToManyJo
      * Get the CourseBlock for the assignment and the submitter id (see
      * CourseAssignmentSubmission.casSubmitterUid ) for the accountPersonUid.
      */
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("findAssignmentCourseBlockAndSubmitterUidAsFlow"),
-            //Get the ClazzEnrolment objects to correctly determine if active person is student
-            HttpServerFunctionCall("findEnrolmentsByPersonUidAndAssignmentUid"),
-            //Get the CourseGroupMember entities that apply for this assignment and personUid if any
-            HttpServerFunctionCall("findCourseGroupMembersByPersonUidAndAssignmentUid"),
-            //PeerReviewerAllocations if required
-            HttpServerFunctionCall("findPeerReviewerAllocationsByPersonUidAndAssignmentUid"),
-            HttpServerFunctionCall(
-                functionName = "personHasPermissionWithClazzEntities2",
-                functionDao = CoursePermissionDao::class,
-            ),
-            HttpServerFunctionCall(
-                functionName = "findAllByPersonUidEntities",
-                functionDao = SystemPermissionDao::class,
-            )
-        )
-    )
     @Query("""
         WITH PersonIsStudent(isStudent)
              AS (SELECT EXISTS(
@@ -636,8 +487,6 @@ expect abstract class ClazzAssignmentDao : BaseDao<ClazzAssignment>, OneToManyJo
                 ${CoursePermissionDaoCommon.PERSON_COURSE_PERMISSION_CLAUSE_FOR_ACCOUNT_PERSON_UID_AND_CLAZZUID_SQL_PT2} ${PermissionFlags.COURSE_VIEW}
                 ${CoursePermissionDaoCommon.PERSON_COURSE_PERMISSION_CLAUSE_FOR_ACCOUNT_PERSON_UID_AND_CLAZZUID_SQL_PT3})
     """)
-    @QueryLiveTables(arrayOf("Person", "ClazzAssignment", "CourseBlock", "CourseGroupMember",
-        "ClazzEnrolment", "CoursePermission", "SystemPermission", "CourseBlockPicture"))
     abstract fun findAssignmentCourseBlockAndSubmitterUidAsFlow(
         assignmentUid: Long,
         clazzUid: Long,

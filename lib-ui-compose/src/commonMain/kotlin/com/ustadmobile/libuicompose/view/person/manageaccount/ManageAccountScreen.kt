@@ -17,8 +17,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.person.manageaccount.ManageAccountUiState
 import com.ustadmobile.core.viewmodel.person.manageaccount.ManageAccountViewModel
 import com.ustadmobile.libuicompose.components.UstadLazyColumn
@@ -65,7 +65,7 @@ fun ManageAccountScreen(
                     Text(text = uiState.personName)
                 },
                 supportingContent = {
-                    Text(text = stringResource(MR.strings.name_key))
+                    Text(text = stringResource(Res.string.name_key))
                 }
 
             )
@@ -76,7 +76,7 @@ fun ManageAccountScreen(
                     Text(text = uiState.personUsername)
                 },
                 supportingContent = {
-                    Text(text = stringResource(MR.strings.username))
+                    Text(text = stringResource(Res.string.username))
                 }
 
             )
@@ -85,7 +85,7 @@ fun ManageAccountScreen(
             item(key = "security") {
                 ListItem(
                     headlineContent = {
-                        Text(text = stringResource(MR.strings.security))
+                        Text(text = stringResource(Res.string.security))
                     }
                 )
             }
@@ -96,10 +96,10 @@ fun ManageAccountScreen(
                             Icon(Icons.Default.Security, contentDescription = null)
                         },
                         headlineContent = {
-                            Text(stringResource(MR.strings.sign_in_faster_next_time))
+                            Text(stringResource(Res.string.sign_in_faster_next_time))
                         },
                         supportingContent = {
-                            Text(stringResource(MR.strings.secure_passkey_detail_text))
+                            Text(stringResource(Res.string.secure_passkey_detail_text))
                         }
                     )
 
@@ -107,7 +107,7 @@ fun ManageAccountScreen(
                         modifier = Modifier.fillParentMaxWidth().padding(start = 10.dp, end = 10.dp),
                         onClick = onCreatePasskeyClick,
                     ) {
-                        Text(stringResource(MR.strings.create_passkey))
+                        Text(stringResource(Res.string.create_passkey))
                     }
                 }
             }
@@ -120,14 +120,14 @@ fun ManageAccountScreen(
                         },
                         headlineContent = {
                             Text(
-                                text = "${uiState.passkeyCount} ${stringResource(MR.strings.passkeys)}",
+                                text = "${uiState.passkeyCount} ${stringResource(Res.string.passkeys)}",
                                 maxLines = 1,
                             )
                         },
                         supportingContent = {
 
                             Text(
-                                text = stringResource(MR.strings.passkeys),
+                                text = stringResource(Res.string.passkeys),
 
                                 )
 
@@ -135,7 +135,7 @@ fun ManageAccountScreen(
                         trailingContent = {
                             Text(
                                 modifier = Modifier.clickable { onClickManagePasskey() },
-                                text = stringResource(MR.strings.manage),
+                                text = stringResource(Res.string.manage),
                             )
                         }
                     )
@@ -158,14 +158,14 @@ fun ManageAccountScreen(
                 },
                 headlineContent = {
                     Text(
-                        text = stringResource(MR.strings.password),
+                        text = stringResource(Res.string.password),
                         maxLines = 1,
                     )
                 },
                 supportingContent = {
 
                     Text(
-                        text = "${stringResource(MR.strings.last_updated)} $lastUpdatedDate",
+                        text = "${stringResource(Res.string.last_updated)} $lastUpdatedDate",
 
                         )
 
@@ -173,7 +173,7 @@ fun ManageAccountScreen(
                 trailingContent = {
                     Text(
                         modifier = Modifier.clickable { onClickChangePassword() },
-                        text = stringResource(MR.strings.change_password),
+                        text = stringResource(Res.string.change_password),
                     )
                 }
             )

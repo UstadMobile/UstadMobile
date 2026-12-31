@@ -1,6 +1,6 @@
 package com.ustadmobile.view.coursegroupset.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.coursegroupset.edit.CourseGroupSetEditUiState
@@ -42,9 +42,9 @@ val CourseGroupSetEditComponent2 = FC<CourseGroupSetEditProps> { props ->
             UstadTextField {
                 id = "cgs_name"
                 value = props.uiState.courseGroupSet?.cgsName ?: ""
-                label = ReactNode(strings[MR.strings.title] + "*")
+                label = ReactNode(strings[Res.string.title] + "*")
                 error = props.uiState.courseTitleError != null
-                helperText = ReactNode(props.uiState.courseTitleError ?: strings[MR.strings.required])
+                helperText = ReactNode(props.uiState.courseTitleError ?: strings[Res.string.required])
                 disabled = !props.uiState.fieldsEnabled
                 onTextChange = {
                     props.onCourseGroupSetChange(
@@ -58,8 +58,8 @@ val CourseGroupSetEditComponent2 = FC<CourseGroupSetEditProps> { props ->
             UstadNumberTextField {
                 id = "cgs_total_groups"
                 numValue = (props.uiState.courseGroupSet?.cgsTotalGroups ?: 2).toFloat()
-                label = ReactNode(strings[MR.strings.number_of_groups])
-                helperText = ReactNode(props.uiState.numOfGroupsError ?: strings[MR.strings.required])
+                label = ReactNode(strings[Res.string.number_of_groups])
+                helperText = ReactNode(props.uiState.numOfGroupsError ?: strings[Res.string.required])
                 error = props.uiState.numOfGroupsError != null
                 disabled = !props.uiState.fieldsEnabled
                 onChange = {
@@ -76,13 +76,13 @@ val CourseGroupSetEditComponent2 = FC<CourseGroupSetEditProps> { props ->
                 onClick = { props.onClickAssignRandomly() }
                 variant = ButtonVariant.contained
 
-                + strings[MR.strings.assign_to_random_groups]
+                + strings[Res.string.assign_to_random_groups]
             }
 
             val groupOptions = (0..(props.uiState.courseGroupSet?.cgsTotalGroups ?: 1)).toList()
             val itemLabelFn: (Int) -> ReactNode = {
                 ReactNode(
-                    if(it == 0) strings[MR.strings.unassigned] else "${strings[MR.strings.group]} $it"
+                    if(it == 0) strings[Res.string.unassigned] else "${strings[Res.string.group]} $it"
                 )
             }
 

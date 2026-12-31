@@ -1,14 +1,14 @@
 package com.ustadmobile.core.viewmodel.clazzlog.editattendance
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.util.ext.replace
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
 import com.ustadmobile.core.viewmodel.clazzlog.edit.ClazzLogEditViewModel
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.core.db.doorPrimaryKeyManager
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.lib.db.composites.PersonAndClazzLogAttendanceRecord
 import com.ustadmobile.lib.db.entities.ClazzLog
 import com.ustadmobile.lib.db.entities.ClazzLogAttendanceRecord
@@ -41,7 +41,7 @@ data class ClazzLogEditAttendanceUiState(
     val timeZone: String = "UTC"
 
 ) {
-    internal fun indexOfClazzLogUid(clazzLogUid: Long): Int? {
+    internal suspend fun indexOfClazzLogUid(clazzLogUid: Long): Int? {
         return clazzLogsList.indexOfFirst { it.clazzLogUid == clazzLogUid }.let {
             if(it >= 0)
                 it
@@ -90,7 +90,7 @@ class ClazzLogEditAttendanceViewModel(
     init {
         _appUiState.update { prev ->
             prev.copy(
-                title = systemImpl.getString(MR.strings.record_attendance),
+                title = systemImpl.getString(Res.string.record_attendance),
             )
         }
 
@@ -247,7 +247,7 @@ class ClazzLogEditAttendanceViewModel(
                     prev.copy(
                         actionBarButtonState = ActionBarButtonUiState(
                             visible = _uiState.value.canEdit,
-                            text = systemImpl.getString(MR.strings.save),
+                            text = systemImpl.getString(Res.string.save),
                             onClick = this@ClazzLogEditAttendanceViewModel::onClickSave
                         )
                     )

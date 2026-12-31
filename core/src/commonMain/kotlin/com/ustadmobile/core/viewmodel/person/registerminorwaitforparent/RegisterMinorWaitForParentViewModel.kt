@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import org.kodein.di.DI
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 
 data class RegisterMinorWaitForParentUiState(
 
@@ -31,7 +31,7 @@ class RegisterMinorWaitForParentViewModel(
     init {
         _appUiState.update { prev ->
             prev.copy(
-                title = systemImpl.getString(MR.strings.register),
+                title = systemImpl.getString(Res.string.register),
                 navigationVisible = false,
                 userAccountIconVisible = false,
             )

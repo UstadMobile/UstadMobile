@@ -24,8 +24,8 @@ import com.ustadmobile.core.viewmodel.person.bulkaddrunimport.BulkAddPersonRunIm
 import com.ustadmobile.core.viewmodel.person.bulkaddrunimport.BulkAddPersonRunImportViewModel
 import com.ustadmobile.libuicompose.components.UstadLazyColumn
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 
 @Composable
 fun BulkAddPersonRunImportScreen(viewModel: BulkAddPersonRunImportViewModel) {
@@ -59,7 +59,7 @@ fun BulkAddPersonRunImportScreen(uiState: BulkAddPersonRunImportUiState) {
                         )
                     }
 
-                    Text(stringResource(MR.strings.importing))
+                    Text(stringResource(Res.string.importing))
                 }
             }
         }
@@ -75,7 +75,7 @@ fun BulkAddPersonRunImportScreen(uiState: BulkAddPersonRunImportUiState) {
                                 Icon(Icons.Default.ErrorOutline, contentDescription = null)
                             },
                             headlineContent = {
-                                Text("${stringResource(MR.strings.error)}: $errorMessage")
+                                Text("${stringResource(Res.string.error)}: $errorMessage")
                             }
                         )
                     }
@@ -87,8 +87,8 @@ fun BulkAddPersonRunImportScreen(uiState: BulkAddPersonRunImportUiState) {
                     ListItem(
                         headlineContent = {
                             Text(
-                                "${stringResource(MR.strings.error)}: " +
-                                    "${stringResource(MR.strings.line_number)} ${it.lineNum} - " +
+                                "${stringResource(Res.string.error)}: " +
+                                    "${stringResource(Res.string.line_number)} ${it.lineNum} - " +
                                     "${it.colName} - ${it.invalidValue}"
                             )
                         },
@@ -110,7 +110,7 @@ fun BulkAddPersonRunImportScreen(uiState: BulkAddPersonRunImportUiState) {
                 ) {
                     Icon(Icons.Default.Check, contentDescription = null)
                     Spacer(Modifier.height(8.dp))
-                    Text("${stringResource(MR.strings.imported)}: ${uiState.numImported}")
+                    Text("${stringResource(Res.string.imported)}: ${uiState.numImported}")
                 }
             }
         }

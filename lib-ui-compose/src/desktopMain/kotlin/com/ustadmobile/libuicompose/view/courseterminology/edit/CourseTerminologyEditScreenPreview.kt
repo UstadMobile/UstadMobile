@@ -4,7 +4,7 @@ import androidx.compose.desktop.ui.tooling.preview.Preview
 import androidx.compose.runtime.Composable
 import com.ustadmobile.core.impl.locale.TerminologyEntry
 import com.ustadmobile.core.viewmodel.courseterminology.edit.CourseTerminologyEditUiState
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 
 @Composable
 @Preview
@@ -14,17 +14,17 @@ fun CourseTerminologyEditScreenPreview() {
             TerminologyEntry(
                 id = "1",
                 term = "First",
-                stringResource = MR.strings.teacher
+                stringResource = Res.string.teacher
             ),
             TerminologyEntry(
                 id = "2",
                 term = "Second",
-                stringResource = MR.strings.student
+                stringResource = Res.string.student
             ),
             TerminologyEntry(
                 id = "3",
                 term = "Third",
-                stringResource = MR.strings.add_a_teacher
+                stringResource = Res.string.add_a_teacher
             )
         )
     )

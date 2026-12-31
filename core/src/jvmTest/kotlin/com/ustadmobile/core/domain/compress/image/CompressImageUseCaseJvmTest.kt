@@ -1,8 +1,8 @@
 package com.ustadmobile.core.domain.compress.image
 
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toDoorUri
-import com.ustadmobile.door.ext.toFile
+import com.ustadmobile.core.io.ext.parseKmpUriStringToFile
+
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.util.test.ext.newFileFromResource
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
@@ -24,9 +24,9 @@ class CompressImageUseCaseJvmTest {
             "/com/ustadmobile/core/container/testfile1.png")
         runBlocking {
             val result = CompressImageUseCaseJvm().invoke(
-                fromUri = testImage.toDoorUri().toString()
+                fromUri = testImage.toUriString()
             )
-            val resultFile = DoorUri.parse(result!!.uri).toFile()
+            val resultFile = result!!.uri.parseKmpUriStringToFile()
             assertTrue(resultFile.length() > 0)
             //Validate that the result can be read
             ImageIO.read(resultFile)

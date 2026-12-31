@@ -9,8 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import com.ustadmobile.libuicompose.components.UstadDateField
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 
 @Composable
 actual fun RegisterAgeRedirectDatePicker(
@@ -26,7 +26,7 @@ actual fun RegisterAgeRedirectDatePicker(
         modifier = Modifier.fillMaxWidth(),
         value = date,
         label = {
-            Text(stringResource(MR.strings.birthday) + "*")
+            Text(stringResource(Res.string.birthday) + "*")
         },
         timeZoneId = "UTC",
         onValueChange = onSetDate,

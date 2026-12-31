@@ -24,7 +24,7 @@ import com.ustadmobile.core.viewmodel.clazzassignment.detailoverview.ClazzAssign
 import com.ustadmobile.core.viewmodel.clazzassignment.detailoverview.ClazzAssignmentDetailOverviewViewModel
 import com.ustadmobile.lib.db.entities.*
 import java.util.*
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.controller.SubmissionConstants
 import com.ustadmobile.core.viewmodel.clazzassignment.UstadCourseAssignmentMarkListItemUiState
 import com.ustadmobile.libuicompose.components.UstadHtmlText
@@ -36,7 +36,7 @@ import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
 import com.ustadmobile.libuicompose.util.rememberFormattedDateTime
 import com.ustadmobile.libuicompose.view.clazzassignment.UstadCourseAssignmentMarkListItem
 import com.ustadmobile.libuicompose.view.clazzassignment.detailoverview.ClazzAssignmentDetailOverviewConstants.SUBMISSION_POLICY_MAP
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import com.ustadmobile.libuicompose.components.ustadPagedItems
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.viewmodel.clazzassignment.averageMark
@@ -154,7 +154,7 @@ fun ClazzAssignmentDetailOverviewScreen(
 
     val policyMessageId = SubmissionPolicyConstants.SUBMISSION_POLICY_MESSAGE_IDS.firstOrNull {
         it.value == uiState.assignment?.caSubmissionPolicy
-    }?.stringResource ?: MR.strings.submit_all_at_once_submission_policy
+    }?.stringResource ?: Res.string.submit_all_at_once_submission_policy
 
 
     val caFileType = stringIdMapResource(
@@ -199,7 +199,7 @@ fun ClazzAssignmentDetailOverviewScreen(
                         )
                     },
                     headlineContent = { Text(formattedDateTime)},
-                    supportingContent = { Text(stringResource(MR.strings.deadline)) }
+                    supportingContent = { Text(stringResource(Res.string.deadline)) }
                 )
             }
         }
@@ -215,7 +215,7 @@ fun ClazzAssignmentDetailOverviewScreen(
                     )
                 },
                 headlineContent = { Text(stringResource(policyMessageId))},
-                supportingContent = { Text(stringResource(MR.strings.submission_policy)) }
+                supportingContent = { Text(stringResource(Res.string.submission_policy)) }
             )
         }
 
@@ -232,7 +232,7 @@ fun ClazzAssignmentDetailOverviewScreen(
                         Text(groupSet.cgsName ?: "")
                     },
                     supportingContent = {
-                        Text(stringResource(MR.strings.group_submission))
+                        Text(stringResource(Res.string.group_submission))
                     }
                 )
             }
@@ -259,11 +259,11 @@ fun ClazzAssignmentDetailOverviewScreen(
             if(uiState.activeUserCanSubmit) {
                 item(key = "your_submission_header") {
                     val suffix = if (uiState.isGroupSubmission) {
-                        "(${stringResource(MR.strings.group_number, uiState.submitterUid.toString())})"
+                        "(${stringResource(Res.string.group_number, uiState.submitterUid.toString())})"
                     } else {
                         ""
                     }
-                    UstadEditHeader(stringResource(MR.strings.your_submission) + " " + suffix)
+                    UstadEditHeader(stringResource(Res.string.your_submission) + " " + suffix)
                 }
             }
 
@@ -283,12 +283,12 @@ fun ClazzAssignmentDetailOverviewScreen(
                         modifier = Modifier.testTag("add_file").clickable {
                             onClickAddFileSubmission()
                         },
-                        headlineContent = { Text(stringResource(MR.strings.add_file)) },
+                        headlineContent = { Text(stringResource(Res.string.add_file)) },
                         supportingContent = {
                             Text(
-                            "${stringResource(MR.strings.file_type_chosen)} $caFileType" +
-                                "${stringResource(MR.strings.number_of_files)} ${uiState.assignment?.caNumberOfFiles ?: 0}" +
-                                "${stringResource(MR.strings.size_limit)}: ${uiState.assignment?.caSizeLimit}"
+                            "${stringResource(Res.string.file_type_chosen)} $caFileType" +
+                                "${stringResource(Res.string.number_of_files)} ${uiState.assignment?.caNumberOfFiles ?: 0}" +
+                                "${stringResource(Res.string.size_limit)}: ${uiState.assignment?.caSizeLimit}"
                             )
                         },
                         leadingContent = {
@@ -319,7 +319,7 @@ fun ClazzAssignmentDetailOverviewScreen(
                             .fillMaxWidth()
                             .defaultItemPadding(),
                     ) {
-                        Text(stringResource(MR.strings.submit))
+                        Text(stringResource(Res.string.submit))
                     }
                 }
             }
@@ -363,7 +363,7 @@ fun ClazzAssignmentDetailOverviewScreen(
 
             item(key = "grades_header") {
                 ListItem(
-                    headlineContent = { Text(stringResource(MR.strings.grades_scoring)) }
+                    headlineContent = { Text(stringResource(Res.string.grades_scoring)) }
                 )
             }
 
@@ -397,7 +397,7 @@ fun ClazzAssignmentDetailOverviewScreen(
 
         item("class_comments_header") {
             ListItem(
-                headlineContent = { Text(stringResource(MR.strings.class_comments)) }
+                headlineContent = { Text(stringResource(Res.string.class_comments)) }
             )
         }
 
@@ -407,7 +407,7 @@ fun ClazzAssignmentDetailOverviewScreen(
                 UstadAddCommentListItem(
                     modifier = Modifier.testTag("add_class_comment"),
                     commentText = newCourseCommentFlow,
-                    commentLabel = stringResource(MR.strings.add_class_comment),
+                    commentLabel = stringResource(Res.string.add_class_comment),
                     enabled = uiState.fieldsEnabled,
                     currentUserPersonUid = uiState.activeUserPersonUid,
                     currentUserPersonName = uiState.activeUserPersonName,
@@ -438,7 +438,7 @@ fun ClazzAssignmentDetailOverviewScreen(
         if(uiState.showPrivateComments) {
             item(key = "add_private_comment_header") {
                 ListItem(
-                    headlineContent = { Text(stringResource(MR.strings.private_comments)) }
+                    headlineContent = { Text(stringResource(Res.string.private_comments)) }
                 )
             }
 
@@ -446,7 +446,7 @@ fun ClazzAssignmentDetailOverviewScreen(
                 UstadAddCommentListItem(
                     modifier = Modifier.testTag("add_private_comment"),
                     commentText = newPrivateCommentFlow,
-                    commentLabel = stringResource(MR.strings.add_private_comment),
+                    commentLabel = stringResource(Res.string.add_private_comment),
                     enabled = uiState.fieldsEnabled,
                     currentUserPersonUid = uiState.activeUserPersonUid,
                     currentUserPersonName = uiState.activeUserPersonName,

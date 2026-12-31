@@ -24,9 +24,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.viewmodel.person.registerminorwaitforparent.RegisterMinorWaitForParentUiState
 import com.ustadmobile.libuicompose.components.UstadDetailField2
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.person.registerminorwaitforparent.RegisterMinorWaitForParentViewModel
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
 @Composable
@@ -56,7 +56,7 @@ fun RegisterMinorWaitForParentScreen(
     )  {
         UstadDetailField2(
             valueText = uiState.username ?: "",
-            labelText = stringResource(MR.strings.username),
+            labelText = stringResource(Res.string.username),
             icon = Icons.Default.AccountCircle,
         )
 
@@ -64,7 +64,7 @@ fun RegisterMinorWaitForParentScreen(
 
         UstadDetailField2(
             valueContent = { Text(if(passwordVisible) { uiState.password } else { "*****" }) },
-            labelContent = { Text(stringResource(MR.strings.password)) },
+            labelContent = { Text(stringResource(Res.string.password)) },
             leadingContent = {
                 Icon(
                     imageVector = Icons.Default.VpnKey,
@@ -83,7 +83,7 @@ fun RegisterMinorWaitForParentScreen(
                         }else {
                             Icons.Filled.VisibilityOff
                         },
-                        contentDescription = stringResource(MR.strings.toggle_visibility),
+                        contentDescription = stringResource(Res.string.toggle_visibility),
                     )
                 }
             }
@@ -92,7 +92,7 @@ fun RegisterMinorWaitForParentScreen(
         Spacer(modifier = Modifier.height(20.dp))
 
         Text(
-            text = stringResource(MR.strings.we_sent_a_message_to_your_parent,
+            text = stringResource(Res.string.we_sent_a_message_to_your_parent,
                 uiState.parentContact)
         )
 
@@ -103,7 +103,7 @@ fun RegisterMinorWaitForParentScreen(
             modifier = Modifier.fillMaxWidth(),
 
         ) {
-            Text(stringResource(MR.strings.ok))
+            Text(stringResource(Res.string.ok))
         }
     }
 }

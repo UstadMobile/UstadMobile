@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazz.detailoverview
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.hooks.ustadViewName
@@ -107,7 +107,7 @@ val ClazzDetailOverviewComponent = FC<ClazzDetailOverviewProps> { props ->
 
                             if(props.uiState.managePermissionVisible) {
                                 UstadQuickActionButton {
-                                    text = strings[MR.strings.permissions]
+                                    text = strings[Res.string.permissions]
                                     icon = ShieldIcon.create()
                                     onClick = {
                                         props.onClickPermissions()
@@ -116,7 +116,7 @@ val ClazzDetailOverviewComponent = FC<ClazzDetailOverviewProps> { props ->
                             }
                             if(props.uiState.canAddNewCourse){
                                 UstadQuickActionButton {
-                                        text = strings[MR.strings.copy]
+                                        text = strings[Res.string.copy]
                                         icon = FileCopyIcon.create()
                                         onClick = {
                                             props.onClickCopyCourse()
@@ -142,7 +142,7 @@ val ClazzDetailOverviewComponent = FC<ClazzDetailOverviewProps> { props ->
                 UstadDetailField2.create {
                     leadingContent = Group.create()
                     valueContent = ReactNode(props.uiState.membersString)
-                    labelContent = ReactNode(strings[MR.strings.members_key].capitalizeFirstLetter())
+                    labelContent = ReactNode(strings[Res.string.members_key].capitalizeFirstLetter())
                 }
             }
 
@@ -151,7 +151,7 @@ val ClazzDetailOverviewComponent = FC<ClazzDetailOverviewProps> { props ->
                     UstadDetailField2.create {
                         leadingContent = Login.create()
                         valueContent = ReactNode(props.uiState.clazz?.clazzCode ?: "")
-                        labelContent = ReactNode(strings[MR.strings.invite_code])
+                        labelContent = ReactNode(strings[Res.string.invite_code])
                         onClick = {
                             props.onClickClazzCode(props.uiState.clazz?.clazzCode ?: "")
                         }
@@ -163,7 +163,7 @@ val ClazzDetailOverviewComponent = FC<ClazzDetailOverviewProps> { props ->
                 UstadDetailField2.create {
                     leadingContent = Event.create()
                     valueContent = ReactNode(clazzDateRangeFormatted)
-                    labelContent = ReactNode("${strings[MR.strings.start_date]} - ${strings[MR.strings.end_date]}")
+                    labelContent = ReactNode("${strings[Res.string.start_date]} - ${strings[Res.string.end_date]}")
                 }
             }
 

@@ -9,8 +9,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.cachestoragepath.GetStoragePathForUrlUseCase
 
 /**
@@ -34,7 +34,7 @@ fun UstadDownloadUrlStatus(
                 }else {
                     CircularProgressIndicator()
                 }
-                Text(stringResource(MR.strings.downloading))
+                Text(stringResource(Res.string.downloading))
             }
 
             GetStoragePathForUrlUseCase.GetStoragePathForUrlState.Status.FAILED -> {

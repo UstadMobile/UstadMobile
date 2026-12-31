@@ -13,7 +13,7 @@ import mui.system.StackDirection
 import mui.system.responsive
 import mui.system.sx
 import react.*
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.validateusername.ValidateUsernameUseCase
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.UstadMobileSystemCommon
@@ -70,7 +70,7 @@ private val LoginComponent2 = FC<LoginProps> { props ->
             UstadTextField {
                 id = "username"
                 value = props.uiState.username
-                label = ReactNode(strings[MR.strings.username])
+                label = ReactNode(strings[Res.string.username])
                 onTextChange = {
                     props.onUsernameValueChange(it)
                 }
@@ -88,7 +88,7 @@ private val LoginComponent2 = FC<LoginProps> { props ->
             UstadPasswordTextField {
                 id = "password"
                 value = props.uiState.password
-                label = ReactNode(strings[MR.strings.password])
+                label = ReactNode(strings[Res.string.password])
                 onTextChange = {
                     props.onPasswordValueChange(it)
                 }
@@ -117,7 +117,7 @@ private val LoginComponent2 = FC<LoginProps> { props ->
                 id = "login_button"
                 onClick = { props.onClickLogin() }
                 variant = ButtonVariant.contained
-                + strings[MR.strings.login].uppercase()
+                + strings[Res.string.login].uppercase()
             }
 
             Box{
@@ -140,7 +140,7 @@ private val LoginComponent2 = FC<LoginProps> { props ->
                     id = "connect_as_guest_button"
                     onClick = { props.onClickConnectAsGuest() }
                     variant = ButtonVariant.outlined
-                    + strings[MR.strings.connect_as_guest].uppercase()
+                    + strings[Res.string.connect_as_guest].uppercase()
                 }
             }
 

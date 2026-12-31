@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.account.addaccountselectusertype
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.AppUiState
 import com.ustadmobile.core.impl.config.SystemUrlConfig
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
@@ -44,9 +44,9 @@ class AddAccountSelectNewOrExistingUserTypeViewModel(
             hideAppBar = false,
             userAccountIconVisible = false,
             title = if (isNewUser) {
-                systemImpl.getString(MR.strings.new_user)
+                systemImpl.getString(Res.string.new_user)
             } else {
-                systemImpl.getString(MR.strings.existing_user)
+                systemImpl.getString(Res.string.existing_user)
             },
         )
 

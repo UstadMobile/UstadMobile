@@ -4,10 +4,9 @@ import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.clazz.CreateNewClazzUseCase
 import com.ustadmobile.core.domain.clazzenrolment.pendingenrolment.EnrolIntoCourseUseCase
-import com.ustadmobile.xxhashkmp.XXStringHasher
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
-import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import org.openeel.libxxhash.XXStringHasher
+import org.openeel.libxxhash.jvmimpl.XXStringHasherCommonJvm
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.lib.db.entities.Clazz
 import com.ustadmobile.lib.db.entities.ClazzAssignment
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
@@ -32,15 +31,14 @@ class CreateXapiGroupForCourseGroupUseCaseTest {
     @BeforeTest
     fun setup() {
         stringHasher = XXStringHasherCommonJvm()
-        db = DatabaseBuilder.databaseBuilder(
-            UmAppDatabase::class, "jdbc:sqlite::memory:", nodeId = 1L
-        )
-        .build()
+//        db = Room.inMemoryDatabaseBuilder<UmAppDatabase>()
+//            .setDriver(BundledSQLiteDriver())
+//            .build()
     }
 
     @AfterTest
     fun tearDown() {
-        db.close()
+//        db.close()
     }
 
     @Test

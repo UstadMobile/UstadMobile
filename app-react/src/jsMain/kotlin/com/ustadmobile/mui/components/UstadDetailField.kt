@@ -1,6 +1,6 @@
 package com.ustadmobile.mui.components
 
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.hooks.useFormattedDate
 import com.ustadmobile.hooks.useFormattedDateAndTime
 import com.ustadmobile.mui.common.md
@@ -143,7 +143,7 @@ val UstadDetailFieldPreview = FC<Props> {
     Container {
         maxWidth = "lg"
 
-        val currentDateTime = useFormattedDateAndTime(systemTimeInMillis(), "Asia/Dubai")
+        val currentDateTime = useFormattedDateAndTime(getSystemTimeInMillis(), "Asia/Dubai")
         Stack {
             direction = responsive(StackDirection.column)
             spacing = responsive(10.px)
@@ -192,7 +192,7 @@ val UstadDetailFieldPreview = FC<Props> {
             }
 
             UstadDetailField {
-                valueText = ReactNode(useFormattedDate(systemTimeInMillis(), "Asia/Dubai"))
+                valueText = ReactNode(useFormattedDate(getSystemTimeInMillis(), "Asia/Dubai"))
                 labelText = "Date"
                 icon = CalendarToday.create()
             }

@@ -1,6 +1,6 @@
 package com.ustadmobile.core.impl.locale
 
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 
 /**
  * Represents a Term Entry in CourseTerminology

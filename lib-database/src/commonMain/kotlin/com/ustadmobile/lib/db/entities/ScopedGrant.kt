@@ -3,7 +3,6 @@ package com.ustadmobile.lib.db.entities
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.ScopedGrant.Companion.TABLE_ID
 import kotlinx.serialization.Serializable
 
@@ -15,36 +14,18 @@ import kotlinx.serialization.Serializable
     Index(value = ["sgTableId", "sgEntityUid", "sgPermissions", "sgGroupUid"], name = "idx_entity_to_group")]
 )
 
-@ReplicateEntity(
-    tableId = TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
-@Triggers(arrayOf(
-    Trigger(name = "sg_remote_insert",
-        order = Trigger.Order.INSTEAD_OF,
-        on = Trigger.On.RECEIVEVIEW,
-        events = [Trigger.Event.INSERT],
-        conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-        sqlStatements = ["UPDATE ScopedGrant SET sgLct = 0 WHERE sgUid = 0"],
-    )
-))
 @Serializable
 open class ScopedGrant {
 
     @PrimaryKey(autoGenerate = true)
     var sgUid: Long = 0
 
-    @MasterChangeSeqNum
     var sgPcsn: Long = 0
 
-    @LocalChangeSeqNum
     var sgLcsn: Long = 0
 
-    @LastChangedBy
     var sgLcb: Int = 0
 
-    @ReplicateEtag
-    @ReplicateLastModified
     var sgLct: Long = 0
 
     //The table id that this grant is form, or ALL_TABLES to indicate it is for all tables (eg. superadmin)

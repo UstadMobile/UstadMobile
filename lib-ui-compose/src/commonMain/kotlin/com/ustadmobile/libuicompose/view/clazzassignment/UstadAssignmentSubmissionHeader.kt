@@ -10,10 +10,10 @@ import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.*
 import com.ustadmobile.core.controller.SubmissionConstants
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.lib.db.entities.AverageCourseAssignmentMark
 import com.ustadmobile.libuicompose.view.clazzassignment.detailoverview.ClazzAssignmentDetailOverviewConstants.ASSIGNMENT_STATUS_MAP
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 
 
 fun LazyListScope.UstadAssignmentSubmissionStatusHeaderItems(
@@ -36,11 +36,11 @@ fun LazyListScope.UstadAssignmentSubmissionStatusHeaderItems(
                     Text(
                         stringResource(
                             SubmissionConstants.STATUS_MAP[submissionStatus]
-                                ?: MR.strings.not_submitted_cap
+                                ?: Res.string.not_submitted_cap
                         )
                     )
                 },
-                supportingContent = { Text(stringResource(MR.strings.status)) }
+                supportingContent = { Text(stringResource(Res.string.status)) }
             )
         }
     }
@@ -48,13 +48,13 @@ fun LazyListScope.UstadAssignmentSubmissionStatusHeaderItems(
     item {
         if(averageMark != null) {
             val pointsString : AnnotatedString = buildAnnotatedString {
-                append("${averageMark.averageScore}/$maxPoints ${stringResource(MR.strings.points)}")
+                append("${averageMark.averageScore}/$maxPoints ${stringResource(Res.string.points)}")
 
                 if (averageMark.averagePenalty != 0){
                     withStyle(style = SpanStyle(color = Color.Red)) {
                         append(" ")
                         append(
-                            stringResource(MR.strings.late_penalty, "$submissionPenaltyPercent%")
+                            stringResource(Res.string.late_penalty, "$submissionPenaltyPercent%")
                         )
                     }
                 }
@@ -69,7 +69,7 @@ fun LazyListScope.UstadAssignmentSubmissionStatusHeaderItems(
                 },
                 headlineContent = { Text(pointsString) },
                 supportingContent = {
-                    Text(stringResource(MR.strings.xapi_result_header))
+                    Text(stringResource(Res.string.xapi_result_header))
                 }
             )
         }

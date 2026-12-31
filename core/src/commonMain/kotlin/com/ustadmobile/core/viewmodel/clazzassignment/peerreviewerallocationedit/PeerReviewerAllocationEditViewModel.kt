@@ -2,7 +2,7 @@ package com.ustadmobile.core.viewmodel.clazzassignment.peerreviewerallocationedi
 
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.AssignmentSubmitterAndAllocations
 import com.ustadmobile.lib.db.entities.PeerReviewerAllocation
 import kotlinx.coroutines.flow.Flow
@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.serialization.builtins.ListSerializer
 import org.kodein.di.DI
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.peerreviewallocation.UpdatePeerReviewAllocationUseCase
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
 import com.ustadmobile.core.util.ext.onActiveLearningSpace
@@ -20,8 +20,8 @@ import com.ustadmobile.core.util.ext.padEnd
 import com.ustadmobile.core.util.ext.replace
 import com.ustadmobile.core.util.ext.trimToSize
 import com.ustadmobile.core.view.UstadView.Companion.ARG_CLAZZ_ASSIGNMENT_UID
-import com.ustadmobile.door.ext.DoorTag
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.lib.db.entities.AssignmentSubmitterSummary
 import io.github.aakira.napier.Napier
 import org.kodein.di.direct
@@ -59,7 +59,7 @@ class PeerReviewerAllocationEditViewModel(
     di: DI,
     savedStateHandle: UstadSavedStateHandle,
     private val updatePeerReviewAllocationUseCase: UpdatePeerReviewAllocationUseCase = UpdatePeerReviewAllocationUseCase(
-        db = di.onActiveLearningSpace().direct.instance(tag = DoorTag.TAG_DB),
+        db = di.onActiveLearningSpace().direct.instance(tag = DatabaseTag.TAG_DB),
         systemImpl = di.direct.instance(),
     )
 ): UstadEditViewModel(
@@ -80,7 +80,7 @@ class PeerReviewerAllocationEditViewModel(
 
     init {
         _appUiState.update { prev ->
-            prev.copy(title = systemImpl.getString(MR.strings.assign_reviewers))
+            prev.copy(title = systemImpl.getString(Res.string.assign_reviewers))
         }
 
         viewModelScope.launch {
@@ -99,8 +99,8 @@ class PeerReviewerAllocationEditViewModel(
                         .clazzAssignmentDao().getSubmitterUidsAndNameByClazzOrGroupSetUid(
                             clazzUid = clazzUid,
                             groupSetUid = groupUid,
-                            date = systemTimeInMillis(),
-                            groupStr = systemImpl.getString(MR.strings.group)
+                            date = getSystemTimeInMillis(),
+                            groupStr = systemImpl.getString(Res.string.group)
                         )
 
                     Napier.d("Number of submitters: ${submittersAndNames.size}")
@@ -145,7 +145,7 @@ class PeerReviewerAllocationEditViewModel(
                     hideBottomNavigation = true,
                     actionBarButtonState = ActionBarButtonUiState(
                         visible = true,
-                        text = systemImpl.getString(MR.strings.done),
+                        text = systemImpl.getString(Res.string.done),
                         onClick = this@PeerReviewerAllocationEditViewModel::onClickSave
                     )
                 )

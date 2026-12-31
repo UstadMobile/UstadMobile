@@ -1,11 +1,11 @@
 package com.ustadmobile.core.viewmodel.parentalconsentmanagement
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.siteterms.GetLocaleForSiteTermsUseCase
 import com.ustadmobile.core.impl.appstate.Snack
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.PersonParentJoin
 import com.ustadmobile.lib.db.entities.PersonParentJoin.Companion.RELATIONSHIP_FATHER
 import com.ustadmobile.lib.db.entities.PersonParentJoin.Companion.RELATIONSHIP_MOTHER
@@ -13,7 +13,7 @@ import com.ustadmobile.lib.db.entities.PersonParentJoin.Companion.RELATIONSHIP_O
 import com.ustadmobile.lib.db.entities.PersonParentJoinAndMinorPerson
 import com.ustadmobile.lib.db.entities.SiteTerms
 import com.ustadmobile.lib.db.entities.ext.shallowCopy
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -58,16 +58,16 @@ data class ParentalConsentManagementUiState(
 
     val consentStatusText: StringResource?
         get() = when(parentJoinAndMinor?.personParentJoin?.ppjStatus) {
-            PersonParentJoin.STATUS_APPROVED -> MR.strings.status_consent_granted
-            PersonParentJoin.STATUS_REJECTED -> MR.strings.status_consent_denied
+            PersonParentJoin.STATUS_APPROVED -> Res.string.status_consent_granted
+            PersonParentJoin.STATUS_REJECTED -> Res.string.status_consent_denied
             else -> null
         }
 
 
     val changeConsentLabel: StringResource?
         get() = when(parentJoinAndMinor?.personParentJoin?.ppjStatus) {
-            PersonParentJoin.STATUS_APPROVED -> MR.strings.revoke_consent
-            PersonParentJoin.STATUS_REJECTED -> MR.strings.restore_consent
+            PersonParentJoin.STATUS_APPROVED -> Res.string.revoke_consent
+            PersonParentJoin.STATUS_REJECTED -> Res.string.restore_consent
             else -> null
         }
 
@@ -94,7 +94,7 @@ class ParentalConsentManagementViewModel(
         ) {
             _appUiState.update { prev ->
                 prev.copy(
-                    title = systemImpl.getString(MR.strings.manage_parental_consent)
+                    title = systemImpl.getString(Res.string.manage_parental_consent)
                 )
             }
 
@@ -166,7 +166,7 @@ class ParentalConsentManagementViewModel(
                     personParentJoin = prev.parentJoinAndMinor.personParentJoin?.shallowCopy {
                         ppjStatus = status
                         ppjParentPersonUid = activeUserPersonUid
-                        ppjApprovalTiemstamp = systemTimeInMillis()
+                        ppjApprovalTiemstamp = getSystemTimeInMillis()
                     }
                 )
             )
@@ -178,7 +178,7 @@ class ParentalConsentManagementViewModel(
             }
         }
 
-        snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.saved)))
+        snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.saved)))
     }
 
     fun onClickConsent() {
@@ -187,7 +187,7 @@ class ParentalConsentManagementViewModel(
         } != true) {
             _uiState.update { prev ->
                 prev.copy(
-                    relationshipError = systemImpl.getString(MR.strings.field_required_prompt)
+                    relationshipError = systemImpl.getString(Res.string.field_required_prompt)
                 )
             }
             return

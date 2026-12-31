@@ -3,12 +3,11 @@ package com.ustadmobile.core.domain.clazzenrolment.pendingenrolment
 import com.ustadmobile.core.db.UNSET_DISTANT_FUTURE
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.util.ext.insertPersonAndGroup
-import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.util.systemTimeInMillis
 import com.ustadmobile.lib.db.entities.Clazz
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.entities.EnrolmentRequest
 import com.ustadmobile.lib.db.entities.Person
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import kotlinx.coroutines.runBlocking
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -24,9 +23,9 @@ class RequestEnrolmentUseCaseJvmTest {
 
     @BeforeTest
     fun setup() {
-        database = DatabaseBuilder.databaseBuilder(
-            UmAppDatabase::class, "jdbc:sqlite::memory:", nodeId = 1L
-        ).build()
+//        database = Room.inMemoryDatabaseBuilder<UmAppDatabase>()
+//            .setDriver(BundledSQLiteDriver())
+//            .build()
 
         runBlocking {
             requesterPerson = database.insertPersonAndGroup(Person().apply {
@@ -39,7 +38,7 @@ class RequestEnrolmentUseCaseJvmTest {
 
     @AfterTest
     fun tearDown() {
-        database.close()
+//        database.close()
     }
 
     inline fun assertBlockThrows(
@@ -118,7 +117,7 @@ class RequestEnrolmentUseCaseJvmTest {
                     personUid = requesterPerson.personUid,
                     role = ClazzEnrolment.ROLE_STUDENT
                 ).apply {
-                    clazzEnrolmentDateJoined = systemTimeInMillis()
+                    clazzEnrolmentDateJoined = getSystemTimeInMillis()
                     clazzEnrolmentDateLeft = UNSET_DISTANT_FUTURE
                 }
             )

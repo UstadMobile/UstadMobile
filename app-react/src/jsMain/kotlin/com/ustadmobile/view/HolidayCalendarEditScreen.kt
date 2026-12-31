@@ -1,6 +1,6 @@
 package com.ustadmobile.view
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.HolidayCalendarEditUiState
 import com.ustadmobile.hooks.useFormattedDate
@@ -40,7 +40,7 @@ val HolidayCalendarEditComponent2 = FC<HolidayCalendarEditProps> { props ->
 
             UstadTextEditField {
                 value = props.uiState.holidayCalendar?.umCalendarName ?: ""
-                label = strings[MR.strings.name_key]
+                label = strings[Res.string.name_key]
                 enabled = props.uiState.fieldsEnabled
                 onChange = {
                     props.onHolidayCalendarChange(
@@ -60,7 +60,7 @@ val HolidayCalendarEditComponent2 = FC<HolidayCalendarEditProps> { props ->
                     }
 
                     ListItemText{
-                        primary = ReactNode((strings[MR.strings.add_a_holiday]))
+                        primary = ReactNode((strings[Res.string.add_a_holiday]))
                     }
 
                     onClick = {

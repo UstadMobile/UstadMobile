@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import org.kodein.di.DI
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.domain.blob.openblob.OpenBlobItem
 import com.ustadmobile.core.domain.blob.openblob.OpenBlobUiUseCase
@@ -43,7 +43,7 @@ class BulkAddPersonSelectFileViewModel(
     init {
         _appUiState.update { prev ->
             prev.copy(
-                title = systemImpl.getString(MR.strings.bulk_import),
+                title = systemImpl.getString(Res.string.bulk_import),
             )
         }
 

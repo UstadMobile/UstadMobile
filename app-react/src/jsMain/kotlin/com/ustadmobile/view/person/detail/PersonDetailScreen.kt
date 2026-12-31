@@ -3,7 +3,7 @@ package com.ustadmobile.view.person.detail
 import com.ustadmobile.core.viewmodel.person.detail.PersonDetailUiState
 import com.ustadmobile.lib.db.entities.PersonAndDisplayDetail
 import com.ustadmobile.core.controller.PersonConstants
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.hooks.useUstadViewModel
@@ -162,7 +162,7 @@ val PersonDetailComponent2 = FC<PersonDetailProps> { props ->
 
             Typography {
                 variant = TypographyVariant.h6
-                + strings[MR.strings.basic_details]
+                + strings[Res.string.basic_details]
             }
 
             DetailFeilds{
@@ -173,7 +173,7 @@ val PersonDetailComponent2 = FC<PersonDetailProps> { props ->
 
             Typography {
                 variant = TypographyVariant.h6
-                + strings[MR.strings.contact_details]
+                + strings[Res.string.contact_details]
             }
 
             ContactDetails{
@@ -184,7 +184,7 @@ val PersonDetailComponent2 = FC<PersonDetailProps> { props ->
 
             Typography {
                 variant = TypographyVariant.h6
-                + strings[MR.strings.classes]
+                + strings[Res.string.classes]
             }
 
             Classes{
@@ -204,7 +204,7 @@ private val QuickActionBar = FC<PersonDetailProps> { props ->
         if (props.uiState.phoneNumVisible) {
             UstadQuickActionButton {
                 icon = CallIcon.create()
-                text = strings[MR.strings.call]
+                text = strings[Res.string.call]
                 onClick = {
                     props.onClickDial()
                 }
@@ -214,7 +214,7 @@ private val QuickActionBar = FC<PersonDetailProps> { props ->
         if (props.uiState.emailVisible) {
             UstadQuickActionButton {
                 icon = EmailIcon.create()
-                text = strings[MR.strings.email]
+                text = strings[Res.string.email]
                 onClick = {
                     props.onClickEmail()
                 }
@@ -224,7 +224,7 @@ private val QuickActionBar = FC<PersonDetailProps> { props ->
         if (props.uiState.showCreateAccountVisible) {
             UstadQuickActionButton {
                 icon = PersonIcon.create()
-                text = strings[MR.strings.create_account]
+                text = strings[Res.string.create_account]
                 onClick = {
                     props.onClickCreateAccount()
                 }
@@ -234,7 +234,7 @@ private val QuickActionBar = FC<PersonDetailProps> { props ->
         if (props.uiState.manageAccountVisible) {
             UstadQuickActionButton {
                 icon = KeyIcon.create()
-                text = strings[MR.strings.manage_account]
+                text = strings[Res.string.manage_account]
                 onClick = { props.onClickManageAccount() }
             }
         }
@@ -242,7 +242,7 @@ private val QuickActionBar = FC<PersonDetailProps> { props ->
         if(props.uiState.showPermissionButton) {
             UstadQuickActionButton {
                 icon = ShieldIcon.create()
-                text = strings[MR.strings.permissions]
+                text = strings[Res.string.permissions]
                 onClick = { props.onClickPermissions() }
             }
         }
@@ -250,7 +250,7 @@ private val QuickActionBar = FC<PersonDetailProps> { props ->
         if (props.uiState.manageParentalConsentVisible) {
             UstadQuickActionButton {
                 icon = SupervisedUserCircleIcon.create()
-                text = strings[MR.strings.manage_parental_consent]
+                text = strings[Res.string.manage_parental_consent]
                 onClick = { props.onClickManageParentalConsent() }
             }
         }
@@ -258,7 +258,7 @@ private val QuickActionBar = FC<PersonDetailProps> { props ->
         if (props.uiState.chatVisible) {
             UstadQuickActionButton {
                 icon = ChatIcon.create()
-                text = strings[MR.strings.chat]
+                text = strings[Res.string.chat]
                 onClick = { props.onClickChat() }
             }
         }
@@ -276,7 +276,7 @@ private val DetailFeilds = FC<PersonDetailProps> { props ->
     if (props.uiState.dateOfBirthVisible){
         UstadDetailField {
             icon = CalendarTodayIcon.create()
-            labelText = strings[MR.strings.birthday]
+            labelText = strings[Res.string.birthday]
             valueText = ReactNode(birthdayFormatted)
         }
     }
@@ -285,7 +285,7 @@ private val DetailFeilds = FC<PersonDetailProps> { props ->
 
         UstadDetailField {
             icon = null
-            labelText = strings[MR.strings.gender_literal]
+            labelText = strings[Res.string.gender_literal]
             valueText = ReactNode(strings.mapLookup(
                 props.uiState.person?.person?.gender ?: 1,
                 PersonConstants.GENDER_MESSAGE_ID_MAP
@@ -296,7 +296,7 @@ private val DetailFeilds = FC<PersonDetailProps> { props ->
     if (props.uiState.personOrgIdVisible){
         UstadDetailField {
             icon = Badge.create()
-            labelText = strings[MR.strings.organization_id]
+            labelText = strings[Res.string.organization_id]
             valueText = ReactNode(props.uiState.person?.person?.personOrgId ?: "")
         }
     }
@@ -304,7 +304,7 @@ private val DetailFeilds = FC<PersonDetailProps> { props ->
     if (props.uiState.personUsernameVisible){
         UstadDetailField {
             icon = AccountCircleIcon.create()
-            labelText = strings[MR.strings.username]
+            labelText = strings[Res.string.username]
             valueText = ReactNode(props.uiState.person?.person?.username ?: "")
         }
     }
@@ -317,7 +317,7 @@ private val ContactDetails = FC<PersonDetailProps> { props ->
     if (props.uiState.phoneNumVisible){
         UstadDetailField{
             valueText = ReactNode(props.uiState.displayPhoneNum ?: props.uiState.person?.person?.phoneNum ?: "")
-            labelText = strings[MR.strings.phone]
+            labelText = strings[Res.string.phone]
             icon = CallIcon.create()
             onClick = props.onClickDial
         }
@@ -326,7 +326,7 @@ private val ContactDetails = FC<PersonDetailProps> { props ->
     if (props.uiState.emailVisible){
         UstadDetailField {
             icon = EmailIcon.create()
-            labelText = strings[MR.strings.email]
+            labelText = strings[Res.string.email]
             valueText = ReactNode(props.uiState.person?.person?.emailAddr ?: "")
         }
     }
@@ -334,7 +334,7 @@ private val ContactDetails = FC<PersonDetailProps> { props ->
     if (props.uiState.personAddressVisible){
         UstadDetailField {
             icon = LocationOnIcon.create()
-            labelText = strings[MR.strings.address]
+            labelText = strings[Res.string.address]
             valueText = ReactNode(props.uiState.person?.person?.personAddress ?: "")
         }
     }

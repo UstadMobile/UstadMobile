@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import androidx.annotation.OptIn
 import androidx.core.net.toFile
+import androidx.core.net.toUri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.UnstableApi
@@ -18,8 +19,6 @@ import com.ustadmobile.core.domain.compress.CompressResult
 import com.ustadmobile.core.domain.compress.CompressUseCase
 import com.ustadmobile.core.ext.requireExtension
 import com.ustadmobile.core.uri.UriHelper
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toDoorUri
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -47,15 +46,15 @@ class CompressAudioUseCaseAndroid(
             File(appContext.cacheDir, UUID.randomUUID().toString() + ".mp4")
         }
 
-        val fromDoorUri = DoorUri.parse(fromUri)
+        val fromAndroidUri = Uri.parse(fromUri)
 
         val transformer = Transformer.Builder(appContext)
             .setAudioMimeType(MimeTypes.AUDIO_AAC)
             .setAudioMixerFactory(DefaultAudioMixer.Factory())
             .build()
 
-        val sizeIn = uriHelper.getSize(fromDoorUri)
-        val inputMediaItem = MediaItem.fromUri(fromDoorUri.uri)
+        val sizeIn = uriHelper.getSize(fromUri)
+        val inputMediaItem = MediaItem.fromUri(fromAndroidUri)
 
         val completeable = CompletableDeferred<ExportResult>()
 
@@ -87,7 +86,7 @@ class CompressAudioUseCaseAndroid(
         val compressedSize = destFile.length()
         if(compressedSize < sizeIn) {
             CompressResult(
-                uri = destFile.toDoorUri().toString(),
+                uri = destFile.toUri().toString(),
                 mimeType = "audio/mp4",
                 originalSize = sizeIn,
                 compressedSize = compressedSize,

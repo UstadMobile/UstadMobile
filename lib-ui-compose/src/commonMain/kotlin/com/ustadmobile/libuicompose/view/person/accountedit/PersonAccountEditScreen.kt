@@ -19,12 +19,12 @@ import androidx.compose.ui.input.key.utf16CodePoint
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.viewmodel.person.accountedit.PersonAccountEditUiState
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.validateusername.ValidateUsernameUseCase
 import com.ustadmobile.core.viewmodel.person.accountedit.PersonAccountEditViewModel
 import com.ustadmobile.core.viewmodel.person.accountedit.PersonUsernameAndPasswordModel
 import com.ustadmobile.libuicompose.components.UstadPasswordField
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
@@ -65,7 +65,7 @@ fun PersonAccountEditScreen(
                 value = uiState.personAccount?.username ?: "",
                 maxLines = 1,
                 label = {
-                    Text(stringResource(MR.strings.username) + "*")
+                    Text(stringResource(Res.string.username) + "*")
                 },
                 onValueChange = { newValue ->
                     onChange(uiState.personAccount?.copy(username = newValue))
@@ -73,7 +73,7 @@ fun PersonAccountEditScreen(
                 isError = uiState.usernameError != null,
                 enabled = uiState.fieldsEnabled,
                 supportingText = {
-                    Text(uiState.usernameError ?: stringResource(MR.strings.required))
+                    Text(uiState.usernameError ?: stringResource(Res.string.required))
                 }
             )
         }
@@ -85,7 +85,7 @@ fun PersonAccountEditScreen(
                 modifier = Modifier.fillMaxWidth().testTag("current_password"),
                 value = uiState.personAccount?.currentPassword ?: "",
                 label = {
-                    Text(stringResource(MR.strings.current_password) + "*")
+                    Text(stringResource(Res.string.current_password) + "*")
                 },
                 onValueChange = {
                     onChange(
@@ -97,7 +97,7 @@ fun PersonAccountEditScreen(
                 isError = uiState.currentPasswordError != null,
                 enabled = uiState.fieldsEnabled,
                 supportingText = {
-                    Text(uiState.currentPasswordError ?: stringResource(MR.strings.required))
+                    Text(uiState.currentPasswordError ?: stringResource(Res.string.required))
                 }
             )
         }
@@ -106,7 +106,7 @@ fun PersonAccountEditScreen(
             modifier = Modifier.fillMaxWidth().testTag("new_password"),
             value = uiState.personAccount?.newPassword ?: "",
             label = {
-                Text(stringResource(MR.strings.new_password) + "*")
+                Text(stringResource(Res.string.new_password) + "*")
             },
             onValueChange = {
                 onChange(
@@ -118,7 +118,7 @@ fun PersonAccountEditScreen(
             isError = uiState.newPasswordError != null,
             enabled = uiState.fieldsEnabled,
             supportingText = {
-                Text(uiState.newPasswordError ?: stringResource(MR.strings.required))
+                Text(uiState.newPasswordError ?: stringResource(Res.string.required))
             }
         )
     }

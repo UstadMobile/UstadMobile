@@ -2,7 +2,7 @@ package com.ustadmobile.mui.components
 
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.util.ext.hasFlag
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 import react.FC
 import react.Props
 import mui.material.List
@@ -11,7 +11,7 @@ import mui.material.ListItemIcon
 import react.dom.aria.ariaLabel
 import mui.icons.material.Check as CheckIcon
 import mui.icons.material.Close as CloseIcon
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import mui.material.ListItemText
 import react.ReactNode
 
@@ -34,11 +34,11 @@ val UstadPermissionLabelsList = FC<UstadPermissionLabelsListProps> { props ->
                 ListItemIcon {
                     if(permissionEnabled) {
                         CheckIcon {
-                            ariaLabel = strings[MR.strings.enabled]
+                            ariaLabel = strings[Res.string.enabled]
                         }
                     }else {
                         CloseIcon {
-                            ariaLabel = strings[MR.strings.disabled]
+                            ariaLabel = strings[Res.string.disabled]
                         }
                     }
                 }

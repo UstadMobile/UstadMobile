@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazz.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.hooks.useUstadViewModel
@@ -95,16 +95,16 @@ val ClazzEditScreenComponent2 = FC<ClazzEditScreenProps> { props ->
             }
 
             UstadEditHeader {
-                + strings[MR.strings.basic_details]
+                + strings[Res.string.basic_details]
             }
 
             TextField {
                 value = props.uiState.entity?.clazzName ?: ""
-                label = ReactNode(strings[MR.strings.name_key] + "*")
+                label = ReactNode(strings[Res.string.name_key] + "*")
                 id = "clazz_name"
                 disabled = !props.uiState.fieldsEnabled
                 error = props.uiState.clazzNameError != null
-                helperText = ReactNode(props.uiState.clazzNameError ?: strings[MR.strings.required])
+                helperText = ReactNode(props.uiState.clazzNameError ?: strings[Res.string.required])
                 onTextChange = {
                     props.onClazzChanged(
                         props.uiState.entity?.shallowCopy {
@@ -118,7 +118,7 @@ val ClazzEditScreenComponent2 = FC<ClazzEditScreenProps> { props ->
                 value = props.uiState.entity?.clazzDesc ?: ""
                 id = "clazz_desc"
                 readOnly = !props.uiState.fieldsEnabled
-                placeholder = strings[MR.strings.description]
+                placeholder = strings[Res.string.description]
                 onChange = {
                     props.uiState.entity?.also { entity ->
                         props.onClazzChanged(
@@ -141,9 +141,9 @@ val ClazzEditScreenComponent2 = FC<ClazzEditScreenProps> { props ->
                 UstadDateField {
                     timeInMillis = props.uiState.entity?.clazzStartTime ?: 0
                     timeZoneId = props.uiState.timeZone
-                    label = ReactNode(strings[MR.strings.start_date] + "*")
+                    label = ReactNode(strings[Res.string.start_date] + "*")
                     error = props.uiState.clazzStartDateError != null
-                    helperText = ReactNode(props.uiState.clazzStartDateError?: strings[MR.strings.required])
+                    helperText = ReactNode(props.uiState.clazzStartDateError?: strings[Res.string.required])
                     disabled = !props.uiState.fieldsEnabled
                     fullWidth = true
                     id = "clazz_start_time"
@@ -159,7 +159,7 @@ val ClazzEditScreenComponent2 = FC<ClazzEditScreenProps> { props ->
                 UstadDateField {
                     timeInMillis = props.uiState.entity?.clazzEndTime ?: 0
                     timeZoneId = props.uiState.timeZone
-                    label = ReactNode(strings[MR.strings.end_date])
+                    label = ReactNode(strings[Res.string.end_date])
                     error = props.uiState.clazzEndDateError != null
                     helperText = props.uiState.clazzEndDateError?.let { ReactNode(it) }
                     disabled = !props.uiState.fieldsEnabled
@@ -178,7 +178,7 @@ val ClazzEditScreenComponent2 = FC<ClazzEditScreenProps> { props ->
             }
 
             UstadEditHeader {
-                + strings[MR.strings.course_blocks]
+                + strings[Res.string.course_blocks]
             }
 
             List {
@@ -194,7 +194,7 @@ val ClazzEditScreenComponent2 = FC<ClazzEditScreenProps> { props ->
                         }
 
                         ListItemText {
-                            primary = ReactNode(strings[MR.strings.add_block])
+                            primary = ReactNode(strings[Res.string.add_block])
                         }
                     }
                 }
@@ -224,7 +224,7 @@ val ClazzEditScreenComponent2 = FC<ClazzEditScreenProps> { props ->
             }
 
             UstadEditHeader {
-                + strings[MR.strings.schedule]
+                + strings[Res.string.schedule]
             }
 
             List{
@@ -243,7 +243,7 @@ val ClazzEditScreenComponent2 = FC<ClazzEditScreenProps> { props ->
                         }
 
                         ListItemText {
-                            primary = ReactNode(strings[MR.strings.add_a_schedule])
+                            primary = ReactNode(strings[Res.string.add_a_schedule])
                         }
                     }
 
@@ -260,7 +260,7 @@ val ClazzEditScreenComponent2 = FC<ClazzEditScreenProps> { props ->
             }
 
             UstadEditHeader {
-                + strings[MR.strings.course_setup]
+                + strings[Res.string.course_setup]
             }
 
             UstadTextField {
@@ -271,7 +271,7 @@ val ClazzEditScreenComponent2 = FC<ClazzEditScreenProps> { props ->
                 }
                 value = props.uiState.entity?.clazzTimeZone ?: ""
                 id = "clazz_timezone"
-                label = ReactNode(strings[MR.strings.timezone])
+                label = ReactNode(strings[Res.string.timezone])
                 disabled = !props.uiState.fieldsEnabled
                 onClick = { props.onClickTimezone() }
                 inputProps = jso {
@@ -280,7 +280,7 @@ val ClazzEditScreenComponent2 = FC<ClazzEditScreenProps> { props ->
             }
 
             UstadSwitchField {
-                label = strings[MR.strings.attendance]
+                label = strings[Res.string.attendance]
                 checked = props.uiState.clazzEditAttendanceChecked
                 id = "clazz_attendance_switch"
                 onChanged = props.onCheckedAttendanceChanged
@@ -292,7 +292,7 @@ val ClazzEditScreenComponent2 = FC<ClazzEditScreenProps> { props ->
                     inputCursor = Cursor.pointer
                 }
                 value = props.uiState.entity?.terminology?.ctTitle ?: ""
-                label = ReactNode(strings[MR.strings.terminology])
+                label = ReactNode(strings[Res.string.terminology])
                 disabled = !props.uiState.fieldsEnabled
                 id = "clazz_terminology"
                 onClick = {

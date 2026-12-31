@@ -1,6 +1,6 @@
 package com.ustadmobile.view.person.manageaccount
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.hooks.useUstadViewModel
@@ -71,7 +71,7 @@ val ManageAccountComponent2 = FC<ManageAccountProps> { props ->
             mui.material.Box {
                 ListItem {
                     ListItemText {
-                        secondary = ReactNode(strings[MR.strings.name_key])
+                        secondary = ReactNode(strings[Res.string.name_key])
                         primary = ReactNode(props.uiState.personName)
 
                     }
@@ -79,7 +79,7 @@ val ManageAccountComponent2 = FC<ManageAccountProps> { props ->
                 ListItem {
 
                     ListItemText {
-                        secondary = ReactNode(strings[MR.strings.username])
+                        secondary = ReactNode(strings[Res.string.username])
                         primary = ReactNode(props.uiState.personUsername)
 
                     }
@@ -92,9 +92,9 @@ val ManageAccountComponent2 = FC<ManageAccountProps> { props ->
                 ListItem {
 
                     ListItemText {
-                        primary = ReactNode(strings[MR.strings.password])
+                        primary = ReactNode(strings[Res.string.password])
                         secondary =
-                            ReactNode(strings[MR.strings.last_updated] + " " + lastUpdatedDate)
+                            ReactNode(strings[Res.string.last_updated] + " " + lastUpdatedDate)
 
                     }
 
@@ -103,7 +103,7 @@ val ManageAccountComponent2 = FC<ManageAccountProps> { props ->
                             props.onClickChangePassword()
                         }
                         Typography {
-                            +ReactNode(strings[MR.strings.change_password])
+                            +ReactNode(strings[Res.string.change_password])
                         }
                     }
                 }

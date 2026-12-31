@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazzlog.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.clazzlog.edit.ClazzLogEditUiState
@@ -39,9 +39,9 @@ private val ClazzLogEditScreenComponent2 = FC<ClazzLogEditScreenProps> { props -
 
             UstadDateTimeField {
                 timeInMillis = props.uiState.clazzLog?.logDate ?: 0
-                label = ReactNode(strings[MR.strings.date] + "*")
+                label = ReactNode(strings[Res.string.date] + "*")
                 disabled = !props.uiState.fieldsEnabled
-                helperText = ReactNode(props.uiState.dateError ?: strings[MR.strings.required])
+                helperText = ReactNode(props.uiState.dateError ?: strings[Res.string.required])
                 error = props.uiState.dateError != null
                 timeZoneId = props.uiState.timeZone
                 onChange = {

@@ -1,7 +1,6 @@
 package com.ustadmobile.core.uri
 
 import com.ustadmobile.core.io.await
-import com.ustadmobile.door.DoorUri
 import com.ustadmobile.libcache.headers.FileMimeTypeHelperImpl
 import io.ktor.client.HttpClient
 import io.ktor.client.request.head
@@ -15,6 +14,7 @@ import kotlinx.io.files.FileSystem
 import kotlinx.io.files.Path
 import kotlinx.io.files.SystemFileSystem
 import okhttp3.OkHttpClient
+import java.net.URI
 import kotlin.io.path.toPath
 import okhttp3.Request as OkHttpRequest
 
@@ -25,50 +25,50 @@ class UriHelperJvm(
     private val fileSystem: FileSystem = SystemFileSystem,
 ): UriHelper {
 
-    override suspend fun getMimeType(uri: DoorUri): String? {
-        val uriLowercase = uri.toString().lowercase()
+    override suspend fun getMimeType(uri: String): String? {
+        val uriLowercase = uri.lowercase()
 
         //In future: can use cache
         return if(uriLowercase.startsWith("http://") || uriLowercase.startsWith("https://")) {
-            val response = httpClient.head(uri.toString())
+            val response = httpClient.head(uri)
             response.headers["content-type"].also {
                 response.discardRemaining()
             }
         }else {
-             mimeTypeHelperImpl.mimeTypeByUri(uri.toString())
+             mimeTypeHelperImpl.mimeTypeByUri(uri)
         }
     }
 
 
     @Suppress("NewApi") //This is JVM only
-    override suspend fun getSize(uri: DoorUri): Long {
-        val uriLowercase = uri.toString().lowercase()
+    override suspend fun getSize(uri: String): Long {
+        val uriLowercase = uri.lowercase()
 
         return if(uriLowercase.startsWith("http://") || uriLowercase.startsWith("https://")) {
-            val response = httpClient.head(uri.toString())
+            val response = httpClient.head(uri)
             response.headers["content-length"].also {
                 response.discardRemaining()
             }?.toLongOrNull() ?: -1
         }else {
             withContext(Dispatchers.IO) {
-                uri.uri.toPath().toFile().length()
+                URI(uri).toPath().toFile().length()
             }
         }
     }
 
-    override suspend fun getFileName(uri: DoorUri): String {
-        return uri.toString().substringAfterLast("/").substringBefore("?")
+    override suspend fun getFileName(uri: String): String {
+        return uri.substringAfterLast("/").substringBefore("?")
     }
 
 
-    override suspend fun openSource(uri: DoorUri): Source {
-        val uriLowercase = uri.toString().lowercase()
+    override suspend fun openSource(uri: String): Source {
+        val uriLowercase = uri.lowercase()
         return if(uriLowercase.startsWith("file:")) {
-            fileSystem.source(Path(uri.uri.path)).buffered()
+            fileSystem.source(Path(URI(uri).path)).buffered()
         }else {
             //OkHttp will be cached
             val okRequest = OkHttpRequest.Builder()
-                .url(uri.toString())
+                .url(uri)
                 .build()
             val call = okHttpClient.newCall(okRequest)
 

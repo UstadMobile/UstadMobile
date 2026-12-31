@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.siteenterlink
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.core.impl.appstate.LoadingUiState
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
@@ -46,7 +46,7 @@ class LearningSpaceEnterLinkViewModel(
     init {
         _appUiState.update { prev ->
             prev.copy(
-                title = impl.getString(MR.strings.enter_link),
+                title = impl.getString(Res.string.enter_link),
                 userAccountIconVisible = false,
                 navigationVisible = false,
             )
@@ -93,7 +93,7 @@ class LearningSpaceEnterLinkViewModel(
                         previous.copy(
                             validLink = true,
                             fieldsEnabled = true,
-                            linkError = impl.getString(MR.strings.registration_not_allowed)
+                            linkError = impl.getString(Res.string.registration_not_allowed)
                         )
                     }
                     return@launch
@@ -106,7 +106,7 @@ class LearningSpaceEnterLinkViewModel(
                     previous.copy(
                         validLink = false,
                         fieldsEnabled = true,
-                        linkError = impl.getString(MR.strings.invalid_link)
+                        linkError = impl.getString(Res.string.invalid_link)
                     )
                 }
             }

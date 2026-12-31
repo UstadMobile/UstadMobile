@@ -10,7 +10,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.viewmodel.deleteditem.DeletedItemListUiState
 import com.ustadmobile.core.viewmodel.deleteditem.DeletedItemListViewModel
@@ -18,7 +18,7 @@ import com.ustadmobile.lib.db.entities.DeletedItem
 import com.ustadmobile.libuicompose.components.ustadPagedItems
 import com.ustadmobile.libuicompose.paging.rememberDoorRepositoryPager
 import com.ustadmobile.libuicompose.util.rememberEmptyFlow
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.flow.Flow
 
 @Composable
@@ -38,7 +38,7 @@ fun DeletedItemListScreen(
                     onClick = viewModel::onConfirmDeletePermanently,
                     modifier = Modifier.testTag("confirm_delete_permanently_button")
                 ) {
-                    Text(stringResource(MR.strings.confirm))
+                    Text(stringResource(Res.string.confirm))
                 }
             },
             dismissButton = {
@@ -46,7 +46,7 @@ fun DeletedItemListScreen(
                     onClick = viewModel::onDismissConfirmDialog,
                     modifier = Modifier.testTag("cancel_delete_button")
                 ) {
-                    Text(stringResource(MR.strings.cancel))
+                    Text(stringResource(Res.string.cancel))
                 }
             }
         )

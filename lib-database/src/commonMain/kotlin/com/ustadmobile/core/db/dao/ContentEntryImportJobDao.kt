@@ -1,6 +1,5 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Insert
 import androidx.room.Query
 import com.ustadmobile.core.db.dao.ContentEntryImportJobDaoCommon.FIND_IN_PROGRESS_JOBS_BY_CONTENT_ENTRY_UID
@@ -8,8 +7,7 @@ import com.ustadmobile.lib.db.composites.ContentEntryImportJobProgress
 import com.ustadmobile.lib.db.entities.*
 import kotlinx.coroutines.flow.Flow
 
-@DoorDao
-expect abstract class ContentEntryImportJobDao {
+abstract class ContentEntryImportJobDao {
 
     @Insert
     abstract suspend fun insertJobItem(jobItem: ContentEntryImportJob) : Long

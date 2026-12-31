@@ -11,7 +11,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.kodein.di.DI
 import org.kodein.di.instance
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
+import com.ustadmobile.core.generated.resources.error
+import com.ustadmobile.core.generated.resources.grant_permission
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.domain.interop.externalapppermission.DeclineExternalAppPermissionUseCase
 import com.ustadmobile.core.domain.interop.externalapppermission.GrantExternalAppPermissionUseCase
@@ -62,7 +64,7 @@ class ExternalAppPermissionRequestViewModel(
         _appUiState.update { prev ->
             prev.copy(
                 navigationVisible = false,
-                title = systemImpl.getString(MR.strings.grant_permission),
+                title = systemImpl.getString(Res.string.grant_permission),
                 userAccountIconVisible = false,
             )
         }
@@ -76,7 +78,7 @@ class ExternalAppPermissionRequestViewModel(
 
                 grantExternalAppPermissionUseCase(permissionForPersonUid)
             }else {
-                snackDispatcher.showSnackBar(Snack(systemImpl.getString(MR.strings.error)))
+                snackDispatcher.showSnackBar(Snack(systemImpl.getString(Res.string.error)))
             }
         }
     }

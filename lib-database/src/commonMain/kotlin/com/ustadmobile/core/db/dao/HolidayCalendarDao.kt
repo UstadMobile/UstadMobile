@@ -3,14 +3,11 @@ package com.ustadmobile.core.db.dao
 import app.cash.paging.PagingSource
 import androidx.room.*
 import kotlinx.coroutines.flow.Flow
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.HolidayCalendar
 import com.ustadmobile.lib.db.entities.HolidayCalendarWithNumEntries
 import com.ustadmobile.lib.db.entities.UserSession
 
-@Repository
-@DoorDao
-expect abstract class  HolidayCalendarDao : BaseDao<HolidayCalendar> {
+abstract class  HolidayCalendarDao : BaseDao<HolidayCalendar> {
 
     @Query("""SELECT HolidayCalendar.* ,
             (SELECT COUNT(*) FROM Holiday 

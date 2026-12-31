@@ -3,12 +3,9 @@ package com.ustadmobile.core.db.dao
 import app.cash.paging.PagingSource
 import androidx.room.*
 import kotlinx.coroutines.flow.Flow
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.*
 
-@Repository
-@DoorDao
-expect abstract class LeavingReasonDao : BaseDao<LeavingReason> {
+abstract class LeavingReasonDao : BaseDao<LeavingReason> {
 
     @Query("""SELECT * FROM LeavingReason""")
     abstract fun findAllReasons(): PagingSource<Int, LeavingReason>

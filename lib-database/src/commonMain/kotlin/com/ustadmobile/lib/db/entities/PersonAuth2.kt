@@ -2,7 +2,6 @@ package com.ustadmobile.lib.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import kotlinx.serialization.Serializable
 
 /**
@@ -10,20 +9,6 @@ import kotlinx.serialization.Serializable
  * and the mechanism.
  */
 @Entity
-@ReplicateEntity(
-    tableId = PersonAuth2.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
-@Triggers(arrayOf(
- Trigger(
-     name = "personauth2_remote_insert",
-     order = Trigger.Order.INSTEAD_OF,
-     on = Trigger.On.RECEIVEVIEW,
-     events = [Trigger.Event.INSERT],
-     conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-     sqlStatements = [TRIGGER_UPSERT],
- )
-))
 @Serializable
 class PersonAuth2 {
 
@@ -41,17 +26,12 @@ class PersonAuth2 {
     // without the actual password being stored
     var pauthAuth: String? = null
 
-    @LocalChangeSeqNum
     var pauthLcsn: Long = 0
 
-    @MasterChangeSeqNum
     var pauthPcsn: Long = 0
 
-    @LastChangedBy
     var pauthLcb: Long = 0
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var pauthLct: Long = 0
 
     companion object {

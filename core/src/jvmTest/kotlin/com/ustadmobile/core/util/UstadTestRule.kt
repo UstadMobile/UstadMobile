@@ -3,38 +3,32 @@ package com.ustadmobile.core.util
 import com.russhwolf.settings.PropertiesSettings
 import com.russhwolf.settings.Settings
 import com.ustadmobile.core.account.*
-import org.mockito.kotlin.spy
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.account.LearningSpaceScope
 import com.ustadmobile.core.account.Pbkdf2Params
 import com.ustadmobile.core.account.UstadAccountManager
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.core.db.UmAppDataLayer
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.core.db.ext.addSyncCallback
-import com.ustadmobile.core.db.ext.migrationList
 import com.ustadmobile.core.domain.xapi.XapiJson
 import com.ustadmobile.core.impl.UstadMobileSystemCommon
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.core.impl.config.SystemUrlConfig
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
 import com.ustadmobile.core.impl.nav.UstadNavController
-import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.DoorDatabaseRepository
-import com.ustadmobile.door.RepositoryConfig.Companion.repositoryConfig
-import com.ustadmobile.door.ext.asRepository
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.ext.DoorTag
-import com.ustadmobile.door.ext.clearAllTablesAndResetNodeId
-import com.ustadmobile.door.util.randomUuid
+import com.ustadmobile.core.util.uuid.randomUuidAsString
 import com.ustadmobile.lib.db.entities.Site
 import com.ustadmobile.lib.db.entities.UmAccount
 import com.ustadmobile.lib.util.randomString
-import com.ustadmobile.lib.util.sanitizeDbNameFromUrl
 import com.ustadmobile.util.test.nav.TestUstadNavController
 import io.ktor.client.*
 import io.ktor.client.engine.okhttp.*
 import io.ktor.client.plugins.*
 import okhttp3.OkHttpClient
+import org.mockito.Answers.RETURNS_MOCKS
+import org.mockito.kotlin.mock
+import org.mockito.kotlin.spy
 import org.junit.rules.TestWatcher
 import org.junit.runner.Description
 import org.kodein.di.*
@@ -49,7 +43,6 @@ import nl.adaptivity.xmlutil.ExperimentalXmlUtilApi
 import nl.adaptivity.xmlutil.serialization.XML
 import nl.adaptivity.xmlutil.serialization.XmlConfig
 import java.util.Properties
-import java.util.concurrent.CopyOnWriteArrayList
 
 /**
  * UstadTestRule makes a fresh almost-ready-to-go DI module for each test run. The DB and SystemImpl
@@ -74,8 +67,6 @@ class UstadTestRule(): TestWatcher() {
     private val xppFactory = XmlPullParserFactory.newInstance().also {
         it.isNamespaceAware = true
     }
-
-    private val dbsToClose = CopyOnWriteArrayList<UmAppDatabase>()
 
     @OptIn(ExperimentalXmlUtilApi::class)
     override fun starting(description: Description) {
@@ -132,50 +123,29 @@ class UstadTestRule(): TestWatcher() {
             }
 
             bind<NodeIdAndAuth>() with scoped(learningSpaceScope).singleton {
-                NodeIdAndAuth(Random.nextLong(0, Long.MAX_VALUE), randomUuid().toString())
+                NodeIdAndAuth(Random.nextLong(0, Long.MAX_VALUE), randomUuidAsString())
             }
 
-            bind<UmAppDatabase>(tag = DoorTag.TAG_DB) with scoped(learningSpaceScope).singleton {
-                val dbName = sanitizeDbNameFromUrl(context.url)
-                val nodeIdAndAuth: NodeIdAndAuth = instance()
-                spy(DatabaseBuilder.databaseBuilder(UmAppDatabase::class,
-                        "jdbc:sqlite:build/tmp/$dbName.sqlite", nodeId = nodeIdAndAuth.nodeId)
-                    .addMigrations(*migrationList().toTypedArray())
-                    .addSyncCallback(nodeIdAndAuth)
-                    .build()
-                    .clearAllTablesAndResetNodeId(nodeIdAndAuth.nodeId)).also {
-                        dbsToClose.add(it)
-                }
+            bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(learningSpaceScope).singleton {
+                // Compile-only placeholder; mocked DAOs do not persist data.
+                spy(mock<UmAppDatabase>(defaultAnswer = RETURNS_MOCKS))
             }
-
 
             bind<UmAppDataLayer>() with scoped(learningSpaceScope).singleton {
-                val nodeIdAndAuth: NodeIdAndAuth = instance()
-                val db = instance<UmAppDatabase>(tag = DoorTag.TAG_DB)
-                val repo = spy(
-                    db.asRepository(
-                        repositoryConfig(
-                            Any(), UMFileUtil.joinPaths(context.url, "UmAppDatabase/"), nodeIdAndAuth.nodeId,
-                            nodeIdAndAuth.auth, instance(), instance()
-                        ) {
-                        }
-                    )
-                ).also {
+                val db = instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB)
+                val repo = db.also {
                     it.siteDao().insert(Site().apply {
                         siteName = "Test"
                         authSalt = randomString(16)
                     })
-                    dbsToClose.add(it)
                 }
 
                 UmAppDataLayer(localDb = db, repository = repo)
             }
 
-            bind<ClientId>(tag = UstadMobileSystemCommon.TAG_CLIENT_ID) with scoped(LearningSpaceScope.Default).singleton {
-                val repo: UmAppDatabase by di.on(LearningSpace(context.url)).instance(tag = DoorTag.TAG_REPO)
-                val nodeId = (repo as? DoorDatabaseRepository)?.config?.nodeId
-                    ?: throw IllegalStateException("Could not open repo for endpoint ${context.url}")
-                ClientId(nodeId.toInt())
+            bind<ClientId>(tag = UstadMobileSystemCommon.TAG_CLIENT_ID) with scoped(learningSpaceScope).singleton {
+                val nodeIdAndAuth: NodeIdAndAuth = instance()
+                ClientId(nodeIdAndAuth.nodeId.toInt())
             }
 
 
@@ -218,9 +188,6 @@ class UstadTestRule(): TestWatcher() {
     override fun finished(description: Description) {
         httpClient.close()
         tempFolder.deleteRecursively()
-        dbsToClose.mapNotNull { it as? DoorDatabaseRepository }.forEach { it.close() }
-        dbsToClose.filter { it !is DoorDatabaseRepository }.forEach { it.close() }
-        dbsToClose.clear()
     }
 
 }

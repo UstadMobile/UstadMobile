@@ -3,13 +3,10 @@ package com.ustadmobile.core.db.dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.PersonAuth2
 import kotlinx.coroutines.flow.Flow
 
-@DoorDao
-@Repository
-expect abstract class PersonAuth2Dao {
+abstract class PersonAuth2Dao {
 
     @Insert
     abstract suspend fun insertListAsync(auths: List<PersonAuth2>)
@@ -22,9 +19,6 @@ expect abstract class PersonAuth2Dao {
     """)
     abstract suspend fun findByPersonUid(personUid: Long): PersonAuth2?
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT PersonAuth2.*
           FROM PersonAuth2

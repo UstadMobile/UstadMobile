@@ -13,8 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.viewmodel.coursegroupset.detail.CourseGroupSetDetailUiState
 import com.ustadmobile.core.viewmodel.coursegroupset.detail.CourseGroupSetDetailViewModel
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.libuicompose.components.UstadLazyColumn
 import com.ustadmobile.libuicompose.components.UstadPersonAvatar
 
@@ -46,7 +46,7 @@ fun CourseGroupSetDetailScreen(
                     Text(
                         modifier = Modifier
                             .padding(horizontal = 16.dp),
-                        text = "${stringResource(MR.strings.group)} $groupNum",
+                        text = "${stringResource(Res.string.group)} $groupNum",
                         style = MaterialTheme.typography.headlineSmall
                     )
                 }

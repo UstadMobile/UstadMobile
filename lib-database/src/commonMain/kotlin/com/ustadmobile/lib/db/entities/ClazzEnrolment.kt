@@ -5,8 +5,6 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.ustadmobile.core.db.UNSET_DISTANT_FUTURE
-import com.ustadmobile.door.annotation.*
-import com.ustadmobile.lib.db.entities.ClazzEnrolment.Companion.TABLE_ID
 
 import kotlinx.serialization.Serializable
 
@@ -26,20 +24,6 @@ import kotlinx.serialization.Serializable
     //Index for streamlining ClazzList where the number of users is counted by role
     Index(value = ["clazzEnrolmentClazzUid", "clazzEnrolmentRole"])
 ])
-@ReplicateEntity(
-    tableId = TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
-@Triggers(arrayOf(
-     Trigger(
-         name = "clazzenrolment_remote_insert",
-         order = Trigger.Order.INSTEAD_OF,
-         on = Trigger.On.RECEIVEVIEW,
-         events = [Trigger.Event.INSERT],
-         conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-         sqlStatements = [TRIGGER_UPSERT],
-     )
-))
 @Serializable
 open class ClazzEnrolment()  {
 
@@ -76,17 +60,12 @@ open class ClazzEnrolment()  {
 
     var clazzEnrolmentOutcome: Int = OUTCOME_IN_PROGRESS
 
-    @LocalChangeSeqNum
     var clazzEnrolmentLocalChangeSeqNum: Long = 0
 
-    @MasterChangeSeqNum
     var clazzEnrolmentMasterChangeSeqNum: Long = 0
 
-    @LastChangedBy
     var clazzEnrolmentLastChangedBy: Int = 0
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var clazzEnrolmentLct: Long = 0
 
     var clazzEnrolmentInviteUid: Long = 0

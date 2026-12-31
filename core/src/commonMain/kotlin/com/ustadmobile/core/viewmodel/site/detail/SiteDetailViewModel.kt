@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 import org.kodein.di.DI
 import org.kodein.di.direct
 import org.kodein.di.instance
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.db.PermissionFlags
 import com.ustadmobile.core.viewmodel.site.termsdetail.SiteTermsDetailViewModel
 import com.ustadmobile.core.viewmodel.site.edit.SiteEditViewModel
@@ -45,12 +45,12 @@ class SiteDetailViewModel(
         _appUiState.update { prev ->
             prev.copy(
                 fabState = FabUiState(
-                    text = systemImpl.getString(MR.strings.edit),
+                    text = systemImpl.getString(Res.string.edit),
                     onClick = this::onClickEdit,
                     icon = FabUiState.FabIcon.EDIT,
                     visible = false,
                 ),
-                title = systemImpl.getString(MR.strings.site),
+                title = systemImpl.getString(Res.string.site),
             )
         }
 

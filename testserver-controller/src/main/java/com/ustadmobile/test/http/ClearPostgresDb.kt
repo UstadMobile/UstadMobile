@@ -1,6 +1,6 @@
 package com.ustadmobile.test.http
 
-import com.ustadmobile.door.jdbc.ext.mapRows
+import com.ustadmobile.lib.util.ext.mapRows
 import com.ustadmobile.door.triggers.dropDoorTriggersAndReceiveViews
 import kotlinx.coroutines.runBlocking
 import java.sql.DriverManager

@@ -1,6 +1,6 @@
 package com.ustadmobile.view.siteenterlink
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.hooks.useUstadViewModel
@@ -60,13 +60,13 @@ val LearningSpaceEnterLinkComponent2 = FC <LearningSpaceEnterLinkProps> { props 
             }
 
             Typography {
-                + strings[MR.strings.please_enter_the_linK]
+                + strings[Res.string.please_enter_the_linK]
             }
 
             UstadTextField {
                 id = "sitelink_textfield"
                 value = props.uiState.siteLink
-                label = ReactNode(strings[MR.strings.site_link])
+                label = ReactNode(strings[Res.string.site_link])
                 helperText = props.uiState.linkError?.let { ReactNode(it) }
                 error = helperText != null
                 disabled = !props.uiState.fieldsEnabled
@@ -87,7 +87,7 @@ val LearningSpaceEnterLinkComponent2 = FC <LearningSpaceEnterLinkProps> { props 
                 variant = ButtonVariant.contained
                 disabled = !props.uiState.fieldsEnabled
 
-                + strings[MR.strings.next]
+                + strings[Res.string.next]
             }
         }
     }

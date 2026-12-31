@@ -19,11 +19,13 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.util.StringAndSerialNum
+import com.ustadmobile.core.generated.resources.Res
+import com.ustadmobile.core.generated.resources.toggle_visibility
 import com.ustadmobile.core.util.MessageIdOption2
+import com.ustadmobile.core.util.StringAndSerialNum
+import org.jetbrains.compose.resources.stringResource
 import java.util.*
-import com.ustadmobile.core.R as CR
-import dev.icerock.moko.resources.compose.stringResource as mrStringResource
+import org.jetbrains.compose.resources.stringResource as mrStringResource
 
 @Composable
 fun UstadEditField(
@@ -128,7 +130,7 @@ fun UstadTextEditField(
                         }
                         Icon(
                             imageVector = icon,
-                            contentDescription = stringResource(CR.string.toggle_visibility)
+                            contentDescription = stringResource(Res.string.toggle_visibility)
                         )
                     }
                 }

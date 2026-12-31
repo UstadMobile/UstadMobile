@@ -2,8 +2,8 @@ package com.ustadmobile.core.domain.blob.download
 
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.composites.TransferJobItemStatus
 import com.ustadmobile.lib.db.entities.ContentEntryVersion
 import com.ustadmobile.lib.db.entities.TransferJob
@@ -28,7 +28,7 @@ abstract class AbstractEnqueueContentManifestDownloadUseCase(
             val transferJob = TransferJob(
                 tjType = TransferJob.TYPE_DOWNLOAD,
                 tjStatus = TransferJobItemStatus.STATUS_QUEUED_INT,
-                tjTimeCreated = systemTimeInMillis(),
+                tjTimeCreated = getSystemTimeInMillis(),
                 tjEntityUid = contentEntryVersionUid,
                 tjTableId = ContentEntryVersion.TABLE_ID,
                 tjOiUid = offlineItemUid,

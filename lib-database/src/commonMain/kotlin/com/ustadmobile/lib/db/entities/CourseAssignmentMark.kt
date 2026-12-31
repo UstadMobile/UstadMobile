@@ -3,24 +3,9 @@ package com.ustadmobile.lib.db.entities
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import kotlinx.serialization.Serializable
 
 @Entity
-@ReplicateEntity(
-    tableId = CourseAssignmentMark.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
-@Triggers(arrayOf(
-        Trigger(
-            name = "courseassignmentmark_remote_insert",
-            order = Trigger.Order.INSTEAD_OF,
-            on = Trigger.On.RECEIVEVIEW,
-            events = [Trigger.Event.INSERT],
-            conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-            sqlStatements = [TRIGGER_UPSERT],
-        )
-))
 @Serializable
 open class CourseAssignmentMark {
 
@@ -71,8 +56,6 @@ open class CourseAssignmentMark {
      */
     var camPenalty: Float = 0f
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var camLct: Long = 0
 
     @ColumnInfo(defaultValue = "0")

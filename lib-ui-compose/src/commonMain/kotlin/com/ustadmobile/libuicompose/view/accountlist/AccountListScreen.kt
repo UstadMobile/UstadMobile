@@ -30,8 +30,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.ustadmobile.core.account.UserSessionWithPersonAndLearningSpace
 import com.ustadmobile.core.viewmodel.account.list.AccountListUiState
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.account.list.AccountListViewModel
 import com.ustadmobile.libuicompose.components.UstadAddListItem
 import com.ustadmobile.libuicompose.components.UstadBottomSheetOption
@@ -65,14 +65,14 @@ fun AccountListScreen(
                 viewModel.onClickAppShare(false)
                 viewModel.onToggleShareAppOptions()
             },
-                headlineContent = { Text(stringResource(MR.strings.send_apk_file)) },
+                headlineContent = { Text(stringResource(Res.string.send_apk_file)) },
                 leadingContent = { Icon(Icons.Outlined.Android, contentDescription = null) })
 
             UstadBottomSheetOption(modifier = Modifier.clickable {
                 viewModel.onClickAppShare(true)
                 viewModel.onToggleShareAppOptions()
             },
-                headlineContent = { Text(stringResource(MR.strings.send_app_link)) },
+                headlineContent = { Text(stringResource(Res.string.send_app_link)) },
                 leadingContent = {
                     Icon(Icons.Outlined.Link, contentDescription = null)
                 }
@@ -112,7 +112,7 @@ fun AccountListScreen(
                         OutlinedButton(
                             onClick = onMyProfileClick,
                         ) {
-                            Text(stringResource(MR.strings.my_profile))
+                            Text(stringResource(Res.string.my_profile))
                         }
                     }
 
@@ -120,7 +120,7 @@ fun AccountListScreen(
                         modifier = Modifier.padding(start = 10.dp).testTag("logout_button"),
                         onClick = onLogoutClick,
                     ) {
-                        Text(stringResource(MR.strings.logout))
+                        Text(stringResource(Res.string.logout))
                     }
                 }
             }
@@ -149,7 +149,7 @@ fun AccountListScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Delete,
-                            contentDescription = stringResource(MR.strings.remove),
+                            contentDescription = stringResource(Res.string.remove),
                         )
                     }
                 },
@@ -158,7 +158,7 @@ fun AccountListScreen(
 
         item(key = "add_account") {
             UstadAddListItem(
-                text = stringResource(MR.strings.add_another_account),
+                text = stringResource(Res.string.add_another_account),
                 onClickAdd = onAddItem,
             )
         }
@@ -170,7 +170,7 @@ fun AccountListScreen(
                     leadingContent = {
                         Icon(Icons.Default.Share, contentDescription = null)
                     },
-                    headlineContent = { Text(stringResource(MR.strings.share_app)) },
+                    headlineContent = { Text(stringResource(Res.string.share_app)) },
                 )
             }
         }
@@ -188,10 +188,10 @@ fun AccountListScreen(
                 } else {
                     Modifier
                 },
-                headlineContent = { Text(stringResource(MR.strings.version)) },
+                headlineContent = { Text(stringResource(Res.string.version)) },
                 supportingContent = {
                     val versionStr = if (uiState.showPoweredBy) {
-                        "${uiState.version} ${stringResource(MR.strings.powered_by)}"
+                        "${uiState.version} ${stringResource(Res.string.powered_by)}"
                     } else {
                         uiState.version
                     }
@@ -207,7 +207,7 @@ fun AccountListScreen(
                     onClickOpenLicenses()
                 },
                 headlineContent = {
-                    Text(stringResource(MR.strings.licenses))
+                    Text(stringResource(Res.string.licenses))
                 },
             )
         }

@@ -1,16 +1,12 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Query
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.ContentEntryPicture
 
 
-@DoorDao
-@Repository
-expect abstract class ContentEntryPictureDao : BaseDao<ContentEntryPicture> {
+abstract class ContentEntryPictureDao : BaseDao<ContentEntryPicture> {
 
 
     @Query("""

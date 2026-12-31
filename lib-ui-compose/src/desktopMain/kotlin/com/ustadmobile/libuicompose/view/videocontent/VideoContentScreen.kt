@@ -32,15 +32,15 @@ import com.ustadmobile.core.domain.contententry.getlocalurlforcontent.GetLocalUr
 import com.ustadmobile.core.util.ext.onActiveLearningSpace
 import com.ustadmobile.core.viewmodel.videocontent.VideoContentUiState
 import com.ustadmobile.core.viewmodel.videocontent.VideoContentViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
-import dev.icerock.moko.resources.compose.stringResource
+import com.ustadmobile.lib.util.getSystemTimeInMillis
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.videoplayer.VideoPlayer
 import org.jetbrains.compose.videoplayer.rememberVideoPlayerState
 import org.kodein.di.compose.localDI
 import org.kodein.di.direct
 import org.kodein.di.instance
 import kotlin.time.Duration.Companion.seconds
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 
 /**
  * See https://github.com/caprica/vlcj
@@ -114,7 +114,7 @@ fun VideoContentScreen(
             LaunchedEffect(state.isResumed, progress) {
                 onPlayStateChanged(
                     VideoContentViewModel.MediaPlayState(
-                        timestamp = systemTimeInMillis(),
+                        timestamp = getSystemTimeInMillis(),
                         timeInMillis = progress.timeMillis,
                         totalDuration = progress.length,
                         resumed = state.isResumed,
@@ -170,7 +170,7 @@ fun VideoContentScreen(
                                     subtitlesPopupExpanded = !subtitlesPopupExpanded
                                 }
                             ) {
-                                Icon(Icons.Default.ClosedCaption, contentDescription = stringResource(MR.strings.subtitles))
+                                Icon(Icons.Default.ClosedCaption, contentDescription = stringResource(Res.string.subtitles))
                             }
 
                             DropdownMenu(
@@ -191,7 +191,7 @@ fun VideoContentScreen(
                                 }
 
                                 DropdownMenuItem(
-                                    text = { Text(stringResource(MR.strings.none_key)) },
+                                    text = { Text(stringResource(Res.string.none_key)) },
                                     onClick =  {
                                         subtitlesPopupExpanded = false
                                         subtitleUri = null

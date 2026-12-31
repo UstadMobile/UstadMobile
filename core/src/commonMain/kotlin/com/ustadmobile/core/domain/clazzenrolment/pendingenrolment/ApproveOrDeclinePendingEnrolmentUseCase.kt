@@ -1,8 +1,8 @@
 package com.ustadmobile.core.domain.clazzenrolment.pendingenrolment
 
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.entities.EnrolmentRequest
 
@@ -37,7 +37,7 @@ class ApproveOrDeclinePendingEnrolmentUseCase(
             (repo ?: db).enrolmentRequestDao().updateStatus(
                 uid = enrolmentRequest.erUid,
                 status = requestStatus,
-                updateTime = systemTimeInMillis()
+                updateTime = getSystemTimeInMillis()
             )
         }
     }

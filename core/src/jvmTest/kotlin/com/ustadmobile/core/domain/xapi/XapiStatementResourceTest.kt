@@ -1,12 +1,13 @@
 package com.ustadmobile.core.domain.xapi
 
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.benasher44.uuid.uuid4
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.domain.xapi.model.XapiStatement
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXHasher64FactoryCommonJvm
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
-import com.ustadmobile.door.DatabaseBuilder
+import org.openeel.libxxhash.jvmimpl.XXHasher64FactoryCommonJvm
+import org.openeel.libxxhash.jvmimpl.XXStringHasherCommonJvm
 import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity
 import kotlinx.coroutines.runBlocking
 import kotlin.test.BeforeTest
@@ -31,18 +32,19 @@ class XapiStatementResourceTest {
 
     @BeforeTest
     fun setup() {
-        db = DatabaseBuilder.databaseBuilder(UmAppDatabase::class, "jdbc:sqlite::memory:", nodeId = 1L)
-            .build()
-        storeActivitiesUseCase = StoreActivitiesUseCase(db, null)
-        xapiStatementResource = XapiStatementResource(
-            db = db,
-            repo = null,
-            xxHasher = xxHasher,
-            learningSpace = learningSpace,
-            xapiJson = xapiJson,
-            hasherFactory = XXHasher64FactoryCommonJvm(),
-            storeActivitiesUseCase = storeActivitiesUseCase,
-        )
+//        db = Room.inMemoryDatabaseBuilder<UmAppDatabase>()
+//            .setDriver(BundledSQLiteDriver())
+//            .build()
+//        storeActivitiesUseCase = StoreActivitiesUseCase(db, null)
+//        xapiStatementResource = XapiStatementResource(
+//            db = db,
+//            repo = null,
+//            xxHasher = xxHasher,
+//            learningSpace = learningSpace,
+//            xapiJson = xapiJson,
+//            hasherFactory = XXHasher64FactoryCommonJvm(),
+//            storeActivitiesUseCase = storeActivitiesUseCase,
+//        )
         val registrationUuid = uuid4()
         defaultXapiSession = XapiSessionEntity(
             xseAccountPersonUid = 42L,

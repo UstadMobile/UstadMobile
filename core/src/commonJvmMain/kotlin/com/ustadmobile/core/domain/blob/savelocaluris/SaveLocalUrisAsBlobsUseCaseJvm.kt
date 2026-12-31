@@ -2,15 +2,15 @@ package com.ustadmobile.core.domain.blob.savelocaluris
 
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.domain.tmpfiles.DeleteUrisUseCase
-import com.ustadmobile.core.io.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.core.uri.UriHelper
 import com.ustadmobile.core.url.UrlKmp
 import com.ustadmobile.core.util.UMURLEncoder
 import com.ustadmobile.core.util.digest.Digester
 import com.ustadmobile.core.util.digest.urlKey
-import com.ustadmobile.door.DoorUri
 import com.ustadmobile.libcache.CacheEntryToStore
 import com.ustadmobile.libcache.UstadCache
+import com.ustadmobile.libcache.CompressionType
 import com.ustadmobile.libcache.io.transferToAndGetSha256
 import kotlinx.io.files.Path
 import java.util.UUID
@@ -74,10 +74,10 @@ class SaveLocalUrisAsBlobsUseCaseJvm(
         val entriesToStore = localUrisToSave.map { saveItem ->
             val tmpBlobPath = Path(tmpDir, UUID.randomUUID().toString())
 
-            val blobDoorUri = DoorUri.parse(saveItem.localUri)
+            val blobUri = saveItem.localUri
 
-            val transferResult = uriHelper.openSource(blobDoorUri)
-                .transferToAndGetSha256(tmpBlobPath)
+            val transferResult = uriHelper.openSource(blobUri)
+                .transferToAndGetSha256(tmpBlobPath, CompressionType.NONE, CompressionType.NONE)
 
             val sha256Base64 = transferResult.sha256.encodeBase64()
 
@@ -86,7 +86,7 @@ class SaveLocalUrisAsBlobsUseCaseJvm(
 
             val blobUrlStr = blobUrl.toString()
             val blobRequest = iRequestBuilder(blobUrlStr) {  }
-            val mimeType = saveItem.mimeType ?: uriHelper.getMimeType(blobDoorUri)
+            val mimeType = saveItem.mimeType ?: uriHelper.getMimeType(blobUri)
                 ?: "application/octet-stream"
 
             ProcessedEntry(
@@ -123,7 +123,7 @@ class SaveLocalUrisAsBlobsUseCaseJvm(
 
         val urisToDelete = entriesToStore.mapNotNull {
             if(it.saveBlobItem.deleteLocalUriAfterSave) it.saveBlobItem.localUri else null
-        } + entriesToStore.map { it.cacheEntryTmpPath.toDoorUri().toString() }
+        } + entriesToStore.map { it.cacheEntryTmpPath.toUriString() }
 
         deleteUrisUseCase(urisToDelete)
 

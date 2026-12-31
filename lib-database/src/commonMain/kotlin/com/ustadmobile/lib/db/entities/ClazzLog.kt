@@ -2,7 +2,6 @@ package com.ustadmobile.lib.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import kotlinx.serialization.Serializable
 
 /**
@@ -10,20 +9,6 @@ import kotlinx.serialization.Serializable
  * could also be related to behavior logs etc. in the future.
  */
 
-@ReplicateEntity(
-    tableId =  ClazzLog.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW
-)
-@Triggers(arrayOf(
- Trigger(
-     name = "clazzlog_remote_insert",
-     order = Trigger.Order.INSTEAD_OF,
-     on = Trigger.On.RECEIVEVIEW,
-     events = [Trigger.Event.INSERT],
-     conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-     sqlStatements = [TRIGGER_UPSERT],
- )
-))
 @Entity
 @Serializable
 open class ClazzLog()  {
@@ -53,17 +38,12 @@ open class ClazzLog()  {
 
     var clazzLogStatusFlag: Int = 0
 
-    @MasterChangeSeqNum
     var clazzLogMSQN: Long = 0
 
-    @LocalChangeSeqNum
     var clazzLogLCSN: Long = 0
 
-    @LastChangedBy
     var clazzLogLCB: Int = 0
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var clazzLogLastChangedTime: Long = 0
 
     constructor(clazzLogUid: Long, clazzUid: Long, logDate: Long, scheduleUid: Long): this() {

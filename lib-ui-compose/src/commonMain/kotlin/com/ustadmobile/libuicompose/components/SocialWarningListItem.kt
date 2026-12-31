@@ -11,8 +11,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
-import com.ustadmobile.core.MR
-import dev.icerock.moko.resources.compose.stringResource
+import com.ustadmobile.core.generated.resources.*
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun SocialWarningListItem(
@@ -28,13 +28,13 @@ fun SocialWarningListItem(
         },
         headlineContent = {
             Text(
-                text = stringResource(MR.strings.be_careful_interacting_online)
+                text = stringResource(Res.string.be_careful_interacting_online)
             )
         },
         supportingContent = {
             Column {
                 Text(
-                    text = stringResource(MR.strings.be_careful_not_to_share)
+                    text = stringResource(Res.string.be_careful_not_to_share)
                 )
 
                 Row(
@@ -42,12 +42,12 @@ fun SocialWarningListItem(
                 ) {
                     TextButton(onClick = onDismiss) {
                         Text(
-                            text = stringResource(MR.strings.got_it)
+                            text = stringResource(Res.string.got_it)
                         )
                     }
                     TextButton(onClick = onLearnMore) {
                         Text(
-                            text = stringResource(MR.strings.learn_more)
+                            text = stringResource(Res.string.learn_more)
                         )
                     }
                 }

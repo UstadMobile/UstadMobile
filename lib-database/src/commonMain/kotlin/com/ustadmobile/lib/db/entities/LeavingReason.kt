@@ -2,25 +2,10 @@ package com.ustadmobile.lib.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.*
 import kotlinx.serialization.Serializable
 
 @Entity
-@ReplicateEntity(
-    tableId = LeavingReason.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
 @Serializable
-@Triggers(arrayOf(
- Trigger(
-     name = "leavingreason_remote_insert",
-     order = Trigger.Order.INSTEAD_OF,
-     on = Trigger.On.RECEIVEVIEW,
-     events = [Trigger.Event.INSERT],
-     conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-     sqlStatements = [TRIGGER_UPSERT],
- )
-))
 class LeavingReason() {
 
     constructor(uid: Long, title: String?) : this(){
@@ -33,17 +18,12 @@ class LeavingReason() {
 
     var leavingReasonTitle: String? = null
 
-    @MasterChangeSeqNum
     var leavingReasonMCSN: Long = 0
 
-    @LocalChangeSeqNum
     var leavingReasonCSN: Long = 0
 
-    @LastChangedBy
     var leavingReasonLCB: Int = 0
 
-    @ReplicateLastModified
-    @ReplicateEtag
     var leavingReasonLct: Long = 0
 
     companion object {

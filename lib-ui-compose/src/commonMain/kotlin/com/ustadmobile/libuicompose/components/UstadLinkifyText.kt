@@ -1,6 +1,8 @@
 package com.ustadmobile.libuicompose.components
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.ClickableText
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -10,11 +12,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withAnnotation
@@ -67,26 +72,43 @@ fun UstadLinkifyText(
     var pointerIcon: PointerIcon by remember {
         mutableStateOf(PointerIcon.Default)
     }
+    var layoutResult: TextLayoutResult? by remember {
+        mutableStateOf(null)
+    }
 
-    ClickableText(
-        modifier = modifier.pointerHoverIcon(pointerIcon),
+    BasicText(
         text = links,
-        onClick = { position ->
-            links.getStringAnnotations(TAG_LINK, position, position).firstOrNull()?.also { annotation ->
-                uriHandler.openUri(annotation.item)
+        modifier = modifier
+            .pointerHoverIcon(pointerIcon)
+            .pointerInput(links, uriHandler) {
+                detectTapGestures { offset ->
+                    layoutResult?.getOffsetForPosition(offset)?.also { position ->
+                        links.getStringAnnotations(TAG_LINK, position, position)
+                            .firstOrNull()?.also { annotation ->
+                                uriHandler.openUri(annotation.item)
+                            }
+                    }
+                }
             }
-        },
-        onHover = {
-            val icon = if(it != null &&
-                links.getStringAnnotations(TAG_LINK, it, it).isNotEmpty()
-            ) {
-                PointerIcon.Hand
-            }else {
-                PointerIcon.Default
-            }
+            .pointerInput(links) {
+                awaitPointerEventScope {
+                    while(true) {
+                        val event = awaitPointerEvent()
+                        val position = if(event.type == PointerEventType.Exit) {
+                            null
+                        }else {
+                            layoutResult?.getOffsetForPosition(event.changes.first().position)
+                        }
 
-            if(pointerIcon != icon)
-                pointerIcon = icon
-        }
+                        pointerIcon = if(position != null &&
+                            links.getStringAnnotations(TAG_LINK, position, position).isNotEmpty()
+                        ) {
+                            PointerIcon.Hand
+                        }else {
+                            PointerIcon.Default
+                        }
+                    }
+                }
+            }
     )
 }

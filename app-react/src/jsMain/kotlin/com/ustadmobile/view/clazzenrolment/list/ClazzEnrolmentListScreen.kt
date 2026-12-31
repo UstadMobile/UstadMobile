@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazzenrolment.list
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.locale.entityconstants.ClazzEnrolmentListConstants
@@ -50,7 +50,7 @@ val ClazzEnrolmentListComponent2 = FC<ClazzEnrolmentListProps> { props ->
             UstadQuickActionButton {
                 icon = PersonIcon.create()
                 id = "profile_button"
-                text = strings[MR.strings.view_profile]
+                text = strings[Res.string.view_profile]
                 onClick = { props.onViewProfileClick() }
             }
 
@@ -58,7 +58,7 @@ val ClazzEnrolmentListComponent2 = FC<ClazzEnrolmentListProps> { props ->
 
             Typography{
                 + strings.format(
-                    MR.strings.person_enrolment_in_class,
+                    Res.string.person_enrolment_in_class,
                     props.uiState.personName ?: "",
                     props.uiState.courseName ?: "",
                 )
@@ -109,10 +109,10 @@ private val ClazzEnrolmentListItem = FC<ClazzenrolmentListItemProps> { props ->
         if(props.uiState.canEdit) {
             ListItemSecondaryAction {
                 Tooltip {
-                    title = ReactNode(strings[MR.strings.edit])
+                    title = ReactNode(strings[Res.string.edit])
 
                     IconButton {
-                        ariaLabel = strings[MR.strings.edit]
+                        ariaLabel = strings[Res.string.edit]
                         onClick = {
                             props.onClickEdit(enrolment)
                         }

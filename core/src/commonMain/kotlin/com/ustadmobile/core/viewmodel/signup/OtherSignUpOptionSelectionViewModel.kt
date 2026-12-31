@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.signup
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.domain.invite.EnrollToCourseFromInviteCodeUseCase
 import com.ustadmobile.core.domain.localaccount.GetLocalAccountsSupportedUseCase
@@ -16,7 +16,7 @@ import com.ustadmobile.core.viewmodel.clazz.list.ClazzListViewModel
 import com.ustadmobile.core.viewmodel.contententry.list.ContentEntryListViewModel
 import com.ustadmobile.core.viewmodel.person.child.AddChildProfilesViewModel
 import com.ustadmobile.core.viewmodel.signup.SignUpViewModel.Companion.REGISTRATION_ARGS_TO_PASS
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
+import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.PersonPicture
 import io.github.aakira.napier.Napier
@@ -79,7 +79,7 @@ class OtherSignUpOptionSelectionViewModel(
 
         loadingState = LoadingUiState.INDETERMINATE
         val title =
-            systemImpl.getString(MR.strings.other_options)
+            systemImpl.getString(Res.string.other_options)
         if (getLocalAccountsSupportedUseCase.invoke()) {
             _uiState.update { prev->
                 prev.copy(

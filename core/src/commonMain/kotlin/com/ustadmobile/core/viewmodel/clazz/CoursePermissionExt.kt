@@ -2,8 +2,8 @@ package com.ustadmobile.core.viewmodel.clazz
 
 import com.ustadmobile.lib.db.entities.ClazzEnrolment
 import com.ustadmobile.lib.db.entities.CoursePermission
-import dev.icerock.moko.resources.StringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.StringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.util.ext.localFirstThenRepoIfNull
 import com.ustadmobile.core.util.ext.personFullName
 import com.ustadmobile.core.util.ext.toTerminologyEntries
@@ -14,8 +14,8 @@ import org.kodein.di.instance
 
 fun CoursePermission.titleStringResource(): StringResource? {
     return when(cpToEnrolmentRole) {
-        ClazzEnrolment.ROLE_STUDENT -> MR.strings.students
-        ClazzEnrolment.ROLE_TEACHER -> MR.strings.teachers_literal
+        ClazzEnrolment.ROLE_STUDENT -> Res.string.students
+        ClazzEnrolment.ROLE_TEACHER -> Res.string.teachers_literal
         else -> null
     }
 }
@@ -25,7 +25,7 @@ suspend fun UstadViewModel.getTitleForCoursePermission(entity: CoursePermission?
 
     val roleStringResource = entity?.titleStringResource()
     return if(roleStringResource != null) {
-        val terminology = activeRepoWithFallback.localFirstThenRepoIfNull {
+        val terminology = activeDataLayer.localFirstThenRepoIfNull {
             it.courseTerminologyDao().findByUidAsync(entity.cpClazzUid)
         }
 
@@ -37,7 +37,7 @@ suspend fun UstadViewModel.getTitleForCoursePermission(entity: CoursePermission?
         terminologyEntries.firstOrNull { it.stringResource == roleStringResource }
             ?.term ?: systemImpl.getString(roleStringResource)
     }else {
-        activeRepoWithFallback.localFirstThenRepoIfNull {
+        activeDataLayer.localFirstThenRepoIfNull {
             it.personDao().findByUidAsync(entity?.cpToPersonUid ?: 0)?.personFullName()
         } ?: ""
     }

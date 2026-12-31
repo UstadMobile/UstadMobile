@@ -6,11 +6,11 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.viewmodel.clazzassignment.detailoverview.ClazzAssignmentDetailoverviewSubmissionUiState
 import com.ustadmobile.libuicompose.components.UstadRichTextEdit
 import com.ustadmobile.libuicompose.util.ext.defaultItemPadding
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 
@@ -30,8 +30,8 @@ fun CourseAssignmentSubmissionEdit(
             .defaultItemPadding()
             .fillMaxWidth(),
         html = stateVal.editableSubmission?.casText ?: "",
-        editInNewScreenLabel = stringResource(MR.strings.text),
-        placeholderText = stringResource(MR.strings.text),
+        editInNewScreenLabel = stringResource(Res.string.text),
+        placeholderText = stringResource(Res.string.text),
         onHtmlChange = {
             onChangeSubmissionText(it)
         },

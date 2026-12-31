@@ -2,10 +2,10 @@ package com.ustadmobile.core.domain.blob.openblob
 
 import android.content.Context
 import android.content.Intent
+import androidx.core.net.toFile
+import androidx.core.net.toUri
 import androidx.core.content.FileProvider
 import com.ustadmobile.core.domain.cachestoragepath.GetStoragePathForUrlUseCase
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -27,7 +27,7 @@ class OpenBlobUseCaseAndroid(
             },
             inflateToTmpFileIfCompressed = true,
         )
-        val storageFile = DoorUri.parse(storagePathResult.fileUri).toFile()
+        val storageFile = storagePathResult.fileUri.toUri().toFile()
 
         val fromFile = if(intent == OpenBlobUseCase.OpenBlobIntent.SEND) {
             //Unfortunately the share seems to ignore the file name parameter, so we need to copy it

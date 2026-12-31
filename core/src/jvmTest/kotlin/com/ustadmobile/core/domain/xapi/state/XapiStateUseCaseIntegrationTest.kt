@@ -1,5 +1,7 @@
 package com.ustadmobile.core.domain.xapi.state
 
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.benasher44.uuid.uuid4
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.UmAppDatabase
@@ -10,11 +12,10 @@ import com.ustadmobile.core.domain.xapi.model.XapiAccount
 import com.ustadmobile.core.domain.xapi.model.XapiAgent
 import com.ustadmobile.core.domain.xapi.model.identifierHash
 import com.ustadmobile.core.domain.xapi.model.toEntities
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXHasher64FactoryCommonJvm
-import com.ustadmobile.xxhashkmp.XXStringHasher
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
-import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
+import org.openeel.libxxhash.jvmimpl.XXHasher64FactoryCommonJvm
+import org.openeel.libxxhash.XXStringHasher
+import org.openeel.libxxhash.jvmimpl.XXStringHasherCommonJvm
+import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.ihttp.request.IHttpRequest
 import com.ustadmobile.ihttp.request.iRequestBuilder
 import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity
@@ -60,10 +61,10 @@ class XapiStateUseCaseIntegrationTest {
     @BeforeTest
     fun setup() {
         xxStringHasher = XXStringHasherCommonJvm()
-        db = DatabaseBuilder.databaseBuilder(
-            UmAppDatabase::class, "jdbc:sqlite::memory:", 1L
-        ).addCallback(DeleteXapiStateUseCase.AddXapiStateAddTriggersCallback())
-            .build()
+//        db = Room.inMemoryDatabaseBuilder<UmAppDatabase>()
+//            .setDriver(BundledSQLiteDriver())
+////            .addCallback(DeleteXapiStateUseCase.AddXapiStateAddTriggersCallback())
+//            .build()
 
         xapiAgent = XapiAgent(
             account = XapiAccount(
@@ -81,9 +82,9 @@ class XapiStateUseCaseIntegrationTest {
             )
         )
 
-        runBlocking {
-            db.actorDao().insertOrIgnoreListAsync(listOf(actorEntities.actor))
-        }
+//        runBlocking {
+//            db.actorDao().insertOrIgnoreListAsync(listOf(actorEntities.actor))
+//        }
 
         val uuid = uuid4()
         xapiSession = XapiSessionEntity(

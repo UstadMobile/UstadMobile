@@ -1,9 +1,9 @@
 package com.ustadmobile.core.domain.xapi.state
 
-import com.ustadmobile.xxhashkmp.XXHasher64
-import com.ustadmobile.xxhashkmp.XXStringHasher
+import org.openeel.libxxhash.XXStringHasher
 import com.ustadmobile.core.util.ext.toByteArray
 import io.ktor.utils.io.core.toByteArray
+import org.openeel.libxxhash.XXHasher64
 
 /**
  * Hash the Xapi State resource parameters that are part of the identifier (except the agent)

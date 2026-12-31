@@ -1,6 +1,6 @@
 package com.ustadmobile.view.schedule.edit
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.locale.StringProvider
@@ -39,7 +39,7 @@ val ScheduleEditComponent2 = FC <ScheduleEditScreenProps> { props ->
             UstadMessageIdSelectField {
                 value = props.uiState.entity?.scheduleDay ?: 0
                 options = ScheduleConstants.DAY_MESSAGE_IDS
-                label = strings[MR.strings.day]
+                label = strings[Res.string.day]
                 enabled = props.uiState.fieldsEnabled
                 id = "day_field"
                 onChange = {
@@ -57,7 +57,7 @@ val ScheduleEditComponent2 = FC <ScheduleEditScreenProps> { props ->
 
                 UstadTimeField {
                     timeInMillis = (props.uiState.entity?.sceduleStartTime ?: 0).toInt()
-                    label = ReactNode(strings[MR.strings.from])
+                    label = ReactNode(strings[Res.string.from])
                     helperText = props.uiState.fromTimeError?.let { ReactNode(it) }
                     disabled = !props.uiState.fieldsEnabled
                     error = props.uiState.fromTimeError != null
@@ -73,7 +73,7 @@ val ScheduleEditComponent2 = FC <ScheduleEditScreenProps> { props ->
 
                 UstadTimeField {
                     timeInMillis = (props.uiState.entity?.scheduleEndTime ?: 0).toInt()
-                    label = ReactNode(strings[MR.strings.to_key])
+                    label = ReactNode(strings[Res.string.to_key])
                     helperText = props.uiState.toTimeError?.let { ReactNode(it) }
                     disabled = !props.uiState.fieldsEnabled
                     error = props.uiState.toTimeError != null

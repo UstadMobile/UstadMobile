@@ -1,7 +1,7 @@
 package com.ustadmobile.core.domain.deleteditem
 
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.DeletedItem
 
 class DeletePermanentlyUseCase(
@@ -11,7 +11,7 @@ class DeletePermanentlyUseCase(
     suspend operator fun invoke(
         items: List<DeletedItem>
     ) {
-        val timeNow = systemTimeInMillis()
+        val timeNow = getSystemTimeInMillis()
 
         repoOrDb.deletedItemDao().updateStatusByUids(
             uidList = items.map { it.delItemUid },

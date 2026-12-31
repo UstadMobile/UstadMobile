@@ -1,5 +1,7 @@
 package com.ustadmobile.core.domain.compress.audio
 
+import com.ustadmobile.core.io.ext.parseKmpUriStringToFile
+
 import com.ustadmobile.core.domain.compress.CompressParams
 import com.ustadmobile.core.domain.compress.CompressResult
 import com.ustadmobile.core.domain.compress.CompressUseCase
@@ -7,9 +9,7 @@ import com.ustadmobile.core.domain.compress.CompressionLevel
 import com.ustadmobile.core.domain.extractmediametadata.mediainfo.ExecuteMediaInfoUseCase
 import com.ustadmobile.core.util.ext.isWindowsOs
 import com.ustadmobile.core.util.ext.waitForAsync
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toDoorUri
-import com.ustadmobile.door.ext.toFile
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.lib.util.SysPathUtil
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.Dispatchers
@@ -57,7 +57,7 @@ class CompressAudioUseCaseSox(
         params: CompressParams,
         onProgress: CompressUseCase.OnCompressProgress?
     ): CompressResult? = withContext(Dispatchers.IO) {
-        val inFile = DoorUri.parse(fromUri).toFile()
+        val inFile = fromUri.parseKmpUriStringToFile()
 
         val mpg123OutputFile = if(mpg123Path != null &&
             executeMediaInfoUseCase(inFile).media?.track?.any {
@@ -89,7 +89,7 @@ class CompressAudioUseCaseSox(
         }
 
         val destFile = if(toUri != null) {
-            DoorUri.parse(toUri).toFile()
+            toUri.parseKmpUriStringToFile()
         }else {
             File(workDir, UUID.randomUUID().toString())
         }
@@ -120,7 +120,7 @@ class CompressAudioUseCaseSox(
 
         if(compressedSize < originalSize) {
             CompressResult(
-                uri = destFile.toDoorUri().toString(),
+                uri = destFile.toUriString(),
                 mimeType = "audio/ogg",
                 compressedSize = compressedSize,
                 originalSize = originalSize,

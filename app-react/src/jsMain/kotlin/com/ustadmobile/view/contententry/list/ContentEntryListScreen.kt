@@ -1,6 +1,6 @@
 package com.ustadmobile.view.contententry.list
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.hooks.ustadViewName
@@ -166,7 +166,7 @@ val ContentEntryListScreen = FC<Props> {
                     }
 
                     ListItemText {
-                        primary = ReactNode(strings[MR.strings.content_editor_create_new_category])
+                        primary = ReactNode(strings[Res.string.content_editor_create_new_category])
                     }
                 }
             }
@@ -183,7 +183,7 @@ val ContentEntryListScreen = FC<Props> {
                     }
 
                     ListItemText {
-                        primary = ReactNode(strings[MR.strings.content_from_link])
+                        primary = ReactNode(strings[Res.string.content_from_link])
                     }
                 }
             }
@@ -200,7 +200,7 @@ val ContentEntryListScreen = FC<Props> {
                     }
 
                     ListItemText {
-                        primary = ReactNode(strings[MR.strings.content_from_file])
+                        primary = ReactNode(strings[Res.string.content_from_file])
                     }
                 }
             }
@@ -275,7 +275,7 @@ private val ContentEntryListScreenComponent = FC<ContentEntryListScreenProps> { 
                             }
 
                             ListItemText {
-                                primary = ReactNode(strings[MR.strings.import_from_file])
+                                primary = ReactNode(strings[Res.string.import_from_file])
                             }
                         }
                     }
@@ -295,7 +295,7 @@ private val ContentEntryListScreenComponent = FC<ContentEntryListScreenProps> { 
                             }
 
                             ListItemText {
-                                primary = ReactNode(strings[MR.strings.import_from_link])
+                                primary = ReactNode(strings[Res.string.import_from_link])
                             }
                         }
                     }
@@ -349,6 +349,6 @@ private val ContentEntryListScreenComponent = FC<ContentEntryListScreenProps> { 
             props.onClickSelectThisFolder()
         }
 
-        + strings[MR.strings.move_entries_to_this_folder]
+        + strings[Res.string.move_entries_to_this_folder]
     }
 }

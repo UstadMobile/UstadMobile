@@ -1,6 +1,6 @@
 package com.ustadmobile.core.domain.extractvideothumbnail
 
-import com.ustadmobile.door.ext.toDoorUri
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.util.test.ext.newFileFromResource
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
@@ -23,7 +23,7 @@ class ExtractVideoThumbnailUseCaseJvmTest {
         runBlocking {
             val thumbnailFile = temporaryFolder.newFile()
             ExtractVideoThumbnailUseCaseJvm().invoke(
-                videoUri = videoFile.toDoorUri(),
+                videoUri = videoFile.toUriString(),
                 position = 0.3f,
                 destinationFilePath = thumbnailFile.absolutePath
             )

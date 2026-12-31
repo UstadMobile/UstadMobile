@@ -5,7 +5,6 @@ package com.ustadmobile.core.util.ext
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.viewmodel.UstadViewModel.Companion.ARG_SELECTED_ACCOUNT_LEARNINGSPACE_URL
 import com.ustadmobile.core.viewmodel.UstadViewModel.Companion.ARG_SELECTED_ACCOUNT_PERSON_UID
-import com.ustadmobile.door.ext.hexStringToByteArray
 import kotlin.text.Typography.ellipsis
 
 
@@ -25,7 +24,7 @@ fun String.requirePostfix(
 /**
  * If this string is a hex string, convert it to base64
  */
-fun String.hexStringToBase64Encoded(): String = hexStringToByteArray().encodeBase64()
+fun String.hexStringToBase64Encoded(): String = hexToByteArray().encodeBase64()
 
 /**
  * If this string is a base64 string, convert it to hex

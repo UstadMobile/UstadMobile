@@ -15,7 +15,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.ustadmobile.lib.db.entities.*
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.credentials.UserPasskeyChallenge
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.viewmodel.person.passkey.PasskeyListUiState
@@ -25,7 +25,7 @@ import com.ustadmobile.libuicompose.components.ustadPagedItems
 import com.ustadmobile.libuicompose.paging.rememberDoorRepositoryPager
 import com.ustadmobile.libuicompose.util.rememberEmptyFlow
 import com.ustadmobile.libuicompose.util.rememberFormattedDateTime
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.flow.Flow
 
 @Composable
@@ -61,11 +61,11 @@ fun PasskeyListScreen(
                 item {
                     ListItem(
 
-                        headlineContent = { Text(stringResource(MR.strings.delete_this_passkey)) },
+                        headlineContent = { Text(stringResource(Res.string.delete_this_passkey)) },
                         supportingContent = {
                             Text(
                                 stringResource(
-                                    MR.strings.loss_access_passkey_dialog,
+                                    Res.string.loss_access_passkey_dialog,
                                 )
                             )
                         }
@@ -79,7 +79,7 @@ fun PasskeyListScreen(
                         OutlinedButton(
                             onClick = viewModel::onDismissRevokePasskeyDialog
                         ) {
-                            Text(stringResource(MR.strings.cancel))
+                            Text(stringResource(Res.string.cancel))
                         }
 
                         OutlinedButton(
@@ -87,7 +87,7 @@ fun PasskeyListScreen(
                                 .testTag("delete"),
                             onClick = viewModel::revokePasskey
                         ) {
-                            Text(stringResource(MR.strings.delete))
+                            Text(stringResource(Res.string.delete))
                         }
                     }
                 }
@@ -112,7 +112,7 @@ fun PasskeyListScreen(
         item {
             ListItem(
                 headlineContent = {
-                    Text(text = stringResource(MR.strings.secure_passkey_detail_text))
+                    Text(text = stringResource(Res.string.secure_passkey_detail_text))
                 }
             )
         }
@@ -161,7 +161,7 @@ fun PasskeyListItem(
         },
         supportingContent = {
             Text(
-                text = "${stringResource(MR.strings.created)} $createdDate",
+                text = "${stringResource(Res.string.created)} $createdDate",
                 maxLines = 1,
             )
         },

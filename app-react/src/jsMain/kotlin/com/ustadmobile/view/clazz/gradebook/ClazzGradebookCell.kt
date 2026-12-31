@@ -21,7 +21,7 @@ import web.cssom.px
 import web.cssom.translate
 import mui.icons.material.Check as CheckIcon
 import mui.icons.material.Close as CloseIcon
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.util.ext.maxScoreSummedIfModule
 import com.ustadmobile.core.viewmodel.clazz.gradebook.aggregateIfModule
 import emotion.react.css
@@ -109,7 +109,7 @@ val ClazzGradebookCell = FC<ClazzGradebookCellProps> { props ->
 
             blockStatus?.sIsCompleted == true || blockStatus?.sIsSuccess == true -> {
                 Tooltip {
-                    title = ReactNode(strings[MR.strings.completed])
+                    title = ReactNode(strings[Res.string.completed])
 
                     CheckIcon {
                         sx {
@@ -119,7 +119,7 @@ val ClazzGradebookCell = FC<ClazzGradebookCellProps> { props ->
                             transform =  translate((-50).pct, (-50).pct)
                         }
 
-                        ariaLabel = strings[MR.strings.completed]
+                        ariaLabel = strings[Res.string.completed]
                     }
                 }
 
@@ -127,7 +127,7 @@ val ClazzGradebookCell = FC<ClazzGradebookCellProps> { props ->
 
             blockStatus?.sIsSuccess == false -> {
                 Tooltip {
-                    title = ReactNode(strings[MR.strings.failed])
+                    title = ReactNode(strings[Res.string.failed])
 
                     CloseIcon {
                         sx {
@@ -137,7 +137,7 @@ val ClazzGradebookCell = FC<ClazzGradebookCellProps> { props ->
                             transform =  translate((-50).pct, (-50).pct)
                         }
 
-                        ariaLabel = strings[MR.strings.failed]
+                        ariaLabel = strings[Res.string.failed]
                     }
                 }
             }

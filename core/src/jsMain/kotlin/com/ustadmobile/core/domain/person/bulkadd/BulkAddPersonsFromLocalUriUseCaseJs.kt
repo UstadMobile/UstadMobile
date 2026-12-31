@@ -2,10 +2,8 @@ package com.ustadmobile.core.domain.person.bulkadd
 
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.UmAppDatabase
+import com.ustadmobile.core.db.doorNodeAndVersionHeaders
 import com.ustadmobile.core.viewmodel.person.bulkaddrunimport.BulkAddPersonRunImportUiState
-import com.ustadmobile.door.DoorDatabaseRepository
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.doorNodeAndVersionHeaders
 import io.github.aakira.napier.Napier
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
@@ -30,7 +28,7 @@ class BulkAddPersonsFromLocalUriUseCaseJs(
 ): BulkAddPersonsFromLocalUriUseCase {
 
     override suspend fun invoke(
-        uri: DoorUri,
+        uri: String,
         accountPersonUid: Long,
         onProgress: BulkAddPersonsUseCase.BulkAddOnProgress
     ): BulkAddPersonsUseCase.BulkAddUsersResult {
@@ -41,7 +39,7 @@ class BulkAddPersonsFromLocalUriUseCaseJs(
             val jobId = httpClient.post("${learningSpace.url}api/person/bulkadd/enqueue") {
                 setBody(TextContent(text, ContentType.Text.CSV))
                 parameter("accountPersonUid", accountPersonUid.toString())
-                doorNodeAndVersionHeaders(repo as DoorDatabaseRepository)
+                doorNodeAndVersionHeaders(repo)
             }.bodyAsText().toLong()
 
             while(isActive) {

@@ -23,7 +23,7 @@ import web.html.HTMLInputElement
 import web.html.InputType
 import web.url.URL
 import mui.icons.material.InsertDriveFile as InsertDriveFileIcon
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.mui.components.ThemeContext
 import mui.material.Button
 import mui.material.ButtonVariant
@@ -52,8 +52,8 @@ val BulkAddPersonSelectFileComponent = FC<BulkAddPersonSelectFileProps> { props 
                 }
 
                 ListItemText {
-                    primary = ReactNode(props.uiState.selectedFileName ?: strings[MR.strings.none_key])
-                    secondary = ReactNode(strings[MR.strings.file_selected])
+                    primary = ReactNode(props.uiState.selectedFileName ?: strings[Res.string.none_key])
+                    secondary = ReactNode(strings[Res.string.file_selected])
                 }
             }
 
@@ -67,7 +67,7 @@ val BulkAddPersonSelectFileComponent = FC<BulkAddPersonSelectFileProps> { props 
                     props.onClickSelectFile()
                 }
 
-                + strings[MR.strings.select_file]
+                + strings[Res.string.select_file]
             }
 
             Button {
@@ -80,7 +80,7 @@ val BulkAddPersonSelectFileComponent = FC<BulkAddPersonSelectFileProps> { props 
                     props.onClickGetTemplate()
                 }
 
-                + strings[MR.strings.get_template]
+                + strings[Res.string.get_template]
             }
 
             Button {
@@ -93,7 +93,7 @@ val BulkAddPersonSelectFileComponent = FC<BulkAddPersonSelectFileProps> { props 
                     props.onClickImportButton()
                 }
 
-                + strings[MR.strings.import_key]
+                + strings[Res.string.import_key]
             }
         }
     }

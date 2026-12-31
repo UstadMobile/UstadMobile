@@ -2,7 +2,7 @@ package com.ustadmobile.core.domain.extractmediametadata
 
 import android.content.Context
 import android.media.MediaMetadataRetriever
-import com.ustadmobile.door.DoorUri
+import android.net.Uri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -11,12 +11,12 @@ class ExtractMediaMetadataUseCaseAndroid(
 ): ExtractMediaMetadataUseCase {
 
     override suspend fun invoke(
-        uri: DoorUri
+        uri: String
     ): ExtractMediaMetadataUseCase.MediaMetaData = withContext(Dispatchers.IO) {
         val metaRetriever = MediaMetadataRetriever()
 
         try {
-            metaRetriever.setDataSource(appContext, uri.uri)
+            metaRetriever.setDataSource(appContext, Uri.parse(uri))
             val storageWidth = metaRetriever.extractMetadata(
                 MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull() ?: 0
             val storageHeight = metaRetriever.extractMetadata(

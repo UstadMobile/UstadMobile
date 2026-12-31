@@ -7,7 +7,7 @@ import com.ustadmobile.core.domain.interop.oneroster.model.Result as OneRosterRe
 import com.ustadmobile.core.util.isimplerequest.ISimpleTextRequest
 import com.ustadmobile.core.util.isimpleresponse.StringSimpleTextResponse
 import com.ustadmobile.core.util.stringvalues.IStringValues
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 
@@ -36,7 +36,7 @@ class OneRosterHttpServerUseCase(
             ?: return newPlainTextResponse(401, "No auth token")
 
         val accountPersonUid = db.externalAppPermissionDao().getPersonUidByAuthToken(
-            authToken, systemTimeInMillis()
+            authToken, getSystemTimeInMillis()
         )
 
         if(accountPersonUid == 0L)

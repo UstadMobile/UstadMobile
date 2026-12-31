@@ -1,7 +1,7 @@
 package com.ustadmobile.view.clazzassignment.detailoverview
 
 import com.ustadmobile.core.controller.SubmissionConstants
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.locale.entityconstants.SubmissionPolicyConstants
@@ -123,12 +123,12 @@ private val ClazzAssignmentDetailOverviewScreenComponent2 = FC<ClazzAssignmentDe
 
     val policyMessageId = SubmissionPolicyConstants.SUBMISSION_POLICY_MESSAGE_IDS
         .firstOrNull { it.value == props.uiState.assignment?.caSubmissionPolicy }?.stringResource
-        ?: MR.strings.submit_all_at_once_submission_policy
+        ?: Res.string.submit_all_at_once_submission_policy
 
 
     val caFileType = strings[
         SubmissionConstants.FILE_TYPE_MAP[
-            props.uiState.assignment?.caFileType] ?: MR.strings.document
+            props.uiState.assignment?.caFileType] ?: Res.string.document
     ]
 
     val muiAppState = useMuiAppState()
@@ -218,7 +218,7 @@ private val ClazzAssignmentDetailOverviewScreenComponent2 = FC<ClazzAssignmentDe
                             valueText = ReactNode(
                                 "$formattedDateTime (${TimeZone.currentSystemDefault().id})"
                             )
-                            labelText = strings[MR.strings.deadline]
+                            labelText = strings[Res.string.deadline]
                             icon = EventAvailableIcon.create()
                             onClick = { }
                         }
@@ -226,7 +226,7 @@ private val ClazzAssignmentDetailOverviewScreenComponent2 = FC<ClazzAssignmentDe
 
                     UstadDetailField2 {
                         valueContent = ReactNode(strings[policyMessageId])
-                        labelContent = ReactNode(strings[MR.strings.submission_policy])
+                        labelContent = ReactNode(strings[Res.string.submission_policy])
                         leadingContent = (ASSIGNMENT_STATUS_MAP[
                             props.uiState.assignment?.caSubmissionPolicy] ?: DoneIcon).create()
                     }
@@ -234,7 +234,7 @@ private val ClazzAssignmentDetailOverviewScreenComponent2 = FC<ClazzAssignmentDe
                     props.uiState.courseGroupSet?.also { groupSet ->
                         UstadDetailField2 {
                             valueContent = ReactNode(groupSet.cgsName ?: "")
-                            labelContent = ReactNode(strings[MR.strings.group_submission])
+                            labelContent = ReactNode(strings[Res.string.group_submission])
                             leadingContent = GroupsIcon.create()
                             onClick = {
                                 props.onClickCourseGroupSet()
@@ -248,13 +248,13 @@ private val ClazzAssignmentDetailOverviewScreenComponent2 = FC<ClazzAssignmentDe
                                 courseTerminologyResource(
                                     terminologyEntries = courseTerminologyEntries,
                                     stringProvider = strings,
-                                    stringResource = MR.strings.teacher,
+                                    stringResource = Res.string.teacher,
                                 )
                             }else {
-                                strings[MR.strings.peers]
+                                strings[Res.string.peers]
                             }
                         } ?: "")
-                        labelContent = ReactNode(strings[MR.strings.marked_by])
+                        labelContent = ReactNode(strings[Res.string.marked_by])
                         leadingContent = when(props.uiState.assignment?.caMarkingType) {
                             ClazzAssignment.MARKED_BY_COURSE_LEADER -> PersonIcon.create()
                             ClazzAssignment.MARKED_BY_PEERS -> GroupIcon.create()
@@ -285,11 +285,11 @@ private val ClazzAssignmentDetailOverviewScreenComponent2 = FC<ClazzAssignmentDe
                     item("submission_header_item") {
                         UstadDetailHeader.create {
                             val suffix = if(props.uiState.isGroupSubmission) {
-                                "(${strings.format(MR.strings.group_number, props.uiState.submitterUid.toString())})"
+                                "(${strings.format(Res.string.group_number, props.uiState.submitterUid.toString())})"
                             }else {
                                 ""
                             }
-                            header = ReactNode("${strings[MR.strings.your_submission]} $suffix")
+                            header = ReactNode("${strings[Res.string.your_submission]} $suffix")
                         }
                     }
                 }
@@ -317,11 +317,11 @@ private val ClazzAssignmentDetailOverviewScreenComponent2 = FC<ClazzAssignmentDe
                                 }
 
                                 ListItemText {
-                                    primary = ReactNode(strings[MR.strings.add_file])
+                                    primary = ReactNode(strings[Res.string.add_file])
                                     secondary = ReactNode(
-                                "${strings[MR.strings.file_type_chosen]} $caFileType " +
-                                        "${strings[MR.strings.number_of_files]}: ${props.uiState.assignment?.caNumberOfFiles} " +
-                                        "${strings[MR.strings.size_limit]}: ${props.uiState.assignment?.caSizeLimit}"
+                                "${strings[Res.string.file_type_chosen]} $caFileType " +
+                                        "${strings[Res.string.number_of_files]}: ${props.uiState.assignment?.caNumberOfFiles} " +
+                                        "${strings[Res.string.size_limit]}: ${props.uiState.assignment?.caSizeLimit}"
                                     )
                                 }
                             }
@@ -348,7 +348,7 @@ private val ClazzAssignmentDetailOverviewScreenComponent2 = FC<ClazzAssignmentDe
                             variant = ButtonVariant.contained
                             fullWidth = true
 
-                            +strings[MR.strings.submit].uppercase()
+                            +strings[Res.string.submit].uppercase()
                         }
                     }
                 }
@@ -395,7 +395,7 @@ private val ClazzAssignmentDetailOverviewScreenComponent2 = FC<ClazzAssignmentDe
                 //List of grades awarded
                 item(key = "grades_scoring_header") {
                     UstadDetailHeader.create {
-                        header = ReactNode(strings[MR.strings.grades_scoring])
+                        header = ReactNode(strings[Res.string.grades_scoring])
                     }
                 }
 
@@ -437,7 +437,7 @@ private val ClazzAssignmentDetailOverviewScreenComponent2 = FC<ClazzAssignmentDe
                 item(key = "course_comments_header_item") {
                     ListItem.create {
                         ListItemText {
-                            primary = ReactNode(strings[MR.strings.course_comments])
+                            primary = ReactNode(strings[Res.string.course_comments])
                         }
                     }
                 }
@@ -445,7 +445,7 @@ private val ClazzAssignmentDetailOverviewScreenComponent2 = FC<ClazzAssignmentDe
                 item(key = "course_comment_textfield_item") {
                     AssignmentCommentTextFieldListItem.create {
                         onChange = props.onChangeCourseComment
-                        label = ReactNode(strings[MR.strings.add_class_comment])
+                        label = ReactNode(strings[Res.string.add_class_comment])
                         value = props.newCourseCommentFlow
                         activeUserPersonName = props.uiState.activeUserPersonName
                         activeUserPictureUri = props.uiState.activeUserPictureUri
@@ -476,7 +476,7 @@ private val ClazzAssignmentDetailOverviewScreenComponent2 = FC<ClazzAssignmentDe
                 item(key = "private_comments_header_item") {
                     ListItem.create {
                         ListItemText {
-                            primary = ReactNode(strings[MR.strings.private_comments])
+                            primary = ReactNode(strings[Res.string.private_comments])
                         }
                     }
                 }
@@ -490,7 +490,7 @@ private val ClazzAssignmentDetailOverviewScreenComponent2 = FC<ClazzAssignmentDe
                 item(key = "private_comment_textfield_item") {
                     AssignmentCommentTextFieldListItem.create {
                         onChange = props.onChangePrivateComment
-                        label = ReactNode(strings[MR.strings.add_private_comment])
+                        label = ReactNode(strings[Res.string.add_private_comment])
                         value = props.newPrivateCommentFlow
                         activeUserPersonName = props.uiState.activeUserPersonName
                         activeUserPictureUri = props.uiState.activeUserPictureUri

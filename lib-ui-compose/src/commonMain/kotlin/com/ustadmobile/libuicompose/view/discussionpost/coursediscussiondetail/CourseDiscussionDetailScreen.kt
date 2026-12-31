@@ -23,8 +23,8 @@ import androidx.compose.ui.unit.dp
 import java.util.*
 import com.ustadmobile.core.viewmodel.discussionpost.courediscussiondetail.CourseDiscussionDetailViewModel
 import com.ustadmobile.libuicompose.components.UstadHtmlText
-import dev.icerock.moko.resources.compose.stringResource
-import com.ustadmobile.core.MR
+import org.jetbrains.compose.resources.stringResource
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.util.ext.htmlToPlainText
 import com.ustadmobile.core.viewmodel.discussionpost.courediscussiondetail.CourseDiscussionDetailUiState
@@ -104,7 +104,7 @@ fun CourseDiscussionDetailScreen(
         item(key = "postsheader"){
             UstadDetailHeader {
                 Text(
-                    text = stringResource(MR.strings.posts),
+                    text = stringResource(Res.string.posts),
                 )
             }
         }
@@ -217,7 +217,7 @@ fun CourseDiscussionDetailDiscussionListItem(
                     Spacer(Modifier.width(8.dp))
 
                     Text(
-                        text = stringResource(MR.strings.num_replies,
+                        text = stringResource(Res.string.num_replies,
                             discussionPostItem?.postRepliesCount ?: 0)
                     )
                 }
@@ -230,7 +230,7 @@ fun CourseDiscussionDetailDiscussionListItem(
                     IconButton(
                         onClick = { optionsExpanded = true }
                     ) {
-                        Icon(Icons.Default.MoreVert, contentDescription = stringResource(MR.strings.more_options))
+                        Icon(Icons.Default.MoreVert, contentDescription = stringResource(Res.string.more_options))
                     }
 
                     DropdownMenu(
@@ -238,7 +238,7 @@ fun CourseDiscussionDetailDiscussionListItem(
                         onDismissRequest = { optionsExpanded = false }
                     ) {
                         DropdownMenuItem(
-                            text = { Text(stringResource(MR.strings.delete)) },
+                            text = { Text(stringResource(Res.string.delete)) },
                             onClick = {
                                 optionsExpanded = false
                                 discussionPostItem?.also(onDeletePost)

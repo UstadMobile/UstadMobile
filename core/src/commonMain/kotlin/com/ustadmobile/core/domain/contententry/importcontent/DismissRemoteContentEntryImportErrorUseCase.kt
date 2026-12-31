@@ -2,8 +2,7 @@ package com.ustadmobile.core.domain.contententry.importcontent
 
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.DoorDatabaseRepository
-import com.ustadmobile.door.ext.doorNodeIdHeader
+import com.ustadmobile.core.db.doorNodeIdHeader
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.header
@@ -22,12 +21,9 @@ class DismissRemoteContentEntryImportErrorUseCase(
         cjiUid: Long,
         activeUserPersonUid: Long,
     ) {
-        val repoVal = repo as? DoorDatabaseRepository
-            ?: throw IllegalArgumentException("no repo")
-
         httpClient.get("${learningSpace.url}api/contententryimportjob/dismissError") {
             parameter("jobUid", cjiUid)
-            doorNodeIdHeader(repoVal)
+            doorNodeIdHeader(repo)
             parameter("accountPersonUid", activeUserPersonUid)
             header("cache-control", "no-store")
         }

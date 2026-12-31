@@ -2,10 +2,9 @@ package com.ustadmobile.core.domain.xapi.session
 
 import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.db.UmAppDatabase
+import com.ustadmobile.core.db.doorNodeIdHeader
 import com.ustadmobile.core.domain.xapi.XapiJson
 import com.ustadmobile.core.domain.xapi.model.XapiActor
-import com.ustadmobile.door.DoorDatabaseRepository
-import com.ustadmobile.door.ext.doorNodeIdHeader
 import com.ustadmobile.lib.db.entities.xapi.XapiSessionEntity
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -37,7 +36,7 @@ class ResumeOrStartXapiSessionUseCaseJs(
         val result: XapiSessionEntity = httpClient.post(
             "${learningSpace.url}api/xapi-ext/resumeOrStartSession"
         ) {
-            doorNodeIdHeader(repo as DoorDatabaseRepository)
+            doorNodeIdHeader(repo)
             parameter("accountPersonUid", accountPersonUid.toString())
             parameter("actor", json.encodeToString(XapiActor.serializer(), actor))
             parameter("activityId", activityId)

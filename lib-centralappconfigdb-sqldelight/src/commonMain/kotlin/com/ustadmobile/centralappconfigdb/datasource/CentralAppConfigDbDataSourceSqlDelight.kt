@@ -1,7 +1,7 @@
 package com.ustadmobile.centralappconfigdb.datasource
 
 import com.ustadmobile.centralappconfigdb.sqlite.CentralAppConfigDb
-import com.ustadmobile.xxhashkmp.XXStringHasher
+import org.openeel.libxxhash.XXStringHasher
 
 class CentralAppConfigDbDataSourceSqlDelight(
     private val centralAppConfigDb: CentralAppConfigDb,

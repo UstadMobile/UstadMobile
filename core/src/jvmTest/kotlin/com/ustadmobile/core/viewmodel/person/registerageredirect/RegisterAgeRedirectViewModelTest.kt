@@ -5,12 +5,12 @@ import com.ustadmobile.core.test.viewmodeltest.assertItemReceived
 import com.ustadmobile.core.test.viewmodeltest.testViewModel
 import com.ustadmobile.core.util.test.AbstractMainDispatcherTest
 import org.junit.Test
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.nav.NavigateNavCommand
 import com.ustadmobile.core.viewmodel.site.termsdetail.SiteTermsDetailViewModel
 import com.ustadmobile.core.viewmodel.person.edit.PersonEditViewModel
-import com.ustadmobile.door.util.systemTimeInMillis
-import kotlinx.datetime.Clock
+import com.ustadmobile.lib.util.getSystemTimeInMillis
+import kotlin.time.Clock
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.minus
@@ -27,7 +27,7 @@ class RegisterAgeRedirectViewModelTest : AbstractMainDispatcherTest(){
 
             viewModel.onClickNext()
             viewModel.uiState.assertItemReceived {
-                it.dateOfBirthError == systemImpl.getString(MR.strings.field_required_prompt)
+                it.dateOfBirthError == systemImpl.getString(Res.string.field_required_prompt)
             }
         }
     }
@@ -39,11 +39,11 @@ class RegisterAgeRedirectViewModelTest : AbstractMainDispatcherTest(){
                 RegisterAgeRedirectViewModel(di, savedStateHandle)
             }
 
-            viewModel.onSetDate(systemTimeInMillis())
+            viewModel.onSetDate(getSystemTimeInMillis())
             viewModel.onClickNext()
 
             viewModel.uiState.assertItemReceived {
-                it.dateOfBirthError == systemImpl.getString(MR.strings.invalid)
+                it.dateOfBirthError == systemImpl.getString(Res.string.invalid)
             }
         }
     }

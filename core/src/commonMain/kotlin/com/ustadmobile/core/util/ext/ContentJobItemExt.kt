@@ -1,7 +1,6 @@
 package com.ustadmobile.core.util.ext
 
 import com.ustadmobile.core.contentformats.media.SubtitleTrack
-import com.ustadmobile.door.DoorUri
 import com.ustadmobile.lib.db.entities.ContentEntryImportJob
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.MapSerializer
@@ -9,9 +8,9 @@ import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 
 
-fun ContentEntryImportJob?.requireSourceAsDoorUri(): DoorUri {
-    return this?.sourceUri?.let { DoorUri.parse(it) }
-        ?: throw IllegalArgumentException("requireSourceAsDoorUri: SourceUri is null!")
+fun ContentEntryImportJob?.requireSourceUri(): String {
+    return this?.sourceUri
+        ?: throw IllegalArgumentException("requireSourceUri: SourceUri is null!")
 }
 
 fun ContentEntryImportJob.paramMap(json: Json): Map<String, String>? {

@@ -52,8 +52,8 @@ import com.ustadmobile.core.util.ext.navigateToLink
 import com.ustadmobile.core.view.UstadView
 import com.ustadmobile.core.viewmodel.UstadViewModel
 import com.ustadmobile.core.viewmodel.redirect.RedirectViewModel
-import com.ustadmobile.door.NanoHttpdCall
-import com.ustadmobile.door.ext.DoorTag
+import com.ustadmobile.core.db.DummyNanoHttpdCall
+import com.ustadmobile.core.db.DatabaseTag
 import com.ustadmobile.libuicompose.theme.UstadAppTheme
 import com.ustadmobile.core.domain.credentials.passkey.CreatePasskeyUseCaseImpl
 import com.ustadmobile.core.domain.credentials.passkey.DecodeUserHandleUseCase
@@ -64,6 +64,7 @@ import com.ustadmobile.core.domain.credentials.passkey.request.CreatePublicKeyCr
 import com.ustadmobile.core.domain.credentials.password.SavePasswordUseCaseImpl
 import com.ustadmobile.core.domain.passkey.DecodeUserHandleUseCaseImpl
 import com.ustadmobile.core.domain.passkey.EncodeUserHandleUseCaseImpl
+import com.ustadmobile.core.viewmodel.login.LoginViewModel
 import com.ustadmobile.libuicompose.view.app.App
 import com.ustadmobile.libuicompose.view.app.SizeClass
 import com.ustadmobile.port.android.util.ext.getUstadDeepLink
@@ -200,7 +201,7 @@ abstract class AbstractAppActivity : AppCompatActivity(), DIAware {
                 authManager = instance(),
                 enrolUseCase = instance(),
                 createNewClazzUseCase = instance(),
-                activeDb = instance(tag = DoorTag.TAG_DB),
+                activeDb = instance(tag = DatabaseTag.TAG_DB),
                 activeRepo = instance<UmAppDataLayer>().repository,
             )
         }
@@ -217,7 +218,7 @@ abstract class AbstractAppActivity : AppCompatActivity(), DIAware {
                 systemUrlConfig = instance(),
                 systemImpl = instance(),
                 createCredentialUsernameUseCase = instance(),
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 encodeUserHandleUseCase = instance()
             )
         }
@@ -226,7 +227,7 @@ abstract class AbstractAppActivity : AppCompatActivity(), DIAware {
                 systemUrlConfig = instance(),
             )
         }
-        registerContextTranslator { call: NanoHttpdCall -> LearningSpace(call.urlParams["endpoint"] ?: "notfound") }
+        registerContextTranslator { call: DummyNanoHttpdCall -> LearningSpace(call.urlParams["endpoint"] ?: "notfound") }
 
         onReady {
             instance<ConnectionManager>().start()
@@ -270,7 +271,7 @@ abstract class AbstractAppActivity : AppCompatActivity(), DIAware {
 
         val openLink = intent.getUstadDeepLink()
 
-        val initialRoute = defaultInitialRoute ?: ("/" + RedirectViewModel.DEST_NAME.appendQueryArgs(
+        val initialRoute = defaultInitialRoute ?: ("/" + LoginViewModel.DEST_NAME.appendQueryArgs(
             buildMap {
                 if(openLink != null)
                     put(UstadView.ARG_OPEN_LINK, openLink)
@@ -301,11 +302,11 @@ abstract class AbstractAppActivity : AppCompatActivity(), DIAware {
     }
 
 
-    override fun onNewIntent(intent: Intent?) {
+    override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
 
-        val uri = intent?.getUstadDeepLink()
-        val argAccountName = intent?.getStringExtra(UstadViewModel.ARG_ACCOUNT_NAME)
+        val uri = intent.getUstadDeepLink()
+        val argAccountName = intent.getStringExtra(UstadViewModel.ARG_ACCOUNT_NAME)
 
         if(uri != null) {
             val apiUrlConfig: SystemUrlConfig = di.direct.instance()

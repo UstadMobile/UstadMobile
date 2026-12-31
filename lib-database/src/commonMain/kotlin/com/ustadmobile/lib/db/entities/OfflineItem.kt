@@ -3,11 +3,6 @@ package com.ustadmobile.lib.db.entities
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import com.ustadmobile.door.annotation.ReplicateEntity
-import com.ustadmobile.door.annotation.ReplicateEtag
-import com.ustadmobile.door.annotation.ReplicateLastModified
-import com.ustadmobile.door.annotation.Trigger
-import com.ustadmobile.door.annotation.Triggers
 import kotlinx.serialization.Serializable
 
 /**
@@ -25,22 +20,6 @@ import kotlinx.serialization.Serializable
         Index("oiNodeId", "oiContentEntryUid", name = "offline_item_node_content_entry")
     )
 )
-@ReplicateEntity(
-    tableId = OfflineItem.TABLE_ID,
-    remoteInsertStrategy = ReplicateEntity.RemoteInsertStrategy.INSERT_INTO_RECEIVE_VIEW,
-)
-@Triggers(
-    arrayOf(
-        Trigger(
-            name = "offline_item_remote_ins",
-            order = Trigger.Order.INSTEAD_OF,
-            on = Trigger.On.RECEIVEVIEW,
-            events = [Trigger.Event.INSERT],
-            conditionSql = TRIGGER_CONDITION_WHERE_NEWER,
-            sqlStatements = [TRIGGER_UPSERT]
-        )
-    )
-)
 @Serializable
 data class OfflineItem(
     @PrimaryKey(autoGenerate = true)
@@ -50,8 +29,6 @@ data class OfflineItem(
     var oiCourseBlockUid: Long = 0,
     var oiContentEntryUid: Long = 0,
     var oiActive: Boolean = true,
-    @ReplicateEtag
-    @ReplicateLastModified
     var oiLct: Long = 0,
 ) {
     companion object {

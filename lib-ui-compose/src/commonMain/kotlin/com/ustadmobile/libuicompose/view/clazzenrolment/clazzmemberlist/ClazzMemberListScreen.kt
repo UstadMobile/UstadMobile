@@ -23,7 +23,7 @@ import com.ustadmobile.core.util.MessageIdOption2
 import com.ustadmobile.core.viewmodel.clazzenrolment.clazzmemberlist.ClazzMemberListUiState
 import com.ustadmobile.core.viewmodel.clazzenrolment.clazzmemberlist.ClazzMemberListViewModel
 import com.ustadmobile.lib.db.entities.*
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.paging.RefreshCommand
 import com.ustadmobile.core.util.SortOrderOption
 import com.ustadmobile.lib.db.composites.EnrolmentRequestAndPersonDetails
@@ -42,7 +42,7 @@ import com.ustadmobile.libuicompose.util.rememberDayOrDate
 import com.ustadmobile.libuicompose.util.rememberEmptyFlow
 import com.ustadmobile.libuicompose.util.rememberFormattedDateTime
 import com.ustadmobile.libuicompose.util.rememberTimeFormatter
-import dev.icerock.moko.resources.compose.stringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
@@ -131,8 +131,8 @@ fun ClazzMemberListScreen(
         item {
             ListItem(
                 headlineContent = {
-                    Text(text = uiState.terminologyStrings?.get(MR.strings.teachers_literal)
-                        ?: stringResource(MR.strings.teachers_literal))
+                    Text(text = uiState.terminologyStrings?.get(Res.string.teachers_literal)
+                        ?: stringResource(Res.string.teachers_literal))
                 }
             )
         }
@@ -140,8 +140,8 @@ fun ClazzMemberListScreen(
         item {
             if (uiState.addTeacherVisible){
                 UstadAddListItem(
-                    text = uiState.terminologyStrings?.get(MR.strings.add_a_teacher)
-                        ?: stringResource(MR.strings.add_a_teacher),
+                    text = uiState.terminologyStrings?.get(Res.string.add_a_teacher)
+                        ?: stringResource(Res.string.add_a_teacher),
                     enabled = uiState.fieldsEnabled,
                     icon = Icons.Filled.PersonAdd,
                     onClickAdd = {
@@ -174,8 +174,8 @@ fun ClazzMemberListScreen(
         item {
             ListItem(
                 headlineContent = {
-                    Text(text = uiState.terminologyStrings?.get(MR.strings.students)
-                        ?: stringResource(MR.strings.students))
+                    Text(text = uiState.terminologyStrings?.get(Res.string.students)
+                        ?: stringResource(Res.string.students))
                 }
             )
         }
@@ -183,8 +183,8 @@ fun ClazzMemberListScreen(
         item {
             if (uiState.addStudentVisible){
                 UstadAddListItem(
-                    text = uiState.terminologyStrings?.get(MR.strings.add_a_student)
-                        ?: stringResource(MR.strings.add_a_student),
+                    text = uiState.terminologyStrings?.get(Res.string.add_a_student)
+                        ?: stringResource(Res.string.add_a_student),
                     enabled = uiState.fieldsEnabled,
                     icon = Icons.Filled.PersonAdd,
                     onClickAdd = {
@@ -207,7 +207,7 @@ fun ClazzMemberListScreen(
         if(pendingStudentListItems.itemCount > 0) {
             item {
                 ListItem(
-                    headlineContent = { Text(text = stringResource(MR.strings.pending_requests)) }
+                    headlineContent = { Text(text = stringResource(Res.string.pending_requests)) }
                 )
             }
         }
@@ -229,7 +229,7 @@ fun ClazzMemberListScreen(
             item {
                 ListItem(
                     headlineContent = {
-                        Text(text = stringResource(MR.strings.pending_invites))
+                        Text(text = stringResource(Res.string.pending_invites))
                     }
                 )
             }
@@ -290,7 +290,7 @@ fun PendingInvitesListItem(
         },
         supportingContent = {
             Text(
-                text = stringResource(MR.strings.expires)+expireTime,
+                text = stringResource(Res.string.expires)+expireTime,
                 maxLines = 1,
             )
         },
@@ -300,7 +300,7 @@ fun PendingInvitesListItem(
             ) {
                 Icon(
                     Icons.Default.MoreVert,
-                    contentDescription = stringResource(MR.strings.more_options)
+                    contentDescription = stringResource(Res.string.more_options)
                 )
             }
             DropdownMenu(
@@ -308,14 +308,14 @@ fun PendingInvitesListItem(
                 onDismissRequest = { menuExpanded = false }
             ) {
                 DropdownMenuItem(
-                    text = { Text(stringResource(MR.strings.resend)) },
+                    text = { Text(stringResource(Res.string.resend)) },
                     onClick = {
                         menuExpanded = false
                         item?.inviteContact?.let { onClickResendInvite(item) }
                     }
                 )
                 DropdownMenuItem(
-                    text = { Text(stringResource(MR.strings.revoke)) },
+                    text = { Text(stringResource(Res.string.revoke)) },
                     onClick = {
                         menuExpanded = false
                         item?.inviteContact?.let { onClickRevokeInvite(it) }
@@ -359,7 +359,7 @@ fun PendingStudentListItem(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(Icons.Default.Person,
-                    contentDescription = stringResource(MR.strings.username),
+                    contentDescription = stringResource(Res.string.username),
                     modifier = Modifier.size(16.dp),
                 )
 
@@ -370,7 +370,7 @@ fun PendingStudentListItem(
                 Spacer(Modifier.width(8.dp))
 
                 Icon(Icons.Default.Schedule,
-                    contentDescription = stringResource(MR.strings.time),
+                    contentDescription = stringResource(Res.string.time),
                     modifier = Modifier.size(16.dp)
                 )
 
@@ -382,7 +382,7 @@ fun PendingStudentListItem(
         trailingContent = {
             Row {
                 UstadTooltipBox(
-                    tooltipText = stringResource(MR.strings.accept)
+                    tooltipText = stringResource(Res.string.accept)
                 ) {
                     IconButton(
                         onClick = {
@@ -391,13 +391,13 @@ fun PendingStudentListItem(
                     ) {
                         Icon(
                             Icons.Default.Done,
-                            contentDescription = stringResource(MR.strings.accept)
+                            contentDescription = stringResource(Res.string.accept)
                         )
                     }
                 }
 
                 UstadTooltipBox(
-                    tooltipText = stringResource(MR.strings.reject)
+                    tooltipText = stringResource(Res.string.reject)
                 ) {
                     IconButton(
                         onClick = {
@@ -406,7 +406,7 @@ fun PendingStudentListItem(
                     ) {
                         Icon(
                             Icons.Default.Close,
-                            contentDescription = stringResource(MR.strings.reject)
+                            contentDescription = stringResource(Res.string.reject)
                         )
                     }
                 }

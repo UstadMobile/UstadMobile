@@ -1,6 +1,6 @@
 package com.ustadmobile.view.contententry.detailoverviewtab
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.impl.locale.StringProvider
@@ -83,7 +83,7 @@ val ContentEntryDetailOverviewComponent2 = FC<ContentEntryDetailOverviewScreenPr
                 }
                 variant = ButtonVariant.contained
 
-                + strings[MR.strings.open].uppercase()
+                + strings[Res.string.open].uppercase()
             }
 
             Divider { orientation = Orientation.horizontal }
@@ -99,7 +99,7 @@ val ContentEntryDetailOverviewComponent2 = FC<ContentEntryDetailOverviewScreenPr
                 val canCancelJob = props.uiState.canCancelRemoteImportJob(it)
                 UstadLinearProgressListItem {
                     progress = it.progress
-                    secondaryContent = ReactNode(strings[MR.strings.importing])
+                    secondaryContent = ReactNode(strings[Res.string.importing])
                     error = it.cjiError
                     if(canCancelJob) {
                         onCancel = {
@@ -121,7 +121,7 @@ val ContentEntryDetailOverviewComponent2 = FC<ContentEntryDetailOverviewScreenPr
 
             if (props.uiState.translationVisibile){
                 Typography{
-                    + strings[MR.strings.also_available_in]
+                    + strings[Res.string.also_available_in]
                 }
 
                 Grid {
@@ -213,7 +213,7 @@ private val ContentDetailRightColumn = FC <ContentEntryDetailOverviewScreenProps
         if(props.uiState.compressedSizeVisible) {
             Typography {
                 variant = TypographyVariant.caption
-                + strings.format(MR.strings.size_compressed_was,
+                + strings.format(Res.string.size_compressed_was,
                     UMFileUtil.formatFileSize(props.uiState.latestContentEntryVersion?.cevStorageSize ?: 0),
                     UMFileUtil.formatFileSize(props.uiState.latestContentEntryVersion?.cevOriginalSize ?: 0),
                 )
@@ -222,7 +222,7 @@ private val ContentDetailRightColumn = FC <ContentEntryDetailOverviewScreenProps
             Typography {
                 variant = TypographyVariant.caption
                 + strings.format(
-                    MR.strings.size,
+                    Res.string.size,
                     UMFileUtil.formatFileSize(props.uiState.latestContentEntryVersion?.cevStorageSize ?: 0),
                 )
             }
@@ -252,7 +252,7 @@ private val ContentDetailRightColumn = FC <ContentEntryDetailOverviewScreenProps
 
                 Typography{
                     variant = TypographyVariant.caption
-                    + strings[MR.strings.entry_details_license]
+                    + strings[Res.string.entry_details_license]
                 }
 
                 Typography {
@@ -308,14 +308,14 @@ private val QuickActionBarsRow = FC <ContentEntryDetailOverviewScreenProps> { pr
         if (props.uiState.markCompleteVisible){
             UstadQuickActionButton {
                 icon = CheckBoxOutlined.create()
-                text = strings[MR.strings.mark_complete].uppercase()
+                text = strings[Res.string.mark_complete].uppercase()
                 onClick = { props.onClickMarkComplete }
             }
         }
 
         if (props.uiState.contentEntryButtons?.showDeleteButton == true){
             UstadQuickActionButton {
-                text = strings[MR.strings.delete].uppercase()
+                text = strings[Res.string.delete].uppercase()
                 icon = Delete.create()
                 onClick = { props.onClickDelete }
             }
@@ -323,7 +323,7 @@ private val QuickActionBarsRow = FC <ContentEntryDetailOverviewScreenProps> { pr
 
         if (props.uiState.contentEntryButtons?.showManageDownloadButton == true){
             UstadQuickActionButton {
-                text = strings[MR.strings.manage_download].uppercase()
+                text = strings[Res.string.manage_download].uppercase()
                 icon = Download.create()
                 onClick = { props.onClickManageDownload }
             }

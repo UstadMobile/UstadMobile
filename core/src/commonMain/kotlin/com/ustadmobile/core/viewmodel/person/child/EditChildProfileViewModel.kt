@@ -1,6 +1,6 @@
 package com.ustadmobile.core.viewmodel.person.child
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.impl.appstate.ActionBarButtonUiState
 import com.ustadmobile.core.impl.appstate.LoadingUiState
 import com.ustadmobile.core.impl.config.GenderConfig
@@ -8,7 +8,7 @@ import com.ustadmobile.core.impl.locale.entityconstants.PersonConstants
 import com.ustadmobile.core.impl.nav.UstadSavedStateHandle
 import com.ustadmobile.core.util.MessageIdOption2
 import com.ustadmobile.core.viewmodel.UstadEditViewModel
-import com.ustadmobile.door.ext.doorPrimaryKeyManager
+import com.ustadmobile.core.db.doorPrimaryKeyManager
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.Person.Companion.GENDER_UNSET
 import kotlinx.coroutines.flow.Flow
@@ -66,7 +66,7 @@ class EditChildProfileViewModel(
                 hideAppBar =false,
                 navigationVisible = false,
                 userAccountIconVisible = false,
-                title = systemImpl.getString(MR.strings.child_profile),
+                title = systemImpl.getString(Res.string.child_profile),
                 hideBottomNavigation = true,
             )
         }
@@ -76,7 +76,7 @@ class EditChildProfileViewModel(
             prev.copy(
                 actionBarButtonState = ActionBarButtonUiState(
                     visible = true,
-                    text = systemImpl.getString(MR.strings.done),
+                    text = systemImpl.getString(Res.string.done),
                     onClick = this@EditChildProfileViewModel::onClickDone
                 )
             )
@@ -135,7 +135,7 @@ class EditChildProfileViewModel(
         loadingState = LoadingUiState.INDETERMINATE
         val savePerson = _uiState.value.person ?: return
 
-        val requiredFieldMessage = systemImpl.getString(MR.strings.field_required_prompt)
+        val requiredFieldMessage = systemImpl.getString(Res.string.field_required_prompt)
 
         _uiState.update { prev ->
             prev.copy(

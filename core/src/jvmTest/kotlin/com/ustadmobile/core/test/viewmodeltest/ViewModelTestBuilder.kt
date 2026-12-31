@@ -7,21 +7,22 @@ import com.ustadmobile.core.account.LearningSpace
 import com.ustadmobile.core.account.LearningSpaceScope
 import com.ustadmobile.core.account.Pbkdf2Params
 import com.ustadmobile.core.account.UstadAccountManager
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.db.DummyRepositoryConfig.Companion.repositoryConfig
+import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.core.db.UmAppDataLayer
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.core.db.ext.addSyncCallback
-import com.ustadmobile.core.db.ext.migrationList
+import com.ustadmobile.core.db.asRepository
+import com.ustadmobile.core.db.withDoorTransactionAsync
 import com.ustadmobile.core.domain.person.AddNewPersonUseCase
 import com.ustadmobile.core.domain.socialwarning.DismissSocialWarningUseCase
 import com.ustadmobile.core.domain.socialwarning.ShowSocialWarningUseCase
 import com.ustadmobile.core.domain.xapi.XapiJson
-import com.ustadmobile.xxhashkmp.XXStringHasher
-import com.ustadmobile.xxhashkmp.commonjvmimpl.XXStringHasherCommonJvm
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
 import com.ustadmobile.core.impl.appstate.SnackBarDispatcher
-import com.ustadmobile.core.impl.config.SystemUrlConfig
 import com.ustadmobile.core.impl.config.GenderConfig
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
+import com.ustadmobile.core.impl.config.SystemUrlConfig
 import com.ustadmobile.core.impl.di.CommonJvmDiModule
 import com.ustadmobile.core.impl.nav.NavResultReturner
 import com.ustadmobile.core.impl.nav.NavResultReturnerImpl
@@ -29,36 +30,31 @@ import com.ustadmobile.core.impl.nav.UstadNavController
 import com.ustadmobile.core.util.UMFileUtil
 import com.ustadmobile.core.util.ext.insertPersonAndGroup
 import com.ustadmobile.core.util.ext.isLazyInitialized
-import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.RepositoryConfig.Companion.repositoryConfig
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.ext.DoorTag
-import com.ustadmobile.door.ext.asRepository
-import com.ustadmobile.door.util.randomUuid
-import com.ustadmobile.lib.db.entities.Person
-import com.ustadmobile.util.test.nav.TestUstadSavedStateHandle
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.flow.*
-import kotlinx.serialization.json.Json
-import okhttp3.mockwebserver.MockWebServer
-import org.kodein.di.*
-import org.mockito.kotlin.spy
-import java.io.File
-import java.nio.file.Files
-import kotlin.random.Random
+import com.ustadmobile.core.util.uuid.randomUuidAsString
 import com.ustadmobile.door.ext.clearAllTablesAndResetNodeId
-import com.ustadmobile.door.ext.withDoorTransactionAsync
+import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.Site
 import com.ustadmobile.lib.util.randomString
 import com.ustadmobile.util.test.nav.TestUstadNavController
+import com.ustadmobile.util.test.nav.TestUstadSavedStateHandle
+import org.openeel.libxxhash.XXStringHasher
+import org.openeel.libxxhash.jvmimpl.XXStringHasherCommonJvm
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.*
+import kotlinx.serialization.json.Json
 import moe.tlaster.precompose.viewmodel.ViewModel
 import moe.tlaster.precompose.viewmodel.viewModelScope
 import nl.adaptivity.xmlutil.ExperimentalXmlUtilApi
 import nl.adaptivity.xmlutil.serialization.XML
 import nl.adaptivity.xmlutil.serialization.XmlConfig
+import okhttp3.mockwebserver.MockWebServer
+import org.kodein.di.*
 import org.mockito.kotlin.mock
+import org.mockito.kotlin.spy
+import java.io.File
+import java.nio.file.Files
 import java.util.Properties
-
+import kotlin.random.Random
 
 
 typealias TestViewModelFactory<T> = ViewModelTestBuilder<T>.() -> T
@@ -189,7 +185,7 @@ class ViewModelTestBuilder<T: ViewModel> internal constructor(
         }
 
         bind<NodeIdAndAuth>() with scoped(learningSpaceScope).singleton {
-            NodeIdAndAuth(Random.nextLong(0, Long.MAX_VALUE), randomUuid().toString())
+            NodeIdAndAuth(Random.nextLong(0, Long.MAX_VALUE), randomUuidAsString())
         }
 
         bind<Pbkdf2Params>() with singleton {
@@ -200,31 +196,31 @@ class ViewModelTestBuilder<T: ViewModel> internal constructor(
             AuthManager(context, di)
         }
 
-        bind<UmAppDatabase>(tag = DoorTag.TAG_DB) with scoped(learningSpaceScope).singleton {
-            val dbUrl = "jdbc:sqlite::memory:"
-            val nodeIdAndAuth: NodeIdAndAuth = instance()
-            spy(
-                DatabaseBuilder.databaseBuilder(UmAppDatabase::class, dbUrl,
-                    nodeId = nodeIdAndAuth.nodeId)
-                .addSyncCallback(nodeIdAndAuth)
-                .addMigrations(*migrationList().toTypedArray())
-                .build()
-                .clearAllTablesAndResetNodeId(nodeIdAndAuth.nodeId).also {
-                    it.siteDao().insert(Site().apply {
-                        siteUid = 1L
-                        siteName = "My Site"
-                        guestLogin = false
-                        registrationAllowed = false
-                        authSalt = randomString(20)
-                    })
-                }
-            ).also {
-                dbsToClose.add(it)
-            }
-        }
+//        bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(learningSpaceScope).singleton {
+//            val dbUrl = "jdbc:sqlite::memory:"
+//            val nodeIdAndAuth: NodeIdAndAuth = instance()
+//            spy(
+//                Room.databaseBuilder(UmAppDatabase::class, dbUrl,
+//                    nodeId = nodeIdAndAuth.nodeId)
+//                .addSyncCallback(nodeIdAndAuth)
+////                .addMigrations(*migrationList().toTypedArray())
+//                .build()
+//                .clearAllTablesAndResetNodeId(nodeIdAndAuth.nodeId).also {
+//                    it.siteDao().insert(Site().apply {
+//                        siteUid = 1L
+//                        siteName = "My Site"
+//                        guestLogin = false
+//                        registrationAllowed = false
+//                        authSalt = randomString(20)
+//                    })
+//                }
+//            ).also {
+//                dbsToClose.add(it)
+//            }
+//        }
 
         bind<UmAppDataLayer>() with scoped(learningSpaceScope).singleton {
-            val db = instance<UmAppDatabase>(tag = DoorTag.TAG_DB)
+            val db = instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB)
 
             val repo = if(repoConfig.useDbAsRepo) {
                 db
@@ -235,7 +231,8 @@ class ViewModelTestBuilder<T: ViewModel> internal constructor(
                     db.asRepository(
                         repositoryConfig(
                             Any(), UMFileUtil.joinPaths(context.url, "UmAppDatabase/"),
-                            nodeIdAndAuth.nodeId, nodeIdAndAuth.auth, instance(), instance()
+                            nodeIdAndAuth.nodeId, nodeIdAndAuth.nodeAuth, instance(), instance(),
+                            json = json
                         )
                     )
                 )
@@ -268,7 +265,7 @@ class ViewModelTestBuilder<T: ViewModel> internal constructor(
 
         bind<AddNewPersonUseCase>() with scoped(learningSpaceScope).singleton {
             AddNewPersonUseCase(
-                db = instance(tag = DoorTag.TAG_DB),
+                db = instance(tag = DatabaseTag.TAG_DB),
                 repo = instance<UmAppDataLayer>().repository,
             )
         }
@@ -314,7 +311,7 @@ class ViewModelTestBuilder<T: ViewModel> internal constructor(
             username = "testuser"
         }
     ): Person {
-        val db: UmAppDatabase = di.on(learningSpace).direct.instance(tag = DoorTag.TAG_DB)
+        val db: UmAppDatabase = di.on(learningSpace).direct.instance(tag = DatabaseTag.TAG_DB)
 
         val accountManager = di.direct.instance<UstadAccountManager>()
 
@@ -344,13 +341,13 @@ class ViewModelTestBuilder<T: ViewModel> internal constructor(
             mockWebServer.shutdown()
         }
 
-        dbsToClose.forEach {
-            try {
-                it.close()
-            }catch(e: Exception) {
-                //do nothing - can happen if there is any pending database stuff going on
-            }
-        }
+//        dbsToClose.forEach {
+//            try {
+//                it.close()
+//            }catch(e: Exception) {
+//                //do nothing - can happen if there is any pending database stuff going on
+//            }
+//        }
         dbsToClose.clear()
     }
 

@@ -23,8 +23,8 @@ import com.ustadmobile.core.uri.UriHelper
 import com.ustadmobile.core.uri.UriHelperJvm
 import com.ustadmobile.core.util.UstadTestRule
 import com.ustadmobile.core.util.test.AbstractMainDispatcherTest
-import com.ustadmobile.door.ext.DoorTag
-import com.ustadmobile.door.ext.toDoorUri
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.io.ext.toUriString
 import com.ustadmobile.lib.db.entities.ContentEntryImportJob
 import com.ustadmobile.libcache.headers.FileMimeTypeHelperImpl
 import com.ustadmobile.libcache.UstadCache
@@ -95,7 +95,7 @@ class XapiZipContentImporterTest :AbstractMainDispatcherTest() {
         }
 
         val accountManager: UstadAccountManager by di.instance()
-        db = di.on(accountManager.activeLearningSpace).direct.instance(tag = DoorTag.TAG_DB)
+        db = di.on(accountManager.activeLearningSpace).direct.instance(tag = DatabaseTag.TAG_DB)
         activeLearningSpace = accountManager.activeLearningSpace
 
         mockWebServer = MockWebServer()
@@ -151,7 +151,7 @@ class XapiZipContentImporterTest :AbstractMainDispatcherTest() {
         )
 
         val metadata = runBlocking {
-            xapiPlugin.extractMetadata(tempFile.toDoorUri(), "ustad-tincan.zip")
+            xapiPlugin.extractMetadata(tempFile.toUriString(), "ustad-tincan.zip")
         }!!
 
         Assert.assertEquals("Got expected title",
@@ -179,7 +179,7 @@ class XapiZipContentImporterTest :AbstractMainDispatcherTest() {
 
         runBlocking {
             try {
-                xapiPlugin.extractMetadata(tempFile.toDoorUri(), "ustad-tincan.zip")
+                xapiPlugin.extractMetadata(tempFile.toUriString(), "ustad-tincan.zip")
                 throw IllegalStateException("Should not get here")
             }catch(e: InvalidContentException) {
                 assertNotNull(e)
@@ -203,7 +203,7 @@ class XapiZipContentImporterTest :AbstractMainDispatcherTest() {
             mimeTypeHelper = FileMimeTypeHelperImpl(),
         )
         runBlocking {
-            assertNull(xapiPlugin.extractMetadata(tempFile.toDoorUri(), "file.zip"))
+            assertNull(xapiPlugin.extractMetadata(tempFile.toUriString(), "file.zip"))
         }
     }
 
@@ -230,7 +230,7 @@ class XapiZipContentImporterTest :AbstractMainDispatcherTest() {
         val result = runBlocking {
             xapiPlugin.importContent(
                 jobItem = ContentEntryImportJob(
-                    sourceUri = tempFile.toDoorUri().toString(),
+                    sourceUri = tempFile.toUriString(),
                 ),
                 progressListener = { }
             )

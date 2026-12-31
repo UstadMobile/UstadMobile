@@ -1,9 +1,9 @@
 package com.ustadmobile.core.domain.blob.openblob
 
+import com.ustadmobile.core.io.ext.parseKmpUriStringToFile
+
 import com.ustadmobile.core.domain.cachestoragepath.GetStoragePathForUrlUseCase
-import com.ustadmobile.door.DoorUri
-import com.ustadmobile.door.ext.toFile
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.awt.Desktop
@@ -29,10 +29,10 @@ class OpenBlobUseCaseJvm(
 
         //Do not directly open the file from the cache dir - if opened using an editing program,
         //this would corrupt the cache
-        val openFromDir = File(rootTmpDir, "open-${systemTimeInMillis()}")
+        val openFromDir = File(rootTmpDir, "open-${getSystemTimeInMillis()}")
         openFromDir.mkdirs()
         val openFromFile = File(openFromDir, item.fileName)
-        val storageFile = DoorUri.parse(storageFileUri.fileUri).toFile()
+        val storageFile = storageFileUri.fileUri.parseKmpUriStringToFile()
         storageFile.copyTo(openFromFile)
         Desktop.getDesktop().open(openFromFile)
     }

@@ -26,7 +26,7 @@ import react.ReactNode
 import react.create
 import react.dom.html.ReactHTML.div
 import react.useRequiredContext
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.domain.xapi.formatresponse.FormatStatementResponseUseCase
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.hooks.useFormattedDuration
@@ -97,7 +97,7 @@ val StatementEntityAndVerbListItem = FC<StatementEntityAndVerbListItemProps> { p
                 formattedResponse.takeIf { it.hasResponse }?.also { response ->
                     div {
                         + buildString {
-                            append(stringsXml[MR.strings.response] + ": ")
+                            append(stringsXml[Res.string.response] + ": ")
                             response.string?.also { append(it) }
                             response.stringResource?.also { append(stringsXml[it]) }
                         }
@@ -139,14 +139,14 @@ val StatementEntityAndVerbListItem = FC<StatementEntityAndVerbListItemProps> { p
                 props.statement?.statementEntity?.extensionProgress?.also { progressVal ->
                     UstadProgressBarWithLabel {
                         progressValue = progressVal
-                        label = ReactNode(stringsXml[MR.strings.progress_key].capitalizeFirstLetter())
+                        label = ReactNode(stringsXml[Res.string.progress_key].capitalizeFirstLetter())
                     }
                 }
 
                 props.statement?.statementEntity?.resultScoreScaled?.also {
                     UstadProgressBarWithLabel {
                         progressValue = (it * 100).toInt()
-                        label = ReactNode(stringsXml[MR.strings.content_score].capitalizeFirstLetter())
+                        label = ReactNode(stringsXml[Res.string.content_score].capitalizeFirstLetter())
                     }
                 }
             }

@@ -1,7 +1,7 @@
 package com.ustadmobile.core.util.ext
 
 import androidx.work.OneTimeWorkRequest
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import java.util.concurrent.TimeUnit
 
 /**
@@ -9,9 +9,9 @@ import java.util.concurrent.TimeUnit
  * do nothing (so the workrequest would run immediately)
  */
 fun OneTimeWorkRequest.Builder.setInitialDelayIfLater(runTime: Long): OneTimeWorkRequest.Builder {
-    val timeUntilRun = runTime - systemTimeInMillis()
+    val timeUntilRun = runTime - getSystemTimeInMillis()
     if(timeUntilRun > 0)
-        setInitialDelay(runTime - systemTimeInMillis(), TimeUnit.MILLISECONDS)
+        setInitialDelay(runTime - getSystemTimeInMillis(), TimeUnit.MILLISECONDS)
 
     return this
 }

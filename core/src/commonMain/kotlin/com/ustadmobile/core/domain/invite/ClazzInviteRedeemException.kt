@@ -1,7 +1,7 @@
 package com.ustadmobile.core.domain.invite
 
 import com.ustadmobile.core.util.ExceptionWithStringResource
-import dev.icerock.moko.resources.StringResource
+import org.jetbrains.compose.resources.StringResource
 
 class ClazzInviteRedeemException(
     message: String,

@@ -1,6 +1,6 @@
 package com.ustadmobile.view.clazz.inviteredeem
 
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.viewmodel.clazz.inviteredeem.ClazzInviteRedeemViewModel
@@ -71,7 +71,7 @@ private val ClazzInviteRedeemComponent2 = FC<ClazzInviteRedeemProps> { props ->
 
                     Grid {
                         item = true
-                        + strings[MR.strings.invite_has_been_used]
+                        + strings[Res.string.invite_has_been_used]
                     }
 
                     if(errorStr != null) {
@@ -98,7 +98,7 @@ private val ClazzInviteRedeemComponent2 = FC<ClazzInviteRedeemProps> { props ->
                         textAlign = TextAlign.center
                     }
 
-                    +strings[MR.strings.do_you_want_to_join_this_course]
+                    +strings[Res.string.do_you_want_to_join_this_course]
                 }
 
                 Stack {
@@ -113,14 +113,14 @@ private val ClazzInviteRedeemComponent2 = FC<ClazzInviteRedeemProps> { props ->
                         onClick = { props.processDecision(true) }
                         variant = ButtonVariant.contained
                         disabled = !props.uiState.buttonsEnabled
-                        +strings[MR.strings.accept].uppercase()
+                        +strings[Res.string.accept].uppercase()
                     }
 
                     Button {
                         onClick = { props.processDecision(false) }
                         variant = ButtonVariant.outlined
                         disabled = !props.uiState.buttonsEnabled
-                        +strings[MR.strings.decline].uppercase()
+                        +strings[Res.string.decline].uppercase()
                     }
                 }
 

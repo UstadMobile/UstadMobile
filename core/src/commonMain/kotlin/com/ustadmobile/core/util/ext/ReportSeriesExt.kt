@@ -1,7 +1,7 @@
 package com.ustadmobile.core.util.ext
 
 import com.ustadmobile.core.db.PermissionFlags
-import com.ustadmobile.door.DoorDbType
+import com.ustadmobile.core.db.DatabaseDialect
 import com.ustadmobile.lib.db.entities.*
 import com.ustadmobile.lib.db.entities.ClazzLogAttendanceRecord.Companion.STATUS_ABSENT
 import com.ustadmobile.lib.db.entities.ClazzLogAttendanceRecord.Companion.STATUS_ATTENDED
@@ -25,7 +25,7 @@ import com.ustadmobile.lib.db.entities.ReportSeries.Companion.TOTAL_DURATION
 import com.ustadmobile.lib.db.entities.ReportSeries.Companion.TOTAL_LATES
 import com.ustadmobile.lib.db.entities.xapi.StatementEntity
 import com.ustadmobile.lib.db.entities.xapi.VerbEntity
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.minus
@@ -57,7 +57,7 @@ data class QueryParts(val sqlStr: String, val sqlListStr: String, val queryParam
  *
  * Note: duration columns are always stored in milliseconds.  The subgroup column is optional.
  */
-fun ReportSeries.toSql(report: Report, accountPersonUid: Long, dbType: Int): QueryParts {
+fun ReportSeries.toSql(report: Report, accountPersonUid: Long, dbType: DatabaseDialect): QueryParts {
 
     val paramList = mutableListOf<Any>()
 
@@ -400,7 +400,7 @@ private fun handleCondition(conditionOption: Int): String {
 }
 
 
-private fun groupBy(value: Int, queryType: Int, dbType: Int): String {
+private fun groupBy(value: Int, queryType: Int, dbType: DatabaseDialect): String {
     return when (value) {
         Report.DAY -> {
 
@@ -416,10 +416,10 @@ private fun groupBy(value: Int, queryType: Int, dbType: Int): String {
                 }
             }
             when (dbType) {
-                DoorDbType.SQLITE -> {
+                DatabaseDialect.SQLITE -> {
                     "strftime('%d/%m/%Y', $field/1000, 'unixepoch') "
                 }
-                DoorDbType.POSTGRES -> {
+                DatabaseDialect.POSTGRES -> {
                     "TO_CHAR(TO_TIMESTAMP($field/1000), 'DD/MM/YYYY') "
                 }
                 else -> {
@@ -442,11 +442,11 @@ private fun groupBy(value: Int, queryType: Int, dbType: Int): String {
             }
 
             when (dbType) {
-                DoorDbType.SQLITE -> {
+                DatabaseDialect.SQLITE -> {
                     // -5 days to get the date on monday
                     "strftime('%d/%m/%Y', $field/1000, 'unixepoch', 'weekday 6', '-5 day') "
                 }
-                DoorDbType.POSTGRES -> {
+                DatabaseDialect.POSTGRES -> {
                     "TO_CHAR(DATE(DATE_TRUNC('week', TO_TIMESTAMP($field/1000))), 'DD/MM/YYYY') "
                 }
                 else -> {
@@ -469,10 +469,10 @@ private fun groupBy(value: Int, queryType: Int, dbType: Int): String {
             }
 
             when (dbType) {
-                DoorDbType.SQLITE -> {
+                DatabaseDialect.SQLITE -> {
                     "strftime('%m/%Y', $field/1000, 'unixepoch') "
                 }
-                DoorDbType.POSTGRES -> {
+                DatabaseDialect.POSTGRES -> {
                     "TO_CHAR(TO_TIMESTAMP($field/1000), 'MM/YYYY') "
                 }
                 else -> {

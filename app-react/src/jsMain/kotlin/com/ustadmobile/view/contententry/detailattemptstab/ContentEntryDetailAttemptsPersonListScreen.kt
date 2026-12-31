@@ -1,7 +1,10 @@
 package com.ustadmobile.view.contententry.detailattemptstab
 
 import app.cash.paging.PagingSourceLoadResult
-import com.ustadmobile.core.MR
+import com.ustadmobile.core.generated.resources.*
+import com.ustadmobile.core.generated.resources.attempts
+import com.ustadmobile.core.generated.resources.content_score
+import com.ustadmobile.core.generated.resources.progress_key
 import com.ustadmobile.core.hooks.collectAsState
 import com.ustadmobile.core.hooks.useStringProvider
 import com.ustadmobile.core.paging.RefreshCommand
@@ -130,13 +133,13 @@ val ContentEntryDetailAttemptsPersonListComponent = FC<ContentEntryDetailAttempt
                                 direction = responsive(StackDirection.column)
 
                                 div {
-                                    + "${attemptsPersonListItem?.numAttempts} ${stringsXml[MR.strings.attempts]}"
+                                    + "${attemptsPersonListItem?.numAttempts} ${stringsXml[Res.string.attempts]}"
                                 }
 
                                 attemptsPersonListItem?.maxScore?.also { maxScoreVal ->
                                     UstadProgressBarWithLabel {
                                         label = ReactNode(
-                                            stringsXml[MR.strings.content_score].capitalizeFirstLetter()
+                                            stringsXml[Res.string.content_score].capitalizeFirstLetter()
                                         )
                                         progressValue = (maxScoreVal * 100).toInt()
                                     }
@@ -145,7 +148,7 @@ val ContentEntryDetailAttemptsPersonListComponent = FC<ContentEntryDetailAttempt
                                 attemptsPersonListItem?.maxProgress?.also { maxProgressVal ->
                                     UstadProgressBarWithLabel {
                                         label = ReactNode(
-                                            stringsXml[MR.strings.progress_key].capitalizeFirstLetter()
+                                            stringsXml[Res.string.progress_key].capitalizeFirstLetter()
                                         )
                                         progressValue = maxProgressVal
                                     }

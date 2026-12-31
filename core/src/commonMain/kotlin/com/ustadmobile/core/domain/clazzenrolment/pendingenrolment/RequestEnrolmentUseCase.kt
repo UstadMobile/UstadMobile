@@ -1,7 +1,7 @@
 package com.ustadmobile.core.domain.clazzenrolment.pendingenrolment
 
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.EnrolmentRequest
 import com.ustadmobile.lib.db.entities.Person
 
@@ -39,7 +39,7 @@ class RequestEnrolmentUseCase(
             activeRepo.clazzEnrolmentDao().getAllEnrolmentsAtTimeByClazzAndPerson(
                 clazzUid = clazz.clazzUid,
                 accountPersonUid = person.personUid,
-                time = systemTimeInMillis()
+                time = getSystemTimeInMillis()
             ).isNotEmpty()
         ) {
             throw AlreadyEnroledInClassException()
@@ -54,7 +54,7 @@ class RequestEnrolmentUseCase(
                 erPersonFullname = person.fullName(),
                 erPersonUsername = person.username,
                 erRole = roleId,
-                erRequestTime = systemTimeInMillis(),
+                erRequestTime = getSystemTimeInMillis(),
                 erStatus = EnrolmentRequest.STATUS_PENDING,
             )
         )

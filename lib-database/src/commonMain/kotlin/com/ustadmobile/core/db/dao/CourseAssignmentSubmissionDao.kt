@@ -1,17 +1,13 @@
 package com.ustadmobile.core.db.dao
 
-import com.ustadmobile.door.annotation.DoorDao
 import androidx.room.Insert
 import androidx.room.Query
 import com.ustadmobile.core.db.dao.ClazzAssignmentDaoCommon.SELECT_SUBMITTER_UID_FOR_PERSONUID_AND_ASSIGNMENTUID_SQL
 import app.cash.paging.PagingSource
 import kotlinx.coroutines.flow.Flow
-import com.ustadmobile.door.annotation.*
 import com.ustadmobile.lib.db.entities.*
 
-@DoorDao
-@Repository
-expect abstract class CourseAssignmentSubmissionDao : BaseDao<CourseAssignmentSubmission> {
+abstract class CourseAssignmentSubmissionDao : BaseDao<CourseAssignmentSubmission> {
 
     @Insert
     abstract suspend fun insertListAsync(entityList: List<CourseAssignmentSubmission>)
@@ -41,9 +37,6 @@ expect abstract class CourseAssignmentSubmissionDao : BaseDao<CourseAssignmentSu
         assignmentUid: Long,
     ): Flow<List<CourseAssignmentSubmission>>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT CourseAssignmentSubmission.*
           FROM CourseAssignmentSubmission
@@ -56,26 +49,6 @@ expect abstract class CourseAssignmentSubmissionDao : BaseDao<CourseAssignmentSu
         assignmentUid: Long,
     ): Flow<List<CourseAssignmentSubmission>>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall("getLatestSubmissionForUserAsync"),
-            //Get the ClazzEnrolment objects to correctly determine if active person is student
-            HttpServerFunctionCall(
-                functionDao = ClazzAssignmentDao::class,
-                functionName = "findEnrolmentsByPersonUidAndAssignmentUid"
-            ),
-            //Get the CourseGroupMember entities that apply for this assignment and personUid if any
-            HttpServerFunctionCall(
-                functionDao = ClazzAssignmentDao::class,
-                functionName = "findCourseGroupMembersByPersonUidAndAssignmentUid"),
-            //PeerReviewerAllocations if required
-            HttpServerFunctionCall(
-                functionDao = ClazzAssignmentDao::class,
-                functionName = "findPeerReviewerAllocationsByPersonUidAndAssignmentUid",
-            ),
-        )
-    )
     @Query("""
         SELECT CourseAssignmentSubmission.*
           FROM CourseAssignmentSubmission
@@ -175,9 +148,6 @@ expect abstract class CourseAssignmentSubmissionDao : BaseDao<CourseAssignmentSu
     abstract fun checkNoSubmissionsMadeFlow(assignmentUid: Long): Flow<Boolean>
 
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES
-    )
     @Query("""
         SELECT CourseAssignmentSubmission.*
           FROM CourseAssignmentSubmission
@@ -185,9 +155,6 @@ expect abstract class CourseAssignmentSubmissionDao : BaseDao<CourseAssignmentSu
     """)
     abstract fun findByUidAsFlow(submissionUid: Long): Flow<CourseAssignmentSubmission?>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-    )
     @Query("""
         SELECT CourseAssignmentSubmission.*
           FROM CourseAssignmentSubmission

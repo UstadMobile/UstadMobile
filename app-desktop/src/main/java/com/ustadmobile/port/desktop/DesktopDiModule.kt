@@ -1,10 +1,17 @@
 package com.ustadmobile.port.desktop
 
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
 import com.russhwolf.settings.PropertiesSettings
 import com.russhwolf.settings.Settings
+import com.ustadmobile.centralappconfigdb.datasource.CentralAppConfigDbDataSource
 import com.ustadmobile.centralappconfigdb.datasource.CentralAppConfigDbDataSourceSqlDelight
+import com.ustadmobile.centralappconfigdb.datasource.CentralAppConfigDbDataSourceSqlDelight.Companion.CENTRAL_APP_CONFIG_DB_DEFAULT_FILENAME
+import com.ustadmobile.centralappconfigdb.datasource.network.CentralAppConfigDbDataSourceHttp
+import com.ustadmobile.centralappconfigdb.repo.CentralAppConfigDbRepository
+import com.ustadmobile.centralappconfigdb.sqlite.CentralAppConfigDb
 import com.ustadmobile.core.account.AuthManager
 import com.ustadmobile.core.account.LearningSpaceScope
 import com.ustadmobile.core.account.Pbkdf2Params
@@ -14,17 +21,9 @@ import com.ustadmobile.core.connectivitymonitor.ConnectivityTriggerGroupControll
 import com.ustadmobile.core.contentformats.ContentImportersDiModuleJvm
 import com.ustadmobile.core.contentformats.epub.XhtmlFixer
 import com.ustadmobile.core.contentformats.epub.XhtmlFixerJsoup
-import com.ustadmobile.core.db.UmAppDataLayer
-import com.ustadmobile.core.db.MIGRATE_USERNAME_CLIENT
+import com.ustadmobile.core.db.DatabaseTag
+import com.ustadmobile.core.db.NodeIdAndAuth
 import com.ustadmobile.core.db.UmAppDatabase
-import com.ustadmobile.core.db.ext.MIGRATION_144_145_CLIENT
-import com.ustadmobile.core.db.ext.MIGRATION_148_149_CLIENT_WITH_OFFLINE_ITEMS
-import com.ustadmobile.core.db.ext.MIGRATION_155_156_CLIENT
-import com.ustadmobile.core.db.ext.MIGRATION_161_162_CLIENT
-import com.ustadmobile.core.db.ext.MIGRATION_169_170_CLIENT
-import com.ustadmobile.core.db.ext.addSyncCallback
-import com.ustadmobile.core.db.ext.migrationList
-import com.ustadmobile.core.domain.cachelock.AddOfflineItemInactiveTriggersCallback
 import com.ustadmobile.core.domain.cachelock.UpdateCacheLockJoinUseCase
 import com.ustadmobile.core.domain.compress.audio.CompressAudioUseCase
 import com.ustadmobile.core.domain.compress.audio.CompressAudioUseCaseSox
@@ -47,11 +46,11 @@ import com.ustadmobile.core.embeddedhttp.EmbeddedHttpServer
 import com.ustadmobile.core.getdeveloperinfo.GetDeveloperInfoUseCaseJvm
 import com.ustadmobile.core.impl.UstadMobileConstants
 import com.ustadmobile.core.impl.UstadMobileSystemImpl
-import com.ustadmobile.core.impl.config.SystemUrlConfig
-import com.ustadmobile.core.impl.config.UstadBuildConfig
 import com.ustadmobile.core.impl.config.GenderConfig
 import com.ustadmobile.core.impl.config.ManifestAppConfig
 import com.ustadmobile.core.impl.config.SupportedLanguagesConfig
+import com.ustadmobile.core.impl.config.SystemUrlConfig
+import com.ustadmobile.core.impl.config.UstadBuildConfig
 import com.ustadmobile.core.impl.locale.StringProvider
 import com.ustadmobile.core.impl.locale.StringProviderJvm
 import com.ustadmobile.core.schedule.initQuartzDb
@@ -63,20 +62,8 @@ import com.ustadmobile.core.util.ext.getCommandFile
 import com.ustadmobile.core.util.ext.getOrGenerateNodeIdAndAuth
 import com.ustadmobile.core.util.ext.isWindowsOs
 import com.ustadmobile.core.util.ext.toNullIfBlank
-import com.ustadmobile.door.DatabaseBuilder
-import com.ustadmobile.door.RepositoryConfig
-import com.ustadmobile.door.entities.NodeIdAndAuth
-import com.ustadmobile.door.ext.DoorTag
-import com.ustadmobile.door.ext.asRepository
 import com.ustadmobile.lib.util.SysPathUtil
 import com.ustadmobile.lib.util.ext.bindDataSourceIfNotExisting
-import org.kodein.di.DI
-import org.kodein.di.bind
-import org.kodein.di.instance
-import org.kodein.di.scoped
-import org.kodein.di.singleton
-import java.io.File
-import java.util.Locale
 import com.ustadmobile.lib.util.sanitizeDbNameFromUrl
 import com.ustadmobile.libcache.CachePaths
 import com.ustadmobile.libcache.CachePathsProvider
@@ -86,11 +73,6 @@ import com.ustadmobile.libcache.headers.FileMimeTypeHelperImpl
 import com.ustadmobile.libcache.headers.MimeTypeHelper
 import com.ustadmobile.libcache.logging.NapierLoggingAdapter
 import com.ustadmobile.libcache.okhttp.UstadCacheInterceptor
-import com.ustadmobile.centralappconfigdb.datasource.CentralAppConfigDbDataSource
-import com.ustadmobile.centralappconfigdb.datasource.CentralAppConfigDbDataSourceSqlDelight.Companion.CENTRAL_APP_CONFIG_DB_DEFAULT_FILENAME
-import com.ustadmobile.centralappconfigdb.datasource.network.CentralAppConfigDbDataSourceHttp
-import com.ustadmobile.centralappconfigdb.repo.CentralAppConfigDbRepository
-import com.ustadmobile.centralappconfigdb.sqlite.CentralAppConfigDb
 import io.github.aakira.napier.Napier
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
@@ -105,17 +87,25 @@ import nl.adaptivity.xmlutil.serialization.XML
 import nl.adaptivity.xmlutil.serialization.XmlConfig
 import okhttp3.Dispatcher
 import okhttp3.OkHttpClient
+import org.kodein.di.DI
+import org.kodein.di.bind
 import org.kodein.di.direct
+import org.kodein.di.instance
 import org.kodein.di.on
 import org.kodein.di.provider
+import org.kodein.di.scoped
+import org.kodein.di.singleton
 import org.quartz.Scheduler
 import org.quartz.impl.StdSchedulerFactory
 import org.xmlpull.v1.XmlPullParserFactory
+import java.io.File
 import java.io.FileReader
 import java.io.FileWriter
 import java.net.InetAddress
+import java.util.Locale
 import java.util.Properties
 import javax.naming.InitialContext
+import com.ustadmobile.libcache.connectivitymonitor.ConnectivityMonitorJvm as CacheConnectivityMonitorJvm
 
 
 const val TAG_DATA_DIR = "DataDir"
@@ -233,11 +223,10 @@ val DesktopHttpModule = DI.Module("Desktop-HTTP") {
          * as is required on Android (where the OS provides a dedicated cache dir for each app).
          */
         UstadCacheBuilder(
-            dbUrl = dbUrl,
+            dbFile = File(dataDir, "ustadcache.db"),
             storagePath = cacheStoragePath,
             pathsProvider = instance(),
             logger = cacheLogger,
-
         ).build()
     }
 
@@ -257,6 +246,7 @@ val DesktopHttpModule = DI.Module("Desktop-HTTP") {
                     tmpDirProvider = { interceptorTmpDir },
                     logger = cacheLogger,
                     json = instance(),
+                    connectivityMonitor = CacheConnectivityMonitorJvm(),
                 )
             )
             .build()
@@ -400,36 +390,21 @@ val DesktopDiModule = DI.Module("Desktop-Main") {
         Pbkdf2Params(numIterations, keyLength)
     }
 
-    bind<UmAppDatabase>(tag = DoorTag.TAG_DB) with scoped(LearningSpaceScope.Default).singleton {
-        instance<DbAndObservers>().db
-    }
-
-    bind<DbAndObservers>() with scoped(LearningSpaceScope.Default).singleton {
-        val contextDataDir: File = on(context).instance(tag = DiTag.TAG_CONTEXT_DATA_ROOT)
-        val dbUrl = "jdbc:sqlite:${contextDataDir.absolutePath}/UmAppDatabase.db"
-        val nodeIdAndAuth: NodeIdAndAuth = instance()
-        Napier.i("db url for UmAppDatabase"+dbUrl)
-        val db = DatabaseBuilder.databaseBuilder(UmAppDatabase::class, dbUrl, nodeIdAndAuth.nodeId)
-            .addSyncCallback(nodeIdAndAuth)
-            .addMigrations(*migrationList().toTypedArray())
-            .addMigrations(MIGRATION_144_145_CLIENT)
-            .addMigrations(MIGRATION_148_149_CLIENT_WITH_OFFLINE_ITEMS)
-            .addMigrations(MIGRATION_155_156_CLIENT)
-            .addMigrations(MIGRATION_161_162_CLIENT)
-            .addMigrations(MIGRATION_169_170_CLIENT)
-            .addMigrations(MIGRATE_USERNAME_CLIENT)
-            .addCallback(AddOfflineItemInactiveTriggersCallback())
-            .build()
-
-        val cache: UstadCache = instance()
-        DbAndObservers(
-            db = db,
-            updateCacheLockJoinUseCase = UpdateCacheLockJoinUseCase(
-                db = db,
-                cache = cache,
-            )
-        )
-    }
+//    bind<UmAppDatabase>(tag = DatabaseTag.TAG_DB) with scoped(LearningSpaceScope.Default).singleton {
+//        instance<DbAndObservers>().db
+//    }
+//
+//    bind<DbAndObservers>() with scoped(LearningSpaceScope.Default).singleton {
+//        val db = DummyUmAppDatabase()
+//        val cache: UstadCache = instance()
+//        DbAndObservers(
+//            db = db,
+//            updateCacheLockJoinUseCase = UpdateCacheLockJoinUseCase(
+//                db = db,
+//                cache = cache,
+//            )
+//        )
+//    }
 
     bind<CentralAppConfigDb>() with singleton {
         val dataDir: File = instance(tag = TAG_DATA_DIR)
@@ -492,33 +467,33 @@ val DesktopDiModule = DI.Module("Desktop-Main") {
         XhtmlFixerJsoup(xml = instance())
     }
 
-    bind<UmAppDataLayer>() with scoped(LearningSpaceScope.Default).singleton {
-        val db = instance<UmAppDatabase>(tag = DoorTag.TAG_DB)
-        val repo = if(!context.isLocal) {
-            val nodeIdAndAuth: NodeIdAndAuth = instance()
-            db.asRepository(
-                RepositoryConfig.repositoryConfig(
-                    context = Any(),
-                    endpoint = "${context.url}UmAppDatabase/",
-                    nodeId = nodeIdAndAuth.nodeId,
-                    auth = nodeIdAndAuth.auth,
-                    httpClient = instance(),
-                    okHttpClient = instance(),
-                    json = instance()
-                )
-            )
-        }else {
-            null
-        }
-
-        UmAppDataLayer(
-            localDb = db, repository = repo
-        )
-    }
+//    bind<UmAppDataLayer>() with scoped(LearningSpaceScope.Default).singleton {
+//        val db = instance<UmAppDatabase>(tag = DatabaseTag.TAG_DB)
+//        val repo = if(!context.isLocal) {
+//            val nodeIdAndAuth: NodeIdAndAuth = instance()
+//            db.asRepository(
+//                DummyRepositoryConfig.repositoryConfig(
+//                    context = Any(),
+//                    endpoint = "${context.url}UmAppDatabase/",
+//                    nodeId = nodeIdAndAuth.nodeId,
+//                    auth = nodeIdAndAuth.nodeAuth,
+//                    httpClient = instance(),
+//                    okHttpClient = instance(),
+//                    json = instance()
+//                )
+//            )
+//        }else {
+//            null
+//        }
+//
+//        UmAppDataLayer(
+//            localDb = db, repository = repo
+//        )
+//    }
 
     bind<EnqueueContentEntryImportUseCase>() with scoped(LearningSpaceScope.Default).singleton {
         EnqueueImportContentEntryUseCaseJvm(
-            db = instance(tag = DoorTag.TAG_DB),
+            db = instance(tag = DatabaseTag.TAG_DB),
             scheduler = instance(),
             learningSpace = context,
             enqueueRemoteImport = EnqueueImportContentEntryUseCaseRemote(

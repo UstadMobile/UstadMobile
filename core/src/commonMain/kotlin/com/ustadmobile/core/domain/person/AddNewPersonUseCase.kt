@@ -2,8 +2,8 @@ package com.ustadmobile.core.domain.person
 
 import com.ustadmobile.core.db.UmAppDatabase
 import com.ustadmobile.core.util.ext.isDateOfBirthAMinor
-import com.ustadmobile.door.ext.withDoorTransactionAsync
-import com.ustadmobile.door.util.systemTimeInMillis
+import com.ustadmobile.core.db.withDoorTransactionAsync
+import com.ustadmobile.lib.util.getSystemTimeInMillis
 import com.ustadmobile.lib.db.entities.Person
 import com.ustadmobile.lib.db.entities.PersonParentJoin
 import com.ustadmobile.lib.db.entities.SystemPermission
@@ -43,7 +43,7 @@ class AddNewPersonUseCase(
                         ppjParentPersonUid = addedByPersonUid,
                         ppjStatus = PersonParentJoin.STATUS_APPROVED,
                         ppjRelationship = relationship,
-                        ppjApprovalTiemstamp = systemTimeInMillis(),
+                        ppjApprovalTiemstamp = getSystemTimeInMillis(),
                     )
                 )
             }

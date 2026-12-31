@@ -3,36 +3,14 @@ package com.ustadmobile.core.db.dao.xapi
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import com.ustadmobile.door.annotation.DoorDao
-import com.ustadmobile.door.annotation.HttpAccessible
-import com.ustadmobile.door.annotation.HttpServerFunctionCall
-import com.ustadmobile.door.annotation.HttpServerFunctionParam
-import com.ustadmobile.door.annotation.Repository
 import com.ustadmobile.lib.db.composites.xapi.StateIdAndLastModified
 import com.ustadmobile.lib.db.entities.xapi.StateEntity
 
-@DoorDao
-@Repository
-expect abstract class StateEntityDao {
+abstract class StateEntityDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     abstract suspend fun upsertAsync(stateEntities: List<StateEntity>)
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findByActorAndHash",
-                functionArgs = arrayOf(
-                    HttpServerFunctionParam(
-                        name = "includeDeleted",
-                        argType = HttpServerFunctionParam.ArgType.LITERAL,
-                        literalValue = "true"
-                    )
-                )
-            )
-        )
-    )
     /**
      * Retrieve the StateEntity for a singular state retrieval.
      *
@@ -59,7 +37,6 @@ expect abstract class StateEntityDao {
     ): StateEntity?
 
 
-    @HttpAccessible
     @Query("""
         SELECT StateEntity.*
           FROM StateEntity
@@ -86,18 +63,6 @@ expect abstract class StateEntityDao {
         modifiedSince: Long,
     ): List<StateEntity>
 
-    @HttpAccessible(
-        clientStrategy = HttpAccessible.ClientStrategy.PULL_REPLICATE_ENTITIES,
-        pullQueriesToReplicate = arrayOf(
-            HttpServerFunctionCall(
-                functionName = "findByAgentAndActivity"
-            ),
-            HttpServerFunctionCall(
-                functionName = "findByUidAndPersonUidAsync",
-                functionDao = ActorDao::class
-            )
-        )
-    )
     @Query("""
         SELECT StateEntity.seStateId, StateEntity.seLastMod
           FROM StateEntity
